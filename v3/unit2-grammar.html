@@ -1,0 +1,1292 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تمارين جرامر الوحدة 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{margin:0 0 20px}
+.fig img{width:100%;height:168px;object-fit:cover;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{height:210px}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 2 · تمارين جرامر<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>دروس الوحدة</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" href="./l1/"><span class="idx">01</span><span class="nm">الدرس 1 · Social Media and Self-Image</span><span class="pv">Social Media and Self-Image</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">02</span><span class="nm">الدرس 2 · Exploring Modern Lifestyles</span><span class="pv ar">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">03</span><span class="nm">الدرس 3 · Shared Responsibility</span><span class="pv ar">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">04</span><span class="nm">الدرس 4 · Living Under Pressure</span><span class="pv ar">قريبًا</span></a><div class="mfoot"><a href="./index.html">اللوحة</a><a href="./unit1.html">صفحة الوحدة</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">الوحدة <span class="num">2</span> · كتاب الأسئلة</div>
+   <h1>تمارين جرامر الوحدة</h1>
+   <div class="ssub">مطبوعة في آخر الوحدة · <span class="num">9</span> أقسام · <span class="num">85</span> سؤال</div>
+ </div>
+ <div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Practice: Gerund and Infinitive</span><span class="ins ar2 num">15 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Complete each sentence with the correct form.</div><article class="q" data-q="2.5.1.1" data-ans="painting" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She enjoys ........ (paint) in her free time.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.1"><span class="ltr">a</span><span>to paint</span></button><button class="opt" data-l="b" data-q="2.5.1.1"><span class="ltr">b</span><span>paint</span></button><button class="opt" data-l="c" data-q="2.5.1.1"><span class="ltr">c</span><span>painted</span></button><button class="opt" data-l="d" data-q="2.5.1.1"><span class="ltr">d</span><span>painting</span></button></div>
+  <div class="ans" data-panel="2.5.1.1">
+    <div class="bar" dir="ltr"><span>correct <b>painting</b></span><span class="verdict" data-verdict="2.5.1.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.2" data-ans="to join" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He decided ........ (join) the school orchestra.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.2"><span class="ltr">a</span><span>joining</span></button><button class="opt" data-l="b" data-q="2.5.1.2"><span class="ltr">b</span><span>join</span></button><button class="opt" data-l="c" data-q="2.5.1.2"><span class="ltr">c</span><span>to join</span></button><button class="opt" data-l="d" data-q="2.5.1.2"><span class="ltr">d</span><span>joined</span></button></div>
+  <div class="ans" data-panel="2.5.1.2">
+    <div class="bar" dir="ltr"><span>correct <b>to join</b></span><span class="verdict" data-verdict="2.5.1.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.3" data-ans="painting" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She is talented at ........ (paint).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.3"><span class="ltr">a</span><span>painting</span></button><button class="opt" data-l="b" data-q="2.5.1.3"><span class="ltr">b</span><span>to paint</span></button><button class="opt" data-l="c" data-q="2.5.1.3"><span class="ltr">c</span><span>paint</span></button><button class="opt" data-l="d" data-q="2.5.1.3"><span class="ltr">d</span><span>painted</span></button></div>
+  <div class="ans" data-panel="2.5.1.3">
+    <div class="bar" dir="ltr"><span>correct <b>painting</b></span><span class="verdict" data-verdict="2.5.1.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.4" data-ans="to meet" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">They agreed ........ (meet) at six.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.4"><span class="ltr">a</span><span>meeting</span></button><button class="opt" data-l="b" data-q="2.5.1.4"><span class="ltr">b</span><span>meet</span></button><button class="opt" data-l="c" data-q="2.5.1.4"><span class="ltr">c</span><span>met</span></button><button class="opt" data-l="d" data-q="2.5.1.4"><span class="ltr">d</span><span>to meet</span></button></div>
+  <div class="ans" data-panel="2.5.1.4">
+    <div class="bar" dir="ltr"><span>correct <b>to meet</b></span><span class="verdict" data-verdict="2.5.1.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.5" data-ans="seeing" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I look forward to ........ (see) you.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.5"><span class="ltr">a</span><span>to see</span></button><button class="opt" data-l="b" data-q="2.5.1.5"><span class="ltr">b</span><span>seeing</span></button><button class="opt" data-l="c" data-q="2.5.1.5"><span class="ltr">c</span><span>see</span></button><button class="opt" data-l="d" data-q="2.5.1.5"><span class="ltr">d</span><span>saw</span></button></div>
+  <div class="ans" data-panel="2.5.1.5">
+    <div class="bar" dir="ltr"><span>correct <b>seeing</b></span><span class="verdict" data-verdict="2.5.1.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.6" data-ans="watching" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The film was worth ........ (watch).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.6"><span class="ltr">a</span><span>to watch</span></button><button class="opt" data-l="b" data-q="2.5.1.6"><span class="ltr">b</span><span>watch</span></button><button class="opt" data-l="c" data-q="2.5.1.6"><span class="ltr">c</span><span>watching</span></button><button class="opt" data-l="d" data-q="2.5.1.6"><span class="ltr">d</span><span>watched</span></button></div>
+  <div class="ans" data-panel="2.5.1.6">
+    <div class="bar" dir="ltr"><span>correct <b>watching</b></span><span class="verdict" data-verdict="2.5.1.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.7" data-ans="to read" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">My teacher advised me ........ (read) more.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.7"><span class="ltr">a</span><span>reading</span></button><button class="opt" data-l="b" data-q="2.5.1.7"><span class="ltr">b</span><span>to read</span></button><button class="opt" data-l="c" data-q="2.5.1.7"><span class="ltr">c</span><span>read</span></button><button class="opt" data-l="d" data-q="2.5.1.7"><span class="ltr">d</span><span>reads</span></button></div>
+  <div class="ans" data-panel="2.5.1.7">
+    <div class="bar" dir="ltr"><span>correct <b>to read</b></span><span class="verdict" data-verdict="2.5.1.7"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.8" data-ans="to buy" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He stopped ........ (buy) a brush on the way home. (to pause)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.8"><span class="ltr">a</span><span>buying</span></button><button class="opt" data-l="b" data-q="2.5.1.8"><span class="ltr">b</span><span>to buy</span></button><button class="opt" data-l="c" data-q="2.5.1.8"><span class="ltr">c</span><span>buy</span></button><button class="opt" data-l="d" data-q="2.5.1.8"><span class="ltr">d</span><span>bought</span></button></div>
+  <div class="ans" data-panel="2.5.1.8">
+    <div class="bar" dir="ltr"><span>correct <b>to buy</b></span><span class="verdict" data-verdict="2.5.1.8"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص161</div></div><button class="btn-step" data-more="2.5.1.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.9" data-ans="practising" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She kept ........ (practise) until she was perfect.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.9"><span class="ltr">a</span><span>to practise</span></button><button class="opt" data-l="b" data-q="2.5.1.9"><span class="ltr">b</span><span>practising</span></button><button class="opt" data-l="c" data-q="2.5.1.9"><span class="ltr">c</span><span>practise</span></button><button class="opt" data-l="d" data-q="2.5.1.9"><span class="ltr">d</span><span>practised</span></button></div>
+  <div class="ans" data-panel="2.5.1.9">
+    <div class="bar" dir="ltr"><span>correct <b>practising</b></span><span class="verdict" data-verdict="2.5.1.9"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.10" data-ans="to avoid" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He went home early ........ (avoid) the traffic.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.10"><span class="ltr">a</span><span>to avoid</span></button><button class="opt" data-l="b" data-q="2.5.1.10"><span class="ltr">b</span><span>avoiding</span></button><button class="opt" data-l="c" data-q="2.5.1.10"><span class="ltr">c</span><span>avoid</span></button><button class="opt" data-l="d" data-q="2.5.1.10"><span class="ltr">d</span><span>avoided</span></button></div>
+  <div class="ans" data-panel="2.5.1.10">
+    <div class="bar" dir="ltr"><span>correct <b>to avoid</b></span><span class="verdict" data-verdict="2.5.1.10"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.11" data-ans="to use" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The school does not allow students ........ (use) phones.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.11"><span class="ltr">a</span><span>using</span></button><button class="opt" data-l="b" data-q="2.5.1.11"><span class="ltr">b</span><span>to use</span></button><button class="opt" data-l="c" data-q="2.5.1.11"><span class="ltr">c</span><span>use</span></button><button class="opt" data-l="d" data-q="2.5.1.11"><span class="ltr">d</span><span>used</span></button></div>
+  <div class="ans" data-panel="2.5.1.11">
+    <div class="bar" dir="ltr"><span>correct <b>to use</b></span><span class="verdict" data-verdict="2.5.1.11"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.12" data-ans="complaining" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q12</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">It is no use ........ (complain).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.12"><span class="ltr">a</span><span>to complain</span></button><button class="opt" data-l="b" data-q="2.5.1.12"><span class="ltr">b</span><span>complaining</span></button><button class="opt" data-l="c" data-q="2.5.1.12"><span class="ltr">c</span><span>complain</span></button><button class="opt" data-l="d" data-q="2.5.1.12"><span class="ltr">d</span><span>complained</span></button></div>
+  <div class="ans" data-panel="2.5.1.12">
+    <div class="bar" dir="ltr"><span>correct <b>complaining</b></span><span class="verdict" data-verdict="2.5.1.12"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.12">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.13" data-ans="not going" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q13</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He suggested ........ (not / go) to the club.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.13"><span class="ltr">a</span><span>not to go</span></button><button class="opt" data-l="b" data-q="2.5.1.13"><span class="ltr">b</span><span>not going</span></button><button class="opt" data-l="c" data-q="2.5.1.13"><span class="ltr">c</span><span>to not go</span></button><button class="opt" data-l="d" data-q="2.5.1.13"><span class="ltr">d</span><span>not go</span></button></div>
+  <div class="ans" data-panel="2.5.1.13">
+    <div class="bar" dir="ltr"><span>correct <b>not going</b></span><span class="verdict" data-verdict="2.5.1.13"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.13">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.14" data-ans="to bring" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q14</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I forgot ........ (bring) my book, so I borrowed one.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.14"><span class="ltr">a</span><span>bringing</span></button><button class="opt" data-l="b" data-q="2.5.1.14"><span class="ltr">b</span><span>to bring</span></button><button class="opt" data-l="c" data-q="2.5.1.14"><span class="ltr">c</span><span>bring</span></button><button class="opt" data-l="d" data-q="2.5.1.14"><span class="ltr">d</span><span>brought</span></button></div>
+  <div class="ans" data-panel="2.5.1.14">
+    <div class="bar" dir="ltr"><span>correct <b>to bring</b></span><span class="verdict" data-verdict="2.5.1.14"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.14">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.1.15" data-ans="rewrite" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q15</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">They made him ........ (rewrite) the essay.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.1.15"><span class="ltr">a</span><span>to rewrite</span></button><button class="opt" data-l="b" data-q="2.5.1.15"><span class="ltr">b</span><span>rewriting</span></button><button class="opt" data-l="c" data-q="2.5.1.15"><span class="ltr">c</span><span>rewrote</span></button><button class="opt" data-l="d" data-q="2.5.1.15"><span class="ltr">d</span><span>rewrite</span></button></div>
+  <div class="ans" data-panel="2.5.1.15">
+    <div class="bar" dir="ltr"><span>correct <b>rewrite</b></span><span class="verdict" data-verdict="2.5.1.15"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.1.15">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction: Gerund and Infinitive</span><span class="ins ar2 num">9 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.</div><article class="q" data-q="2.5.2.1" data-ans="I look forward to seeing you." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q16</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I look forward to see you.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.1"><span class="ltr">a</span><span>I look forward to saw you.</span></button><button class="opt" data-l="b" data-q="2.5.2.1"><span class="ltr">b</span><span>I look forward seeing you.</span></button><button class="opt" data-l="c" data-q="2.5.2.1"><span class="ltr">c</span><span>I look forward to see you.</span></button><button class="opt" data-l="d" data-q="2.5.2.1"><span class="ltr">d</span><span>I look forward to seeing you.</span></button></div>
+  <div class="ans" data-panel="2.5.2.1">
+    <div class="bar" dir="ltr"><span>correct <b>I look forward to seeing you.</b></span><span class="verdict" data-verdict="2.5.2.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.2" data-ans="She is good at painting." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q17</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She is good at to paint.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.2"><span class="ltr">a</span><span>She is good at to paint.</span></button><button class="opt" data-l="b" data-q="2.5.2.2"><span class="ltr">b</span><span>She is good at paint.</span></button><button class="opt" data-l="c" data-q="2.5.2.2"><span class="ltr">c</span><span>She is good at painting.</span></button><button class="opt" data-l="d" data-q="2.5.2.2"><span class="ltr">d</span><span>She is good to painting.</span></button></div>
+  <div class="ans" data-panel="2.5.2.2">
+    <div class="bar" dir="ltr"><span>correct <b>She is good at painting.</b></span><span class="verdict" data-verdict="2.5.2.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.3" data-ans="He is used to getting up early." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q18</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He is used to get up early. (habit)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.3"><span class="ltr">a</span><span>He is used to get up early.</span></button><button class="opt" data-l="b" data-q="2.5.2.3"><span class="ltr">b</span><span>He is used to getting up early.</span></button><button class="opt" data-l="c" data-q="2.5.2.3"><span class="ltr">c</span><span>He is used to got up early.</span></button><button class="opt" data-l="d" data-q="2.5.2.3"><span class="ltr">d</span><span>He used to getting up early.</span></button></div>
+  <div class="ans" data-panel="2.5.2.3">
+    <div class="bar" dir="ltr"><span>correct <b>He is used to getting up early.</b></span><span class="verdict" data-verdict="2.5.2.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.4" data-ans="He enjoys painting." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q19</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He enjoys to paint.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.4"><span class="ltr">a</span><span>He enjoys to paint.</span></button><button class="opt" data-l="b" data-q="2.5.2.4"><span class="ltr">b</span><span>He enjoys painting.</span></button><button class="opt" data-l="c" data-q="2.5.2.4"><span class="ltr">c</span><span>He enjoys paint.</span></button><button class="opt" data-l="d" data-q="2.5.2.4"><span class="ltr">d</span><span>He enjoys painted.</span></button></div>
+  <div class="ans" data-panel="2.5.2.4">
+    <div class="bar" dir="ltr"><span>correct <b>He enjoys painting.</b></span><span class="verdict" data-verdict="2.5.2.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.5" data-ans="She decided to go home." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q20</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She decided going home.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.5"><span class="ltr">a</span><span>She decided to go home.</span></button><button class="opt" data-l="b" data-q="2.5.2.5"><span class="ltr">b</span><span>She decided going home.</span></button><button class="opt" data-l="c" data-q="2.5.2.5"><span class="ltr">c</span><span>She decided go home.</span></button><button class="opt" data-l="d" data-q="2.5.2.5"><span class="ltr">d</span><span>She decided gone home.</span></button></div>
+  <div class="ans" data-panel="2.5.2.5">
+    <div class="bar" dir="ltr"><span>correct <b>She decided to go home.</b></span><span class="verdict" data-verdict="2.5.2.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.6" data-ans="I want you to help me." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q21</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I want that you help me.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.6"><span class="ltr">a</span><span>I want you to help me.</span></button><button class="opt" data-l="b" data-q="2.5.2.6"><span class="ltr">b</span><span>I want that you help me.</span></button><button class="opt" data-l="c" data-q="2.5.2.6"><span class="ltr">c</span><span>I want you helping me.</span></button><button class="opt" data-l="d" data-q="2.5.2.6"><span class="ltr">d</span><span>I want that you to help me.</span></button></div>
+  <div class="ans" data-panel="2.5.2.6">
+    <div class="bar" dir="ltr"><span>correct <b>I want you to help me.</b></span><span class="verdict" data-verdict="2.5.2.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.7" data-ans="He suggested going out." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q22</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He suggested to go out.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.7"><span class="ltr">a</span><span>He suggested to go out.</span></button><button class="opt" data-l="b" data-q="2.5.2.7"><span class="ltr">b</span><span>He suggested going out.</span></button><button class="opt" data-l="c" data-q="2.5.2.7"><span class="ltr">c</span><span>He suggested go out.</span></button><button class="opt" data-l="d" data-q="2.5.2.7"><span class="ltr">d</span><span>He suggested that going out.</span></button></div>
+  <div class="ans" data-panel="2.5.2.7">
+    <div class="bar" dir="ltr"><span>correct <b>He suggested going out.</b></span><span class="verdict" data-verdict="2.5.2.7"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.8" data-ans="She made me laugh." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q23</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She made me to laugh.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.8"><span class="ltr">a</span><span>She made me to laugh.</span></button><button class="opt" data-l="b" data-q="2.5.2.8"><span class="ltr">b</span><span>She made me laughing.</span></button><button class="opt" data-l="c" data-q="2.5.2.8"><span class="ltr">c</span><span>She made me laughed.</span></button><button class="opt" data-l="d" data-q="2.5.2.8"><span class="ltr">d</span><span>She made me laugh.</span></button></div>
+  <div class="ans" data-panel="2.5.2.8">
+    <div class="bar" dir="ltr"><span>correct <b>She made me laugh.</b></span><span class="verdict" data-verdict="2.5.2.8"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص162</div></div><button class="btn-step" data-more="2.5.2.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.2.9" data-ans="I stopped smoking." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q24</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I stopped to smoke. (meaning: I quit)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.2.9"><span class="ltr">a</span><span>I stopped to smoke.</span></button><button class="opt" data-l="b" data-q="2.5.2.9"><span class="ltr">b</span><span>I stopped smoke.</span></button><button class="opt" data-l="c" data-q="2.5.2.9"><span class="ltr">c</span><span>I stopped smoking.</span></button><button class="opt" data-l="d" data-q="2.5.2.9"><span class="ltr">d</span><span>I stopped to smoking.</span></button></div>
+  <div class="ans" data-panel="2.5.2.9">
+    <div class="bar" dir="ltr"><span>correct <b>I stopped smoking.</b></span><span class="verdict" data-verdict="2.5.2.9"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Gerund and Infinitive · ص163</div></div><button class="btn-step" data-more="2.5.2.9">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Practice: Word Formation</span><span class="ins ar2 num">12 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Complete each sentence with the correct form.</div><article class="q" data-q="2.5.3.1" data-ans="competition" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q25</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The new club has entered a tough ........ (compete).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.1"><span class="ltr">a</span><span>competing</span></button><button class="opt" data-l="b" data-q="2.5.3.1"><span class="ltr">b</span><span>competitor</span></button><button class="opt" data-l="c" data-q="2.5.3.1"><span class="ltr">c</span><span>competition</span></button><button class="opt" data-l="d" data-q="2.5.3.1"><span class="ltr">d</span><span>competitive</span></button></div>
+  <div class="ans" data-panel="2.5.3.1">
+    <div class="bar" dir="ltr"><span>correct <b>competition</b></span><span class="verdict" data-verdict="2.5.3.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.2" data-ans="participate" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q26</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Many students ........ (participation) in sport every week.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.2"><span class="ltr">a</span><span>participation</span></button><button class="opt" data-l="b" data-q="2.5.3.2"><span class="ltr">b</span><span>participating</span></button><button class="opt" data-l="c" data-q="2.5.3.2"><span class="ltr">c</span><span>participate</span></button><button class="opt" data-l="d" data-q="2.5.3.2"><span class="ltr">d</span><span>participant</span></button></div>
+  <div class="ans" data-panel="2.5.3.2">
+    <div class="bar" dir="ltr"><span>correct <b>participate</b></span><span class="verdict" data-verdict="2.5.3.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.3" data-ans="actively" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q27</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She became ........ (active) involved in the project.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.3"><span class="ltr">a</span><span>active</span></button><button class="opt" data-l="b" data-q="2.5.3.3"><span class="ltr">b</span><span>activity</span></button><button class="opt" data-l="c" data-q="2.5.3.3"><span class="ltr">c</span><span>actively</span></button><button class="opt" data-l="d" data-q="2.5.3.3"><span class="ltr">d</span><span>action</span></button></div>
+  <div class="ans" data-panel="2.5.3.3">
+    <div class="bar" dir="ltr"><span>correct <b>actively</b></span><span class="verdict" data-verdict="2.5.3.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.4" data-ans="motivation" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q28</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Positive feedback gives people strong ........ (motivate).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.4"><span class="ltr">a</span><span>motivated</span></button><button class="opt" data-l="b" data-q="2.5.3.4"><span class="ltr">b</span><span>motivating</span></button><button class="opt" data-l="c" data-q="2.5.3.4"><span class="ltr">c</span><span>motivational</span></button><button class="opt" data-l="d" data-q="2.5.3.4"><span class="ltr">d</span><span>motivation</span></button></div>
+  <div class="ans" data-panel="2.5.3.4">
+    <div class="bar" dir="ltr"><span>correct <b>motivation</b></span><span class="verdict" data-verdict="2.5.3.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.5" data-ans="boring; bored" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q29</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The film was ........ (bore), so I was ........ (bore) too.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.5"><span class="ltr">a</span><span>bored; boring</span></button><button class="opt" data-l="b" data-q="2.5.3.5"><span class="ltr">b</span><span>boring; boring</span></button><button class="opt" data-l="c" data-q="2.5.3.5"><span class="ltr">c</span><span>boring; bored</span></button><button class="opt" data-l="d" data-q="2.5.3.5"><span class="ltr">d</span><span>bored; bored</span></button></div>
+  <div class="ans" data-panel="2.5.3.5">
+    <div class="bar" dir="ltr"><span>correct <b>boring; bored</b></span><span class="verdict" data-verdict="2.5.3.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.6" data-ans="inspiring" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q30</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The speech was ........ (inspire) to the whole team.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.6"><span class="ltr">a</span><span>inspiring</span></button><button class="opt" data-l="b" data-q="2.5.3.6"><span class="ltr">b</span><span>inspired</span></button><button class="opt" data-l="c" data-q="2.5.3.6"><span class="ltr">c</span><span>inspiration</span></button><button class="opt" data-l="d" data-q="2.5.3.6"><span class="ltr">d</span><span>inspire</span></button></div>
+  <div class="ans" data-panel="2.5.3.6">
+    <div class="bar" dir="ltr"><span>correct <b>inspiring</b></span><span class="verdict" data-verdict="2.5.3.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.7" data-ans="simplify" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q31</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The director wanted to ........ (simple) the difficult ideas.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.7"><span class="ltr">a</span><span>simple</span></button><button class="opt" data-l="b" data-q="2.5.3.7"><span class="ltr">b</span><span>simplicity</span></button><button class="opt" data-l="c" data-q="2.5.3.7"><span class="ltr">c</span><span>simplify</span></button><button class="opt" data-l="d" data-q="2.5.3.7"><span class="ltr">d</span><span>simply</span></button></div>
+  <div class="ans" data-panel="2.5.3.7">
+    <div class="bar" dir="ltr"><span>correct <b>simplify</b></span><span class="verdict" data-verdict="2.5.3.7"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.8" data-ans="strengthen" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q32</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Regular exercise will ........ (strength) your bones.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.8"><span class="ltr">a</span><span>strength</span></button><button class="opt" data-l="b" data-q="2.5.3.8"><span class="ltr">b</span><span>strong</span></button><button class="opt" data-l="c" data-q="2.5.3.8"><span class="ltr">c</span><span>strongly</span></button><button class="opt" data-l="d" data-q="2.5.3.8"><span class="ltr">d</span><span>strengthen</span></button></div>
+  <div class="ans" data-panel="2.5.3.8">
+    <div class="bar" dir="ltr"><span>correct <b>strengthen</b></span><span class="verdict" data-verdict="2.5.3.8"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.9" data-ans="gracefully" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q33</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She plays ........ (grace) under pressure.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.9"><span class="ltr">a</span><span>graceful</span></button><button class="opt" data-l="b" data-q="2.5.3.9"><span class="ltr">b</span><span>gracefully</span></button><button class="opt" data-l="c" data-q="2.5.3.9"><span class="ltr">c</span><span>grace</span></button><button class="opt" data-l="d" data-q="2.5.3.9"><span class="ltr">d</span><span>gracefulness</span></button></div>
+  <div class="ans" data-panel="2.5.3.9">
+    <div class="bar" dir="ltr"><span>correct <b>gracefully</b></span><span class="verdict" data-verdict="2.5.3.9"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.10" data-ans="significant" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q34</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">There was a ........ (significance) improvement in attendance.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.10"><span class="ltr">a</span><span>significantly</span></button><button class="opt" data-l="b" data-q="2.5.3.10"><span class="ltr">b</span><span>significance</span></button><button class="opt" data-l="c" data-q="2.5.3.10"><span class="ltr">c</span><span>signify</span></button><button class="opt" data-l="d" data-q="2.5.3.10"><span class="ltr">d</span><span>significant</span></button></div>
+  <div class="ans" data-panel="2.5.3.10">
+    <div class="bar" dir="ltr"><span>correct <b>significant</b></span><span class="verdict" data-verdict="2.5.3.10"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.11" data-ans="easier" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q35</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The app made booking ........ (ease) for parents.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.11"><span class="ltr">a</span><span>easily</span></button><button class="opt" data-l="b" data-q="2.5.3.11"><span class="ltr">b</span><span>ease</span></button><button class="opt" data-l="c" data-q="2.5.3.11"><span class="ltr">c</span><span>easier</span></button><button class="opt" data-l="d" data-q="2.5.3.11"><span class="ltr">d</span><span>easiness</span></button></div>
+  <div class="ans" data-panel="2.5.3.11">
+    <div class="bar" dir="ltr"><span>correct <b>easier</b></span><span class="verdict" data-verdict="2.5.3.11"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.3.12" data-ans="expand" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q36</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Teachers need to ........ (expansion) the range of activities.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.3.12"><span class="ltr">a</span><span>expansion</span></button><button class="opt" data-l="b" data-q="2.5.3.12"><span class="ltr">b</span><span>expansive</span></button><button class="opt" data-l="c" data-q="2.5.3.12"><span class="ltr">c</span><span>expand</span></button><button class="opt" data-l="d" data-q="2.5.3.12"><span class="ltr">d</span><span>expanding</span></button></div>
+  <div class="ans" data-panel="2.5.3.12">
+    <div class="bar" dir="ltr"><span>correct <b>expand</b></span><span class="verdict" data-verdict="2.5.3.12"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.3.12">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction: Word Formation</span><span class="ins ar2 num">5 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.</div><article class="q" data-q="2.5.4.1" data-ans="The coach gave strong motivation." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q37</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The coach gave strong motivate.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.4.1"><span class="ltr">a</span><span>The coach gave strong motivated.</span></button><button class="opt" data-l="b" data-q="2.5.4.1"><span class="ltr">b</span><span>The coach gave strong motivating.</span></button><button class="opt" data-l="c" data-q="2.5.4.1"><span class="ltr">c</span><span>The coach gave strongly motivation.</span></button><button class="opt" data-l="d" data-q="2.5.4.1"><span class="ltr">d</span><span>The coach gave strong motivation.</span></button></div>
+  <div class="ans" data-panel="2.5.4.1">
+    <div class="bar" dir="ltr"><span>correct <b>The coach gave strong motivation.</b></span><span class="verdict" data-verdict="2.5.4.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.4.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.4.2" data-ans="She played competitively." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q38</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She played competition.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.4.2"><span class="ltr">a</span><span>She played competitive.</span></button><button class="opt" data-l="b" data-q="2.5.4.2"><span class="ltr">b</span><span>She played competitor.</span></button><button class="opt" data-l="c" data-q="2.5.4.2"><span class="ltr">c</span><span>She played competitively.</span></button><button class="opt" data-l="d" data-q="2.5.4.2"><span class="ltr">d</span><span>She played competitional.</span></button></div>
+  <div class="ans" data-panel="2.5.4.2">
+    <div class="bar" dir="ltr"><span>correct <b>She played competitively.</b></span><span class="verdict" data-verdict="2.5.4.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.4.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.4.3" data-ans="It was a significant increase." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q39</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">It was a significantly increase.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.4.3"><span class="ltr">a</span><span>It was a significantly increase.</span></button><button class="opt" data-l="b" data-q="2.5.4.3"><span class="ltr">b</span><span>It was a significant increase.</span></button><button class="opt" data-l="c" data-q="2.5.4.3"><span class="ltr">c</span><span>It was a significant increased.</span></button><button class="opt" data-l="d" data-q="2.5.4.3"><span class="ltr">d</span><span>It was a significantly increasing.</span></button></div>
+  <div class="ans" data-panel="2.5.4.3">
+    <div class="bar" dir="ltr"><span>correct <b>It was a significant increase.</b></span><span class="verdict" data-verdict="2.5.4.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Word Formation · ص163</div></div><button class="btn-step" data-more="2.5.4.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.4.4" data-ans="He works hard every day." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q40</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He works hardly every day.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.4.4"><span class="ltr">a</span><span>He works hardly every day.</span></button><button class="opt" data-l="b" data-q="2.5.4.4"><span class="ltr">b</span><span>He works hard every day.</span></button><button class="opt" data-l="c" data-q="2.5.4.4"><span class="ltr">c</span><span>He works hardness every day.</span></button><button class="opt" data-l="d" data-q="2.5.4.4"><span class="ltr">d</span><span>He works with hard every day.</span></button></div>
+  <div class="ans" data-panel="2.5.4.4">
+    <div class="bar" dir="ltr"><span>correct <b>He works hard every day.</b></span><span class="verdict" data-verdict="2.5.4.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Word Formation · ص164</div></div><button class="btn-step" data-more="2.5.4.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.4.5" data-ans="The team felt motivated." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q41</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The team felt motivating.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.4.5"><span class="ltr">a</span><span>The team felt motivate.</span></button><button class="opt" data-l="b" data-q="2.5.4.5"><span class="ltr">b</span><span>The team felt motivation.</span></button><button class="opt" data-l="c" data-q="2.5.4.5"><span class="ltr">c</span><span>The team felt motivatedly.</span></button><button class="opt" data-l="d" data-q="2.5.4.5"><span class="ltr">d</span><span>The team felt motivated.</span></button></div>
+  <div class="ans" data-panel="2.5.4.5">
+    <div class="bar" dir="ltr"><span>correct <b>The team felt motivated.</b></span><span class="verdict" data-verdict="2.5.4.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Word Formation · ص164</div></div><button class="btn-step" data-more="2.5.4.5">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Practice: Narrative Tenses</span><span class="ins ar2 num">12 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Complete each sentence with the correct form.</div><article class="q" data-q="2.5.5.1" data-ans="had already risen" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q42</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">When I woke up, the sun ........ (already / rise).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.1"><span class="ltr">a</span><span>already rose</span></button><button class="opt" data-l="b" data-q="2.5.5.1"><span class="ltr">b</span><span>has already risen</span></button><button class="opt" data-l="c" data-q="2.5.5.1"><span class="ltr">c</span><span>already risen</span></button><button class="opt" data-l="d" data-q="2.5.5.1"><span class="ltr">d</span><span>had already risen</span></button></div>
+  <div class="ans" data-panel="2.5.5.1">
+    <div class="bar" dir="ltr"><span>correct <b>had already risen</b></span><span class="verdict" data-verdict="2.5.5.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.2" data-ans="were cycling" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q43</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">While we ........ (cycle), it began to rain.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.2"><span class="ltr">a</span><span>cycled</span></button><button class="opt" data-l="b" data-q="2.5.5.2"><span class="ltr">b</span><span>had cycled</span></button><button class="opt" data-l="c" data-q="2.5.5.2"><span class="ltr">c</span><span>were cycling</span></button><button class="opt" data-l="d" data-q="2.5.5.2"><span class="ltr">d</span><span>are cycling</span></button></div>
+  <div class="ans" data-panel="2.5.5.2">
+    <div class="bar" dir="ltr"><span>correct <b>were cycling</b></span><span class="verdict" data-verdict="2.5.5.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.3" data-ans="had been running" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q44</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She was exhausted because she ........ (run) for two hours.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.3"><span class="ltr">a</span><span>had been running</span></button><button class="opt" data-l="b" data-q="2.5.5.3"><span class="ltr">b</span><span>has been running</span></button><button class="opt" data-l="c" data-q="2.5.5.3"><span class="ltr">c</span><span>had ran</span></button><button class="opt" data-l="d" data-q="2.5.5.3"><span class="ltr">d</span><span>were running</span></button></div>
+  <div class="ans" data-panel="2.5.5.3">
+    <div class="bar" dir="ltr"><span>correct <b>had been running</b></span><span class="verdict" data-verdict="2.5.5.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.4" data-ans="reached; had ridden" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q45</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">We ........ (reach) the village after we ........ (ride) for three hours.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.4"><span class="ltr">a</span><span>had reached; rode</span></button><button class="opt" data-l="b" data-q="2.5.5.4"><span class="ltr">b</span><span>reached; had ridden</span></button><button class="opt" data-l="c" data-q="2.5.5.4"><span class="ltr">c</span><span>reached; have ridden</span></button><button class="opt" data-l="d" data-q="2.5.5.4"><span class="ltr">d</span><span>were reaching; had ridden</span></button></div>
+  <div class="ans" data-panel="2.5.5.4">
+    <div class="bar" dir="ltr"><span>correct <b>reached; had ridden</b></span><span class="verdict" data-verdict="2.5.5.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.5" data-ans="did not use to think" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q46</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I ........ (use) to think that leisure meant doing nothing. (negative: did not)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.5"><span class="ltr">a</span><span>did not use to think</span></button><button class="opt" data-l="b" data-q="2.5.5.5"><span class="ltr">b</span><span>did not used to think</span></button><button class="opt" data-l="c" data-q="2.5.5.5"><span class="ltr">c</span><span>did not using to think</span></button><button class="opt" data-l="d" data-q="2.5.5.5"><span class="ltr">d</span><span>was not used to think</span></button></div>
+  <div class="ans" data-panel="2.5.5.5">
+    <div class="bar" dir="ltr"><span>correct <b>did not use to think</b></span><span class="verdict" data-verdict="2.5.5.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.6" data-ans="was shimmering; were singing" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q47</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The Nile ........ (shimmer) while the birds ........ (sing).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.6"><span class="ltr">a</span><span>was shimmering; was singing</span></button><button class="opt" data-l="b" data-q="2.5.5.6"><span class="ltr">b</span><span>were shimmering; were singing</span></button><button class="opt" data-l="c" data-q="2.5.5.6"><span class="ltr">c</span><span>was shimmering; were singing</span></button><button class="opt" data-l="d" data-q="2.5.5.6"><span class="ltr">d</span><span>is shimmering; were singing</span></button></div>
+  <div class="ans" data-panel="2.5.5.6">
+    <div class="bar" dir="ltr"><span>correct <b>was shimmering; were singing</b></span><span class="verdict" data-verdict="2.5.5.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.7" data-ans="finished; sat" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q48</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He ........ (finish) the race, then he ........ (sit) down.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.7"><span class="ltr">a</span><span>finishes; sat</span></button><button class="opt" data-l="b" data-q="2.5.5.7"><span class="ltr">b</span><span>finished; sat</span></button><button class="opt" data-l="c" data-q="2.5.5.7"><span class="ltr">c</span><span>finished; sits</span></button><button class="opt" data-l="d" data-q="2.5.5.7"><span class="ltr">d</span><span>was finishing; sat</span></button></div>
+  <div class="ans" data-panel="2.5.5.7">
+    <div class="bar" dir="ltr"><span>correct <b>finished; sat</b></span><span class="verdict" data-verdict="2.5.5.7"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.8" data-ans="had left" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q49</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">By the time the coach arrived, we ........ (leave).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.8"><span class="ltr">a</span><span>had left</span></button><button class="opt" data-l="b" data-q="2.5.5.8"><span class="ltr">b</span><span>have left</span></button><button class="opt" data-l="c" data-q="2.5.5.8"><span class="ltr">c</span><span>had leave</span></button><button class="opt" data-l="d" data-q="2.5.5.8"><span class="ltr">d</span><span>left</span></button></div>
+  <div class="ans" data-panel="2.5.5.8">
+    <div class="bar" dir="ltr"><span>correct <b>had left</b></span><span class="verdict" data-verdict="2.5.5.8"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.9" data-ans="was reading" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q50</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">At eight o'clock last night I ........ (read) in my room.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.9"><span class="ltr">a</span><span>am reading</span></button><button class="opt" data-l="b" data-q="2.5.5.9"><span class="ltr">b</span><span>have read</span></button><button class="opt" data-l="c" data-q="2.5.5.9"><span class="ltr">c</span><span>had read</span></button><button class="opt" data-l="d" data-q="2.5.5.9"><span class="ltr">d</span><span>was reading</span></button></div>
+  <div class="ans" data-panel="2.5.5.9">
+    <div class="bar" dir="ltr"><span>correct <b>was reading</b></span><span class="verdict" data-verdict="2.5.5.9"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.10" data-ans="would swim" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q51</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">As a child, she ........ (swim) every Friday. (habit: would)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.10"><span class="ltr">a</span><span>will swim</span></button><button class="opt" data-l="b" data-q="2.5.5.10"><span class="ltr">b</span><span>would swimming</span></button><button class="opt" data-l="c" data-q="2.5.5.10"><span class="ltr">c</span><span>would swam</span></button><button class="opt" data-l="d" data-q="2.5.5.10"><span class="ltr">d</span><span>would swim</span></button></div>
+  <div class="ans" data-panel="2.5.5.10">
+    <div class="bar" dir="ltr"><span>correct <b>would swim</b></span><span class="verdict" data-verdict="2.5.5.10"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.11" data-ans="were playing; started" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q52</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The children ........ (play) outside when it ........ (start) to rain.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.11"><span class="ltr">a</span><span>were playing; was starting</span></button><button class="opt" data-l="b" data-q="2.5.5.11"><span class="ltr">b</span><span>was playing; started</span></button><button class="opt" data-l="c" data-q="2.5.5.11"><span class="ltr">c</span><span>were playing; started</span></button><button class="opt" data-l="d" data-q="2.5.5.11"><span class="ltr">d</span><span>were playing; starts</span></button></div>
+  <div class="ans" data-panel="2.5.5.11">
+    <div class="bar" dir="ltr"><span>correct <b>were playing; started</b></span><span class="verdict" data-verdict="2.5.5.11"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.5.12" data-ans="did not realise; had cycled" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q53</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I ........ (not / realise) how far we ........ (cycle).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.5.12"><span class="ltr">a</span><span>did not realise; had cycled</span></button><button class="opt" data-l="b" data-q="2.5.5.12"><span class="ltr">b</span><span>did not realise; have cycled</span></button><button class="opt" data-l="c" data-q="2.5.5.12"><span class="ltr">c</span><span>was not realising; had cycled</span></button><button class="opt" data-l="d" data-q="2.5.5.12"><span class="ltr">d</span><span>did not realised; had cycled</span></button></div>
+  <div class="ans" data-panel="2.5.5.12">
+    <div class="bar" dir="ltr"><span>correct <b>did not realise; had cycled</b></span><span class="verdict" data-verdict="2.5.5.12"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.5.12">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction: Narrative Tenses</span><span class="ins ar2 num">6 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.</div><article class="q" data-q="2.5.6.1" data-ans="When I arrived, they had already left." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q54</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">When I arrived, they already left.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.6.1"><span class="ltr">a</span><span>When I arrived, they have already left.</span></button><button class="opt" data-l="b" data-q="2.5.6.1"><span class="ltr">b</span><span>When I arrived, they were already leave.</span></button><button class="opt" data-l="c" data-q="2.5.6.1"><span class="ltr">c</span><span>When I arrived, they had already leave.</span></button><button class="opt" data-l="d" data-q="2.5.6.1"><span class="ltr">d</span><span>When I arrived, they had already left.</span></button></div>
+  <div class="ans" data-panel="2.5.6.1">
+    <div class="bar" dir="ltr"><span>correct <b>When I arrived, they had already left.</b></span><span class="verdict" data-verdict="2.5.6.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.6.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.6.2" data-ans="I was tired because I had been cycling for hours." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q55</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I was tired because I cycled for hours.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.6.2"><span class="ltr">a</span><span>I was tired because I have been cycling for hours.</span></button><button class="opt" data-l="b" data-q="2.5.6.2"><span class="ltr">b</span><span>I was tired because I had cycling for hours.</span></button><button class="opt" data-l="c" data-q="2.5.6.2"><span class="ltr">c</span><span>I was tired because I had been cycling for hours.</span></button><button class="opt" data-l="d" data-q="2.5.6.2"><span class="ltr">d</span><span>I was tired because I had been cycle for hours.</span></button></div>
+  <div class="ans" data-panel="2.5.6.2">
+    <div class="bar" dir="ltr"><span>correct <b>I was tired because I had been cycling for hours.</b></span><span class="verdict" data-verdict="2.5.6.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Narrative Tenses · ص164</div></div><button class="btn-step" data-more="2.5.6.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.6.3" data-ans="While I was walking, I saw a bird." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q56</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">While I walked, I was seeing a bird.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.6.3"><span class="ltr">a</span><span>While I was walking, I was seeing a bird.</span></button><button class="opt" data-l="b" data-q="2.5.6.3"><span class="ltr">b</span><span>While I was walking, I saw a bird.</span></button><button class="opt" data-l="c" data-q="2.5.6.3"><span class="ltr">c</span><span>While I walking, I saw a bird.</span></button><button class="opt" data-l="d" data-q="2.5.6.3"><span class="ltr">d</span><span>While I was walk, I saw a bird.</span></button></div>
+  <div class="ans" data-panel="2.5.6.3">
+    <div class="bar" dir="ltr"><span>correct <b>While I was walking, I saw a bird.</b></span><span class="verdict" data-verdict="2.5.6.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Narrative Tenses · ص165</div></div><button class="btn-step" data-more="2.5.6.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.6.4" data-ans="I used to cycle every day." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q57</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I used to cycling every day.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.6.4"><span class="ltr">a</span><span>I use to cycle every day.</span></button><button class="opt" data-l="b" data-q="2.5.6.4"><span class="ltr">b</span><span>I am used to cycle every day.</span></button><button class="opt" data-l="c" data-q="2.5.6.4"><span class="ltr">c</span><span>I used to cycle every day.</span></button><button class="opt" data-l="d" data-q="2.5.6.4"><span class="ltr">d</span><span>I used to cycled every day.</span></button></div>
+  <div class="ans" data-panel="2.5.6.4">
+    <div class="bar" dir="ltr"><span>correct <b>I used to cycle every day.</b></span><span class="verdict" data-verdict="2.5.6.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Narrative Tenses · ص165</div></div><button class="btn-step" data-more="2.5.6.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.6.5" data-ans="He was tall when he was young." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q58</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He would be tall when he was young.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.6.5"><span class="ltr">a</span><span>He was tall when he was young.</span></button><button class="opt" data-l="b" data-q="2.5.6.5"><span class="ltr">b</span><span>He would be being tall when he was young.</span></button><button class="opt" data-l="c" data-q="2.5.6.5"><span class="ltr">c</span><span>He will be tall when he was young.</span></button><button class="opt" data-l="d" data-q="2.5.6.5"><span class="ltr">d</span><span>He would been tall when he was young.</span></button></div>
+  <div class="ans" data-panel="2.5.6.5">
+    <div class="bar" dir="ltr"><span>correct <b>He was tall when he was young.</b></span><span class="verdict" data-verdict="2.5.6.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Narrative Tenses · ص165</div></div><button class="btn-step" data-more="2.5.6.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.6.6" data-ans="By the time we arrived, the match had started." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q59</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">By the time we arrived, the match started.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.6.6"><span class="ltr">a</span><span>By the time we arrived, the match had started.</span></button><button class="opt" data-l="b" data-q="2.5.6.6"><span class="ltr">b</span><span>By the time we arrived, the match has started.</span></button><button class="opt" data-l="c" data-q="2.5.6.6"><span class="ltr">c</span><span>By the time we arrived, the match had start.</span></button><button class="opt" data-l="d" data-q="2.5.6.6"><span class="ltr">d</span><span>By the time we arrived, the match was started.</span></button></div>
+  <div class="ans" data-panel="2.5.6.6">
+    <div class="bar" dir="ltr"><span>correct <b>By the time we arrived, the match had started.</b></span><span class="verdict" data-verdict="2.5.6.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: Narrative Tenses · ص165</div></div><button class="btn-step" data-more="2.5.6.6">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Practice: More Grammar Practice</span><span class="ins ar2 num">8 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Complete each sentence with the correct form.</div><article class="q" data-q="2.5.7.1" data-ans="as; as" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q60</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Paris is almost ........ busy ........ Alexandria.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.1"><span class="ltr">a</span><span>so; as</span></button><button class="opt" data-l="b" data-q="2.5.7.1"><span class="ltr">b</span><span>as; than</span></button><button class="opt" data-l="c" data-q="2.5.7.1"><span class="ltr">c</span><span>as; as</span></button><button class="opt" data-l="d" data-q="2.5.7.1"><span class="ltr">d</span><span>more; than</span></button></div>
+  <div class="ans" data-panel="2.5.7.1">
+    <div class="bar" dir="ltr"><span>correct <b>as; as</b></span><span class="verdict" data-verdict="2.5.7.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.2" data-ans="will have finished" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q61</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">By next June, I ........ (finish) my studies.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.2"><span class="ltr">a</span><span>will have finished</span></button><button class="opt" data-l="b" data-q="2.5.7.2"><span class="ltr">b</span><span>will finish</span></button><button class="opt" data-l="c" data-q="2.5.7.2"><span class="ltr">c</span><span>have finished</span></button><button class="opt" data-l="d" data-q="2.5.7.2"><span class="ltr">d</span><span>will be finishing</span></button></div>
+  <div class="ans" data-panel="2.5.7.2">
+    <div class="bar" dir="ltr"><span>correct <b>will have finished</b></span><span class="verdict" data-verdict="2.5.7.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.3" data-ans="slightly" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q62</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">My new flat is ........ smaller than my old one. (a little)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.3"><span class="ltr">a</span><span>slight</span></button><button class="opt" data-l="b" data-q="2.5.7.3"><span class="ltr">b</span><span>slightest</span></button><button class="opt" data-l="c" data-q="2.5.7.3"><span class="ltr">c</span><span>slightly</span></button><button class="opt" data-l="d" data-q="2.5.7.3"><span class="ltr">d</span><span>slightness</span></button></div>
+  <div class="ans" data-panel="2.5.7.3">
+    <div class="bar" dir="ltr"><span>correct <b>slightly</b></span><span class="verdict" data-verdict="2.5.7.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.4" data-ans="will have been living" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q63</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She ........ (live) here for ten years by 2030.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.4"><span class="ltr">a</span><span>will live</span></button><button class="opt" data-l="b" data-q="2.5.7.4"><span class="ltr">b</span><span>will have been living</span></button><button class="opt" data-l="c" data-q="2.5.7.4"><span class="ltr">c</span><span>has been living</span></button><button class="opt" data-l="d" data-q="2.5.7.4"><span class="ltr">d</span><span>will be living</span></button></div>
+  <div class="ans" data-panel="2.5.7.4">
+    <div class="bar" dir="ltr"><span>correct <b>will have been living</b></span><span class="verdict" data-verdict="2.5.7.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.5" data-ans="used" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q64</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I ........ (use) to walk to school. (past habit)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.5"><span class="ltr">a</span><span>use</span></button><button class="opt" data-l="b" data-q="2.5.7.5"><span class="ltr">b</span><span>using</span></button><button class="opt" data-l="c" data-q="2.5.7.5"><span class="ltr">c</span><span>used</span></button><button class="opt" data-l="d" data-q="2.5.7.5"><span class="ltr">d</span><span>am used</span></button></div>
+  <div class="ans" data-panel="2.5.7.5">
+    <div class="bar" dir="ltr"><span>correct <b>used</b></span><span class="verdict" data-verdict="2.5.7.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.6" data-ans="as; as" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q65</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He is not ........ tall ........ his brother.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.6"><span class="ltr">a</span><span>so; than</span></button><button class="opt" data-l="b" data-q="2.5.7.6"><span class="ltr">b</span><span>as; than</span></button><button class="opt" data-l="c" data-q="2.5.7.6"><span class="ltr">c</span><span>more; as</span></button><button class="opt" data-l="d" data-q="2.5.7.6"><span class="ltr">d</span><span>as; as</span></button></div>
+  <div class="ans" data-panel="2.5.7.6">
+    <div class="bar" dir="ltr"><span>correct <b>as; as</b></span><span class="verdict" data-verdict="2.5.7.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.7" data-ans="working" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q66</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">You will soon get used to ........ (work) at night.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.7"><span class="ltr">a</span><span>work</span></button><button class="opt" data-l="b" data-q="2.5.7.7"><span class="ltr">b</span><span>to work</span></button><button class="opt" data-l="c" data-q="2.5.7.7"><span class="ltr">c</span><span>working</span></button><button class="opt" data-l="d" data-q="2.5.7.7"><span class="ltr">d</span><span>worked</span></button></div>
+  <div class="ans" data-panel="2.5.7.7">
+    <div class="bar" dir="ltr"><span>correct <b>working</b></span><span class="verdict" data-verdict="2.5.7.7"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.7.8" data-ans="will have started" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q67</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">By the time we get there, the show ........ (start).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.7.8"><span class="ltr">a</span><span>will start</span></button><button class="opt" data-l="b" data-q="2.5.7.8"><span class="ltr">b</span><span>will have started</span></button><button class="opt" data-l="c" data-q="2.5.7.8"><span class="ltr">c</span><span>has started</span></button><button class="opt" data-l="d" data-q="2.5.7.8"><span class="ltr">d</span><span>will be starting</span></button></div>
+  <div class="ans" data-panel="2.5.7.8">
+    <div class="bar" dir="ltr"><span>correct <b>will have started</b></span><span class="verdict" data-verdict="2.5.7.8"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.7.8">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction: More Grammar Practice</span><span class="ins ar2 num">3 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.</div><article class="q" data-q="2.5.8.1" data-ans="He is used to going early." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q68</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He is used to go early.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.8.1"><span class="ltr">a</span><span>He is used to going early.</span></button><button class="opt" data-l="b" data-q="2.5.8.1"><span class="ltr">b</span><span>He is used to went early.</span></button><button class="opt" data-l="c" data-q="2.5.8.1"><span class="ltr">c</span><span>He used to going early.</span></button><button class="opt" data-l="d" data-q="2.5.8.1"><span class="ltr">d</span><span>He is use to going early.</span></button></div>
+  <div class="ans" data-panel="2.5.8.1">
+    <div class="bar" dir="ltr"><span>correct <b>He is used to going early.</b></span><span class="verdict" data-verdict="2.5.8.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.8.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.8.2" data-ans="The film will have finished before we arrive." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q69</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The film will finish before we arrive. (finished before)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.8.2"><span class="ltr">a</span><span>The film will have finished before we arrive.</span></button><button class="opt" data-l="b" data-q="2.5.8.2"><span class="ltr">b</span><span>The film will finished before we arrive.</span></button><button class="opt" data-l="c" data-q="2.5.8.2"><span class="ltr">c</span><span>The film will have finish before we arrive.</span></button><button class="opt" data-l="d" data-q="2.5.8.2"><span class="ltr">d</span><span>The film has finished before we arrive.</span></button></div>
+  <div class="ans" data-panel="2.5.8.2">
+    <div class="bar" dir="ltr"><span>correct <b>The film will have finished before we arrive.</b></span><span class="verdict" data-verdict="2.5.8.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: More Grammar Practice · ص165</div></div><button class="btn-step" data-more="2.5.8.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.8.3" data-ans="Cairo is as big as Paris." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q70</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Cairo is as bigger as Paris.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.8.3"><span class="ltr">a</span><span>Cairo is as biggest as Paris.</span></button><button class="opt" data-l="b" data-q="2.5.8.3"><span class="ltr">b</span><span>Cairo is as more big as Paris.</span></button><button class="opt" data-l="c" data-q="2.5.8.3"><span class="ltr">c</span><span>Cairo is as big as Paris.</span></button><button class="opt" data-l="d" data-q="2.5.8.3"><span class="ltr">d</span><span>Cairo is so big as Paris.</span></button></div>
+  <div class="ans" data-panel="2.5.8.3">
+    <div class="bar" dir="ltr"><span>correct <b>Cairo is as big as Paris.</b></span><span class="verdict" data-verdict="2.5.8.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction: More Grammar Practice · ص166</div></div><button class="btn-step" data-more="2.5.8.3">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Practice: Unit Review</span><span class="ins ar2 num">15 سؤال</span></div><div class="ins ar2" style="margin:2px 0 8px">Complete each sentence with the correct form.</div><article class="q" data-q="2.5.9.1" data-ans="playing" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q71</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He enjoys ........ (play) the oud.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.1"><span class="ltr">a</span><span>to play</span></button><button class="opt" data-l="b" data-q="2.5.9.1"><span class="ltr">b</span><span>playing</span></button><button class="opt" data-l="c" data-q="2.5.9.1"><span class="ltr">c</span><span>play</span></button><button class="opt" data-l="d" data-q="2.5.9.1"><span class="ltr">d</span><span>played</span></button></div>
+  <div class="ans" data-panel="2.5.9.1">
+    <div class="bar" dir="ltr"><span>correct <b>playing</b></span><span class="verdict" data-verdict="2.5.9.1"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.2" data-ans="to join" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q72</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She decided ........ (join) the orchestra.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.2"><span class="ltr">a</span><span>joining</span></button><button class="opt" data-l="b" data-q="2.5.9.2"><span class="ltr">b</span><span>to join</span></button><button class="opt" data-l="c" data-q="2.5.9.2"><span class="ltr">c</span><span>join</span></button><button class="opt" data-l="d" data-q="2.5.9.2"><span class="ltr">d</span><span>joined</span></button></div>
+  <div class="ans" data-panel="2.5.9.2">
+    <div class="bar" dir="ltr"><span>correct <b>to join</b></span><span class="verdict" data-verdict="2.5.9.2"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.3" data-ans="seeing" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q73</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I look forward to ........ (see) you.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.3"><span class="ltr">a</span><span>to see</span></button><button class="opt" data-l="b" data-q="2.5.9.3"><span class="ltr">b</span><span>see</span></button><button class="opt" data-l="c" data-q="2.5.9.3"><span class="ltr">c</span><span>seeing</span></button><button class="opt" data-l="d" data-q="2.5.9.3"><span class="ltr">d</span><span>saw</span></button></div>
+  <div class="ans" data-panel="2.5.9.3">
+    <div class="bar" dir="ltr"><span>correct <b>seeing</b></span><span class="verdict" data-verdict="2.5.9.3"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.4" data-ans="talking" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q74</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">They stopped ........ (talk) when the teacher came in.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.4"><span class="ltr">a</span><span>to talk</span></button><button class="opt" data-l="b" data-q="2.5.9.4"><span class="ltr">b</span><span>talking</span></button><button class="opt" data-l="c" data-q="2.5.9.4"><span class="ltr">c</span><span>talk</span></button><button class="opt" data-l="d" data-q="2.5.9.4"><span class="ltr">d</span><span>talked</span></button></div>
+  <div class="ans" data-panel="2.5.9.4">
+    <div class="bar" dir="ltr"><span>correct <b>talking</b></span><span class="verdict" data-verdict="2.5.9.4"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.5" data-ans="to buy" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q75</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">He stopped ........ (buy) a drink on the way home. (paused in order to)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.5"><span class="ltr">a</span><span>to buy</span></button><button class="opt" data-l="b" data-q="2.5.9.5"><span class="ltr">b</span><span>buying</span></button><button class="opt" data-l="c" data-q="2.5.9.5"><span class="ltr">c</span><span>buy</span></button><button class="opt" data-l="d" data-q="2.5.9.5"><span class="ltr">d</span><span>bought</span></button></div>
+  <div class="ans" data-panel="2.5.9.5">
+    <div class="bar" dir="ltr"><span>correct <b>to buy</b></span><span class="verdict" data-verdict="2.5.9.5"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.6" data-ans="meeting" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q76</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">I remember ........ (meet) her last year.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.6"><span class="ltr">a</span><span>to meet</span></button><button class="opt" data-l="b" data-q="2.5.9.6"><span class="ltr">b</span><span>meeting</span></button><button class="opt" data-l="c" data-q="2.5.9.6"><span class="ltr">c</span><span>meet</span></button><button class="opt" data-l="d" data-q="2.5.9.6"><span class="ltr">d</span><span>met</span></button></div>
+  <div class="ans" data-panel="2.5.9.6">
+    <div class="bar" dir="ltr"><span>correct <b>meeting</b></span><span class="verdict" data-verdict="2.5.9.6"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.7" data-ans="to lock" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q77</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Remember ........ (lock) the door.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.7"><span class="ltr">a</span><span>locking</span></button><button class="opt" data-l="b" data-q="2.5.9.7"><span class="ltr">b</span><span>lock</span></button><button class="opt" data-l="c" data-q="2.5.9.7"><span class="ltr">c</span><span>to lock</span></button><button class="opt" data-l="d" data-q="2.5.9.7"><span class="ltr">d</span><span>locked</span></button></div>
+  <div class="ans" data-panel="2.5.9.7">
+    <div class="bar" dir="ltr"><span>correct <b>to lock</b></span><span class="verdict" data-verdict="2.5.9.7"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.8" data-ans="was cycling" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q78</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">While I ........ (cycle), it started to rain.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.8"><span class="ltr">a</span><span>cycled</span></button><button class="opt" data-l="b" data-q="2.5.9.8"><span class="ltr">b</span><span>was cycling</span></button><button class="opt" data-l="c" data-q="2.5.9.8"><span class="ltr">c</span><span>had cycled</span></button><button class="opt" data-l="d" data-q="2.5.9.8"><span class="ltr">d</span><span>are cycling</span></button></div>
+  <div class="ans" data-panel="2.5.9.8">
+    <div class="bar" dir="ltr"><span>correct <b>was cycling</b></span><span class="verdict" data-verdict="2.5.9.8"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.9" data-ans="had been working" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q79</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">She was tired because she ........ (work) all day.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.9"><span class="ltr">a</span><span>has been working</span></button><button class="opt" data-l="b" data-q="2.5.9.9"><span class="ltr">b</span><span>had been work</span></button><button class="opt" data-l="c" data-q="2.5.9.9"><span class="ltr">c</span><span>had been working</span></button><button class="opt" data-l="d" data-q="2.5.9.9"><span class="ltr">d</span><span>is working</span></button></div>
+  <div class="ans" data-panel="2.5.9.9">
+    <div class="bar" dir="ltr"><span>correct <b>had been working</b></span><span class="verdict" data-verdict="2.5.9.9"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.10" data-ans="had started" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q80</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">By the time we arrived, the film ........ (start).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.10"><span class="ltr">a</span><span>has started</span></button><button class="opt" data-l="b" data-q="2.5.9.10"><span class="ltr">b</span><span>had started</span></button><button class="opt" data-l="c" data-q="2.5.9.10"><span class="ltr">c</span><span>had start</span></button><button class="opt" data-l="d" data-q="2.5.9.10"><span class="ltr">d</span><span>starts</span></button></div>
+  <div class="ans" data-panel="2.5.9.10">
+    <div class="bar" dir="ltr"><span>correct <b>had started</b></span><span class="verdict" data-verdict="2.5.9.10"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.11" data-ans="harshly" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q81</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The coach spoke ........ (harsh) to the team.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.11"><span class="ltr">a</span><span>harshly</span></button><button class="opt" data-l="b" data-q="2.5.9.11"><span class="ltr">b</span><span>harsh</span></button><button class="opt" data-l="c" data-q="2.5.9.11"><span class="ltr">c</span><span>harshness</span></button><button class="opt" data-l="d" data-q="2.5.9.11"><span class="ltr">d</span><span>harshen</span></button></div>
+  <div class="ans" data-panel="2.5.9.11">
+    <div class="bar" dir="ltr"><span>correct <b>harshly</b></span><span class="verdict" data-verdict="2.5.9.11"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.12" data-ans="significant" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q82</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">There was a ........ (significance) rise in visitors.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.12"><span class="ltr">a</span><span>significantly</span></button><button class="opt" data-l="b" data-q="2.5.9.12"><span class="ltr">b</span><span>significance</span></button><button class="opt" data-l="c" data-q="2.5.9.12"><span class="ltr">c</span><span>significant</span></button><button class="opt" data-l="d" data-q="2.5.9.12"><span class="ltr">d</span><span>signify</span></button></div>
+  <div class="ans" data-panel="2.5.9.12">
+    <div class="bar" dir="ltr"><span>correct <b>significant</b></span><span class="verdict" data-verdict="2.5.9.12"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.12">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.13" data-ans="big" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q83</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">Cairo is as ........ (big) as Paris.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.13"><span class="ltr">a</span><span>bigger</span></button><button class="opt" data-l="b" data-q="2.5.9.13"><span class="ltr">b</span><span>biggest</span></button><button class="opt" data-l="c" data-q="2.5.9.13"><span class="ltr">c</span><span>big</span></button><button class="opt" data-l="d" data-q="2.5.9.13"><span class="ltr">d</span><span>bigly</span></button></div>
+  <div class="ans" data-panel="2.5.9.13">
+    <div class="bar" dir="ltr"><span>correct <b>big</b></span><span class="verdict" data-verdict="2.5.9.13"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.13">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.14" data-ans="will have graduated" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q84</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">By 2030 I ........ (graduate).</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.14"><span class="ltr">a</span><span>will graduate</span></button><button class="opt" data-l="b" data-q="2.5.9.14"><span class="ltr">b</span><span>will have graduated</span></button><button class="opt" data-l="c" data-q="2.5.9.14"><span class="ltr">c</span><span>have graduated</span></button><button class="opt" data-l="d" data-q="2.5.9.14"><span class="ltr">d</span><span>will be graduating</span></button></div>
+  <div class="ans" data-panel="2.5.9.14">
+    <div class="bar" dir="ltr"><span>correct <b>will have graduated</b></span><span class="verdict" data-verdict="2.5.9.14"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.14">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.5.9.15" data-ans="train" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q85</span><span class="ins ours">زيادة · خيارات من عندنا</span></div>
+  <p class="stem">The team made me ........ (train) harder.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.5.9.15"><span class="ltr">a</span><span>to train</span></button><button class="opt" data-l="b" data-q="2.5.9.15"><span class="ltr">b</span><span>train</span></button><button class="opt" data-l="c" data-q="2.5.9.15"><span class="ltr">c</span><span>training</span></button><button class="opt" data-l="d" data-q="2.5.9.15"><span class="ltr">d</span><span>trained</span></button></div>
+  <div class="ans" data-panel="2.5.9.15">
+    <div class="bar" dir="ltr"><span>correct <b>train</b></span><span class="verdict" data-verdict="2.5.9.15"></span></div>
+    <div class="rule1">الإجابة من كتاب الإجابات.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Practice: Unit Review · ص166</div></div><button class="btn-step" data-more="2.5.9.15">خطوة</button>
+  </div>
+</article></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="ug2">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="ug2">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"2.5.1.1": "ug2", "2.5.1.2": "ug2", "2.5.1.3": "ug2", "2.5.1.4": "ug2", "2.5.1.5": "ug2", "2.5.1.6": "ug2", "2.5.1.7": "ug2", "2.5.1.8": "ug2", "2.5.1.9": "ug2", "2.5.1.10": "ug2", "2.5.1.11": "ug2", "2.5.1.12": "ug2", "2.5.1.13": "ug2", "2.5.1.14": "ug2", "2.5.1.15": "ug2", "2.5.2.1": "ug2", "2.5.2.2": "ug2", "2.5.2.3": "ug2", "2.5.2.4": "ug2", "2.5.2.5": "ug2", "2.5.2.6": "ug2", "2.5.2.7": "ug2", "2.5.2.8": "ug2", "2.5.2.9": "ug2", "2.5.3.1": "ug2", "2.5.3.2": "ug2", "2.5.3.3": "ug2", "2.5.3.4": "ug2", "2.5.3.5": "ug2", "2.5.3.6": "ug2", "2.5.3.7": "ug2", "2.5.3.8": "ug2", "2.5.3.9": "ug2", "2.5.3.10": "ug2", "2.5.3.11": "ug2", "2.5.3.12": "ug2", "2.5.4.1": "ug2", "2.5.4.2": "ug2", "2.5.4.3": "ug2", "2.5.4.4": "ug2", "2.5.4.5": "ug2", "2.5.5.1": "ug2", "2.5.5.2": "ug2", "2.5.5.3": "ug2", "2.5.5.4": "ug2", "2.5.5.5": "ug2", "2.5.5.6": "ug2", "2.5.5.7": "ug2", "2.5.5.8": "ug2", "2.5.5.9": "ug2", "2.5.5.10": "ug2", "2.5.5.11": "ug2", "2.5.5.12": "ug2", "2.5.6.1": "ug2", "2.5.6.2": "ug2", "2.5.6.3": "ug2", "2.5.6.4": "ug2", "2.5.6.5": "ug2", "2.5.6.6": "ug2", "2.5.7.1": "ug2", "2.5.7.2": "ug2", "2.5.7.3": "ug2", "2.5.7.4": "ug2", "2.5.7.5": "ug2", "2.5.7.6": "ug2", "2.5.7.7": "ug2", "2.5.7.8": "ug2", "2.5.8.1": "ug2", "2.5.8.2": "ug2", "2.5.8.3": "ug2", "2.5.9.1": "ug2", "2.5.9.2": "ug2", "2.5.9.3": "ug2", "2.5.9.4": "ug2", "2.5.9.5": "ug2", "2.5.9.6": "ug2", "2.5.9.7": "ug2", "2.5.9.8": "ug2", "2.5.9.9": "ug2", "2.5.9.10": "ug2", "2.5.9.11": "ug2", "2.5.9.12": "ug2", "2.5.9.13": "ug2", "2.5.9.14": "ug2", "2.5.9.15": "ug2"}, "tot": {"ug2": 85}, "words": 0, "total": 85}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل التسجيل':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>
