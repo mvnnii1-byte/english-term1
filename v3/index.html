@@ -282,7 +282,7 @@ function paint(){
   var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
   each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
   each('[data-anscount]',function(e){e.textContent=nAll();});
-  each('[data-review]',function(e){e.textContent=(D.words-nRec())+' / '+D.words;});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
   each('[data-lesson]',function(card){
     var t=0,a=0,all=true;
     for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
