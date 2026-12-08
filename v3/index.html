@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة التقدم — إنجليزي ترم 1</title>
+<title>الوحدات — Sparkles English Term 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -143,6 +143,13 @@ button{font-family:inherit}
 .tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
 
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
 /* ---------- vocabulary ---------- */
 .vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
 .vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
@@ -159,6 +166,26 @@ button{font-family:inherit}
 .vw.rec .w{opacity:.5}
 .vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
 .vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
 
 /* ---------- questions ---------- */
 .qgroup{margin:22px 0 6px}
@@ -212,7 +239,8 @@ button{font-family:inherit}
  .shead h1{font-size:19px}
  .q .stem{font-size:16.5px}
  .vw .w{font-size:22px}
- .block-h{flex-wrap:wrap}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
  .vw .arv{font-size:17px}
  .vlist{padding:2px 12px}
  .passage{padding:14px}
@@ -229,26 +257,107 @@ button{font-family:inherit}
  .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 }
 @media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{margin:0 0 20px}
+.fig img{width:100%;height:168px;object-fit:cover;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{height:210px}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
 </style></head><body>
 <div class="wrap dwrap">
- <div class="lab">Sparkles · English · Term 1</div>
- <div class="dhead"><h1>إنجليزي · ترم 1</h1>
- <div class="dsub">الوحدة الأولى جاهزة · <span class="num">236</span> سؤال</div></div>
- <div class="acc"><div class="accnum" data-unitp>0%</div>
- <div class="acclab">تقدم الوحدة<br><span class="num" data-anscount>0</span> من <span class="num">236</span> سؤال محلول</div>
- <div class="acc2"><b data-acc>—</b>دقة الإجابات</div></div>
- <div class="kcard" data-lesson="1">
-   <div class="kh"><div class="kt">الوحدة 1 · الرفاهية والإعلام</div><div class="kp" data-lp>0%</div></div>
-   <div class="ke">Wellbeing and Media</div>
-   <div class="kbar"><span class="bar"><i></i></span></div>
-   <div class="kmeta"><div><span class="k">دروس</span><span class="v">4</span></div>
-     <div><span class="k">دقة الإجابات</span><span class="v" data-acc>—</span></div></div>
-   <a class="btn" href="unit1.html">افتح الوحدة</a>
- </div>
- <div class="kcard off"><div class="kh"><div class="kt">باقي وحدات الترم</div><div class="kp">قريبًا</div></div>
-   <div class="ka">هتنزل هنا لما تخلص</div></div>
- <div class="dnote">الوحدة الأولى فيها 4 دروس، الدرس الأول جاهز بالكامل. باقي الوحدات هتنزل بعدين.<br>كل الأرقام محفوظة على جهازك بس.</div>
-</div><script id="pdata" type="application/json">{"qsec": {"J.5": "skills", "W.12": "skills", "W.15": "skills", "W.10": "skills", "W.11": "skills", "J.1": "skills", "J.4": "skills", "W.1": "skills", "W.16": "skills", "J.2": "skills", "W.2": "skills", "W.13": "skills", "W.17": "skills", "W.5": "skills", "J.7": "skills", "J.6": "skills", "W.3": "skills", "W.7": "skills", "W.8": "skills", "W.20": "skills", "W.19": "skills", "J.3": "skills", "W.9": "skills", "W.6": "skills", "J.8": "skills", "W.4": "skills", "W.18": "skills", "W.14": "skills", "G3.4": "grammar", "G1.41": "grammar", "G3.28": "grammar", "G1.42": "grammar", "G4.12": "grammar", "G4.3": "grammar", "G2.24": "grammar", "G3.21": "grammar", "G1.38": "grammar", "G1.17": "grammar", "G1.11": "grammar", "G2.11": "grammar", "G1.32": "grammar", "G1.2": "grammar", "G4.4": "grammar", "G1.22": "grammar", "G2.10": "grammar", "G3.19": "grammar", "G3.20": "grammar", "G2.21": "grammar", "G2.28": "grammar", "G1.12": "grammar", "G3.11": "grammar", "G4.8": "grammar", "G1.33": "grammar", "G1.21": "grammar", "G1.35": "grammar", "G3.22": "grammar", "G1.36": "grammar", "G3.29": "grammar", "G1.37": "grammar", "G2.29": "grammar", "G3.5": "grammar", "G2.7": "grammar", "G2.23": "grammar", "G2.26": "grammar", "G2.3": "grammar", "G2.2": "grammar", "G4.6": "grammar", "G4.14": "grammar", "G3.2": "grammar", "G3.23": "grammar", "G1.45": "grammar", "G2.9": "grammar", "G3.7": "grammar", "G1.7": "grammar", "G4.10": "grammar", "G1.34": "grammar", "G2.31": "grammar", "G1.30": "grammar", "G3.9": "grammar", "G1.25": "grammar", "G1.46": "grammar", "G1.28": "grammar", "G1.29": "grammar", "G1.15": "grammar", "G3.14": "grammar", "G3.16": "grammar", "G1.31": "grammar", "G2.14": "grammar", "G2.27": "grammar", "G4.13": "grammar", "G3.24": "grammar", "G2.15": "grammar", "G2.20": "grammar", "G1.39": "grammar", "G1.9": "grammar", "G1.26": "grammar", "G2.4": "grammar", "G3.18": "grammar", "G4.2": "grammar", "G1.14": "grammar", "G3.30": "grammar", "G3.15": "grammar", "G2.22": "grammar", "G2.16": "grammar", "G1.27": "grammar", "G2.17": "grammar", "G2.1": "grammar", "G2.25": "grammar", "G2.19": "grammar", "G2.8": "grammar", "G1.47": "grammar", "G1.49": "grammar", "G4.1": "grammar", "G3.27": "grammar", "G1.23": "grammar", "G1.18": "grammar", "G1.44": "grammar", "G3.25": "grammar", "G1.16": "grammar", "G1.1": "grammar", "G1.3": "grammar", "G1.24": "grammar", "G3.17": "grammar", "G2.30": "grammar", "G4.15": "grammar", "G3.1": "grammar", "G4.5": "grammar", "G1.20": "grammar", "G1.40": "grammar", "G3.6": "grammar", "G3.32": "grammar", "G1.8": "grammar", "G3.12": "grammar", "G1.19": "grammar", "G4.7": "grammar", "G2.6": "grammar", "G3.3": "grammar", "G4.9": "grammar", "G4.11": "grammar", "G1.4": "grammar", "G2.18": "grammar", "G3.8": "grammar", "G3.31": "grammar", "G3.33": "grammar", "G2.12": "grammar", "G2.32": "grammar", "G1.48": "grammar", "G1.43": "grammar", "G2.5": "grammar", "G2.13": "grammar", "G1.13": "grammar", "G1.5": "grammar", "G3.13": "grammar", "G3.26": "grammar", "G1.6": "grammar", "G1.10": "grammar", "G3.10": "grammar", "V3.3": "vocab", "V3.7": "vocab", "V1.2": "vocab", "V1.9": "vocab", "V2.1": "vocab", "V1.3": "vocab", "V1.18": "vocab", "V2.9": "vocab", "V4.1": "vocab", "V1.4": "vocab", "V4.6": "vocab", "V1.25": "vocab", "V1.8": "vocab", "V3.4": "vocab", "V1.33": "vocab", "V2.5": "vocab", "V1.13": "vocab", "V4.7": "vocab", "V4.11": "vocab", "V2.6": "vocab", "V1.1": "vocab", "V1.15": "vocab", "V1.26": "vocab", "V2.8": "vocab", "V1.22": "vocab", "V4.10": "vocab", "V1.28": "vocab", "V1.5": "vocab", "V1.16": "vocab", "V1.24": "vocab", "V3.2": "vocab", "V1.30": "vocab", "V3.9": "vocab", "V1.23": "vocab", "V1.11": "vocab", "V3.10": "vocab", "V2.3": "vocab", "V4.8": "vocab", "V1.12": "vocab", "V4.2": "vocab", "V1.7": "vocab", "V1.32": "vocab", "V4.5": "vocab", "V1.20": "vocab", "V2.7": "vocab", "V3.6": "vocab", "V4.3": "vocab", "V1.19": "vocab", "V1.29": "vocab", "V4.9": "vocab", "V1.14": "vocab", "V3.8": "vocab", "V3.11": "vocab", "V1.10": "vocab", "V1.27": "vocab", "V3.5": "vocab", "V4.4": "vocab", "V3.1": "vocab", "V1.21": "vocab", "V2.2": "vocab", "V1.31": "vocab", "V1.17": "vocab", "V1.6": "vocab", "V2.4": "vocab", "R.5": "reading", "R.4": "reading", "R.6": "reading", "R.7": "reading", "R.2": "reading", "R.1": "reading", "R.3": "reading", "L.3": "listening", "L.2": "listening", "L.6": "listening", "L.4": "listening", "L.1": "listening", "L.7": "listening", "L.5": "listening", "L.8": "listening"}, "tot": {"skills": 28, "grammar": 129, "vocab": 64, "reading": 7, "listening": 8}, "words": 63, "total": 236}</script><script>
+ <div class="dhead"><h1>الوحدات</h1>
+ <div class="dsub">5 وحدات · <span class="num">3391</span> سؤال · خمسة فصول قصة</div></div>
+ <div class="kcard"><div class="kh"><div class="kt">الوحدة 1 · الرفاهية والإعلام</div><div class="kp">695 سؤال</div></div><div class="ke" dir="ltr">Wellbeing and Media</div><div class="ka">أربعة دروس · قصة: <span dir="ltr">A Dream of Adventure</span></div><a class="btn" href="unit1.html">افتح الوحدة</a></div><div class="kcard"><div class="kh"><div class="kt">الوحدة 2</div><div class="kp">813 سؤال</div></div><div class="ke" dir="ltr">Experiences: Leisure Time</div><div class="ka">أربعة دروس · قصة: <span dir="ltr">Professor Challenger's Secret</span></div><a class="btn" href="unit2.html">افتح الوحدة</a></div><div class="kcard"><div class="kh"><div class="kt">الوحدة 3</div><div class="kp">708 سؤال</div></div><div class="ke" dir="ltr">Echoes of the Past</div><div class="ka">أربعة دروس · قصة: <span dir="ltr">The Expedition Is Chosen</span></div><a class="btn" href="unit3.html">افتح الوحدة</a></div><div class="kcard"><div class="kh"><div class="kt">الوحدة 4</div><div class="kp">577 سؤال</div></div><div class="ke" dir="ltr">Consumption and Choice</div><div class="ka">أربعة دروس · قصة: <span dir="ltr">Into the Unknown</span></div><a class="btn" href="unit4.html">افتح الوحدة</a></div><div class="kcard"><div class="kh"><div class="kt">الوحدة 5</div><div class="kp">598 سؤال</div></div><div class="ke" dir="ltr">Sharing the Planet</div><div class="ka">أربعة دروس · قصة: <span dir="ltr">Trapped in the Lost World</span></div><a class="btn" href="unit5.html">افتح الوحدة</a></div>
+</div><script id="pdata" type="application/json">{"qsec": {}, "tot": {}, "words": 0, "total": 3391}</script><script>
 (function(){
 var KEY='eng2.v2';
 var S=(function(){
@@ -323,7 +432,7 @@ each('.vw',function(r){
   var p=document.querySelector('.player'); if(!p)return;
   var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
   if(!au)return;
-  function lab(){btn.textContent=au.paused?'▶ تشغيل السكريبت':'■ وقف';}
+  function lab(){btn.textContent=au.paused?'▶ تشغيل التسجيل':'■ وقف';}
   btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
   au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
   Array.prototype.forEach.call(rates,function(r){
@@ -372,7 +481,7 @@ if(fin){
   if(all){
     fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
       '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
-      '<a class="btn" href="unit1.html">رجوع للوحدة</a></div>';
+      '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
   }
 }
 var nb=document.getElementById('nextbtn');
