@@ -322,12 +322,15 @@ table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--in
 table.mtbl tr:last-child td{border-bottom:0}
 
 @media (min-width:900px){
- .wrap{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:38px;max-width:1180px;align-items:start}
- .wrap > *{grid-column:1;min-width:0}
- .wrap > .shead{grid-column:1/-1}
- .wrap > .fig{grid-column:2;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
- .wrap > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
- .wrap > .fig.figd img{object-fit:contain}
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
 }
 .fig.figd img{height:auto;max-height:none;object-fit:contain}
 
@@ -342,7 +345,7 @@ table.mtbl tr:last-child td{border-bottom:0}
 @media (max-width:760px){.stli .stx p{font-size:14px}}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 3<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">02</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="reading" href="reading.html"><span class="idx">03</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">04</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
-<div class="wrap">
+<div class="wrap withfig">
  <div class="shead">
    <div class="lab">القسم <span class="num">3</span> من <span class="num">4</span></div>
    <h1>ريدينج</h1>

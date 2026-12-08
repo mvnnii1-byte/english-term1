@@ -322,12 +322,15 @@ table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--in
 table.mtbl tr:last-child td{border-bottom:0}
 
 @media (min-width:900px){
- .wrap{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:38px;max-width:1180px;align-items:start}
- .wrap > *{grid-column:1;min-width:0}
- .wrap > .shead{grid-column:1/-1}
- .wrap > .fig{grid-column:2;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
- .wrap > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
- .wrap > .fig.figd img{object-fit:contain}
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
 }
 .fig.figd img{height:auto;max-height:none;object-fit:contain}
 
@@ -342,7 +345,7 @@ table.mtbl tr:last-child td{border-bottom:0}
 @media (max-width:760px){.stli .stx p{font-size:14px}}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 1<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
-<div class="wrap">
+<div class="wrap withfig">
  <div class="shead">
    <div class="lab">الوحدة 1 · الدرس 1 · القسم <span class="num">2</span> من <span class="num">5</span></div>
    <h1>جرامر</h1>
@@ -1416,358 +1419,390 @@ table.mtbl tr:last-child td{border-bottom:0}
     <div class="why">الإجابة من قسم Check Your Understanding.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص</div></div><button class="btn-step" data-more="G3.16">خطوة</button>
   </div>
-</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction (Spot the Mistake)</span><span class="ins ar2 num">9 سؤال</span></div><article class="q" data-q="G3.17" data-ans="The girl who won the competition is my neighbour. (Mistake: Use who for a person, not which.)" data-al="">
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction (Spot the Mistake)</span><span class="ins ar2 num">9 سؤال</span></div><article class="q qopen" data-q="G3.17" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q17</span></div>
   <p class="stem">The girl which won the competition is my neighbour.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.17">
     <div class="bar" dir="ltr"><span><b>The girl who won the competition is my neighbour. (Mistake: Use who for a person, not which.)</b></span><span class="verdict" data-verdict="G3.17"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.17">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.18" data-ans="The book which (or that) I borrowed was very useful. (Mistake: Use which or that for a thing, not who.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.17">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.17">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.18" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q18</span></div>
   <p class="stem">The book who I borrowed was very useful. Second Year Baccalaureate · English · Term 1 16</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.18">
     <div class="bar" dir="ltr"><span><b>The book which (or that) I borrowed was very useful. (Mistake: Use which or that for a thing, not who.)</b></span><span class="verdict" data-verdict="G3.18"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.18">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.19" data-ans="Cairo, which is the capital of Egypt, is a huge city. (Mistake: where needs its own subject after it. Here the clause needs a subject, so use which.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.18">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.18">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.19" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q19</span></div>
   <p class="stem">Cairo, where is the capital of Egypt, is a huge city.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.19">
     <div class="bar" dir="ltr"><span><b>Cairo, which is the capital of Egypt, is a huge city. (Mistake: where needs its own subject after it. Here the clause needs a subject, so use which.)</b></span><span class="verdict" data-verdict="G3.19"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.19">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.20" data-ans="The teacher to whom I talked was kind. (Mistake: whose shows possession. Use whom after a preposition.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.19">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.19">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.20" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q20</span></div>
   <p class="stem">The teacher whose I talked to was kind.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.20">
     <div class="bar" dir="ltr"><span><b>The teacher to whom I talked was kind. (Mistake: whose shows possession. Use whom after a preposition.)</b></span><span class="verdict" data-verdict="G3.20"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.20">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.21" data-ans="I remember the day when we met. (Mistake: Use when after a time noun.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.20">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.20">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.21" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q21</span></div>
   <p class="stem">I remember the day where we met.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.21">
     <div class="bar" dir="ltr"><span><b>I remember the day when we met. (Mistake: Use when after a time noun.)</b></span><span class="verdict" data-verdict="G3.21"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.21">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.22" data-ans="The student who studies hard will succeed. (Mistake: who is the subject. whose needs a noun after it.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.21">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.21">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.22" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q22</span></div>
   <p class="stem">The student whose studies hard will succeed.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.22">
     <div class="bar" dir="ltr"><span><b>The student who studies hard will succeed. (Mistake: who is the subject. whose needs a noun after it.)</b></span><span class="verdict" data-verdict="G3.22"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.22">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.23" data-ans="This is the room in which I sleep. (Mistake: Do not repeat the preposition.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.22">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.22">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.23" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q23</span></div>
   <p class="stem">This is the room in which I sleep in.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.23">
     <div class="bar" dir="ltr"><span><b>This is the room in which I sleep. (Mistake: Do not repeat the preposition.)</b></span><span class="verdict" data-verdict="G3.23"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.23">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.24" data-ans="Egypt, which has many monuments, attracts tourists. (Mistake: A non-defining clause needs commas.)" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.23">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.23">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.24" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q24</span></div>
   <p class="stem">Egypt which has many monuments attracts tourists.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.24">
     <div class="bar" dir="ltr"><span><b>Egypt, which has many monuments, attracts tourists. (Mistake: A non-defining clause needs commas.)</b></span><span class="verdict" data-verdict="G3.24"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.24">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.25" data-ans="She is the woman that I talked to. (Mistake: Do not repeat the object (her).) Rewrite each sentence as the instruction asks." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.24">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.24">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.25" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q25</span></div>
   <p class="stem">She is the woman that I talked to her. Rewrite each sentence as the instruction asks.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.25">
     <div class="bar" dir="ltr"><span><b>She is the woman that I talked to. (Mistake: Do not repeat the object (her).) Rewrite each sentence as the instruction asks.</b></span><span class="verdict" data-verdict="G3.25"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Error Correction (Spot the Mistake).</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Error Correction (Spot the Mistake) · ص</div></div><button class="btn-step" data-more="G3.25">خطوة</button>
-  </div>
-</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Sentence Rewriting</span><span class="ins ar2 num">8 سؤال</span></div><article class="q" data-q="G3.26" data-ans="The man who is standing by the door is my uncle." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.25">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.25">أجبتها غلط</button></div></div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Sentence Rewriting</span><span class="ins ar2 num">8 سؤال</span></div><article class="q qopen" data-q="G3.26" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q26</span></div>
   <p class="stem">Combine the sentences using who, which, whose, when or where. The man is my uncle. He is standing by the door.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.26">
     <div class="bar" dir="ltr"><span><b>The man who is standing by the door is my uncle.</b></span><span class="verdict" data-verdict="G3.26"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.26">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.27" data-ans="I met a girl whose father is a doctor." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.26">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.26">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.27" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q27</span></div>
   <p class="stem">Combine the sentences using a relative clause. I met a girl. Her father is a doctor. Second Year Baccalaureate · English · Term 1 17</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.27">
     <div class="bar" dir="ltr"><span><b>I met a girl whose father is a doctor.</b></span><span class="verdict" data-verdict="G3.27"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.27">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.28" data-ans="Cairo is a big city where millions of people live." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.27">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.27">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.28" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q28</span></div>
   <p class="stem">Combine the sentences using a relative pronoun. Cairo is a big city. Millions of people live there.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.28">
     <div class="bar" dir="ltr"><span><b>Cairo is a big city where millions of people live.</b></span><span class="verdict" data-verdict="G3.28"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.28">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.29" data-ans="I remember the day when we first met." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.28">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.28">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.29" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q29</span></div>
   <p class="stem">Combine the sentences using a relative clause. I remember the day. We first met on that day.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.29">
     <div class="bar" dir="ltr"><span><b>I remember the day when we first met.</b></span><span class="verdict" data-verdict="G3.29"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.29">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.30" data-ans="The woman with whom I travelled is my aunt." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.29">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.29">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.30" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q30</span></div>
   <p class="stem">Rewrite the sentence with a preposition before the relative pronoun. The woman is my aunt. I travelled with her.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.30">
     <div class="bar" dir="ltr"><span><b>The woman with whom I travelled is my aunt.</b></span><span class="verdict" data-verdict="G3.30"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.30">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.31" data-ans="He passed the exam, which made his parents proud." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.30">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.30">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.31" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q31</span></div>
   <p class="stem">Combine the sentences using which to refer to the whole idea. He passed the exam. This made his parents proud.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.31">
     <div class="bar" dir="ltr"><span><b>He passed the exam, which made his parents proud.</b></span><span class="verdict" data-verdict="G3.31"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.31">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.32" data-ans="Social media may harm some teenagers' confidence." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.31">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.31">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.32" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q32</span></div>
   <p class="stem">Rewrite the sentence in a more neutral way using hedging. Social media ruins every teenager's confidence.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.32">
     <div class="bar" dir="ltr"><span><b>Social media may harm some teenagers' confidence.</b></span><span class="verdict" data-verdict="G3.32"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.32">خطوة</button>
-  </div>
-</article><article class="q" data-q="G3.33" data-ans="Some people who use filters may feel unhappy about their real appearance. SPARKLES  Guide Answer Book · Unit 1 Second Year Baccalaureate · English · Term 1 5 L I S T E N I N G A N D R E A D I N G Read the passage, then answer." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.32">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.32">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G3.33" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q33</span></div>
   <p class="stem">Rewrite the sentence in a more neutral way using hedging. Everyone who uses filters hates their real face. Read the passage, then answer. Social Media and Self-Image In today's fast-changing world, social media plays a major role in shaping how teenagers think, feel, and see themselves. While it can inspire healthy habits and positive change, it can also create unrealistic expectations and pressure. Second Year Baccalaureate · English · Term 1 18 Over the past decade, social media platforms have transformed from simple communication tools into carefully chosen stages where individuals perform carefully constructed versions of their lives. For teenagers, who are at a particularly sensitive stage of identity formation, this change carries significant psychological results. Research published by the American Psychological Association in 2023 found that teenagers who spent more than three hours daily on image-based platforms such as Instagram and TikTok were twice as likely to report symptoms of low self-esteem and body dissatisfaction compared to those who used social media for less than one hour per day. What makes social media especially powerful, and especially dangerous, is the mechanism of social comparison. Unlike traditional media, where the gap between ordinary people and celebrities is obvious, social media has hidden this gap completely. Teenagers are now comparing themselves not only to distant celebrities, but to classmates, acquaintances, and influencers who present their lives as easily perfect. Psychologists use the term highlight-reel effect to describe this phenomenon: what appears online is a selective, filtered, and strategically timed part of reality, yet viewers instinctively treat it as a complete and accurate picture.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G3.33">
     <div class="bar" dir="ltr"><span><b>Some people who use filters may feel unhappy about their real appearance. SPARKLES  Guide Answer Book · Unit 1 Second Year Baccalaureate · English · Term 1 5 L I S T E N I N G A N D R E A D I N G Read the passage, then answer.</b></span><span class="verdict" data-verdict="G3.33"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Sentence Rewriting.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Sentence Rewriting · ص</div></div><button class="btn-step" data-more="G3.33">خطوة</button>
-  </div>
-</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text A: Relative clauses</span><span class="ins ar2 num">5 سؤال</span></div><article class="q" data-q="G4.1" data-ans="who" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G3.33">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G3.33">أجبتها غلط</button></div></div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text A: Relative clauses</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="G4.1" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
   <p class="stem">Blank (1)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.1">
     <div class="bar" dir="ltr"><span><b>who</b></span><span class="verdict" data-verdict="G4.1"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text A: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text A: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.1">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.2" data-ans="which" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.1">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.1">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.2" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
   <p class="stem">Blank (2)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.2">
     <div class="bar" dir="ltr"><span><b>which</b></span><span class="verdict" data-verdict="G4.2"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text A: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text A: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.2">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.3" data-ans="whose" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.2">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.2">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.3" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
   <p class="stem">Blank (3)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.3">
     <div class="bar" dir="ltr"><span><b>whose</b></span><span class="verdict" data-verdict="G4.3"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text A: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text A: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.3">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.4" data-ans="whom" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.3">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.3">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.4" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
   <p class="stem">Blank (4)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.4">
     <div class="bar" dir="ltr"><span><b>whom</b></span><span class="verdict" data-verdict="G4.4"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text A: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text A: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.4">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.5" data-ans="which Complete the text with the appropriate structure. Use the word in brackets where one is given." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.4">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.4">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.5" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
   <p class="stem">Blank (5) Complete the text with the appropriate structure. Use the word in brackets where one is given. During our trip to Siwa, we stayed for three days in a quiet guesthouse. The first evening was the time (1) ............. (relative adverb) local musicians performed in the courtyard. The garden was a place (2) ............. (relative adverb) visitors could sit after sunset. Our final morning, (3) ............. (it) we spent cycling around the lakes, was unforgettable. We met four local guides, two of (4) ............. (they) spoke excellent English. The sunset turned the whole sky orange, (5) ............. (whole idea) made everyone stop talking for a moment.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.5">
     <div class="bar" dir="ltr"><span><b>which Complete the text with the appropriate structure. Use the word in brackets where one is given.</b></span><span class="verdict" data-verdict="G4.5"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text A: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text A: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.5">خطوة</button>
-  </div>
-</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text B: Relative clauses</span><span class="ins ar2 num">5 سؤال</span></div><article class="q" data-q="G4.6" data-ans="when" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.5">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.5">أجبتها غلط</button></div></div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text B: Relative clauses</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="G4.6" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
   <p class="stem">Blank (1)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.6">
     <div class="bar" dir="ltr"><span><b>when</b></span><span class="verdict" data-verdict="G4.6"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text B: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text B: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.6">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.7" data-ans="where" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.6">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.6">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.7" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
   <p class="stem">Blank (2)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.7">
     <div class="bar" dir="ltr"><span><b>where</b></span><span class="verdict" data-verdict="G4.7"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text B: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text B: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.7">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.8" data-ans="which" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.7">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.7">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.8" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
   <p class="stem">Blank (3)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.8">
     <div class="bar" dir="ltr"><span><b>which</b></span><span class="verdict" data-verdict="G4.8"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text B: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text B: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.8">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.9" data-ans="whom" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.8">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.8">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.9" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
   <p class="stem">Blank (4)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.9">
     <div class="bar" dir="ltr"><span><b>whom</b></span><span class="verdict" data-verdict="G4.9"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text B: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text B: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.9">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.10" data-ans="which Complete the text with the appropriate structure. Use the word in brackets where one is given." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.9">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.9">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.10" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
   <p class="stem">Blank (5) Complete the text with the appropriate structure. Use the word in brackets where one is given. At a weekend food festival, (1) ............. (walk) through the grounds, we could watch chefs preparing dishes in open kitchens. (2) ............. (serve) fresh from the kitchen, the meals quickly became popular with visitors. One chef offered us a dish (3) ............. (it) we had never tasted before. The covered hall in (4) ............. (it) the festival took place remained busy until evening. More than a thousand people attended, (5) ............. (whole idea) encouraged the organizers to repeat the event the following year.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.10">
     <div class="bar" dir="ltr"><span><b>which Complete the text with the appropriate structure. Use the word in brackets where one is given.</b></span><span class="verdict" data-verdict="G4.10"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text B: Relative clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text B: Relative clauses · ص</div></div><button class="btn-step" data-more="G4.10">خطوة</button>
-  </div>
-</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text C: Relative clauses and reduced clauses</span><span class="ins ar2 num">5 سؤال</span></div><article class="q" data-q="G4.11" data-ans="Walking" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.10">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.10">أجبتها غلط</button></div></div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text C: Relative clauses and reduced clauses</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="G4.11" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
   <p class="stem">Blank (1) Second Year Baccalaureate · English · Term 1 11</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.11">
     <div class="bar" dir="ltr"><span><b>Walking</b></span><span class="verdict" data-verdict="G4.11"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text C: Relative clauses and reduced clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text C: Relative clauses and reduced clauses · ص</div></div><button class="btn-step" data-more="G4.11">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.12" data-ans="Served" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.11">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.11">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.12" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q12</span></div>
   <p class="stem">Blank (2)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.12">
     <div class="bar" dir="ltr"><span><b>Served</b></span><span class="verdict" data-verdict="G4.12"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text C: Relative clauses and reduced clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text C: Relative clauses and reduced clauses · ص</div></div><button class="btn-step" data-more="G4.12">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.13" data-ans="which" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.12">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.12">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.13" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q13</span></div>
   <p class="stem">Blank (3)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.13">
     <div class="bar" dir="ltr"><span><b>which</b></span><span class="verdict" data-verdict="G4.13"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text C: Relative clauses and reduced clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text C: Relative clauses and reduced clauses · ص</div></div><button class="btn-step" data-more="G4.13">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.14" data-ans="which" data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.13">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.13">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.14" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q14</span></div>
   <p class="stem">Blank (4)</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.14">
     <div class="bar" dir="ltr"><span><b>which</b></span><span class="verdict" data-verdict="G4.14"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text C: Relative clauses and reduced clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text C: Relative clauses and reduced clauses · ص</div></div><button class="btn-step" data-more="G4.14">خطوة</button>
-  </div>
-</article><article class="q" data-q="G4.15" data-ans="which SPARKLES  Guide Answer Book · Unit 1 Second Year Baccalaureate · English · Term 1 3 Only one sentence in each group is grammatically correct. Choose the correct answer." data-al="">
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.14">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.14">أجبتها غلط</button></div></div>
+</article><article class="q qopen" data-q="G4.15" data-kind="open">
   <div class="meta"><span class="ins" dir="ltr">Q15</span></div>
   <p class="stem">Blank (5) Only one sentence in each group is grammatically correct. Choose the correct answer.</p>
-  <div class="opts"></div>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  
   <div class="ans" data-panel="G4.15">
     <div class="bar" dir="ltr"><span><b>which SPARKLES  Guide Answer Book · Unit 1 Second Year Baccalaureate · English · Term 1 3 Only one sentence in each group is grammatically correct. Choose the correct answer.</b></span><span class="verdict" data-verdict="G4.15"></span></div>
     
     <div class="rule1"><span class="rl">rule</span></div>
     <div class="why">الإجابة من قسم Text C: Relative clauses and reduced clauses.</div>
     <div class="more"><div class="ins">من الكتاب</div><div class="where">Text C: Relative clauses and reduced clauses · ص</div></div><button class="btn-step" data-more="G4.15">خطوة</button>
-  </div>
+  <div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok" data-for="G4.15">أجبتها صح</button><button class="btn-step" type="button" data-self="no" data-for="G4.15">أجبتها غلط</button></div></div>
 </article></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Verb patterns: Verbs followed by -ing (gerund)</span><span class="ins">كتاب الشرح · p22</span></div><p class="bp">Learn which form follows each verb. List: avoid, consider, suggest, enjoy, keep, risk, admit, mind, practise, recommend, deny, involve, postpone, imagine, finish, miss.</p><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>Verb</th><th>Example</th></tr></thead><tbody><tr><td data-l="Verb">avoid</td><td data-l="Example">Teenagers should avoid comparing themselves with influencers.</td></tr><tr><td data-l="Verb">consider</td><td data-l="Example">Researchers consider limiting screen time before bed.</td></tr><tr><td data-l="Verb">suggest</td><td data-l="Example">The report suggests using neutral language.</td></tr><tr><td data-l="Verb">keep</td><td data-l="Example">She keeps scrolling even when she feels tired.</td></tr><tr><td data-l="Verb">risk</td><td data-l="Example">Users risk believing a filtered image is real.</td></tr><tr><td data-l="Verb">recommend</td><td data-l="Example">Experts recommend taking regular breaks from screens.</td></tr><tr><td data-l="Verb">can't help</td><td data-l="Example">I can't help noticing how perfect her photos look.</td></tr><tr><td data-l="Verb">look forward to</td><td data-l="Example">They look forward to hearing the results.</td></tr><tr><td data-l="Verb">be used to</td><td data-l="Example">Many teenagers are used to checking their phones every hour.</td></tr><tr><td data-l="Verb">it's worth</td><td data-l="Example">It is worth checking a claim before sharing it.</td></tr></tbody></table></div></div>
 </div>
 <div class="secfoot"><div class="sfin" data-sec="grammar">
@@ -1910,5 +1945,26 @@ if(nb){
   each('[data-rem]',function(e){e.textContent=(T2-A2);});
 }
 paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
 })();
 </script></body></html>
