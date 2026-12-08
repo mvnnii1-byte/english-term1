@@ -56,6 +56,7 @@ button{font-family:inherit}
 
 /* ---------- dashboard ---------- */
 .dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
 .dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
 .dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
 .acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
@@ -128,6 +129,7 @@ button{font-family:inherit}
 .block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
 .ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
 .block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
 .ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
 .ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
 .bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
@@ -142,7 +144,7 @@ button{font-family:inherit}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
 
 /* ---------- vocabulary ---------- */
-.vlist{margin-top:6px;border:1px dashed var(--line2);padding:2px 16px}
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
 .vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
 .vw:last-child{border-bottom:0}
 .vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
@@ -154,7 +156,9 @@ button{font-family:inherit}
 .vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
 .vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
 .vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
-.vw.rec{border-inline-start:2px solid var(--ink);padding-inline-start:12px}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:5px;direction:rtl;text-align:left}
+.vw.rec .known{display:block}
 
 /* ---------- questions ---------- */
 .qgroup{margin:22px 0 6px}
@@ -208,6 +212,7 @@ button{font-family:inherit}
  .shead h1{font-size:19px}
  .q .stem{font-size:16.5px}
  .vw .w{font-size:22px}
+ .block-h{flex-wrap:wrap}
  .vw .arv{font-size:17px}
  .vlist{padding:2px 12px}
  .passage{padding:14px}
@@ -330,7 +335,7 @@ var D=JSON.parse(document.getElementById('pdata').textContent);
 var QSEC=D.qsec,TOT=D.tot;
 function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
 function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
-function isDone(id){return !!(S.sec[id]||pct(id)===100);}
+function isDone(id){return pct(id)===100;}
 function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
 function nAll(){return Object.keys(S.q).length;}
 function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
@@ -349,7 +354,7 @@ function paint(){
   each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
   var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
   each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
-  each('[data-anscount]',function(e){e.textContent=nAll()+' / '+D.total;});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
   each('[data-review]',function(e){e.textContent=(D.words-nRec())+' / '+D.words;});
   each('[data-lesson]',function(card){
     var t=0,a=0,all=true;
