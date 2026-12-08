@@ -34,14 +34,14 @@ button{font-family:inherit}
 /* ---------- section menu ---------- */
 .menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
 .menu.open{display:block}
-.sheet{background:#0E0E0E;border-bottom:1px solid var(--line2);padding:16px 18px 12px;max-height:86vh;overflow:auto}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
 .sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
 .mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
 .mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
 .mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
 .mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
-.mrow.done .nm::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
 .mrow .bar{width:52px;flex:none}
 .mrow.cur .nm{font-weight:600}
 .mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
@@ -63,18 +63,19 @@ button{font-family:inherit}
 .accnum.zero{color:var(--muted);font-weight:400}
 .acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
 .kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
-.kcard.off{opacity:.42}
+.kcard.off{opacity:.58}
 .kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .kt{font-family:var(--ar);font-size:15px;font-weight:600}
 .kp{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:left;margin-top:3px;line-height:1.4}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
 .kbar{margin:12px 0 4px}
 .srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
 .srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
 .srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .bar{width:56px;flex:none}
 .srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
-.srow.done .t::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+
 .srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
 .kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
 .kmeta>div{display:flex;gap:6px;align-items:baseline}
@@ -147,7 +148,8 @@ button{font-family:inherit}
 .vw .ex{font-size:14px;line-height:1.55;color:#C4C4C4;direction:ltr;text-align:left;margin-top:9px}
 .vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
 .vw.rec{opacity:.42}
-.vw.rec::after{content:"✓";position:absolute;inset-inline-end:2px;top:18px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.vw .ck{display:none;font-family:var(--mono);font-size:11px;color:var(--ink);border:1px solid var(--line2);padding:0 6px;line-height:1.7}
+.vw.rec .ck{display:inline-block}
 
 /* ---------- questions ---------- */
 .qgroup{margin:22px 0 6px}
@@ -218,10 +220,10 @@ button{font-family:inherit}
 }
 @media print{.topbar,.secfoot,.menu{display:none}}
 </style></head><body>
-<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 1<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="أقسام الدرس">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="../index.html">كل الدروس</a></div></div></div>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 1<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
 <div class="wrap">
  <div class="shead">
-   <div class="lab">الوحدة 1 · الدرس 1 · <span class="num">04 / 05</span></div>
+   <div class="lab">الوحدة 1 · الدرس 1 · <span class="num" dir="ltr">04 / 05</span></div>
    <h1>ريدينج</h1>
    <div class="ssub">النص زي ما هو في كتاب الشرح · أسئلة عليه</div>
  </div>
@@ -431,7 +433,7 @@ if(fin){
   if(all){
     fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
       '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
-      '<a class="btn" href="../index.html">الدرس اللي بعده</a></div>';
+      '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
   }
 }
 paint();
