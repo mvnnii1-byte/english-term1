@@ -1,0 +1,1444 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فوكاب — الدرس 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#ECECEC; --muted:#8C8C8C; --dim:#666666;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.lab.big{font-size:11px;letter-spacing:.2em;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:#0E0E0E;border-bottom:1px solid var(--line2);padding:16px 18px 12px;max-height:86vh;overflow:auto}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow.done .nm::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{opacity:.42}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:left;margin-top:3px;line-height:1.4}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+.srow.done .t::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em;margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;letter-spacing:0;text-transform:none;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#CFCFCF;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#B9B9B9}
+.bp.xgood{color:#DCDCDC}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px dashed var(--line2);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left;cursor:pointer}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#C4C4C4;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec{opacity:.42}
+.vw.rec::after{content:"✓";position:absolute;inset-inline-end:2px;top:18px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#D4D4D4}
+.ans .where{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px;direction:ltr;text-align:left;letter-spacing:.04em}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#D6D6D6}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 1<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="أقسام الدرس">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج</span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="../index.html">كل الدروس</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">الوحدة 1 · الدرس 1 · <span class="num">03 / 05</span></div>
+   <h1>فوكاب</h1>
+   <div class="ssub">كلمات الدرس من الكتاب والترجمة بتاعتنا</div>
+ </div>
+ <div class="ins ar2" style="margin:2px 0 10px">دوس على الكلمة لما تحس إنك عرفتها، هتتشال من كلمات المراجعة</div>
+ <div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Vocabulary: word tables</span><span class="ins">كتاب الشرح · pp8-15</span></div><div class="vlist"><div class="vw" data-w="absolute word (n)">
+  <div class="vtop"><span class="w">absolute word</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈæbsəluːt wɜːd/</div>
+  <div class="armean"><span class="arv">كلمة مطلقة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">"Always" and "never" are absolute words.</div>
+  
+</div><div class="vw" data-w="bias (n)">
+  <div class="vtop"><span class="w">bias</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈbaɪəs/</div>
+  <div class="armean"><span class="arv">تحيُّز</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">The article showed bias against teenagers.</div>
+  <div class="coll">bias against / towards / in favour of + noun</div>
+</div><div class="vw" data-w="biased (adj)">
+  <div class="vtop"><span class="w">biased</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˈbaɪəst/</div>
+  <div class="armean"><span class="arv">متحيِّز</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">The report was biased because it ignored the other side.</div>
+  <div class="coll">biased against / towards / in favour of + noun</div>
+</div><div class="vw" data-w="biased language (n)">
+  <div class="vtop"><span class="w">biased language</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈbaɪəst ˈlæŋɡwɪdʒ/</div>
+  <div class="armean"><span class="arv">لغة متحيِّزة</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">"Teenagers waste all their time" is biased language.</div>
+  
+</div><div class="vw" data-w="comparison (n)">
+  <div class="vtop"><span class="w">comparison</span><span class="pos">n</span></div>
+  <div class="ipa">/kəmˈpærɪsn/</div>
+  <div class="armean"><span class="arv">مقارنة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A comparison between the two phones helped her choose.</div>
+  <div class="coll">comparison between A and B; in comparison with / to</div>
+</div><div class="vw" data-w="evaluative adjective (n)">
+  <div class="vtop"><span class="w">evaluative adjective</span><span class="pos">n</span></div>
+  <div class="ipa">/ɪˈvæljuətɪv ˈædʒɪktɪv/</div>
+  <div class="armean"><span class="arv">صفة تقييمية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">"Terrible" is an evaluative adjective.</div>
+  
+</div><div class="vw" data-w="fast-changing (adj)">
+  <div class="vtop"><span class="w">fast-changing</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˌfɑːst ˈtʃeɪndʒɪŋ/</div>
+  <div class="armean"><span class="arv">سريع التغير</span><span class="src">من الكتاب</span></div>
+  <div class="ex">We live in a fast-changing world.</div>
+  
+</div><div class="vw" data-w="hedging word (n)">
+  <div class="vtop"><span class="w">hedging word</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈhedʒɪŋ wɜːd/</div>
+  <div class="armean"><span class="arv">كلمة تلطيف (بتهدّي قوة الكلام)</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">"May" and "might" are hedging words.</div>
+  
+</div><div class="vw" data-w="highlight-reel effect (n)">
+  <div class="vtop"><span class="w">highlight-reel effect</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈhaɪlaɪt riːl ɪˈfekt/</div>
+  <div class="armean"><span class="arv">تأثير اللقطات المختارة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The highlight-reel effect makes everyone's life look perfect.</div>
+  
+</div><div class="vw" data-w="intensifier (n)">
+  <div class="vtop"><span class="w">intensifier</span><span class="pos">n</span></div>
+  <div class="ipa">/ɪnˈtensɪfaɪə/</div>
+  <div class="armean"><span class="arv">أداة تقوية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">In "extremely popular", "extremely" is an intensifier.</div>
+  
+</div><div class="vw" data-w="neutral language (n)">
+  <div class="vtop"><span class="w">neutral language</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈnjuːtrəl ˈlæŋɡwɪdʒ/</div>
+  <div class="armean"><span class="arv">لغة محايدة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A news report should use neutral language.</div>
+  
+</div><div class="vw" data-w="psychiatry (n)">
+  <div class="vtop"><span class="w">psychiatry</span><span class="pos">n</span></div>
+  <div class="ipa">/saɪˈkaɪətri/</div>
+  <div class="armean"><span class="arv">الطب النفسي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The study appeared in a journal of psychiatry.</div>
+  <div class="coll">psychiatry + noun</div>
+</div><div class="vw" data-w="reshape (v)">
+  <div class="vtop"><span class="w">reshape</span><span class="pos">v</span></div>
+  <div class="ipa">/ˌriːˈʃeɪp/</div>
+  <div class="armean"><span class="arv">يعيد تشكيل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social media has reshaped how teenagers see themselves.</div>
+  <div class="coll">reshape + noun</div>
+</div><div class="vw" data-w="rhetorical question (n)">
+  <div class="vtop"><span class="w">rhetorical question</span><span class="pos">n</span></div>
+  <div class="ipa">/rɪˈtɒrɪkl ˈkwestʃən/</div>
+  <div class="armean"><span class="arv">سؤال بلاغي (مش محتاج إجابة)</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">"Who wants to fail?" is a rhetorical question.</div>
+  
+</div><div class="vw" data-w="social (adj)">
+  <div class="vtop"><span class="w">social</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˈsəʊʃl/</div>
+  <div class="armean"><span class="arv">اجتماعي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Reading is a social activity in our club.</div>
+  
+</div><div class="vw" data-w="acquaintance (n)">
+  <div class="vtop"><span class="w">acquaintance</span><span class="pos">n</span></div>
+  <div class="ipa">/əˈkweɪntəns/</div>
+  <div class="armean"><span class="arv">معرفة (شخص تعرفه، مش صديق قريب)</span><span class="src">من الكتاب</span></div>
+  <div class="ex">She invited a few acquaintances to the party.</div>
+  <div class="coll">an acquaintance of + noun</div>
+</div><div class="vw" data-w="celebrity (n)">
+  <div class="vtop"><span class="w">celebrity</span><span class="pos">n</span></div>
+  <div class="ipa">/səˈlebrəti/</div>
+  <div class="armean"><span class="arv">مشهور</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The celebrity promotes healthy products.</div>
+  
+</div><div class="vw" data-w="behavioral (adj)">
+  <div class="vtop"><span class="w">behavioral</span><span class="pos">adj</span></div>
+  <div class="ipa">/bɪˈheɪvjərəl/</div>
+  <div class="armean"><span class="arv">سلوكي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The study collected behavioral data.</div>
+  
+</div><div class="vw" data-w="construct (v)">
+  <div class="vtop"><span class="w">construct</span><span class="pos">v</span></div>
+  <div class="ipa">/kənˈstrʌkt/</div>
+  <div class="armean"><span class="arv">يصنع/ يبني</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Influencers construct a perfect online life.</div>
+  <div class="coll">construct + noun</div>
+</div><div class="vw" data-w="convincing (adj)">
+  <div class="vtop"><span class="w">convincing</span><span class="pos">adj</span></div>
+  <div class="ipa">/kənˈvɪnsɪŋ/</div>
+  <div class="armean"><span class="arv">مقنع</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The statistic was convincing.</div>
+  <div class="coll">convincing + noun</div>
+</div><div class="vw" data-w="decade (n)">
+  <div class="vtop"><span class="w">decade</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈdekeɪd/</div>
+  <div class="armean"><span class="arv">عقد (عشر سنوات)</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social media changed greatly over the last decade.</div>
+  
+</div><div class="vw" data-w="dissatisfaction (n)">
+  <div class="vtop"><span class="w">dissatisfaction</span><span class="pos">n</span></div>
+  <div class="ipa">/ˌdɪssætɪsˈfækʃn/</div>
+  <div class="armean"><span class="arv">عدم الرضا</span><span class="src">من الكتاب</span></div>
+  <div class="ex">She felt dissatisfaction with her body image.</div>
+  <div class="coll">dissatisfaction with / at + noun</div>
+</div><div class="vw" data-w="expectation (n)">
+  <div class="vtop"><span class="w">expectation</span><span class="pos">n</span></div>
+  <div class="ipa">/ˌekspekˈteɪʃn/</div>
+  <div class="armean"><span class="arv">توقُّع</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">Perfect posts create unrealistic expectations.</div>
+  <div class="coll">expectation of + noun/ that-clause; meet / exceed expectations</div>
+</div><div class="vw" data-w="filtered (adj)">
+  <div class="vtop"><span class="w">filtered</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˈfɪltəd/</div>
+  <div class="armean"><span class="arv">مُفلتَر / معدَّل بالفلاتر</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">The filtered photo made her skin look smooth.</div>
+  <div class="coll">filtered + noun</div>
+</div><div class="vw" data-w="formation (n)">
+  <div class="vtop"><span class="w">formation</span><span class="pos">n</span></div>
+  <div class="ipa">/fɔːˈmeɪʃn/</div>
+  <div class="armean"><span class="arv">تكوين</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Adolescence is a stage of identity formation.</div>
+  
+</div><div class="vw" data-w="gap (n)">
+  <div class="vtop"><span class="w">gap</span><span class="pos">n</span></div>
+  <div class="ipa">/ɡæp/</div>
+  <div class="armean"><span class="arv">فجوة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">There is a gap between online images and real life.</div>
+  <div class="coll">a gap between A and B; a gap in + noun</div>
+</div><div class="vw" data-w="image-based (adj)">
+  <div class="vtop"><span class="w">image-based</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˈɪmɪdʒ beɪst/</div>
+  <div class="armean"><span class="arv">قائم على الصور</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Instagram is an image-based platform.</div>
+  
+</div><div class="vw" data-w="individual (n)">
+  <div class="vtop"><span class="w">individual</span><span class="pos">n</span></div>
+  <div class="ipa">/ˌɪndɪˈvɪdʒuəl/</div>
+  <div class="armean"><span class="arv">فرد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Each individual reacts differently.</div>
+  
+</div><div class="vw" data-w="influencer (n)">
+  <div class="vtop"><span class="w">influencer</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈɪnfluənsə/</div>
+  <div class="armean"><span class="arv">مؤثِّر على السوشيال ميديا</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Many students bought it after an influencer recommended it.</div>
+  
+</div><div class="vw" data-w="imply (v)">
+  <div class="vtop"><span class="w">imply</span><span class="pos">v</span></div>
+  <div class="ipa">/ɪmˈplaɪ/</div>
+  <div class="armean"><span class="arv">يدل/ يوحي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The statistic implies that heavy use is harmful.</div>
+  <div class="coll">imply + that-clause / noun</div>
+</div><div class="vw" data-w="instinctively (adv)">
+  <div class="vtop"><span class="w">instinctively</span><span class="pos">adv</span></div>
+  <div class="ipa">/ɪnˈstɪŋktɪvli/</div>
+  <div class="armean"><span class="arv">بشكل غريزي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">He instinctively pulled his hand away.</div>
+  <div class="coll">instinctively + verb</div>
+</div><div class="vw" data-w="mechanism (n)">
+  <div class="vtop"><span class="w">mechanism</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈmekənɪzəm/</div>
+  <div class="armean"><span class="arv">آلية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social comparison is the mechanism behind the problem.</div>
+  <div class="coll">a mechanism for + noun / V-ing</div>
+</div><div class="vw" data-w="media literacy (n)">
+  <div class="vtop"><span class="w">media literacy</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈmiːdiə ˈlɪtərəsi/</div>
+  <div class="armean"><span class="arv">الثقافة الإعلامية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Media literacy protects us from false images.</div>
+  
+</div><div class="vw" data-w="pressure (n)">
+  <div class="vtop"><span class="w">pressure</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈpreʃə/</div>
+  <div class="armean"><span class="arv">ضغط</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Teenagers feel pressure to look perfect.</div>
+  <div class="coll">pressure on + noun; pressure to + infinitive; under pressure</div>
+</div><div class="vw" data-w="psychological (adj)">
+  <div class="vtop"><span class="w">psychological</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˌsaɪkəˈlɒdʒɪkl/</div>
+  <div class="armean"><span class="arv">نفسي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Comparison has psychological effects.</div>
+  <div class="coll">psychological + noun</div>
+</div><div class="vw" data-w="publish (v)">
+  <div class="vtop"><span class="w">publish</span><span class="pos">v</span></div>
+  <div class="ipa">/ˈpʌblɪʃ/</div>
+  <div class="armean"><span class="arv">ينشر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The research was published in 2023.</div>
+  <div class="coll">publish + noun / in + journal</div>
+</div><div class="vw" data-w="highlight (v / n)">
+  <div class="vtop"><span class="w">highlight</span><span class="pos">v / n</span></div>
+  <div class="ipa">/ˈhaɪlaɪt/</div>
+  <div class="armean"><span class="arv">يسلط الضوء على / أبرز نقطة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The report highlights the risks of late-night scrolling.</div>
+  <div class="coll">highlight + noun / that-clause</div>
+</div><div class="vw" data-w="reel effect (n)">
+  <div class="vtop"><span class="w">reel effect</span><span class="pos">n</span></div>
+  <div class="ipa">/riːl ɪˈfekt/</div>
+  <div class="armean"><span class="arv">تأثير الريلز</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The reel effect makes an hour disappear in minutes.</div>
+  <div class="coll">reel effect on + noun</div>
+</div><div class="vw" data-w="aggressive (adj)">
+  <div class="vtop"><span class="w">aggressive</span><span class="pos">adj</span></div>
+  <div class="ipa">/əˈɡresɪv/</div>
+  <div class="armean"><span class="arv">عدواني</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Aggressive comments online can hurt people.</div>
+  <div class="coll">aggressive towards + noun</div>
+</div><div class="vw" data-w="association (n)">
+  <div class="vtop"><span class="w">association</span><span class="pos">n</span></div>
+  <div class="ipa">/əˌsəʊsiˈeɪʃn/</div>
+  <div class="armean"><span class="arv">ارتباط/ جمعية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">He joined a local youth association.</div>
+  <div class="coll">association with / between + noun</div>
+</div><div class="vw" data-w="inspire (v)">
+  <div class="vtop"><span class="w">inspire</span><span class="pos">v</span></div>
+  <div class="ipa">/ɪnˈspaɪə/</div>
+  <div class="armean"><span class="arv">يُلهِم</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">Her story inspired many girls to start a blog.</div>
+  <div class="coll">inspire A to + infinitive; inspire + noun</div>
+</div><div class="vw" data-w="balance (n)">
+  <div class="vtop"><span class="w">balance</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈbæləns/</div>
+  <div class="armean"><span class="arv">توازن</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Teenagers need a balance between study and rest.</div>
+  <div class="coll">balance between A and B</div>
+</div><div class="vw" data-w="rise (n / v)">
+  <div class="vtop"><span class="w">rise</span><span class="pos">n / v</span></div>
+  <div class="ipa">/raɪz/</div>
+  <div class="armean"><span class="arv">يرتفع/ ارتفاع</span><span class="src">من الكتاب</span></div>
+  <div class="ex">There was a sharp rise in screen time.</div>
+  <div class="coll">rise in + noun; rise by/ to + number</div>
+</div><div class="vw" data-w="basically (adv)">
+  <div class="vtop"><span class="w">basically</span><span class="pos">adv</span></div>
+  <div class="ipa">/ˈbeɪsɪkli/</div>
+  <div class="armean"><span class="arv">بشكل أساسي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Basically, a filtered photo is not real life.</div>
+  <div class="coll">basically + clause</div>
+</div><div class="vw" data-w="intense (adj)">
+  <div class="vtop"><span class="w">intense</span><span class="pos">adj</span></div>
+  <div class="ipa">/ɪnˈtens/</div>
+  <div class="armean"><span class="arv">مكثف/ شديد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">She felt intense pressure to look perfect.</div>
+  <div class="coll">intense + noun</div>
+</div><div class="vw" data-w="skincare (n)">
+  <div class="vtop"><span class="w">skincare</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈskɪnkeə/</div>
+  <div class="armean"><span class="arv">العناية بالبشرة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Skincare videos are very popular online.</div>
+  <div class="coll">skincare + noun</div>
+</div><div class="vw" data-w="celebrities (n)">
+  <div class="vtop"><span class="w">celebrities</span><span class="pos">n</span></div>
+  <div class="ipa">/səˈlebrətiz/</div>
+  <div class="armean"><span class="arv">مشاهير</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Celebrities often show only their best moments.</div>
+  <div class="coll">celebrities + verb (plural)</div>
+</div><div class="vw" data-w="judgment (n)">
+  <div class="vtop"><span class="w">judgment</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈdʒʌdʒmənt/</div>
+  <div class="armean"><span class="arv">تقدير/ حكم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Good judgment helps us question online claims.</div>
+  <div class="coll">judgment on / about + noun; use good judgment</div>
+</div><div class="vw" data-w="action (n)">
+  <div class="vtop"><span class="w">action</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈækʃn/</div>
+  <div class="armean"><span class="arv">فعل/ إجراء</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Healthy actions include walking and sleeping well.</div>
+  <div class="coll">action on / against + noun; take action</div>
+</div><div class="vw" data-w="carry (v)">
+  <div class="vtop"><span class="w">carry</span><span class="pos">v</span></div>
+  <div class="ipa">/ˈkæri/</div>
+  <div class="armean"><span class="arv">يحمل / يتسبب في</span><span class="src">من الكتاب</span></div>
+  <div class="ex">This change carries significant psychological results.</div>
+  <div class="coll">carry + noun</div>
+</div><div class="vw" data-w="communication (n)">
+  <div class="vtop"><span class="w">communication</span><span class="pos">n</span></div>
+  <div class="ipa">/kəˌmjuːnɪˈkeɪʃn/</div>
+  <div class="armean"><span class="arv">تواصل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social media began as a simple tool of communication.</div>
+  <div class="coll">communication with + person; communication between A and B</div>
+</div><div class="vw" data-w="describe (v)">
+  <div class="vtop"><span class="w">describe</span><span class="pos">v</span></div>
+  <div class="ipa">/dɪˈskraɪb/</div>
+  <div class="armean"><span class="arv">يصف</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Psychologists use the term to describe this phenomenon.</div>
+  <div class="coll">describe A as B; describe + noun</div>
+</div><div class="vw" data-w="especially (adv)">
+  <div class="vtop"><span class="w">especially</span><span class="pos">adv</span></div>
+  <div class="ipa">/ɪˈspeʃəli/</div>
+  <div class="armean"><span class="arv">خصوصًا / بصفة خاصة</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">Sleep is especially important for teenagers.</div>
+  <div class="coll">especially + adjective/ noun phrase</div>
+</div><div class="vw" data-w="hidden (adj)">
+  <div class="vtop"><span class="w">hidden</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˈhɪdn/</div>
+  <div class="armean"><span class="arv">مخفي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The gap between celebrities and others is hidden.</div>
+  <div class="coll">hidden + noun</div>
+</div><div class="vw" data-w="exaggerate (v)">
+  <div class="vtop"><span class="w">exaggerate</span><span class="pos">v</span></div>
+  <div class="ipa">/ɪɡˈzædʒəreɪt/</div>
+  <div class="armean"><span class="arv">يبالغ</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some posts exaggerate how happy people really are.</div>
+  <div class="coll">exaggerate + noun</div>
+</div><div class="vw" data-w="accurate (adj)">
+  <div class="vtop"><span class="w">accurate</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˈækjərət/</div>
+  <div class="armean"><span class="arv">دقيق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">An accurate report gives facts, not opinions.</div>
+  <div class="coll">accurate + noun; accurate about + noun</div>
+</div><div class="vw" data-w="reliable (adj)">
+  <div class="vtop"><span class="w">reliable</span><span class="pos">adj</span></div>
+  <div class="ipa">/rɪˈlaɪəbl/</div>
+  <div class="armean"><span class="arv">موثوق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Reliable sources check their facts.</div>
+  <div class="coll">reliable + noun; reliable source of + noun</div>
+</div><div class="vw" data-w="misleading (adj)">
+  <div class="vtop"><span class="w">misleading</span><span class="pos">adj</span></div>
+  <div class="ipa">/ˌmɪsˈliːdɪŋ/</div>
+  <div class="armean"><span class="arv">مضلل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A cropped photo can be misleading.</div>
+  <div class="coll">misleading + noun</div>
+</div><div class="vw" data-w="verify (v)">
+  <div class="vtop"><span class="w">verify</span><span class="pos">v</span></div>
+  <div class="ipa">/ˈverɪfaɪ/</div>
+  <div class="armean"><span class="arv">يتحقق من</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Always verify a claim before sharing it.</div>
+  <div class="coll">verify + noun / that-clause</div>
+</div><div class="vw" data-w="claim (n / v)">
+  <div class="vtop"><span class="w">claim</span><span class="pos">n / v</span></div>
+  <div class="ipa">/kleɪm/</div>
+  <div class="armean"><span class="arv">ادِّعاء / يدَّعي</span><span class="src">ترجمتنا</span></div>
+  <div class="ex">The claim was not supported by evidence.</div>
+  <div class="coll">claim + that-clause; claim to + infinitive</div>
+</div><div class="vw" data-w="evidence (n)">
+  <div class="vtop"><span class="w">evidence</span><span class="pos">n</span></div>
+  <div class="ipa">/ˈevɪdəns/</div>
+  <div class="armean"><span class="arv">دليل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">There is little evidence for this idea.</div>
+  <div class="coll">evidence of / for + noun; evidence that + clause</div>
+</div><div class="vw" data-w="perspective (n)">
+  <div class="vtop"><span class="w">perspective</span><span class="pos">n</span></div>
+  <div class="ipa">/pəˈspektɪv/</div>
+  <div class="armean"><span class="arv">وجهة نظر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Each study offers a different perspective.</div>
+  <div class="coll">perspective on + noun</div>
+</div><div class="vw" data-w="objective (adj)">
+  <div class="vtop"><span class="w">objective</span><span class="pos">adj</span></div>
+  <div class="ipa">/əbˈdʒektɪv/</div>
+  <div class="armean"><span class="arv">موضوعي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A good report stays objective.</div>
+  <div class="coll">objective + noun</div>
+</div></div><div class="ins ar2" style="margin-top:10px">النطق (IPA) زيادة من عندنا، مش في الكتاب</div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Key and Important Vocabulary in Context</span><span class="ins ar2 num">26 سؤال</span></div><article class="q" data-q="V1.1" data-ans="rhetorical" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">The lecturer said, "Who wants to live under pressure?" He asked a/an ............. question to make the students think, not to receive an answer.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.1"><span class="ltr">a</span><span>selective</span></button><button class="opt" data-l="b" data-q="V1.1"><span class="ltr">b</span><span>rhetorical</span></button><button class="opt" data-l="c" data-q="V1.1"><span class="ltr">c</span><span>unrealistic</span></button><button class="opt" data-l="d" data-q="V1.1"><span class="ltr">d</span><span>filtered</span></button></div>
+  <div class="ans" data-panel="V1.1">
+    <div class="bar" dir="ltr"><span>correct <b>rhetorical</b></span><span class="verdict" data-verdict="V1.1"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.2" data-ans="intensifier" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">In "extremely popular", the meaning became stronger because of the.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.2"><span class="ltr">a</span><span>acquaintance</span></button><button class="opt" data-l="b" data-q="V1.2"><span class="ltr">b</span><span>version</span></button><button class="opt" data-l="c" data-q="V1.2"><span class="ltr">c</span><span>symptom</span></button><button class="opt" data-l="d" data-q="V1.2"><span class="ltr">d</span><span>intensifier</span></button></div>
+  <div class="ans" data-panel="V1.2">
+    <div class="bar" dir="ltr"><span>correct <b>intensifier</b></span><span class="verdict" data-verdict="V1.2"></span></div>
+    <div class="meaning">«intensifier» = أداة تقوية</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«intensifier» يعني أداة تقوية.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.3" data-ans="absolute" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">She said, "Online life is never real." This comment sounds.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.3"><span class="ltr">a</span><span>absolute</span></button><button class="opt" data-l="b" data-q="V1.3"><span class="ltr">b</span><span>ordinary</span></button><button class="opt" data-l="c" data-q="V1.3"><span class="ltr">c</span><span>hedged</span></button><button class="opt" data-l="d" data-q="V1.3"><span class="ltr">d</span><span>social</span></button></div>
+  <div class="ans" data-panel="V1.3">
+    <div class="bar" dir="ltr"><span>correct <b>absolute</b></span><span class="verdict" data-verdict="V1.3"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.4" data-ans="bias" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">The article praised influencers and ignored their negative effects, so readers noticed its .............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.4"><span class="ltr">a</span><span>reality</span></button><button class="opt" data-l="b" data-q="V1.4"><span class="ltr">b</span><span>treasure</span></button><button class="opt" data-l="c" data-q="V1.4"><span class="ltr">c</span><span>bias</span></button><button class="opt" data-l="d" data-q="V1.4"><span class="ltr">d</span><span>research</span></button></div>
+  <div class="ans" data-panel="V1.4">
+    <div class="bar" dir="ltr"><span>correct <b>bias</b></span><span class="verdict" data-verdict="V1.4"></span></div>
+    <div class="meaning">«bias» = تحيُّز</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«bias» يعني تحيُّز.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.5" data-ans="evaluative" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">The comment became............. when the writer called the photo "terrible".</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.5"><span class="ltr">a</span><span>psychological</span></button><button class="opt" data-l="b" data-q="V1.5"><span class="ltr">b</span><span>hedged</span></button><button class="opt" data-l="c" data-q="V1.5"><span class="ltr">c</span><span>evaluative</span></button><button class="opt" data-l="d" data-q="V1.5"><span class="ltr">d</span><span>ordinary</span></button></div>
+  <div class="ans" data-panel="V1.5">
+    <div class="bar" dir="ltr"><span>correct <b>evaluative</b></span><span class="verdict" data-verdict="V1.5"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.6" data-ans="comparison" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">The lesson asked us to make a/an............. between online photos and real life.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.6"><span class="ltr">a</span><span>expectation</span></button><button class="opt" data-l="b" data-q="V1.6"><span class="ltr">b</span><span>comparison</span></button><button class="opt" data-l="c" data-q="V1.6"><span class="ltr">c</span><span>symptom</span></button><button class="opt" data-l="d" data-q="V1.6"><span class="ltr">d</span><span>version</span></button></div>
+  <div class="ans" data-panel="V1.6">
+    <div class="bar" dir="ltr"><span>correct <b>comparison</b></span><span class="verdict" data-verdict="V1.6"></span></div>
+    <div class="meaning">«comparison» = مقارنة</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«comparison» يعني مقارنة.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.7" data-ans="social" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">The lesson links online posts to students' friendships and online interactions, so it discusses............. effects.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.7"><span class="ltr">a</span><span>psychological</span></button><button class="opt" data-l="b" data-q="V1.7"><span class="ltr">b</span><span>ordinary</span></button><button class="opt" data-l="c" data-q="V1.7"><span class="ltr">c</span><span>distant</span></button><button class="opt" data-l="d" data-q="V1.7"><span class="ltr">d</span><span>social</span></button></div>
+  <div class="ans" data-panel="V1.7">
+    <div class="bar" dir="ltr"><span>correct <b>social</b></span><span class="verdict" data-verdict="V1.7"></span></div>
+    <div class="meaning">«social» = اجتماعي</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«social» يعني اجتماعي.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.8" data-ans="biased" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">The report was............. because it supported one opinion and attacked the other.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.8"><span class="ltr">a</span><span>neutral</span></button><button class="opt" data-l="b" data-q="V1.8"><span class="ltr">b</span><span>ordinary</span></button><button class="opt" data-l="c" data-q="V1.8"><span class="ltr">c</span><span>distant</span></button><button class="opt" data-l="d" data-q="V1.8"><span class="ltr">d</span><span>biased</span></button></div>
+  <div class="ans" data-panel="V1.8">
+    <div class="bar" dir="ltr"><span>correct <b>biased</b></span><span class="verdict" data-verdict="V1.8"></span></div>
+    <div class="meaning">«biased» = متحيِّز</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«biased» يعني متحيِّز.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.9" data-ans="A film reviewer regularly praises one studio while judging equally good films from its rival much more harshly." data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">Khalid reported every foul committed by one team but ignored similar fouls by its rival. Readers criticized him for bias. Which situation best demonstrates "bias"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.9"><span class="ltr">a</span><span>A film reviewer applies the same standards when judging films from different studios.</span></button><button class="opt" data-l="b" data-q="V1.9"><span class="ltr">b</span><span>A film reviewer changes a rating after discovering that an earlier fact was wrong.</span></button><button class="opt" data-l="c" data-q="V1.9"><span class="ltr">c</span><span>A film reviewer gives equally strong films similar scores regardless of who produced them.</span></button><button class="opt" data-l="d" data-q="V1.9"><span class="ltr">d</span><span>A film reviewer regularly praises one studio while judging equally good films from its rival much more harshly. Second Year Baccalaureate · English · Term 1 1</span></button></div>
+  <div class="ans" data-panel="V1.9">
+    <div class="bar" dir="ltr"><span>correct <b>A film reviewer regularly praises one studio while judging equally good films from its rival much more harshly.</b></span><span class="verdict" data-verdict="V1.9"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.10" data-ans="A judge gives a friend a higher score even though another performer clearly did better." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">A podcast host invited only guests who agreed with his views and dismissed opposing opinions without discussing them fairly. Listeners described the program as biased. Which situation is the clearest example of being "biased"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.10"><span class="ltr">a</span><span>A judge scores every performance according to the same published rules.</span></button><button class="opt" data-l="b" data-q="V1.10"><span class="ltr">b</span><span>A judge gives a friend a higher score even though another performer clearly did better.</span></button><button class="opt" data-l="c" data-q="V1.10"><span class="ltr">c</span><span>A judge asks another official to review a result that is extremely close.</span></button><button class="opt" data-l="d" data-q="V1.10"><span class="ltr">d</span><span>A judge changes a score after noticing a genuine mistake in the first calculation.</span></button></div>
+  <div class="ans" data-panel="V1.10">
+    <div class="bar" dir="ltr"><span>correct <b>A judge gives a friend a higher score even though another performer clearly did better.</b></span><span class="verdict" data-verdict="V1.10"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.11" data-ans="A family checks the rent, location and size of two flats before choosing one. Fae" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">Rodayna was choosing between traveling by train or bus. She considered the travel time, comfort and cost of both; this comparison helped her decide. Which situation best demonstrates "comparison"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.11"><span class="ltr">a</span><span>A family describes the rooms in the flat they already live in.</span></button><button class="opt" data-l="b" data-q="V1.11"><span class="ltr">b</span><span>A family asks a landlord when a broken window will be repaired.</span></button><button class="opt" data-l="c" data-q="V1.11"><span class="ltr">c</span><span>A family checks the rent, location and size of two flats before choosing one. Fae</span></button><button class="opt" data-l="d" data-q="V1.11"><span class="ltr">d</span><span>A family chooses the first flat they visit without looking at another one.</span></button></div>
+  <div class="ans" data-panel="V1.11">
+    <div class="bar" dir="ltr"><span>correct <b>A family checks the rent, location and size of two flats before choosing one. Fae</b></span><span class="verdict" data-verdict="V1.11"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.12" data-ans="A large family gathering gives relatives who rarely meet a chance to talk and reconnect." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q12</span></div>
+  <p class="stem">A book club meets every Friday, and members often stay afterwards to talk and get to know one another. It has become an important social activity in the neighborhood. Which situation best reflects the meaning of "social''?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.12"><span class="ltr">a</span><span>A teenager spends Saturday repairing his bicycle alone in the garage.</span></button><button class="opt" data-l="b" data-q="V1.12"><span class="ltr">b</span><span>A large family gathering gives relatives who rarely meet a chance to talk and reconnect.</span></button><button class="opt" data-l="c" data-q="V1.12"><span class="ltr">c</span><span>A runner follows an individual training programme at home every evening.</span></button><button class="opt" data-l="d" data-q="V1.12"><span class="ltr">d</span><span>A reader spends the weekend finishing a novel quietly in her room.</span></button></div>
+  <div class="ans" data-panel="V1.12">
+    <div class="bar" dir="ltr"><span>correct <b>A large family gathering gives relatives who rarely meet a chance to talk and reconnect.</b></span><span class="verdict" data-verdict="V1.12"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.12">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.13" data-ans="influencer" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q13</span></div>
+  <p class="stem">Many students bought the bag after a/an............. had recommended it.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.13"><span class="ltr">a</span><span>Viewer</span></button><button class="opt" data-l="b" data-q="V1.13"><span class="ltr">b</span><span>influencer</span></button><button class="opt" data-l="c" data-q="V1.13"><span class="ltr">c</span><span>acquaintance</span></button><button class="opt" data-l="d" data-q="V1.13"><span class="ltr">d</span><span>teenager</span></button></div>
+  <div class="ans" data-panel="V1.13">
+    <div class="bar" dir="ltr"><span>correct <b>influencer</b></span><span class="verdict" data-verdict="V1.13"></span></div>
+    <div class="meaning">«influencer» = مؤثِّر على السوشيال ميديا</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«influencer» يعني مؤثِّر على السوشيال ميديا.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.13">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.14" data-ans="low self-esteem" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q14</span></div>
+  <p class="stem">Kareem kept criticizing his work; this is what we may call..............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.14"><span class="ltr">a</span><span>low self-esteem</span></button><button class="opt" data-l="b" data-q="V1.14"><span class="ltr">b</span><span>research</span></button><button class="opt" data-l="c" data-q="V1.14"><span class="ltr">c</span><span>formation</span></button><button class="opt" data-l="d" data-q="V1.14"><span class="ltr">d</span><span>decade</span></button></div>
+  <div class="ans" data-panel="V1.14">
+    <div class="bar" dir="ltr"><span>correct <b>low self-esteem</b></span><span class="verdict" data-verdict="V1.14"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.14">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.15" data-ans="dissatisfaction" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q15</span></div>
+  <p class="stem">Salma feels............. with her schoolwork; she thinks she can do better.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.15"><span class="ltr">a</span><span>dissatisfaction</span></button><button class="opt" data-l="b" data-q="V1.15"><span class="ltr">b</span><span>mechanism</span></button><button class="opt" data-l="c" data-q="V1.15"><span class="ltr">c</span><span>gap</span></button><button class="opt" data-l="d" data-q="V1.15"><span class="ltr">d</span><span>version</span></button></div>
+  <div class="ans" data-panel="V1.15">
+    <div class="bar" dir="ltr"><span>correct <b>dissatisfaction</b></span><span class="verdict" data-verdict="V1.15"></span></div>
+    <div class="meaning">«dissatisfaction» = عدم الرضا</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«dissatisfaction» يعني عدم الرضا.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.15">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.16" data-ans="sensitive" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q16</span></div>
+  <p class="stem">Be careful when you comment on appearance; many students are............. about their photos.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.16"><span class="ltr">a</span><span>distant</span></button><button class="opt" data-l="b" data-q="V1.16"><span class="ltr">b</span><span>sensitive</span></button><button class="opt" data-l="c" data-q="V1.16"><span class="ltr">c</span><span>selective</span></button><button class="opt" data-l="d" data-q="V1.16"><span class="ltr">d</span><span>ordinary</span></button></div>
+  <div class="ans" data-panel="V1.16">
+    <div class="bar" dir="ltr"><span>correct <b>sensitive</b></span><span class="verdict" data-verdict="V1.16"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.16">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.17" data-ans="image-based" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q17</span></div>
+  <p class="stem">Because the app depends mainly on photos, not long texts, it is described as.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.17"><span class="ltr">a</span><span>ordinary</span></button><button class="opt" data-l="b" data-q="V1.17"><span class="ltr">b</span><span>sensitive</span></button><button class="opt" data-l="c" data-q="V1.17"><span class="ltr">c</span><span>image-based</span></button><button class="opt" data-l="d" data-q="V1.17"><span class="ltr">d</span><span>distant Second Year Baccalaureate · English · Term 1 2</span></button></div>
+  <div class="ans" data-panel="V1.17">
+    <div class="bar" dir="ltr"><span>correct <b>image-based</b></span><span class="verdict" data-verdict="V1.17"></span></div>
+    <div class="meaning">«image-based» = قائم على الصور</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«image-based» يعني قائم على الصور.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.17">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.18" data-ans="filtered" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q18</span></div>
+  <p class="stem">The photo looked............. as Omar used an app that made his skin smoother and the sky brighter.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.18"><span class="ltr">a</span><span>filtered</span></button><button class="opt" data-l="b" data-q="V1.18"><span class="ltr">b</span><span>distant</span></button><button class="opt" data-l="c" data-q="V1.18"><span class="ltr">c</span><span>ordinary</span></button><button class="opt" data-l="d" data-q="V1.18"><span class="ltr">d</span><span>sensitive</span></button></div>
+  <div class="ans" data-panel="V1.18">
+    <div class="bar" dir="ltr"><span>correct <b>filtered</b></span><span class="verdict" data-verdict="V1.18"></span></div>
+    <div class="meaning">«filtered» = مُفلتَر / معدَّل بالفلاتر</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«filtered» يعني مُفلتَر / معدَّل بالفلاتر.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.18">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.19" data-ans="psychological _" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q19</span></div>
+  <p class="stem">Comparing herself with perfect posts affected Mariam's confidence and mood; this effect is ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.19"><span class="ltr">a</span><span>social</span></button><button class="opt" data-l="b" data-q="V1.19"><span class="ltr">b</span><span>ordinary</span></button><button class="opt" data-l="c" data-q="V1.19"><span class="ltr">c</span><span>psychological _</span></button><button class="opt" data-l="d" data-q="V1.19"><span class="ltr">d</span><span>filtered</span></button></div>
+  <div class="ans" data-panel="V1.19">
+    <div class="bar" dir="ltr"><span>correct <b>psychological _</b></span><span class="verdict" data-verdict="V1.19"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.19">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.20" data-ans="unrealistic" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q20</span></div>
+  <p class="stem">Expecting your daily life to look like perfect Instagram posts is.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.20"><span class="ltr">a</span><span>Sensitive</span></button><button class="opt" data-l="b" data-q="V1.20"><span class="ltr">b</span><span>ordinary</span></button><button class="opt" data-l="c" data-q="V1.20"><span class="ltr">c</span><span>selective</span></button><button class="opt" data-l="d" data-q="V1.20"><span class="ltr">d</span><span>unrealistic</span></button></div>
+  <div class="ans" data-panel="V1.20">
+    <div class="bar" dir="ltr"><span>correct <b>unrealistic</b></span><span class="verdict" data-verdict="V1.20"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.20">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.21" data-ans="traditional media" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q21</span></div>
+  <p class="stem">Grandpa still gets the news from TV and newspapers, not from social apps; he trusts ............. more.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.21"><span class="ltr">a</span><span>biased language</span></button><button class="opt" data-l="b" data-q="V1.21"><span class="ltr">b</span><span>traditional media</span></button><button class="opt" data-l="c" data-q="V1.21"><span class="ltr">c</span><span>neutral language</span></button><button class="opt" data-l="d" data-q="V1.21"><span class="ltr">d</span><span>low self-esteem</span></button></div>
+  <div class="ans" data-panel="V1.21">
+    <div class="bar" dir="ltr"><span>correct <b>traditional media</b></span><span class="verdict" data-verdict="V1.21"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.21">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.22" data-ans="symptoms" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q22</span></div>
+  <p class="stem">Headaches and poor sleep can be............. of too much online stress.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.22"><span class="ltr">a</span><span>mechanisms</span></button><button class="opt" data-l="b" data-q="V1.22"><span class="ltr">b</span><span>versions</span></button><button class="opt" data-l="c" data-q="V1.22"><span class="ltr">c</span><span>symptoms</span></button><button class="opt" data-l="d" data-q="V1.22"><span class="ltr">d</span><span>acquaintances</span></button></div>
+  <div class="ans" data-panel="V1.22">
+    <div class="bar" dir="ltr"><span>correct <b>symptoms</b></span><span class="verdict" data-verdict="V1.22"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.22">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.23" data-ans="comparing" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q23</span></div>
+  <p class="stem">You can notice the differences by............. the filtered photos with the original ones.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.23"><span class="ltr">a</span><span>publishing</span></button><button class="opt" data-l="b" data-q="V1.23"><span class="ltr">b</span><span>comparing</span></button><button class="opt" data-l="c" data-q="V1.23"><span class="ltr">c</span><span>constructing</span></button><button class="opt" data-l="d" data-q="V1.23"><span class="ltr">d</span><span>transforming</span></button></div>
+  <div class="ans" data-panel="V1.23">
+    <div class="bar" dir="ltr"><span>correct <b>comparing</b></span><span class="verdict" data-verdict="V1.23"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.23">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.24" data-ans="selective" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q24</span></div>
+  <p class="stem">The account has only a ............. feed; it posts medals and parties but leaves out failures and boredom.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.24"><span class="ltr">a</span><span>distant</span></button><button class="opt" data-l="b" data-q="V1.24"><span class="ltr">b</span><span>psychological</span></button><button class="opt" data-l="c" data-q="V1.24"><span class="ltr">c</span><span>selective</span></button><button class="opt" data-l="d" data-q="V1.24"><span class="ltr">d</span><span>ordinary</span></button></div>
+  <div class="ans" data-panel="V1.24">
+    <div class="bar" dir="ltr"><span>correct <b>selective</b></span><span class="verdict" data-verdict="V1.24"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.24">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.25" data-ans="mechanism" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q25</span></div>
+  <p class="stem">The article explains the............. behind online comparison, showing how perfect posts lead students to misjudge themselves.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.25"><span class="ltr">a</span><span>mechanism</span></button><button class="opt" data-l="b" data-q="V1.25"><span class="ltr">b</span><span>symptom</span></button><button class="opt" data-l="c" data-q="V1.25"><span class="ltr">c</span><span>version</span></button><button class="opt" data-l="d" data-q="V1.25"><span class="ltr">d</span><span>decade</span></button></div>
+  <div class="ans" data-panel="V1.25">
+    <div class="bar" dir="ltr"><span>correct <b>mechanism</b></span><span class="verdict" data-verdict="V1.25"></span></div>
+    <div class="meaning">«mechanism» = آلية</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«mechanism» يعني آلية.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.25">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.26" data-ans="gap Choose the correct answer from a, b, c or d." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q26</span></div>
+  <p class="stem">The lesson shows the wide............. between perfect online images and normal daily life.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.26"><span class="ltr">a</span><span>decade</span></button><button class="opt" data-l="b" data-q="V1.26"><span class="ltr">b</span><span>viewer</span></button><button class="opt" data-l="c" data-q="V1.26"><span class="ltr">c</span><span>influencer</span></button><button class="opt" data-l="d" data-q="V1.26"><span class="ltr">d</span><span>gap Choose the correct answer from a, b, c or d.</span></button></div>
+  <div class="ans" data-panel="V1.26">
+    <div class="bar" dir="ltr"><span>correct <b>gap Choose the correct answer from a, b, c or d.</b></span><span class="verdict" data-verdict="V1.26"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص</div></div><button class="btn-step" data-more="V1.26">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Definitions</span><span class="ins ar2 num">7 سؤال</span></div><article class="q" data-q="V1.27" data-ans="An adjective that expresses a judgment about quality or value" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q27</span></div>
+  <p class="stem">After reading the novel, Mariam wrote, "The theme is strong, but the ending is disappointing." Her teacher asked her to identify the evaluative adjectives. What does "evaluative adjective" mean in this context?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.27"><span class="ltr">a</span><span>An adjective that states a factual quality such as size or color</span></button><button class="opt" data-l="b" data-q="V1.27"><span class="ltr">b</span><span>An adjective that expresses a judgment about quality or value</span></button><button class="opt" data-l="c" data-q="V1.27"><span class="ltr">c</span><span>An adjective that makes a statement less certain or definite</span></button><button class="opt" data-l="d" data-q="V1.27"><span class="ltr">d</span><span>An adjective that identifies when or where something happened Second Year Baccalaureate · English · Term 1 3</span></button></div>
+  <div class="ans" data-panel="V1.27">
+    <div class="bar" dir="ltr"><span>correct <b>An adjective that expresses a judgment about quality or value</b></span><span class="verdict" data-verdict="V1.27"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.27">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.28" data-ans="A word that makes a claim less certain or more cautious" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q28</span></div>
+  <p class="stem">Using a hedging word, Dina changed "This habit improves sleep" to "This habit may improve sleep." What does "hedging word" mean in this context?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.28"><span class="ltr">a</span><span>A word that makes a claim less certain or more cautious</span></button><button class="opt" data-l="b" data-q="V1.28"><span class="ltr">b</span><span>A word that makes a claim stronger and more definite</span></button><button class="opt" data-l="c" data-q="V1.28"><span class="ltr">c</span><span>A word that expresses approval or disapproval of something</span></button><button class="opt" data-l="d" data-q="V1.28"><span class="ltr">d</span><span>A word that introduces a comparison between two things</span></button></div>
+  <div class="ans" data-panel="V1.28">
+    <div class="bar" dir="ltr"><span>correct <b>A word that makes a claim less certain or more cautious</b></span><span class="verdict" data-verdict="V1.28"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.28">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.29" data-ans="The tendency to show only the best moments and create an unrealistic picture of life" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q29</span></div>
+  <p class="stem">You see only influencers' holidays, celebrations and achievements online and begin to believe that their lives are always perfect. You are experiencing the highlight-reel effect. Which definition describes the meaning of "highlight-reel effect"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.29"><span class="ltr">a</span><span>The habit of comparing prices before buying something</span></button><button class="opt" data-l="b" data-q="V1.29"><span class="ltr">b</span><span>The practice of sharing every detail of daily life online</span></button><button class="opt" data-l="c" data-q="V1.29"><span class="ltr">c</span><span>The tendency to show only the best moments and create an unrealistic picture of life</span></button><button class="opt" data-l="d" data-q="V1.29"><span class="ltr">d</span><span>The habit of judging online information by checking several sources</span></button></div>
+  <div class="ans" data-panel="V1.29">
+    <div class="bar" dir="ltr"><span>correct <b>The tendency to show only the best moments and create an unrealistic picture of life</b></span><span class="verdict" data-verdict="V1.29"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.29">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.30" data-ans="A word that increases the strength or degree of an expression" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q30</span></div>
+  <p class="stem">The travel review described the old market as "extremely crowded" and the atmosphere as "incredibly lively." The words extremely and incredibly are intensifiers. In this context, what does "intensifier" mean?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.30"><span class="ltr">a</span><span>A word that reduces the certainty of a statement</span></button><button class="opt" data-l="b" data-q="V1.30"><span class="ltr">b</span><span>A word that introduces a different point of view</span></button><button class="opt" data-l="c" data-q="V1.30"><span class="ltr">c</span><span>A word that removes personal judgement from language</span></button><button class="opt" data-l="d" data-q="V1.30"><span class="ltr">d</span><span>A word that increases the strength or degree of an expression</span></button></div>
+  <div class="ans" data-panel="V1.30">
+    <div class="bar" dir="ltr"><span>correct <b>A word that increases the strength or degree of an expression</b></span><span class="verdict" data-verdict="V1.30"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.30">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.31" data-ans="Balanced, objective language that is free from bias" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q31</span></div>
+  <p class="stem">The news article used neutral language to describe what both teams did without praising or attacking either one. Based on the sentence above, what does "neutral language" mean?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.31"><span class="ltr">a</span><span>Strongly emotional language used to influence readers</span></button><button class="opt" data-l="b" data-q="V1.31"><span class="ltr">b</span><span>Balanced, objective language that is free from bias</span></button><button class="opt" data-l="c" data-q="V1.31"><span class="ltr">c</span><span>Cautious language used to show uncertainty</span></button><button class="opt" data-l="d" data-q="V1.31"><span class="ltr">d</span><span>Descriptive language used to make an idea stronger</span></button></div>
+  <div class="ans" data-panel="V1.31">
+    <div class="bar" dir="ltr"><span>correct <b>Balanced, objective language that is free from bias</b></span><span class="verdict" data-verdict="V1.31"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.31">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.32" data-ans="A question used for effect or reflection rather than to obtain an answer" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q32</span></div>
+  <p class="stem">During a talk about wasting water, Rokaya asked the rhetorical question, "Do we really want a future without enough clean water?" What does "rhetorical question" mean in this context?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.32"><span class="ltr">a</span><span>A question used for effect or reflection rather than to obtain an answer</span></button><button class="opt" data-l="b" data-q="V1.32"><span class="ltr">b</span><span>A question asked to obtain specific factual information from someone</span></button><button class="opt" data-l="c" data-q="V1.32"><span class="ltr">c</span><span>A question asked to compare two possible choices directly</span></button><button class="opt" data-l="d" data-q="V1.32"><span class="ltr">d</span><span>A question asked to check whether a previous statement is accurate Second Year Baccalaureate · English · Term 1 4</span></button></div>
+  <div class="ans" data-panel="V1.32">
+    <div class="bar" dir="ltr"><span>correct <b>A question used for effect or reflection rather than to obtain an answer</b></span><span class="verdict" data-verdict="V1.32"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.32">خطوة</button>
+  </div>
+</article><article class="q" data-q="V1.33" data-ans="Evaluating yourself by comparing yourself with other people Choose the correct answer from a, b, c or d." data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q33</span></div>
+  <p class="stem">After seeing his friends' posts about expensive vacations, Youssef began to judge his own life against theirs. This kind of social comparison affected how satisfied he felt. Which meaning best matches "social comparison" as used in this sentence?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V1.33"><span class="ltr">a</span><span>Examining how two communities organize their daily lives</span></button><button class="opt" data-l="b" data-q="V1.33"><span class="ltr">b</span><span>Discussing similarities between people in the same family</span></button><button class="opt" data-l="c" data-q="V1.33"><span class="ltr">c</span><span>Evaluating yourself by comparing yourself with other people</span></button><button class="opt" data-l="d" data-q="V1.33"><span class="ltr">d</span><span>Studying how people communicate in different social situations Choose the correct answer from a, b, c or d.</span></button></div>
+  <div class="ans" data-panel="V1.33">
+    <div class="bar" dir="ltr"><span>correct <b>Evaluating yourself by comparing yourself with other people Choose the correct answer from a, b, c or d.</b></span><span class="verdict" data-verdict="V1.33"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص</div></div><button class="btn-step" data-more="V1.33">خطوة</button>
+  </div>
+</article></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Synonyms and antonyms</span><span class="ins">كتاب الشرح · pp17-18</span></div><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>Word</th><th>Synonyms</th><th>Antonyms</th></tr></thead><tbody><tr><td data-l="Word">absolute</td><td data-l="Synonyms">certainty, categorical term,</td><td data-l="Antonyms">hedging, cautious, uncertain</td></tr><tr><td data-l="Word"></td><td data-l="Synonyms">unconditional statement</td><td data-l="Antonyms"></td></tr><tr><td data-l="Word">bias</td><td data-l="Synonyms">prejudice, partiality, one-sidedness</td><td data-l="Antonyms">fairness, neutrality, objectivity</td></tr><tr><td data-l="Word">biased</td><td data-l="Synonyms">prejudiced, partial, one-sided</td><td data-l="Antonyms">neutral, objective, balanced, fair</td></tr><tr><td data-l="Word">evaluative</td><td data-l="Synonyms">judgmental, opinion-based,</td><td data-l="Antonyms">factual, neutral, descriptive</td></tr><tr><td data-l="Word"></td><td data-l="Synonyms">assessment-based</td><td data-l="Antonyms"></td></tr><tr><td data-l="Word">hedging</td><td data-l="Synonyms">cautious language, softening</td><td data-l="Antonyms">absolute, definite, confident</td></tr><tr><td data-l="Word"></td><td data-l="Synonyms">language, qualifying expression</td><td data-l="Antonyms"></td></tr><tr><td data-l="Word">highlight-reel effect intensifier neutral rhetorical question influence realistic unrealistic comparison</td><td data-l="Synonyms">selective presentation, curated reality, idealized snapshot emphasis word, strengthening word, amplifier objective, unbiased, balanced figurative question, effect question effect, impact, power, sway practical, true to life, believable idealised, impractical, fantastic contrast, similarity check,</td><td data-l="Antonyms">full reality, complete picture, honest presentation softener, down-toner, weakener biased, emotional, subjective direct question, information question, real question nothing, irrelevance unrealistic, fantasy, idealised realistic, practical, achievable difference, distinction</td></tr><tr><td data-l="Word"></td><td data-l="Synonyms">benchmarking</td><td data-l="Antonyms"></td></tr><tr><td data-l="Word">pressure</td><td data-l="Synonyms">stress, strain, demand</td><td data-l="Antonyms">relief, ease, freedom</td></tr><tr><td data-l="Word">insecure</td><td data-l="Synonyms">anxious, unsure, self-doubting</td><td data-l="Antonyms">confident, secure, self-assured</td></tr></tbody></table></div><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>confident</th><th>self-assured, sure, positive</th><th>insecure, doubtful, shy</th></tr></thead><tbody><tr><td data-l="confident">perfect</td><td data-l="self-assured, sure, positive">flawless, ideal, faultless</td><td data-l="insecure, doubtful, shy">imperfect, flawed, faulty</td></tr><tr><td data-l="confident">obsessed</td><td data-l="self-assured, sure, positive">fixated, preoccupied, consumed</td><td data-l="insecure, doubtful, shy">indifferent, uninterested, detached</td></tr><tr><td data-l="confident">share</td><td data-l="self-assured, sure, positive">post, publish, upload</td><td data-l="insecure, doubtful, shy">hide, delete, keep private</td></tr><tr><td data-l="confident">reveal</td><td data-l="self-assured, sure, positive">show, expose, disclose</td><td data-l="insecure, doubtful, shy">hide, conceal, cover</td></tr><tr><td data-l="confident">genuine</td><td data-l="self-assured, sure, positive">real, authentic, sincere</td><td data-l="insecure, doubtful, shy">fake, false, artificial</td></tr><tr><td data-l="confident">curated</td><td data-l="self-assured, sure, positive">selected, chosen, carefully arranged</td><td data-l="insecure, doubtful, shy">random, unselected, raw</td></tr><tr><td data-l="confident">exaggerate</td><td data-l="self-assured, sure, positive">overstate, inflate, magnify</td><td data-l="insecure, doubtful, shy">understate, minimise, play down</td></tr><tr><td data-l="confident">harmful</td><td data-l="self-assured, sure, positive">damaging, dangerous, negative</td><td data-l="insecure, doubtful, shy">harmless, beneficial, helpful</td></tr><tr><td data-l="confident">beneficial</td><td data-l="self-assured, sure, positive">helpful, useful, positive</td><td data-l="insecure, doubtful, shy">harmful, damaging, useless</td></tr><tr><td data-l="confident">persuade</td><td data-l="self-assured, sure, positive">convince, win over, influence</td><td data-l="insecure, doubtful, shy">dissuade, discourage, put off</td></tr><tr><td data-l="confident">trend</td><td data-l="self-assured, sure, positive">fashion, craze, tendency</td><td data-l="insecure, doubtful, shy">tradition, classic, habit</td></tr><tr><td data-l="confident">public</td><td data-l="self-assured, sure, positive">open, shared, visible</td><td data-l="insecure, doubtful, shy">private, personal, hidden</td></tr><tr><td data-l="confident">constant</td><td data-l="self-assured, sure, positive">continuous, endless, steady</td><td data-l="insecure, doubtful, shy">occasional, rare, temporary</td></tr><tr><td data-l="confident">isolate</td><td data-l="self-assured, sure, positive">separate, cut off, detach</td><td data-l="insecure, doubtful, shy">connect, join, include</td></tr><tr><td data-l="confident">ignore</td><td data-l="self-assured, sure, positive">overlook, disregard, neglect</td><td data-l="insecure, doubtful, shy">notice, attend to, observe</td></tr><tr><td data-l="confident">esteem</td><td data-l="self-assured, sure, positive">respect, regard, worth</td><td data-l="insecure, doubtful, shy">contempt, disrespect, shame</td></tr><tr><td data-l="confident">criticise</td><td data-l="self-assured, sure, positive">condemn, blame, find fault with</td><td data-l="insecure, doubtful, shy">praise, compliment, applaud</td></tr></tbody></table></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Synonyms</span><span class="ins ar2 num">5 سؤال</span></div><article class="q" data-q="V2.1" data-ans="cautious language" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">"The article avoided direct judgment by using hedging." The underlined word is closest in meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.1"><span class="ltr">a</span><span>absolute</span></button><button class="opt" data-l="b" data-q="V2.1"><span class="ltr">b</span><span>confident</span></button><button class="opt" data-l="c" data-q="V2.1"><span class="ltr">c</span><span>cautious language</span></button><button class="opt" data-l="d" data-q="V2.1"><span class="ltr">d</span><span>definite</span></button></div>
+  <div class="ans" data-panel="V2.1">
+    <div class="bar" dir="ltr"><span>correct <b>cautious language</b></span><span class="verdict" data-verdict="V2.1"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص</div></div><button class="btn-step" data-more="V2.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.2" data-ans="prejudice" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">"The report showed clear bias against one side." The underlined word is closest in</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.2"><span class="ltr">a</span><span>fairness</span></button><button class="opt" data-l="b" data-q="V2.2"><span class="ltr">b</span><span>neutrality</span></button><button class="opt" data-l="c" data-q="V2.2"><span class="ltr">c</span><span>balance</span></button><button class="opt" data-l="d" data-q="V2.2"><span class="ltr">d</span><span>prejudice</span></button></div>
+  <div class="ans" data-panel="V2.2">
+    <div class="bar" dir="ltr"><span>correct <b>prejudice</b></span><span class="verdict" data-verdict="V2.2"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص</div></div><button class="btn-step" data-more="V2.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.3" data-ans="emphasis word" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">"The phrase "completely wrong" contains an intensifier." The underlined word is closest in meaning to..............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.3"><span class="ltr">a</span><span>softener</span></button><button class="opt" data-l="b" data-q="V2.3"><span class="ltr">b</span><span>emphasis word</span></button><button class="opt" data-l="c" data-q="V2.3"><span class="ltr">c</span><span>weakener</span></button><button class="opt" data-l="d" data-q="V2.3"><span class="ltr">d</span><span>downtoner</span></button></div>
+  <div class="ans" data-panel="V2.3">
+    <div class="bar" dir="ltr"><span>correct <b>emphasis word</b></span><span class="verdict" data-verdict="V2.3"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص</div></div><button class="btn-step" data-more="V2.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.4" data-ans="objective" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">"The writer used a neutral tone throughout the paragraph." The underlined word is closest in meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.4"><span class="ltr">a</span><span>biased</span></button><button class="opt" data-l="b" data-q="V2.4"><span class="ltr">b</span><span>emotional</span></button><button class="opt" data-l="c" data-q="V2.4"><span class="ltr">c</span><span>objective</span></button><button class="opt" data-l="d" data-q="V2.4"><span class="ltr">d</span><span>subjective</span></button></div>
+  <div class="ans" data-panel="V2.4">
+    <div class="bar" dir="ltr"><span>correct <b>objective</b></span><span class="verdict" data-verdict="V2.4"></span></div>
+    <div class="meaning">«objective» = موضوعي</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«objective» يعني موضوعي.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص</div></div><button class="btn-step" data-more="V2.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.5" data-ans="curated reality Choose the correct answer from a, b, c or d." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">"Social media often creates a highlight-reel effect." The underlined phrase is closest in</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.5"><span class="ltr">a</span><span>complete picture</span></button><button class="opt" data-l="b" data-q="V2.5"><span class="ltr">b</span><span>honest presentation</span></button><button class="opt" data-l="c" data-q="V2.5"><span class="ltr">c</span><span>real image</span></button><button class="opt" data-l="d" data-q="V2.5"><span class="ltr">d</span><span>curated reality Choose the correct answer from a, b, c or d.</span></button></div>
+  <div class="ans" data-panel="V2.5">
+    <div class="bar" dir="ltr"><span>correct <b>curated reality Choose the correct answer from a, b, c or d.</b></span><span class="verdict" data-verdict="V2.5"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص</div></div><button class="btn-step" data-more="V2.5">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Antonyms</span><span class="ins ar2 num">4 سؤال</span></div><article class="q" data-q="V2.6" data-ans="neutrality" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">"The article showed clear bias." The antonym of the underlined word is.............,</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.6"><span class="ltr">a</span><span>prejudice</span></button><button class="opt" data-l="b" data-q="V2.6"><span class="ltr">b</span><span>one-sidedness</span></button><button class="opt" data-l="c" data-q="V2.6"><span class="ltr">c</span><span>neutrality</span></button><button class="opt" data-l="d" data-q="V2.6"><span class="ltr">d</span><span>partiality</span></button></div>
+  <div class="ans" data-panel="V2.6">
+    <div class="bar" dir="ltr"><span>correct <b>neutrality</b></span><span class="verdict" data-verdict="V2.6"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص</div></div><button class="btn-step" data-more="V2.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.7" data-ans="softener" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">"The speaker used an intensifier before the adjective." The antonym of the underlined</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.7"><span class="ltr">a</span><span>amplifier</span></button><button class="opt" data-l="b" data-q="V2.7"><span class="ltr">b</span><span>strengthening word</span></button><button class="opt" data-l="c" data-q="V2.7"><span class="ltr">c</span><span>emphasis word</span></button><button class="opt" data-l="d" data-q="V2.7"><span class="ltr">d</span><span>softener</span></button></div>
+  <div class="ans" data-panel="V2.7">
+    <div class="bar" dir="ltr"><span>correct <b>softener</b></span><span class="verdict" data-verdict="V2.7"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص</div></div><button class="btn-step" data-more="V2.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.8" data-ans="complete picture" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">"The post created a highlight-reel effect." The antonym of the underlined phrase is.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.8"><span class="ltr">a</span><span>complete picture</span></button><button class="opt" data-l="b" data-q="V2.8"><span class="ltr">b</span><span>curated reality</span></button><button class="opt" data-l="c" data-q="V2.8"><span class="ltr">c</span><span>selective presentation</span></button><button class="opt" data-l="d" data-q="V2.8"><span class="ltr">d</span><span>idealized snapshot effect Second Year Baccalaureate · English · Term 1 5</span></button></div>
+  <div class="ans" data-panel="V2.8">
+    <div class="bar" dir="ltr"><span>correct <b>complete picture</b></span><span class="verdict" data-verdict="V2.8"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص</div></div><button class="btn-step" data-more="V2.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="V2.9" data-ans="direct question SPARKLES  Guide Answer Book · Unit 1 Second Year Baccalaureate · English · Term 1 1 Read the text, then find the word or phrase in the text that is an antonym of each word below." data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">"The writer asked a rhetorical question." The antonym of the underlined phrase is.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V2.9"><span class="ltr">a</span><span>persuasive question</span></button><button class="opt" data-l="b" data-q="V2.9"><span class="ltr">b</span><span>emphatic question</span></button><button class="opt" data-l="c" data-q="V2.9"><span class="ltr">c</span><span>question for effect</span></button><button class="opt" data-l="d" data-q="V2.9"><span class="ltr">d</span><span>direct question Read the text, then find the word or phrase in the text that is an antonym of each word below. A careful reader should look for the complete picture, not just perfect scenes. A good article shows neutrality and avoids taking one side unfairly. Instead of judgmental language, it may use descriptive details. A writer can also choose a softener instead of a word that makes meaning stronger. In discussion, a teacher may ask a direct question to get real information from students. This helps readers notice whether language is fair, clear, and balanced.</span></button></div>
+  <div class="ans" data-panel="V2.9">
+    <div class="bar" dir="ltr"><span>correct <b>direct question SPARKLES  Guide Answer Book · Unit 1 Second Year Baccalaureate · English · Term 1 1 Read the text, then find the word or phrase in the text that is an antonym of each word below.</b></span><span class="verdict" data-verdict="V2.9"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص</div></div><button class="btn-step" data-more="V2.9">خطوة</button>
+  </div>
+</article></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Vocabulary study · collocations, expressions, prepositions</span><span class="ins">كتاب الشرح · pp18-21</span></div><h4 class="bh4">Verbal collocations (verb + noun)</h4><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>create</th><th>unrealistic expectations</th></tr></thead><tbody><tr><td data-l="create">report</td><td data-l="unrealistic expectations">symptoms</td></tr><tr><td data-l="create">draw ... into</td><td data-l="unrealistic expectations">the topic</td></tr><tr><td data-l="create">reshape</td><td data-l="unrealistic expectations">self-image</td></tr><tr><td data-l="create">inspire</td><td data-l="unrealistic expectations">healthy habits</td></tr><tr><td data-l="create">shape</td><td data-l="unrealistic expectations">how ... think / feel</td></tr><tr><td data-l="create">play</td><td data-l="unrealistic expectations">a major role</td></tr><tr><td data-l="create">treat ... as</td><td data-l="unrealistic expectations">a complete picture</td></tr><tr><td data-l="create">post</td><td data-l="unrealistic expectations">a photo, a video, a comment, an update</td></tr><tr><td data-l="create">share</td><td data-l="unrealistic expectations">a story, an opinion, your location, a link</td></tr><tr><td data-l="create">follow</td><td data-l="unrealistic expectations">an account, a trend, an influencer</td></tr><tr><td data-l="create">face</td><td data-l="unrealistic expectations">pressure, criticism, a challenge, the truth</td></tr><tr><td data-l="create">build</td><td data-l="unrealistic expectations">self-esteem, confidence, a following, trust</td></tr><tr><td data-l="create">damage</td><td data-l="unrealistic expectations">self-esteem, relationships, your reputation</td></tr><tr><td data-l="create">compare ... with / to spend set feel raise take give</td><td data-l="unrealistic expectations">others, yourself, two posts time online, hours scrolling, money on ads an example, a goal, a limit, a trend pressure, insecure, left out, under stress awareness, concerns, a question a break, a photo, a risk, a closer look an example, a reason, an opinion, advice</td></tr></tbody></table></div><div class="tblwrap"><table class="tbl" dir="ltr"><tbody><tr><td data-l="">make</td><td data-l="">a comparison, a point, a claim, a decision</td></tr><tr><td data-l="">set a</td><td data-l="">good / bad example for others</td></tr><tr><td data-l="">have</td><td data-l="">a positive / negative effect on self-image</td></tr></tbody></table></div><h4 class="bh4">Expressions and idioms</h4><p class="bp">Expression Arabic</p><p class="bp">a false image of reality highly curated stages perfectly balanced diet</p><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>identity formation</th><th>تكوين الهوية</th></tr></thead><tbody><tr><td data-l="identity formation">image-based platforms low self-esteem</td><td data-l="تكوين الهوية">منصات قائمة على الصور انخفاض تقدير الذات</td></tr></tbody></table></div><p class="bp">low self-esteem no excuses</p><p class="bp">warrant guidelines for</p><p class="bp">keep up appearances keep up with the Joneses</p><p class="bp">a picture is worth a thousand words</p><p class="bp">don't judge a book by its cover all that glitters is not gold the grass is always greener on the other side</p><p class="bp">put your best foot forward go viral in the spotlight</p><p class="bp">behind the scenes</p><p class="bp">at face value take with a pinch of salt real life vs online life peer pressure fear of missing out (FOMO)</p><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>a double-edged sword</th><th>سيف ذو حدين</th></tr></thead><tbody><tr><td data-l="a double-edged sword">food for thought in the long run</td><td data-l="سيف ذو حدين">مادة للتفكير على المدى البعيد</td></tr></tbody></table></div><p class="bp">in the long run</p><h4 class="bh4">Verb + preposition</h4><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>Pattern</th><th>Arabic</th></tr></thead><tbody><tr><td data-l="Pattern">be linked to</td><td data-l="Arabic">ارتبط بـ</td></tr><tr><td data-l="Pattern">compare (...) to / with draw (...) into fail at</td><td data-l="Arabic">يقارن بـ يجذب إلى يفشل في</td></tr></tbody></table></div><p class="bp">fail at present ... as ...</p><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>reshape (...) into</th><th>يعيد تشكيل إلى...</th></tr></thead><tbody><tr><td data-l="reshape (...) into">start with</td><td data-l="يعيد تشكيل إلى...">يبدأ بـ</td></tr><tr><td data-l="reshape (...) into">transform from ... into treat ... as</td><td data-l="يعيد تشكيل إلى...">يتحول من إلى... يعامل على أنه...</td></tr></tbody></table></div><p class="bp">treat ... as ...</p><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>tend to</th><th>يميل إلى</th></tr></thead><tbody><tr><td data-l="tend to">wake (...) up</td><td data-l="يميل إلى">يوقظ/ يستيقظ</td></tr><tr><td data-l="tend to">compare A with / to B depend on result in suffer from be exposed to be addicted to be aware of be jealous of focus on spend time on / in</td><td data-l="يميل إلى">يقارن أ بـ ب يعتمد على يؤدي إلى يعاني من يتعرض لـ مدمن على مدرك لـ يغار من يركز على يقضي الوقت في</td></tr></tbody></table></div><p class="bp">spend time on / in</p><h4 class="bh4">Language notes: goes with, word family, don't mix</h4><div class="tblwrap"><table class="tbl" dir="ltr"><tbody><tr><td data-l="">Word</td><td data-l="">✓ Goes with</td><td data-l="">Word family</td><td data-l="">✗ Do not mix</td></tr><tr><td data-l="">absolute word</td><td data-l="">use absolute words avoid absolute words absolute language</td><td data-l="">absolute (adj) "Always" is an absolute word. absolutely (adv) The post speaks absolutely. absolutism (n) Absolutism in language can sound biased.</td><td data-l="">absolute word = gives full certainty hedging word = shows caution or uncertainty</td></tr><tr><td data-l="">bias</td><td data-l="">show bias identify bias reduce bias</td><td data-l="">bias (n) The post shows bias. biased (adj) The language is biased. unbiased (adj) The report is unbiased.</td><td data-l="">bias = unfair judgment opinion = personal view, which may be fair or unfair</td></tr><tr><td data-l="">biased language</td><td data-l="">use biased language rewrite biased language</td><td data-l="">bias (n) bias biased (adj) biased bias (v) not used as a verb in this unit</td><td data-l="">biased language = unfair or one-sided neutral language = balanced and objective</td></tr><tr><td data-l="">evaluative adjective hedging word highlight-reel effect</td><td data-l="">use evaluative adjectives avoid strong evaluative adjectives neutral and hedging language highlight-reel effect online experience the highlight-reel effect</td><td data-l="">evaluate (v) Viewers evaluate posts in their comments. evaluation (n) The evaluation of the research was fair. evaluative (adj) "Amazing" is an evaluative adjective. hedge (v) Writers hedge strong claims. hedging (n) Hedging makes writing more careful. hedged (adj) A hedged claim is cautious. highlight (v) Posts highlight perfect moments. highlighted (adj) Highlighted moments may seem perfect. highlight (n) A highlight is one of the best moments.</td><td data-l="">evaluative adjective = shows judgment descriptive adjective = gives factual description hedging word e.g. may, might, could absolute word e.g. always, never, every highlight-reel effect = only best moments are shown real life = includes success, failure and ordinary moments</td></tr></tbody></table></div><div class="tblwrap"><table class="tbl" dir="ltr"><tbody><tr><td data-l="">intensifier</td><td data-l="">use an intensifier</td><td data-l="">intense (adj) The post mentions intense exercise. intensify (v) These words intensify the message. intensifier (n) "Extremely" is an intensifier.</td><td data-l="">intensifier = makes meaning stronger hedging word = makes meaning more cautious</td></tr><tr><td data-l="">neutral language rhetorical question social comparison</td><td data-l="">use neutral language open with a rhetorical question mechanism of social comparison avoid social comparison</td><td data-l="">neutral (adj) The sentence is neutral. neutrality (n) Neutrality improves fairness. neutralize (v) Hedging can neutralize a strong claim. rhetoric (n) Rhetoric affects the audience. rhetorical (adj) This is a rhetorical question. rhetorically (adv) The question is used rhetorically. compare (v) Don't compare a child to other children. comparison (n) Comparison can create pressure. comparable (adj) These situations are not comparable.</td><td data-l="">neutral language = balanced and fair weak language = unclear or unsupported rhetorical question = used just for effect real question = expects an answer social comparison = comparing yourself to others self-reflection = thinking about yourself without comparison</td></tr></tbody></table></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Collocations, Expressions, Idioms and Prepositions</span><span class="ins ar2 num">11 سؤال</span></div><article class="q" data-q="V3.1" data-ans="up" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">I usually wake ............. early when I have an important journey.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.1"><span class="ltr">a</span><span>with</span></button><button class="opt" data-l="b" data-q="V3.1"><span class="ltr">b</span><span>into</span></button><button class="opt" data-l="c" data-q="V3.1"><span class="ltr">c</span><span>to</span></button><button class="opt" data-l="d" data-q="V3.1"><span class="ltr">d</span><span>up</span></button></div>
+  <div class="ans" data-panel="V3.1">
+    <div class="bar" dir="ltr"><span>correct <b>up</b></span><span class="verdict" data-verdict="V3.1"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.2" data-ans="from" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">Over time, the area transformed ............. a quiet village into a busy town.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.2"><span class="ltr">a</span><span>from</span></button><button class="opt" data-l="b" data-q="V3.2"><span class="ltr">b</span><span>with</span></button><button class="opt" data-l="c" data-q="V3.2"><span class="ltr">c</span><span>into</span></button><button class="opt" data-l="d" data-q="V3.2"><span class="ltr">d</span><span>at</span></button></div>
+  <div class="ans" data-panel="V3.2">
+    <div class="bar" dir="ltr"><span>correct <b>from</b></span><span class="verdict" data-verdict="V3.2"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.3" data-ans="to" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">People tend ............. check their phones when they hear a notification.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.3"><span class="ltr">a</span><span>at</span></button><button class="opt" data-l="b" data-q="V3.3"><span class="ltr">b</span><span>into</span></button><button class="opt" data-l="c" data-q="V3.3"><span class="ltr">c</span><span>to</span></button><button class="opt" data-l="d" data-q="V3.3"><span class="ltr">d</span><span>with</span></button></div>
+  <div class="ans" data-panel="V3.3">
+    <div class="bar" dir="ltr"><span>correct <b>to</b></span><span class="verdict" data-verdict="V3.3"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.4" data-ans="to" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">Poor sleep can be linked ............. heavy phone use at night.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.4"><span class="ltr">a</span><span>as</span></button><button class="opt" data-l="b" data-q="V3.4"><span class="ltr">b</span><span>to</span></button><button class="opt" data-l="c" data-q="V3.4"><span class="ltr">c</span><span>at</span></button><button class="opt" data-l="d" data-q="V3.4"><span class="ltr">d</span><span>into</span></button></div>
+  <div class="ans" data-panel="V3.4">
+    <div class="bar" dir="ltr"><span>correct <b>to</b></span><span class="verdict" data-verdict="V3.4"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.5" data-ans="as" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">The advertisement presents the phone ............. the perfect choice for teenagers.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.5"><span class="ltr">a</span><span>as</span></button><button class="opt" data-l="b" data-q="V3.5"><span class="ltr">b</span><span>at</span></button><button class="opt" data-l="c" data-q="V3.5"><span class="ltr">c</span><span>into</span></button><button class="opt" data-l="d" data-q="V3.5"><span class="ltr">d</span><span>with</span></button></div>
+  <div class="ans" data-panel="V3.5">
+    <div class="bar" dir="ltr"><span>correct <b>as</b></span><span class="verdict" data-verdict="V3.5"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.6" data-ans="with" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">My article compares city life ............. village life in several ways.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.6"><span class="ltr">a</span><span>from</span></button><button class="opt" data-l="b" data-q="V3.6"><span class="ltr">b</span><span>as</span></button><button class="opt" data-l="c" data-q="V3.6"><span class="ltr">c</span><span>with</span></button><button class="opt" data-l="d" data-q="V3.6"><span class="ltr">d</span><span>into</span></button></div>
+  <div class="ans" data-panel="V3.6">
+    <div class="bar" dir="ltr"><span>correct <b>with</b></span><span class="verdict" data-verdict="V3.6"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.7" data-ans="into" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">An artist reshaped the old piece of wood ............. a beautiful decoration.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.7"><span class="ltr">a</span><span>at</span></button><button class="opt" data-l="b" data-q="V3.7"><span class="ltr">b</span><span>as</span></button><button class="opt" data-l="c" data-q="V3.7"><span class="ltr">c</span><span>from</span></button><button class="opt" data-l="d" data-q="V3.7"><span class="ltr">d</span><span>into Second Year Baccalaureate · English · Term 1 6</span></button></div>
+  <div class="ans" data-panel="V3.7">
+    <div class="bar" dir="ltr"><span>correct <b>into</b></span><span class="verdict" data-verdict="V3.7"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.8" data-ans="into" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">That empty building was transformed ............. a modern community center.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.8"><span class="ltr">a</span><span>from</span></button><button class="opt" data-l="b" data-q="V3.8"><span class="ltr">b</span><span>as</span></button><button class="opt" data-l="c" data-q="V3.8"><span class="ltr">c</span><span>into</span></button><button class="opt" data-l="d" data-q="V3.8"><span class="ltr">d</span><span>with</span></button></div>
+  <div class="ans" data-panel="V3.8">
+    <div class="bar" dir="ltr"><span>correct <b>into</b></span><span class="verdict" data-verdict="V3.8"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.9" data-ans="play" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">Teachers often ............. a major role in shaping their students' characters.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.9"><span class="ltr">a</span><span>treat</span></button><button class="opt" data-l="b" data-q="V3.9"><span class="ltr">b</span><span>play</span></button><button class="opt" data-l="c" data-q="V3.9"><span class="ltr">c</span><span>avoid</span></button><button class="opt" data-l="d" data-q="V3.9"><span class="ltr">d</span><span>find</span></button></div>
+  <div class="ans" data-panel="V3.9">
+    <div class="bar" dir="ltr"><span>correct <b>play</b></span><span class="verdict" data-verdict="V3.9"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.10" data-ans="inspires" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">Doing sports regularly ............. healthy habits.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.10"><span class="ltr">a</span><span>neglects</span></button><button class="opt" data-l="b" data-q="V3.10"><span class="ltr">b</span><span>discourages</span></button><button class="opt" data-l="c" data-q="V3.10"><span class="ltr">c</span><span>inspires</span></button><button class="opt" data-l="d" data-q="V3.10"><span class="ltr">d</span><span>destroys</span></button></div>
+  <div class="ans" data-panel="V3.10">
+    <div class="bar" dir="ltr"><span>correct <b>inspires</b></span><span class="verdict" data-verdict="V3.10"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="V3.11" data-ans="perfectly Complete each sentence with the correct form of the word in brackets." data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">The doctor helped her follow a/an ............. balanced diet.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="V3.11"><span class="ltr">a</span><span>perfectly</span></button><button class="opt" data-l="b" data-q="V3.11"><span class="ltr">b</span><span>identity</span></button><button class="opt" data-l="c" data-q="V3.11"><span class="ltr">c</span><span>ability</span></button><button class="opt" data-l="d" data-q="V3.11"><span class="ltr">d</span><span>silly Complete each sentence with the correct form of the word in brackets.</span></button></div>
+  <div class="ans" data-panel="V3.11">
+    <div class="bar" dir="ltr"><span>correct <b>perfectly Complete each sentence with the correct form of the word in brackets.</b></span><span class="verdict" data-verdict="V3.11"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص</div></div><button class="btn-step" data-more="V3.11">خطوة</button>
+  </div>
+</article></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Word families: verb, noun, adjective, adverb</span><span class="ins">كتاب الشرح · pp21-22</span></div><p class="bp">Learn each word with its derivatives. Use the right form in writing: a noun after the, a / an or an adjective; an adjective before a noun or after be; an adverb to describe a verb or an adjective. A dash means no common form.</p><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>Base word</th><th>Noun</th><th>Adjective</th><th>Adverb</th></tr></thead><tbody><tr><td data-l="Base word">compare</td><td data-l="Noun">comparison</td><td data-l="Adjective">comparative / comparable</td><td data-l="Adverb">comparatively</td></tr><tr><td data-l="Base word">influence</td><td data-l="Noun">influence / influencer</td><td data-l="Adjective">influential</td><td data-l="Adverb">influentially</td></tr><tr><td data-l="Base word">express</td><td data-l="Noun">expression</td><td data-l="Adjective">expressive</td><td data-l="Adverb">expressively</td></tr><tr><td data-l="Base word">create</td><td data-l="Noun">creation / creator / creativity</td><td data-l="Adjective">creative</td><td data-l="Adverb">creatively</td></tr><tr><td data-l="Base word">decide</td><td data-l="Noun">decision</td><td data-l="Adjective">decisive</td><td data-l="Adverb">decisively</td></tr><tr><td data-l="Base word">imagine</td><td data-l="Noun">imagination / image</td><td data-l="Adjective">imaginary / imaginative</td><td data-l="Adverb">imaginatively</td></tr><tr><td data-l="Base word">perform</td><td data-l="Noun">performance / performer</td><td data-l="Adjective">performing</td><td data-l="Adverb">-</td></tr><tr><td data-l="Base word">construct</td><td data-l="Noun">construction</td><td data-l="Adjective">constructive</td><td data-l="Adverb">constructively</td></tr><tr><td data-l="Base word">realise</td><td data-l="Noun">reality / realism</td><td data-l="Adjective">real / realistic</td><td data-l="Adverb">really / realistically</td></tr><tr><td data-l="Base word">satisfy</td><td data-l="Noun">satisfaction</td><td data-l="Adjective">satisfied / satisfactory</td><td data-l="Adverb">satisfactorily</td></tr><tr><td data-l="Base word">depress</td><td data-l="Noun">depression</td><td data-l="Adjective">depressed / depressing</td><td data-l="Adverb">depressingly</td></tr><tr><td data-l="Base word">anxious</td><td data-l="Noun">anxiety</td><td data-l="Adjective">anxious</td><td data-l="Adverb">anxiously</td></tr><tr><td data-l="Base word">confide</td><td data-l="Noun">confidence</td><td data-l="Adjective">confident</td><td data-l="Adverb">confidently</td></tr><tr><td data-l="Base word">connect</td><td data-l="Noun">connection</td><td data-l="Adjective">connected</td><td data-l="Adverb">-</td></tr><tr><td data-l="Base word">communicate</td><td data-l="Noun">communication /</td><td data-l="Adjective">communicative</td><td data-l="Adverb">-</td></tr><tr><td data-l="Base word"></td><td data-l="Noun">communicator</td><td data-l="Adjective"></td><td data-l="Adverb"></td></tr><tr><td data-l="Base word">behave</td><td data-l="Noun">behaviour</td><td data-l="Adjective">behavioural</td><td data-l="Adverb">-</td></tr><tr><td data-l="Base word">expect</td><td data-l="Noun">expectation</td><td data-l="Adjective">expected / unexpected</td><td data-l="Adverb">unexpectedly</td></tr><tr><td data-l="Base word">suggest</td><td data-l="Noun">suggestion</td><td data-l="Adjective">suggestive</td><td data-l="Adverb">-</td></tr><tr><td data-l="Base word">publish</td><td data-l="Noun">publication / publisher</td><td data-l="Adjective">published</td><td data-l="Adverb">-</td></tr><tr><td data-l="Base word">select</td><td data-l="Noun">selection</td><td data-l="Adjective">selective</td><td data-l="Adverb">selectively</td></tr><tr><td data-l="Base word">transform</td><td data-l="Noun">transformation</td><td data-l="Adjective">transformative</td><td data-l="Adverb">-</td></tr></tbody></table></div><div class="tblwrap"><table class="tbl" dir="ltr"><thead><tr><th>convince</th><th>conviction</th><th>convincing / convinced</th><th>convincingly</th></tr></thead><tbody><tr><td data-l="convince">imply</td><td data-l="conviction">implication</td><td data-l="convincing / convinced">implicit</td><td data-l="convincingly">implicitly</td></tr><tr><td data-l="convince">emphasise</td><td data-l="conviction">emphasis</td><td data-l="convincing / convinced">emphatic</td><td data-l="convincingly">emphatically</td></tr><tr><td data-l="convince">exaggerate</td><td data-l="conviction">exaggeration</td><td data-l="convincing / convinced">exaggerated</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">persuade</td><td data-l="conviction">persuasion</td><td data-l="convincing / convinced">persuasive</td><td data-l="convincingly">persuasively</td></tr><tr><td data-l="convince">bias</td><td data-l="conviction">bias</td><td data-l="convincing / convinced">biased</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">neutral</td><td data-l="conviction">neutrality</td><td data-l="convincing / convinced">neutral</td><td data-l="convincingly">neutrally</td></tr><tr><td data-l="convince">instinct</td><td data-l="conviction">instinct</td><td data-l="convincing / convinced">instinctive</td><td data-l="convincingly">instinctively</td></tr><tr><td data-l="convince">psychology</td><td data-l="conviction">psychologist / psychology</td><td data-l="convincing / convinced">psychological</td><td data-l="convincingly">psychologically</td></tr><tr><td data-l="convince">sense</td><td data-l="conviction">sensitivity</td><td data-l="convincing / convinced">sensitive</td><td data-l="convincingly">sensitively</td></tr><tr><td data-l="convince">statistics</td><td data-l="conviction">statistic / statistician</td><td data-l="convincing / convinced">statistical</td><td data-l="convincingly">statistically</td></tr><tr><td data-l="convince">celebrate</td><td data-l="conviction">celebrity / celebration</td><td data-l="convincing / convinced">celebrated</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">dissatisfy</td><td data-l="conviction">dissatisfaction</td><td data-l="convincing / convinced">dissatisfied</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">evaluate</td><td data-l="conviction">evaluation</td><td data-l="convincing / convinced">evaluative</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">hedge</td><td data-l="conviction">hedging</td><td data-l="convincing / convinced">-</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">intensify</td><td data-l="conviction">intensity / intensifier</td><td data-l="convincing / convinced">intense / intensive</td><td data-l="convincingly">intensely / intensively</td></tr><tr><td data-l="convince">reshape</td><td data-l="conviction">shape</td><td data-l="convincing / convinced">shaped</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">curate</td><td data-l="conviction">curator</td><td data-l="convincing / convinced">curated</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">filter</td><td data-l="conviction">filter</td><td data-l="convincing / convinced">filtered</td><td data-l="convincingly">-</td></tr><tr><td data-l="convince">respond</td><td data-l="conviction">response / responsibility</td><td data-l="convincing / convinced">responsive</td><td data-l="convincingly">-</td></tr></tbody></table></div><h4 class="bh4">Quick check: choose the correct form</h4><p class="bp">1. She made a quick (decide / decision / decisive) about the post.</p><p class="bp">2. The influencer was very (influence / influential / influentially).</p><p class="bp">3. He spoke (confident / confidence / confidently) in front of the class.</p><p class="bp">4. The study found a link between (compare / comparison / comparative) and low self-esteem.</p><p class="bp">5. Teenagers are (sensitive / sensitivity / sensitively) to criticism online.</p><p class="bp">Answers: 1 decision, 2 influential, 3 confidently, 4 comparison, 5 sensitive.</p></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Word Family</span><span class="ins ar2 num">11 سؤال</span></div><article class="q" data-q="V4.1" data-ans="bias" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">The article revealed a clear ............. (biased) in favour of one side of the argument.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.1">
+    <div class="bar" dir="ltr"><span>correct <b>bias</b></span><span class="verdict" data-verdict="V4.1"></span></div>
+    <div class="meaning">«bias» = تحيُّز</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«bias» يعني تحيُّز.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.2" data-ans="compared" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">Before she bought her phone yesterday, Mariam ............. (comparison) its price and features with those of another model.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.2">
+    <div class="bar" dir="ltr"><span>correct <b>compared</b></span><span class="verdict" data-verdict="V4.2"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.3" data-ans="evaluative" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">The reviewer used several ............. (evaluate) adjectives, such as “excellent” and “disappointing.”</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.3">
+    <div class="bar" dir="ltr"><span>correct <b>evaluative</b></span><span class="verdict" data-verdict="V4.3"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.4" data-ans="hedged" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">In the final draft, the writer ............. (hedging) the claim by changing will to might.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.4">
+    <div class="bar" dir="ltr"><span>correct <b>hedged</b></span><span class="verdict" data-verdict="V4.4"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.5" data-ans="intensify" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">In the phrase “extremely important”, the word “extremely” is used to ............. (intensifier) the meaning of the adjective.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.5">
+    <div class="bar" dir="ltr"><span>correct <b>intensify</b></span><span class="verdict" data-verdict="V4.5"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.6" data-ans="neutrally" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">A fair article should describe both sides ............. (neutral) without favouring either one.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.6">
+    <div class="bar" dir="ltr"><span>correct <b>neutrally</b></span><span class="verdict" data-verdict="V4.6"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.7" data-ans="rhetorically" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">The speaker asked the question ............. (rhetorical) to make the audience reflect rather than reply.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.7">
+    <div class="bar" dir="ltr"><span>correct <b>rhetorically</b></span><span class="verdict" data-verdict="V4.7"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.8" data-ans="absolutely" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">The speaker was ............. (absolute) certain that his solution was the only possible one.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.8">
+    <div class="bar" dir="ltr"><span>correct <b>absolutely</b></span><span class="verdict" data-verdict="V4.8"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.9" data-ans="neutrality" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">The article's ............. (neutral) helped readers trust that both sides were treated fairly.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.9">
+    <div class="bar" dir="ltr"><span>correct <b>neutrality</b></span><span class="verdict" data-verdict="V4.9"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.10" data-ans="comparison" data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">The final ............. (compare) between the two adverts showed how differently they presented the same product.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.10">
+    <div class="bar" dir="ltr"><span>correct <b>comparison</b></span><span class="verdict" data-verdict="V4.10"></span></div>
+    <div class="meaning">«comparison» = مقارنة</div>
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">«comparison» يعني مقارنة.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="V4.11" data-ans="evaluation G R A M M A R F O C U S : R E L AT I V E C L A U S E S Choose the correct answer from a, b, c or d." data-al="">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">The critic's careful ............. (evaluative) of the film included both its strengths and its weaknesses. Choose the correct answer from a, b, c or d.</p>
+  <div class="opts"></div>
+  <div class="ans" data-panel="V4.11">
+    <div class="bar" dir="ltr"><span>correct <b>evaluation G R A M M A R F O C U S : R E L AT I V E C L A U S E S Choose the correct answer from a, b, c or d.</b></span><span class="verdict" data-verdict="V4.11"></span></div>
+    
+    <div class="rule1"><span class="rl">rule</span></div>
+    <div class="why">الإجابة من قسم Word Family.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Word Family · ص</div></div><button class="btn-step" data-more="V4.11">خطوة</button>
+  </div>
+</article></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="vocab">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="vocab">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"J.5": "skills", "W.12": "skills", "W.15": "skills", "W.10": "skills", "W.11": "skills", "J.1": "skills", "J.4": "skills", "W.1": "skills", "W.16": "skills", "J.2": "skills", "W.2": "skills", "W.13": "skills", "W.17": "skills", "W.5": "skills", "J.7": "skills", "J.6": "skills", "W.3": "skills", "W.7": "skills", "W.8": "skills", "W.20": "skills", "W.19": "skills", "J.3": "skills", "W.9": "skills", "W.6": "skills", "J.8": "skills", "W.4": "skills", "W.18": "skills", "W.14": "skills", "G3.4": "grammar", "G1.41": "grammar", "G3.28": "grammar", "G1.42": "grammar", "G4.12": "grammar", "G4.3": "grammar", "G2.24": "grammar", "G3.21": "grammar", "G1.38": "grammar", "G1.17": "grammar", "G1.11": "grammar", "G2.11": "grammar", "G1.32": "grammar", "G1.2": "grammar", "G4.4": "grammar", "G1.22": "grammar", "G2.10": "grammar", "G3.19": "grammar", "G3.20": "grammar", "G2.21": "grammar", "G2.28": "grammar", "G1.12": "grammar", "G3.11": "grammar", "G4.8": "grammar", "G1.33": "grammar", "G1.21": "grammar", "G1.35": "grammar", "G3.22": "grammar", "G1.36": "grammar", "G3.29": "grammar", "G1.37": "grammar", "G2.29": "grammar", "G3.5": "grammar", "G2.7": "grammar", "G2.23": "grammar", "G2.26": "grammar", "G2.3": "grammar", "G2.2": "grammar", "G4.6": "grammar", "G4.14": "grammar", "G3.2": "grammar", "G3.23": "grammar", "G1.45": "grammar", "G2.9": "grammar", "G3.7": "grammar", "G1.7": "grammar", "G4.10": "grammar", "G1.34": "grammar", "G2.31": "grammar", "G1.30": "grammar", "G3.9": "grammar", "G1.25": "grammar", "G1.46": "grammar", "G1.28": "grammar", "G1.29": "grammar", "G1.15": "grammar", "G3.14": "grammar", "G3.16": "grammar", "G1.31": "grammar", "G2.14": "grammar", "G2.27": "grammar", "G4.13": "grammar", "G3.24": "grammar", "G2.15": "grammar", "G2.20": "grammar", "G1.39": "grammar", "G1.9": "grammar", "G1.26": "grammar", "G2.4": "grammar", "G3.18": "grammar", "G4.2": "grammar", "G1.14": "grammar", "G3.30": "grammar", "G3.15": "grammar", "G2.22": "grammar", "G2.16": "grammar", "G1.27": "grammar", "G2.17": "grammar", "G2.1": "grammar", "G2.25": "grammar", "G2.19": "grammar", "G2.8": "grammar", "G1.47": "grammar", "G1.49": "grammar", "G4.1": "grammar", "G3.27": "grammar", "G1.23": "grammar", "G1.18": "grammar", "G1.44": "grammar", "G3.25": "grammar", "G1.16": "grammar", "G1.1": "grammar", "G1.3": "grammar", "G1.24": "grammar", "G3.17": "grammar", "G2.30": "grammar", "G4.15": "grammar", "G3.1": "grammar", "G4.5": "grammar", "G1.20": "grammar", "G1.40": "grammar", "G3.6": "grammar", "G3.32": "grammar", "G1.8": "grammar", "G3.12": "grammar", "G1.19": "grammar", "G4.7": "grammar", "G2.6": "grammar", "G3.3": "grammar", "G4.9": "grammar", "G4.11": "grammar", "G1.4": "grammar", "G2.18": "grammar", "G3.8": "grammar", "G3.31": "grammar", "G3.33": "grammar", "G2.12": "grammar", "G2.32": "grammar", "G1.48": "grammar", "G1.43": "grammar", "G2.5": "grammar", "G2.13": "grammar", "G1.13": "grammar", "G1.5": "grammar", "G3.13": "grammar", "G3.26": "grammar", "G1.6": "grammar", "G1.10": "grammar", "G3.10": "grammar", "V3.3": "vocab", "V3.7": "vocab", "V1.2": "vocab", "V1.9": "vocab", "V2.1": "vocab", "V1.3": "vocab", "V1.18": "vocab", "V2.9": "vocab", "V4.1": "vocab", "V1.4": "vocab", "V4.6": "vocab", "V1.25": "vocab", "V1.8": "vocab", "V3.4": "vocab", "V1.33": "vocab", "V2.5": "vocab", "V1.13": "vocab", "V4.7": "vocab", "V4.11": "vocab", "V2.6": "vocab", "V1.1": "vocab", "V1.15": "vocab", "V1.26": "vocab", "V2.8": "vocab", "V1.22": "vocab", "V4.10": "vocab", "V1.28": "vocab", "V1.5": "vocab", "V1.16": "vocab", "V1.24": "vocab", "V3.2": "vocab", "V1.30": "vocab", "V3.9": "vocab", "V1.23": "vocab", "V1.11": "vocab", "V3.10": "vocab", "V2.3": "vocab", "V4.8": "vocab", "V1.12": "vocab", "V4.2": "vocab", "V1.7": "vocab", "V1.32": "vocab", "V4.5": "vocab", "V1.20": "vocab", "V2.7": "vocab", "V3.6": "vocab", "V4.3": "vocab", "V1.19": "vocab", "V1.29": "vocab", "V4.9": "vocab", "V1.14": "vocab", "V3.8": "vocab", "V3.11": "vocab", "V1.10": "vocab", "V1.27": "vocab", "V3.5": "vocab", "V4.4": "vocab", "V3.1": "vocab", "V1.21": "vocab", "V2.2": "vocab", "V1.31": "vocab", "V1.17": "vocab", "V1.6": "vocab", "V2.4": "vocab", "R.5": "reading", "R.4": "reading", "R.6": "reading", "R.7": "reading", "R.2": "reading", "R.1": "reading", "R.3": "reading", "L.3": "listening", "L.2": "listening", "L.6": "listening", "L.4": "listening", "L.1": "listening", "L.7": "listening", "L.5": "listening", "L.8": "listening"}, "tot": {"skills": 28, "grammar": 129, "vocab": 64, "reading": 7, "listening": 8}, "words": 63, "total": 236}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return !!(S.sec[id]||pct(id)===100);}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll()+' / '+D.total;});
+  each('[data-review]',function(e){e.textContent=(D.words-nRec())+' / '+D.words;});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  r.addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل السكريبت':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../index.html">الدرس اللي بعده</a></div>';
+  }
+}
+paint();
+})();
+</script></body></html>
