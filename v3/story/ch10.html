@@ -1,0 +1,872 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القصة · الفصل 10 — The Lost World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{margin:0 0 20px}
+.fig img{width:100%;height:168px;object-fit:cover;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{height:210px}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 10 · القصة<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>دروس الوحدة</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" href="../l1/"><span class="idx">01</span><span class="nm">الدرس 1 · Social Media and Self-Image</span><span class="pv">Social Media and Self-Image</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">02</span><span class="nm">الدرس 2 · Exploring Modern Lifestyles</span><span class="pv ar">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">03</span><span class="nm">الدرس 3 · Shared Responsibility</span><span class="pv ar">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">04</span><span class="nm">الدرس 4 · Living Under Pressure</span><span class="pv ar">قريبًا</span></a><div class="mfoot"><a href="../index.html">اللوحة</a><a href="../unit10.html">صفحة الوحدة</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">الوحدة 10 · القصة · الفصل <span class="num">10</span></div>
+   <h1>القصة</h1>
+   <div class="ssub">The Lost World · <span dir="ltr">Proof Before the World</span> · <span class="num">32</span> سؤال</div>
+ </div>
+ <figure class="fig figopen"><img src="../img/sb_ch10_a.jpg" alt="" loading="lazy"><figcaption>كتاب القصة · ص74 · The pterodactyl escapes the crate in the lecture hall</figcaption></figure>
+ <div class="bpart"><div class="block-h"><span class="ins">كتاب القصة · الفصل 10</span><span class="ins" dir="ltr">Characters</span></div><div class="stli"><span class="n">01</span><div class="stx"><b>William Potts — A small man who is now Gladys's husband. He is not an explorer and is not famous.</b></div></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب القصة · الفصل 10</span><span class="ins" dir="ltr">Timeline</span></div><div class="stli"><span class="n">01</span><div class="stx"><p>London welcomes the explorers, but many scientists doubt their story.</p></div></div><div class="stli"><span class="n">02</span><div class="stx"><p>At the Zoological Institute, a sceptic demands to see the animal itself.</p></div></div><div class="stli"><span class="n">03</span><div class="stx"><p>Challenger opens the wooden case, and a living pterodactyl flies out of the window.</p></div></div><div class="stli"><span class="n">04</span><div class="stx"><p>Malone visits Gladys and learns that she is married to William Potts.</p></div></div><div class="stli"><span class="n">05</span><div class="stx"><p>Malone decides that his life no longer needs Gladys's approval.</p></div></div><div class="stli"><span class="n">06</span><div class="stx"><p>Lord John reveals the diamonds, and Malone chooses another expedition.</p></div></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب القصة · الفصل 10</span><span class="ins" dir="ltr">Words from the Chapter</span></div><div class="vlist"><div class="vw" data-w="rumor">
+  <div class="vtop"><span class="w">rumor</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">a story that people pass on and that may not be true.</div>
+</div><div class="vw" data-w="witness">
+  <div class="vtop"><span class="w">witness</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">a person who sees something happen and can report it.</div>
+</div><div class="vw" data-w="sceptic">
+  <div class="vtop"><span class="w">sceptic</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">a person who doubts that something is true.</div>
+</div><div class="vw" data-w="altered">
+  <div class="vtop"><span class="w">altered</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">changed in some way.</div>
+</div><div class="vw" data-w="dramatic">
+  <div class="vtop"><span class="w">dramatic</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">exciting and full of strong feeling.</div>
+</div><div class="vw" data-w="approval">
+  <div class="vtop"><span class="w">approval</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">a feeling or statement that something is good.</div>
+</div><div class="vw" data-w="volcanic">
+  <div class="vtop"><span class="w">volcanic</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">related to a volcano.</div>
+</div><div class="vw" data-w="postponed">
+  <div class="vtop"><span class="w">postponed</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">delayed until a later time.</div>
+</div><div class="vw" data-w="prize">
+  <div class="vtop"><span class="w">prize</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">something given to the winner of a competition.</div>
+</div><div class="vw" data-w="capable">
+  <div class="vtop"><span class="w">capable</span><span class="known">عرفتها</span></div>
+  
+  
+  
+  <div class="dfn">having the ability to do something.</div>
+</div></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب القصة · الفصل 10</span><span class="ins" dir="ltr">The Chapter</span></div><div class="passage" dir="ltr" style="text-align:left"><p>London welcomed us as if we had returned from another planet. Newspapers printed rumors about the expedition, but many scientists still doubted our story. Damaged photographs, drawings, unusual insects, and bones could all be questioned.</p><p>A special meeting was arranged at the Zoological Institute.</p><p>The hall was even more crowded than the one where our journey had begun.</p><p>Professor Summerlee gave the main report. He described our route without revealing the exact location of the plateau. Then he spoke about the animals we had seen: iguanodons, stegosaurs, pterodactyls, giant predators, strange birds, enormous reptiles in the lake, and many new species of insects and plants.</p><p>This time Summerlee was not the skeptic. He was a witness. Yet some members of the audience remained unconvinced.</p><p>One scientist stood and argued that photographs could be altered, specimens could come from other places, and even honest travelers could make mistakes.</p><p>The hall filled with angry voices. Challenger rose slowly.</p><p>“What evidence would satisfy you?” he asked. “The animal itself,” the sceptic replied.</p><p>Challenger smiled. I knew that smile.</p><p>He signaled to me. With Zambo’s help, I brought the heavy wooden case from behind the platform. The same case Challenger had protected during our escape now stood in front of hundreds of people.</p><p>The room became silent. Challenger opened the lid.</p><p>For a moment nothing happened. Then a leathery head appeared.</p><p>A living pterodactyl climbed onto the edge of the box.</p><p>The audience froze. Some people screamed. Others stood on chairs to see. The animal spread its wings, beat the air, and rose above the platform.</p><p>It circled the hall once.</p><p>Then it flew towards an open window and disappeared into the London night. No one laughed at Professor Challenger after that.</p><p>Our story was proved in the most dramatic way possible.</p><p>There was one private matter I had to face after the meeting. I went to Gladys’s house expecting - I am embarrassed to admit - a scene of admiration and happiness. She was surprised to see me. “Edward! You are back.” “Yes.”</p><p>Something in the room felt different. Then a small man stood from an armchair. Gladys looked uncomfortable. “Edward, this is my husband, William Potts.”</p><p>For several seconds I could say nothing.</p><p>She had written to me while I was away, but the letter had never reached me. “I thought you wanted a man of adventure,”</p><p>I said at last.</p><p>Gladys gave a small, uncertain smile.</p><p>“Perhaps I learned that I wanted a quieter life.”</p><figure class="fig figb"><img src="../img/sb_ch10_b.jpg" alt="" loading="lazy"><figcaption>كتاب القصة · ص75 · Malone on the Thames embankment, home at last</figcaption></figure><p>William Potts was not an explorer. He was not famous. He had never crossed the Amazon or faced a dinosaur. He was simply the man she had chosen.</p><p>I left feeling foolish and hurt.</p><p>During the following week, however, my disappointment became less painful. I began to understand something important. I had started the expedition because I wanted to prove myself to Gladys. But the journey had become much larger than that. I had faced danger for my friends, worked as part of a team, and seen things no newspaper reporter had ever expected to see.</p><p>My life no longer needed Gladys’s approval to have value.</p><p>A few evenings later, the four explorers met again in Lord John’s rooms. After dinner he placed an old box on the table.</p><p>“I have one final surprise,” he said.</p><p>He poured out a group of rough stones. Challenger and Summerlee looked puzzled. “Remember the blue clay in the pterodactyl swamp?” Lord John asked. “I have seen blue volcanic clay like that before - in a diamond mine. That is why I kept going back.”</p><p>He had collected the stones secretly and had one tested after our return. It was a valuable diamond.</p><p>“The whole group is worth at least two hundred thousand pounds,” he said. “Four equal shares.”</p><p>For once, even Challenger had no immediate reply.</p><p>Lord John turned to him. “What will you do with your share?”</p><p>“Build a private museum,” Challenger said. “A proper home for scientific research.” Summerlee smiled. “I will retire from teaching and finish work I have postponed for years.”</p><p>Lord John nodded. “I intend to organize another expedition to the plateau. Better prepared this time.”</p><p>Then he looked at me. “And you, Malone? I suppose you will marry and settle down.”</p><p>I thought of Gladys, then of the red cliffs, the moon over the lake, the dark forest, and the thrill of stepping into the unknown.</p><p>“Not yet,” I said. “If you will take me, I would rather go with you.” Lord John reached across the table and shook my hand.</p><p>So my first great adventure ended with the promise of another.</p><p>When I had asked Gladys what kind of man she could admire, I believed courage was something a person could win like a prize. The lost world taught me otherwise. Courage is a choice made again and again - when the road is uncertain, when fear is real, and when someone else is depending on you.</p><p>I had gone to South America hoping to become a hero.</p><p>I came home understanding that adventure was not about looking heroic.</p><p>It was about discovering what you were capable of when the world became larger than your plans.</p><p>The End</p></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب القصة · الفصل 10</span><span class="ins" dir="ltr">Think in English</span></div><div class="stli"><span class="n">01</span><div class="stx"><span class="anch" dir="ltr">After paragraph 16</span><p>Say in English: why does the pterodactyl end the argument?</p></div></div><div class="stli"><span class="n">02</span><div class="stx"><span class="anch" dir="ltr">After paragraph 28</span><p>Say in English: how does Malone's attitude toward Gladys change?</p></div></div><div class="stli"><span class="n">03</span><div class="stx"><span class="anch" dir="ltr">After paragraph 45</span><p>Say in English: what does Malone believe about adventure at the end?</p></div></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Answer the following questions</span><span class="ins ar2 num">7 سؤال</span></div><article class="q qopen" data-q="S10.1.1" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Why does the living pterodactyl convince the audience when the other evidence does not?</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.1">
+    <div class="bar" dir="ltr"><span>correct <b>The living pterodactyl provides direct, undeniable proof that no damaged photograph, drawing, insect specimen, or bone could match. Seeing a real prehistoric animal in the hall removed the possibility of forgery or mistake and made the discovery immediately credible to witnesses.</b></span><span class="verdict" data-verdict="S10.1.1"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.1">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.1">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.1.2" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Explain how Gladys’s marriage changes Malone’s understanding of the purpose of his adventure.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.2">
+    <div class="bar" dir="ltr"><span>correct <b>Gladys’s marriage shows Malone that his original goal—to prove himself to her—was not necessary for his life to have value. He realizes the expedition’s true worth: personal growth, teamwork, and the repeated choice to act courageously for others rather than to win admiration.</b></span><span class="verdict" data-verdict="S10.1.2"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.2">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.2">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.1.3" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">How did Lord John discover the diamonds and what do the four explorers plan to do with their shares?</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.3">
+    <div class="bar" dir="ltr"><span>correct <b>Lord John recognized the blue volcanic clay like that from the pterodactyl swamp and, remembering similar clay from a diamond mine, had secretly collected stones and tested them after their return; they proved to be a valuable diamond group worth at least two hundred thousand pounds. The four plan to divide the value into equal shares: Challenger will build a private museum, Summerlee will retire and finish postponed work, Lord John will organize another, better-prepared expedition, and Malone will use his share to join that expedition.</b></span><span class="verdict" data-verdict="S10.1.3"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.3">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.3">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.1.4" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Analyze the significance of Lord John’s diamonds and Malone’s decision to join another expedition.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.4">
+    <div class="bar" dir="ltr"><span>correct <b>The diamonds provide financial freedom that allows scientific work, retirement for Summerlee, and future expeditions; they convert the discovery into concrete opportunities for research and further exploration. Malone’s decision to join another expedition shows that he values the experience of discovery and continued scientific adventure over settling down, reinforcing his personal growth and commitment to the work itself.</b></span><span class="verdict" data-verdict="S10.1.4"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.4">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.4">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.1.5" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Analyze the importance of Summerlee's changing from Challenger’s strongest skeptic to a public witness supporting the discovery.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.5">
+    <div class="bar" dir="ltr"><span>correct <b>Summerlee’s conversion is crucial because it turns a respected skeptic into corroborating testimony, increasing the expedition’s credibility. His change demonstrates that adequate evidence can overcome doubt and that scientific integrity requires following the facts even when they challenge prior beliefs.</b></span><span class="verdict" data-verdict="S10.1.5"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.5">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.5">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.1.6" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">To what extent does the ending complete the theme of courage that begins in chapter 1?</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.6">
+    <div class="bar" dir="ltr"><span>correct <b>The ending completes the theme by redefining courage as a continuous choice rather than a single public victory. Malone’s reflection—that courage is chosen again and again when the road is uncertain and others depend on you —and his choice to continue exploring show the theme’s development from seeking heroism to living responsibility.</b></span><span class="verdict" data-verdict="S10.1.6"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.6">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.6">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.1.7" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Evaluate Challenger’s decision to use a living pterodactyl as proof at the public meeting. Was it effective and responsible? Explain. Justify: state your judgment. Reasoning: explain why. Evidence: give details from the chapter.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.1.7">
+    <div class="bar" dir="ltr"><span>correct <b>Evaluate Challenger’s decision to use a living pterodactyl as proof at the public meeting. Was it effective and responsible? Explain. The decision was highly effective: the live pterodactyl delivered dramatic, irrefutable proof and silenced the skeptics, ending public ridicule. However, its responsibility is debatable—bringing a wild prehistoric animal into a crowded hall risked safety and the creature’s welfare; although they had it contained and protected, the act was risky and ethically questionable even if justified by the need to prove the discovery.</b></span><span class="verdict" data-verdict="S10.1.7"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.1.7">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.1.7">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">JRE (Justify, Reasoning and Evidence)</span><span class="ins ar2 num">2 سؤال</span></div><article class="q qopen" data-q="S10.2.1" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">By the end of the novel, is Malone a hero according to the lesson he has learned about courage? Justify: Reasoning: Evidence:</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.2.1">
+    <div class="bar" dir="ltr"><span>correct <b>By the end of the novel, is Malone a hero according to the lesson he has learned about courage? Justify: Yes. Malone can be judged a hero because he chooses courage repeatedly and acts for the good of others rather than seeking personal glory; his actions reflect the novel’s redefined ideal of heroism. Reasoning: The story values courage as an ongoing moral choice—acting despite fear when others depend on you and working within a team—rather than a single heroic deed performed for fame. Malone’s development emphasizes responsibility, teamwork, and steady bravery. 106 Evidence: In the final chapter Malone reflects that he had faced danger for his friends and worked as part of a team; he declines settling with Gladys and instead accepts Lord John’s offer to join another expedition, showing commitment to continued courageous action. Earlier in the narrative of this chapter we are also reminded that Challenger and others protected and transported crucial evidence (the wooden case) during their escape, illustrating shared, risky action.</b></span><span class="verdict" data-verdict="S10.2.1"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.2.1">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.2.1">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.2.2" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Does the ending suggest that personal growth is more valuable than fame, love, or wealth? Justify: Reasoning: Evidence:</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.2.2">
+    <div class="bar" dir="ltr"><span>correct <b>Does the ending suggest that personal growth is more valuable than fame, love, or wealth? Justify: Yes. The ending favors personal growth: Malone accepts the meaning he gained from the expedition instead of choosing marriage, fame, or immediate wealth. Reasoning: Malone started seeking approval and hero status, but by the end he values inner development—courage, teamwork, and purpose—over external rewards. The narrative makes clear that the expedition changed his identity and priorities more than the public recognition or money could. Evidence: Gladys marries William Potts, so Malone does not gain the love he sought; the public meeting proves the discovery with the pterodactyl (fame), and Lord John’s diamonds provide wealth. Despite these, Malone refuses to settle and chooses to join a new expedition, showing that his gained personal growth and commitment to discovery outweigh fame, love, or wealth.</b></span><span class="verdict" data-verdict="S10.2.2"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.2.2">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.2.2">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Choose the correct answer from a, b, c or d</span><span class="ins ar2 num">12 سؤال</span></div><article class="q" data-q="S10.3.1" data-ans="Many still doubt their story." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">How do many scientists react to the explorers' return?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.1"><span class="ltr">a</span><span>They immediately believe everything.</span></button><button class="opt" data-l="b" data-q="S10.3.1"><span class="ltr">b</span><span>Many still doubt their story.</span></button><button class="opt" data-l="c" data-q="S10.3.1"><span class="ltr">c</span><span>They ignore the newspapers.</span></button><button class="opt" data-l="d" data-q="S10.3.1"><span class="ltr">d</span><span>They ask for the plateau's location.</span></button></div>
+  <div class="ans" data-panel="S10.3.1">
+    <div class="bar" dir="ltr"><span>correct <b>Many still doubt their story.</b></span><span class="verdict" data-verdict="S10.3.1"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.2" data-ans="He gives the main report as a witness." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">What does Professor Summerlee do at the special meeting?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.2"><span class="ltr">a</span><span>He gives the main report as a witness.</span></button><button class="opt" data-l="b" data-q="S10.3.2"><span class="ltr">b</span><span>He leaves the hall.</span></button><button class="opt" data-l="c" data-q="S10.3.2"><span class="ltr">c</span><span>He says the plateau is false.</span></button><button class="opt" data-l="d" data-q="S10.3.2"><span class="ltr">d</span><span>He shows the diamond.</span></button></div>
+  <div class="ans" data-panel="S10.3.2">
+    <div class="bar" dir="ltr"><span>correct <b>He gives the main report as a witness.</b></span><span class="verdict" data-verdict="S10.3.2"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.3" data-ans="The animal itself" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">What does the sceptic say would satisfy him?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.3"><span class="ltr">a</span><span>A letter from Zambo</span></button><button class="opt" data-l="b" data-q="S10.3.3"><span class="ltr">b</span><span>More photographs</span></button><button class="opt" data-l="c" data-q="S10.3.3"><span class="ltr">c</span><span>A map</span></button><button class="opt" data-l="d" data-q="S10.3.3"><span class="ltr">d</span><span>The animal itself</span></button></div>
+  <div class="ans" data-panel="S10.3.3">
+    <div class="bar" dir="ltr"><span>correct <b>The animal itself</b></span><span class="verdict" data-verdict="S10.3.3"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.4" data-ans="a living pterodactyl" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">What is in Challenger's wooden case?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.4"><span class="ltr">a</span><span>a diamond</span></button><button class="opt" data-l="b" data-q="S10.3.4"><span class="ltr">b</span><span>a living pterodactyl</span></button><button class="opt" data-l="c" data-q="S10.3.4"><span class="ltr">c</span><span>a stegosaurus egg</span></button><button class="opt" data-l="d" data-q="S10.3.4"><span class="ltr">d</span><span>books</span></button></div>
+  <div class="ans" data-panel="S10.3.4">
+    <div class="bar" dir="ltr"><span>correct <b>a living pterodactyl</b></span><span class="verdict" data-verdict="S10.3.4"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.5" data-ans="It circles the hall once and flies out an open window." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">What does the pterodactyl do after it leaves the box?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.5"><span class="ltr">a</span><span>It attacks Summerlee.</span></button><button class="opt" data-l="b" data-q="S10.3.5"><span class="ltr">b</span><span>It flies to Gladys.</span></button><button class="opt" data-l="c" data-q="S10.3.5"><span class="ltr">c</span><span>It stays in the box.</span></button><button class="opt" data-l="d" data-q="S10.3.5"><span class="ltr">d</span><span>It circles the hall once and flies out an open window.</span></button></div>
+  <div class="ans" data-panel="S10.3.5">
+    <div class="bar" dir="ltr"><span>correct <b>It circles the hall once and flies out an open window.</b></span><span class="verdict" data-verdict="S10.3.5"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.6" data-ans="Gladys's husband" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">Who is William Potts?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.6"><span class="ltr">a</span><span>Challenger's friend</span></button><button class="opt" data-l="b" data-q="S10.3.6"><span class="ltr">b</span><span>Gladys's husband</span></button><button class="opt" data-l="c" data-q="S10.3.6"><span class="ltr">c</span><span>a newspaper editor</span></button><button class="opt" data-l="d" data-q="S10.3.6"><span class="ltr">d</span><span>Gladys's father</span></button></div>
+  <div class="ans" data-panel="S10.3.6">
+    <div class="bar" dir="ltr"><span>correct <b>Gladys's husband</b></span><span class="verdict" data-verdict="S10.3.6"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.7" data-ans="Her letter to him had never reached him." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">Why did Malone not know about Gladys's marriage?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.7"><span class="ltr">a</span><span>He did not ask.</span></button><button class="opt" data-l="b" data-q="S10.3.7"><span class="ltr">b</span><span>Her letter to him had never reached him.</span></button><button class="opt" data-l="c" data-q="S10.3.7"><span class="ltr">c</span><span>She refused to tell him.</span></button><button class="opt" data-l="d" data-q="S10.3.7"><span class="ltr">d</span><span>The newspaper did not print it.</span></button></div>
+  <div class="ans" data-panel="S10.3.7">
+    <div class="bar" dir="ltr"><span>correct <b>Her letter to him had never reached him.</b></span><span class="verdict" data-verdict="S10.3.7"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.8" data-ans="His life no longer needs Gladys's approval to have value." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">What does Malone understand after a week?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.8"><span class="ltr">a</span><span>His life no longer needs Gladys's approval to have value.</span></button><button class="opt" data-l="b" data-q="S10.3.8"><span class="ltr">b</span><span>He should leave England forever.</span></button><button class="opt" data-l="c" data-q="S10.3.8"><span class="ltr">c</span><span>He should write to Gladys.</span></button><button class="opt" data-l="d" data-q="S10.3.8"><span class="ltr">d</span><span>He should become a policeman.</span></button></div>
+  <div class="ans" data-panel="S10.3.8">
+    <div class="bar" dir="ltr"><span>correct <b>His life no longer needs Gladys's approval to have value.</b></span><span class="verdict" data-verdict="S10.3.8"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.9" data-ans="rough stones that are valuable diamonds" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">What does Lord John reveal at the dinner?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.9"><span class="ltr">a</span><span>an old map</span></button><button class="opt" data-l="b" data-q="S10.3.9"><span class="ltr">b</span><span>rough stones that are valuable diamonds</span></button><button class="opt" data-l="c" data-q="S10.3.9"><span class="ltr">c</span><span>a letter</span></button><button class="opt" data-l="d" data-q="S10.3.9"><span class="ltr">d</span><span>a pterodactyl egg</span></button></div>
+  <div class="ans" data-panel="S10.3.9">
+    <div class="bar" dir="ltr"><span>correct <b>rough stones that are valuable diamonds</b></span><span class="verdict" data-verdict="S10.3.9"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.10" data-ans="in a diamond mine" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">Where had Lord John seen blue volcanic clay before?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.10"><span class="ltr">a</span><span>in a diamond mine</span></button><button class="opt" data-l="b" data-q="S10.3.10"><span class="ltr">b</span><span>in a museum</span></button><button class="opt" data-l="c" data-q="S10.3.10"><span class="ltr">c</span><span>in London</span></button><button class="opt" data-l="d" data-q="S10.3.10"><span class="ltr">d</span><span>in a hospital</span></button></div>
+  <div class="ans" data-panel="S10.3.10">
+    <div class="bar" dir="ltr"><span>correct <b>in a diamond mine</b></span><span class="verdict" data-verdict="S10.3.10"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.11" data-ans="Build a private museum" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">What will Challenger do with his share?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.11"><span class="ltr">a</span><span>Buy a ship</span></button><button class="opt" data-l="b" data-q="S10.3.11"><span class="ltr">b</span><span>Build a private museum</span></button><button class="opt" data-l="c" data-q="S10.3.11"><span class="ltr">c</span><span>Write a novel</span></button><button class="opt" data-l="d" data-q="S10.3.11"><span class="ltr">d</span><span>Move to Brazil</span></button></div>
+  <div class="ans" data-panel="S10.3.11">
+    <div class="bar" dir="ltr"><span>correct <b>Build a private museum</b></span><span class="verdict" data-verdict="S10.3.11"></span></div>
+  </div>
+</article><article class="q" data-q="S10.3.12" data-ans="to go with Lord John on another expedition" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q12</span></div>
+  <p class="stem">What does Malone decide at the end? Write the name of the speaker.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="S10.3.12"><span class="ltr">a</span><span>to go with Lord John on another expedition</span></button><button class="opt" data-l="b" data-q="S10.3.12"><span class="ltr">b</span><span>to become a doctor</span></button><button class="opt" data-l="c" data-q="S10.3.12"><span class="ltr">c</span><span>to retire</span></button><button class="opt" data-l="d" data-q="S10.3.12"><span class="ltr">d</span><span>to marry Gladys</span></button></div>
+  <div class="ans" data-panel="S10.3.12">
+    <div class="bar" dir="ltr"><span>correct <b>to go with Lord John on another expedition</b></span><span class="verdict" data-verdict="S10.3.12"></span></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Who said it?</span><span class="ins ar2 num">4 سؤال</span></div><article class="q qopen" data-q="S10.4.1" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">"What evidence would satisfy you?"</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.4.1">
+    <div class="bar" dir="ltr"><span>correct <b>Professor Challenger</b></span><span class="verdict" data-verdict="S10.4.1"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.4.1">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.4.1">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.4.2" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">"Edward, this is my husband, William Potts."</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.4.2">
+    <div class="bar" dir="ltr"><span>correct <b>Gladys</b></span><span class="verdict" data-verdict="S10.4.2"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.4.2">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.4.2">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.4.3" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">"The whole group is worth at least two hundred thousand pounds. Four equal shares."</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.4.3">
+    <div class="bar" dir="ltr"><span>correct <b>Lord John Roxton</b></span><span class="verdict" data-verdict="S10.4.3"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.4.3">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.4.3">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.4.4" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">"Not yet. If you will take me, I would rather go with you."</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.4.4">
+    <div class="bar" dir="ltr"><span>correct <b>Malone</b></span><span class="verdict" data-verdict="S10.4.4"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.4.4">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.4.4">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">True or False, and Justify (علّل)</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="S10.5.1" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">The audience at the Institute believes the explorers at once.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.5.1">
+    <div class="bar" dir="ltr"><span>correct <b>False. Some members of the audience remained unconvinced and argued that photographs could be altered.</b></span><span class="verdict" data-verdict="S10.5.1"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.5.1">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.5.1">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.5.2" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Challenger proves the story by showing a living pterodactyl.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.5.2">
+    <div class="bar" dir="ltr"><span>correct <b>True. The pterodactyl climbs out of the box, circles the hall and flies out of the window.</b></span><span class="verdict" data-verdict="S10.5.2"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.5.2">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.5.2">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.5.3" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Gladys is waiting for Malone when he returns.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.5.3">
+    <div class="bar" dir="ltr"><span>correct <b>False. She is married to William Potts, and the letter she wrote never reached Malone.</b></span><span class="verdict" data-verdict="S10.5.3"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.5.3">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.5.3">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.5.4" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">The diamonds are divided into four equal shares.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.5.4">
+    <div class="bar" dir="ltr"><span>correct <b>True. Lord John says the group is worth at least two hundred thousand pounds and divides it into four equal shares.</b></span><span class="verdict" data-verdict="S10.5.4"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.5.4">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.5.4">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.5.5" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Malone decides to settle down and marry. Answer with JRE: Justify (your opinion), Reasoning (why), Evidence (from the chapter).</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.5.5">
+    <div class="bar" dir="ltr"><span>correct <b>False. He says "Not yet" and chooses to go on another expedition with Lord John.</b></span><span class="verdict" data-verdict="S10.5.5"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.5.5">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.5.5">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Essay Questions (مقالي) JRE</span><span class="ins ar2 num">2 سؤال</span></div><article class="q qopen" data-q="S10.6.1" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Why does the story end with Malone's new idea of courage? Use JRE.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.6.1">
+    <div class="bar" dir="ltr"><span>correct <b>Justify: It shows how Malone has grown. Reasoning: At the start he thought courage could be won like a prize, but the journey taught him it is a repeated choice. Evidence: He says courage is "a choice made again and again - when the road is uncertain, when fear is real, and when someone else is depending on you".</b></span><span class="verdict" data-verdict="S10.6.1"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.6.1">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.6.1">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="S10.6.2" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Does Challenger prove his claim in the best way possible? Use JRE. N O T E S</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="S10.6.2">
+    <div class="bar" dir="ltr"><span>correct <b>Does Challenger prove his claim in the best way possible? Use JRE. 107 Justify: Yes, it is the most dramatic and convincing proof. Reasoning: Photographs and bones can be questioned, but a living animal cannot be denied. Evidence: When the sceptic asks for the animal itself, Challenger opens the case and a pterodactyl flies around the hall, and "no one laughed at Professor Challenger after that". N O T E S 108</b></span><span class="verdict" data-verdict="S10.6.2"></span></div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="S10.6.2">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="S10.6.2">أجبتها غلط</button></div>
+  </div>
+</article></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="story10">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="story10">خلصت الفصل</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"S10.1.1": "story10", "S10.1.2": "story10", "S10.1.3": "story10", "S10.1.4": "story10", "S10.1.5": "story10", "S10.1.6": "story10", "S10.1.7": "story10", "S10.2.1": "story10", "S10.2.2": "story10", "S10.3.1": "story10", "S10.3.2": "story10", "S10.3.3": "story10", "S10.3.4": "story10", "S10.3.5": "story10", "S10.3.6": "story10", "S10.3.7": "story10", "S10.3.8": "story10", "S10.3.9": "story10", "S10.3.10": "story10", "S10.3.11": "story10", "S10.3.12": "story10", "S10.4.1": "story10", "S10.4.2": "story10", "S10.4.3": "story10", "S10.4.4": "story10", "S10.5.1": "story10", "S10.5.2": "story10", "S10.5.3": "story10", "S10.5.4": "story10", "S10.5.5": "story10", "S10.6.1": "story10", "S10.6.2": "story10"}, "tot": {"story10": 32}, "words": 10, "total": 32}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل التسجيل':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit10.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>
