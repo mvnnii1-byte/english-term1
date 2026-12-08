@@ -86,8 +86,8 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .dot{width:15px;height:15px;border:1px solid var(--muted);background:transparent;cursor:pointer;padding:0;flex:none}
 .dot.seen{background:#3A3A3A;border-color:#3A3A3A}
 .dot.recalled{background:var(--accent);border-color:var(--accent)}
-.vtop{margin-bottom:6px;line-height:1.9}
-.vtop .dot{vertical-align:-2px;margin-inline-end:9px}
+.vtop{margin-bottom:6px;line-height:1.9;display:flex;flex-wrap:wrap;align-items:baseline}
+.vtop .dot{align-self:center;margin-inline-end:9px}
 .vline{display:inline}
 .vsep{color:#3A3A3A;margin:0 6px}
 .vfilter{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -124,6 +124,9 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
  .q .stem{font-size:17px}
  .vw{grid-template-columns:1fr;gap:6px;align-items:stretch}
  .vtop{line-height:1.7}
+ .vtop .ipa{order:3;flex-basis:100%;margin-inline-start:0;margin-top:1px}
+ .vtop .sepa{display:none}
+ .vtop .vline{display:contents}
  .ex{grid-template-columns:1fr;gap:2px;border-inline-start:0;padding-inline-start:0}
  .ex .n{margin-top:3px}
  .htitle{font-size:12px;line-height:1.6}
@@ -161,7 +164,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
  </div>
  <div class="vlist"><div class="vw" data-state="new" data-w="absolute word (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">absolute word</span><span class="vsep">·</span><span class="ipa">/ˈæbsəluːt wɜːd/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">absolute word</span><span class="vsep sepa">·</span><span class="ipa">/ˈæbsəluːt wɜːd/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -170,7 +173,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="bias (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">bias</span><span class="vsep">·</span><span class="ipa">/ˈbaɪəs/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">bias</span><span class="vsep sepa">·</span><span class="ipa">/ˈbaɪəs/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">bias against / towards / in favour of + noun</div>
   </div>
   <div class="r">
@@ -179,7 +182,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="biased (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">biased</span><span class="vsep">·</span><span class="ipa">/ˈbaɪəst/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">biased</span><span class="vsep sepa">·</span><span class="ipa">/ˈbaɪəst/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">biased against / towards / in favour of + noun</div>
   </div>
   <div class="r">
@@ -188,7 +191,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="biased language (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">biased language</span><span class="vsep">·</span><span class="ipa">/ˈbaɪəst ˈlæŋɡwɪdʒ/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">biased language</span><span class="vsep sepa">·</span><span class="ipa">/ˈbaɪəst ˈlæŋɡwɪdʒ/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -197,7 +200,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="comparison (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">comparison</span><span class="vsep">·</span><span class="ipa">/kəmˈpærɪsn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">comparison</span><span class="vsep sepa">·</span><span class="ipa">/kəmˈpærɪsn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">comparison between A and B; in comparison with / to</div>
   </div>
   <div class="r">
@@ -206,7 +209,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="evaluative adjective (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">evaluative adjective</span><span class="vsep">·</span><span class="ipa">/ɪˈvæljuətɪv ˈædʒɪktɪv/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">evaluative adjective</span><span class="vsep sepa">·</span><span class="ipa">/ɪˈvæljuətɪv ˈædʒɪktɪv/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -215,7 +218,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="fast-changing (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">fast-changing</span><span class="vsep">·</span><span class="ipa">/ˌfɑːst ˈtʃeɪndʒɪŋ/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">fast-changing</span><span class="vsep sepa">·</span><span class="ipa">/ˌfɑːst ˈtʃeɪndʒɪŋ/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     
   </div>
   <div class="r">
@@ -224,7 +227,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="hedging word (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">hedging word</span><span class="vsep">·</span><span class="ipa">/ˈhedʒɪŋ wɜːd/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">hedging word</span><span class="vsep sepa">·</span><span class="ipa">/ˈhedʒɪŋ wɜːd/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -233,7 +236,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="highlight-reel effect (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">highlight-reel effect</span><span class="vsep">·</span><span class="ipa">/ˈhaɪlaɪt riːl ɪˈfekt/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">highlight-reel effect</span><span class="vsep sepa">·</span><span class="ipa">/ˈhaɪlaɪt riːl ɪˈfekt/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -242,7 +245,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="intensifier (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">intensifier</span><span class="vsep">·</span><span class="ipa">/ɪnˈtensɪfaɪə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">intensifier</span><span class="vsep sepa">·</span><span class="ipa">/ɪnˈtensɪfaɪə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -251,7 +254,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="neutral language (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">neutral language</span><span class="vsep">·</span><span class="ipa">/ˈnjuːtrəl ˈlæŋɡwɪdʒ/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">neutral language</span><span class="vsep sepa">·</span><span class="ipa">/ˈnjuːtrəl ˈlæŋɡwɪdʒ/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -260,7 +263,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="psychiatry (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">psychiatry</span><span class="vsep">·</span><span class="ipa">/saɪˈkaɪətri/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">psychiatry</span><span class="vsep sepa">·</span><span class="ipa">/saɪˈkaɪətri/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">psychiatry + noun</div>
   </div>
   <div class="r">
@@ -269,7 +272,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="reshape (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">reshape</span><span class="vsep">·</span><span class="ipa">/ˌriːˈʃeɪp/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">reshape</span><span class="vsep sepa">·</span><span class="ipa">/ˌriːˈʃeɪp/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">reshape + noun</div>
   </div>
   <div class="r">
@@ -278,7 +281,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="rhetorical question (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">rhetorical question</span><span class="vsep">·</span><span class="ipa">/rɪˈtɒrɪkl ˈkwestʃən/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">rhetorical question</span><span class="vsep sepa">·</span><span class="ipa">/rɪˈtɒrɪkl ˈkwestʃən/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -287,7 +290,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="social (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">social</span><span class="vsep">·</span><span class="ipa">/ˈsəʊʃl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">social</span><span class="vsep sepa">·</span><span class="ipa">/ˈsəʊʃl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     
   </div>
   <div class="r">
@@ -296,7 +299,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="acquaintance (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">acquaintance</span><span class="vsep">·</span><span class="ipa">/əˈkweɪntəns/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">acquaintance</span><span class="vsep sepa">·</span><span class="ipa">/əˈkweɪntəns/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">an acquaintance of + noun</div>
   </div>
   <div class="r">
@@ -305,7 +308,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="celebrity (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">celebrity</span><span class="vsep">·</span><span class="ipa">/səˈlebrəti/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">celebrity</span><span class="vsep sepa">·</span><span class="ipa">/səˈlebrəti/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -314,7 +317,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="behavioral (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">behavioral</span><span class="vsep">·</span><span class="ipa">/bɪˈheɪvjərəl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">behavioral</span><span class="vsep sepa">·</span><span class="ipa">/bɪˈheɪvjərəl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     
   </div>
   <div class="r">
@@ -323,7 +326,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="construct (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">construct</span><span class="vsep">·</span><span class="ipa">/kənˈstrʌkt/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">construct</span><span class="vsep sepa">·</span><span class="ipa">/kənˈstrʌkt/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">construct + noun</div>
   </div>
   <div class="r">
@@ -332,7 +335,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="convincing (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">convincing</span><span class="vsep">·</span><span class="ipa">/kənˈvɪnsɪŋ/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">convincing</span><span class="vsep sepa">·</span><span class="ipa">/kənˈvɪnsɪŋ/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">convincing + noun</div>
   </div>
   <div class="r">
@@ -341,7 +344,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="decade (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">decade</span><span class="vsep">·</span><span class="ipa">/ˈdekeɪd/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">decade</span><span class="vsep sepa">·</span><span class="ipa">/ˈdekeɪd/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -350,7 +353,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="dissatisfaction (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">dissatisfaction</span><span class="vsep">·</span><span class="ipa">/ˌdɪssætɪsˈfækʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">dissatisfaction</span><span class="vsep sepa">·</span><span class="ipa">/ˌdɪssætɪsˈfækʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">dissatisfaction with / at + noun</div>
   </div>
   <div class="r">
@@ -359,7 +362,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="expectation (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">expectation</span><span class="vsep">·</span><span class="ipa">/ˌekspekˈteɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">expectation</span><span class="vsep sepa">·</span><span class="ipa">/ˌekspekˈteɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">expectation of + noun/ that-clause; meet / exceed expectations</div>
   </div>
   <div class="r">
@@ -368,7 +371,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="filtered (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">filtered</span><span class="vsep">·</span><span class="ipa">/ˈfɪltəd/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">filtered</span><span class="vsep sepa">·</span><span class="ipa">/ˈfɪltəd/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">filtered + noun</div>
   </div>
   <div class="r">
@@ -377,7 +380,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="formation (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">formation</span><span class="vsep">·</span><span class="ipa">/fɔːˈmeɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">formation</span><span class="vsep sepa">·</span><span class="ipa">/fɔːˈmeɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -386,7 +389,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="gap (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">gap</span><span class="vsep">·</span><span class="ipa">/ɡæp/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">gap</span><span class="vsep sepa">·</span><span class="ipa">/ɡæp/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">a gap between A and B; a gap in + noun</div>
   </div>
   <div class="r">
@@ -395,7 +398,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="image-based (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">image-based</span><span class="vsep">·</span><span class="ipa">/ˈɪmɪdʒ beɪst/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">image-based</span><span class="vsep sepa">·</span><span class="ipa">/ˈɪmɪdʒ beɪst/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     
   </div>
   <div class="r">
@@ -404,7 +407,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="individual (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">individual</span><span class="vsep">·</span><span class="ipa">/ˌɪndɪˈvɪdʒuəl/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">individual</span><span class="vsep sepa">·</span><span class="ipa">/ˌɪndɪˈvɪdʒuəl/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -413,7 +416,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="influencer (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">influencer</span><span class="vsep">·</span><span class="ipa">/ˈɪnfluənsə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">influencer</span><span class="vsep sepa">·</span><span class="ipa">/ˈɪnfluənsə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -422,7 +425,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="imply (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">imply</span><span class="vsep">·</span><span class="ipa">/ɪmˈplaɪ/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">imply</span><span class="vsep sepa">·</span><span class="ipa">/ɪmˈplaɪ/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">imply + that-clause / noun</div>
   </div>
   <div class="r">
@@ -431,7 +434,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="instinctively (adv)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">instinctively</span><span class="vsep">·</span><span class="ipa">/ɪnˈstɪŋktɪvli/</span><span class="vsep">·</span><span class="pos">adv</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">instinctively</span><span class="vsep sepa">·</span><span class="ipa">/ɪnˈstɪŋktɪvli/</span><span class="vsep">·</span><span class="pos">adv</span></span></div>
     <div class="coll">instinctively + verb</div>
   </div>
   <div class="r">
@@ -440,7 +443,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="mechanism (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">mechanism</span><span class="vsep">·</span><span class="ipa">/ˈmekənɪzəm/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">mechanism</span><span class="vsep sepa">·</span><span class="ipa">/ˈmekənɪzəm/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">a mechanism for + noun / V-ing</div>
   </div>
   <div class="r">
@@ -449,7 +452,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="media literacy (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">media literacy</span><span class="vsep">·</span><span class="ipa">/ˈmiːdiə ˈlɪtərəsi/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">media literacy</span><span class="vsep sepa">·</span><span class="ipa">/ˈmiːdiə ˈlɪtərəsi/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     
   </div>
   <div class="r">
@@ -458,7 +461,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="pressure (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">pressure</span><span class="vsep">·</span><span class="ipa">/ˈpreʃə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">pressure</span><span class="vsep sepa">·</span><span class="ipa">/ˈpreʃə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">pressure on + noun; pressure to + infinitive; under pressure</div>
   </div>
   <div class="r">
@@ -467,7 +470,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="psychological (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">psychological</span><span class="vsep">·</span><span class="ipa">/ˌsaɪkəˈlɒdʒɪkl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">psychological</span><span class="vsep sepa">·</span><span class="ipa">/ˌsaɪkəˈlɒdʒɪkl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">psychological + noun</div>
   </div>
   <div class="r">
@@ -476,7 +479,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="publish (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">publish</span><span class="vsep">·</span><span class="ipa">/ˈpʌblɪʃ/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">publish</span><span class="vsep sepa">·</span><span class="ipa">/ˈpʌblɪʃ/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">publish + noun / in + journal</div>
   </div>
   <div class="r">
@@ -485,7 +488,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="highlight (v / n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">highlight</span><span class="vsep">·</span><span class="ipa">/ˈhaɪlaɪt/</span><span class="vsep">·</span><span class="pos">v / n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">highlight</span><span class="vsep sepa">·</span><span class="ipa">/ˈhaɪlaɪt/</span><span class="vsep">·</span><span class="pos">v / n</span></span></div>
     <div class="coll">highlight + noun / that-clause</div>
   </div>
   <div class="r">
@@ -494,7 +497,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="reel effect (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">reel effect</span><span class="vsep">·</span><span class="ipa">/riːl ɪˈfekt/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">reel effect</span><span class="vsep sepa">·</span><span class="ipa">/riːl ɪˈfekt/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">reel effect on + noun</div>
   </div>
   <div class="r">
@@ -503,7 +506,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="aggressive (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">aggressive</span><span class="vsep">·</span><span class="ipa">/əˈɡresɪv/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">aggressive</span><span class="vsep sepa">·</span><span class="ipa">/əˈɡresɪv/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">aggressive towards + noun</div>
   </div>
   <div class="r">
@@ -512,7 +515,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="association (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">association</span><span class="vsep">·</span><span class="ipa">/əˌsəʊsiˈeɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">association</span><span class="vsep sepa">·</span><span class="ipa">/əˌsəʊsiˈeɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">association with / between + noun</div>
   </div>
   <div class="r">
@@ -521,7 +524,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="inspire (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">inspire</span><span class="vsep">·</span><span class="ipa">/ɪnˈspaɪə/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">inspire</span><span class="vsep sepa">·</span><span class="ipa">/ɪnˈspaɪə/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">inspire A to + infinitive; inspire + noun</div>
   </div>
   <div class="r">
@@ -530,7 +533,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="balance (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">balance</span><span class="vsep">·</span><span class="ipa">/ˈbæləns/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">balance</span><span class="vsep sepa">·</span><span class="ipa">/ˈbæləns/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">balance between A and B</div>
   </div>
   <div class="r">
@@ -539,7 +542,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="rise (n / v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">rise</span><span class="vsep">·</span><span class="ipa">/raɪz/</span><span class="vsep">·</span><span class="pos">n / v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">rise</span><span class="vsep sepa">·</span><span class="ipa">/raɪz/</span><span class="vsep">·</span><span class="pos">n / v</span></span></div>
     <div class="coll">rise in + noun; rise by/ to + number</div>
   </div>
   <div class="r">
@@ -548,7 +551,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="basically (adv)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">basically</span><span class="vsep">·</span><span class="ipa">/ˈbeɪsɪkli/</span><span class="vsep">·</span><span class="pos">adv</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">basically</span><span class="vsep sepa">·</span><span class="ipa">/ˈbeɪsɪkli/</span><span class="vsep">·</span><span class="pos">adv</span></span></div>
     <div class="coll">basically + clause</div>
   </div>
   <div class="r">
@@ -557,7 +560,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="intense (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">intense</span><span class="vsep">·</span><span class="ipa">/ɪnˈtens/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">intense</span><span class="vsep sepa">·</span><span class="ipa">/ɪnˈtens/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">intense + noun</div>
   </div>
   <div class="r">
@@ -566,7 +569,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="skincare (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">skincare</span><span class="vsep">·</span><span class="ipa">/ˈskɪnkeə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">skincare</span><span class="vsep sepa">·</span><span class="ipa">/ˈskɪnkeə/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">skincare + noun</div>
   </div>
   <div class="r">
@@ -575,7 +578,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="celebrities (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">celebrities</span><span class="vsep">·</span><span class="ipa">/səˈlebrətiz/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">celebrities</span><span class="vsep sepa">·</span><span class="ipa">/səˈlebrətiz/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">celebrities + verb (plural)</div>
   </div>
   <div class="r">
@@ -584,7 +587,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="judgment (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">judgment</span><span class="vsep">·</span><span class="ipa">/ˈdʒʌdʒmənt/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">judgment</span><span class="vsep sepa">·</span><span class="ipa">/ˈdʒʌdʒmənt/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">judgment on / about + noun; use good judgment</div>
   </div>
   <div class="r">
@@ -593,7 +596,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="action (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">action</span><span class="vsep">·</span><span class="ipa">/ˈækʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">action</span><span class="vsep sepa">·</span><span class="ipa">/ˈækʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">action on / against + noun; take action</div>
   </div>
   <div class="r">
@@ -602,7 +605,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="carry (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">carry</span><span class="vsep">·</span><span class="ipa">/ˈkæri/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">carry</span><span class="vsep sepa">·</span><span class="ipa">/ˈkæri/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">carry + noun</div>
   </div>
   <div class="r">
@@ -611,7 +614,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="communication (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">communication</span><span class="vsep">·</span><span class="ipa">/kəˌmjuːnɪˈkeɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">communication</span><span class="vsep sepa">·</span><span class="ipa">/kəˌmjuːnɪˈkeɪʃn/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">communication with + person; communication between A and B</div>
   </div>
   <div class="r">
@@ -620,7 +623,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="describe (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">describe</span><span class="vsep">·</span><span class="ipa">/dɪˈskraɪb/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">describe</span><span class="vsep sepa">·</span><span class="ipa">/dɪˈskraɪb/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">describe A as B; describe + noun</div>
   </div>
   <div class="r">
@@ -629,7 +632,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="especially (adv)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">especially</span><span class="vsep">·</span><span class="ipa">/ɪˈspeʃəli/</span><span class="vsep">·</span><span class="pos">adv</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">especially</span><span class="vsep sepa">·</span><span class="ipa">/ɪˈspeʃəli/</span><span class="vsep">·</span><span class="pos">adv</span></span></div>
     <div class="coll">especially + adjective/ noun phrase</div>
   </div>
   <div class="r">
@@ -638,7 +641,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="hidden (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">hidden</span><span class="vsep">·</span><span class="ipa">/ˈhɪdn/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">hidden</span><span class="vsep sepa">·</span><span class="ipa">/ˈhɪdn/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">hidden + noun</div>
   </div>
   <div class="r">
@@ -647,7 +650,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="exaggerate (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">exaggerate</span><span class="vsep">·</span><span class="ipa">/ɪɡˈzædʒəreɪt/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">exaggerate</span><span class="vsep sepa">·</span><span class="ipa">/ɪɡˈzædʒəreɪt/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">exaggerate + noun</div>
   </div>
   <div class="r">
@@ -656,7 +659,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="accurate (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">accurate</span><span class="vsep">·</span><span class="ipa">/ˈækjərət/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">accurate</span><span class="vsep sepa">·</span><span class="ipa">/ˈækjərət/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">accurate + noun; accurate about + noun</div>
   </div>
   <div class="r">
@@ -665,7 +668,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="reliable (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">reliable</span><span class="vsep">·</span><span class="ipa">/rɪˈlaɪəbl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">reliable</span><span class="vsep sepa">·</span><span class="ipa">/rɪˈlaɪəbl/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">reliable + noun; reliable source of + noun</div>
   </div>
   <div class="r">
@@ -674,7 +677,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="misleading (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">misleading</span><span class="vsep">·</span><span class="ipa">/ˌmɪsˈliːdɪŋ/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">misleading</span><span class="vsep sepa">·</span><span class="ipa">/ˌmɪsˈliːdɪŋ/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">misleading + noun</div>
   </div>
   <div class="r">
@@ -683,7 +686,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="verify (v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">verify</span><span class="vsep">·</span><span class="ipa">/ˈverɪfaɪ/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">verify</span><span class="vsep sepa">·</span><span class="ipa">/ˈverɪfaɪ/</span><span class="vsep">·</span><span class="pos">v</span></span></div>
     <div class="coll">verify + noun / that-clause</div>
   </div>
   <div class="r">
@@ -692,7 +695,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="claim (n / v)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">claim</span><span class="vsep">·</span><span class="ipa">/kleɪm/</span><span class="vsep">·</span><span class="pos">n / v</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">claim</span><span class="vsep sepa">·</span><span class="ipa">/kleɪm/</span><span class="vsep">·</span><span class="pos">n / v</span></span></div>
     <div class="coll">claim + that-clause; claim to + infinitive</div>
   </div>
   <div class="r">
@@ -701,7 +704,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="evidence (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">evidence</span><span class="vsep">·</span><span class="ipa">/ˈevɪdəns/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">evidence</span><span class="vsep sepa">·</span><span class="ipa">/ˈevɪdəns/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">evidence of / for + noun; evidence that + clause</div>
   </div>
   <div class="r">
@@ -710,7 +713,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="perspective (n)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">perspective</span><span class="vsep">·</span><span class="ipa">/pəˈspektɪv/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">perspective</span><span class="vsep sepa">·</span><span class="ipa">/pəˈspektɪv/</span><span class="vsep">·</span><span class="pos">n</span></span></div>
     <div class="coll">perspective on + noun</div>
   </div>
   <div class="r">
@@ -719,7 +722,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
   </div>
 </div><div class="vw" data-state="new" data-w="objective (adj)">
   <div class="l">
-    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">objective</span><span class="vsep">·</span><span class="ipa">/əbˈdʒektɪv/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
+    <div class="vtop"><button class="dot" aria-label="حالة الكلمة"></button><span class="vline"><span class="w">objective</span><span class="vsep sepa">·</span><span class="ipa">/əbˈdʒektɪv/</span><span class="vsep">·</span><span class="pos">adj</span></span></div>
     <div class="coll">objective + noun</div>
   </div>
   <div class="r">
