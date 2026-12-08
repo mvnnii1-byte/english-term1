@@ -275,15 +275,27 @@ table.tbl td:first-child{color:#fff}
 .q.starred .star{color:#ffd27f}
 body.practice{padding-bottom:120px}
 @media (max-width:700px){
- body.practice .hero{display:none}
- body.practice .qmode{margin-top:2px}
- body.practice .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- body.practice .filters select{width:100%;min-width:0}
- body.practice #fq{grid-column:1/-1}
- body.practice .starchk{grid-column:1/-1;justify-self:start}
- body.practice .qles,body.practice .qsrc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+ body.practice .hero{padding:10px 12px;margin:0 0 8px}
+ body.practice .hero h1{font-size:17px;margin:0;line-height:1.25}
+ body.practice .hero p{display:none!important}
+ body.practice .hero .chips{display:none!important}
+ body.practice .tabs2{flex-wrap:nowrap;overflow-x:auto;margin:0 0 8px}
+ body.practice .tabs2 button{flex:0 0 auto}
+ body.practice .qmode{margin:0 0 6px}
+ body.practice .qles,body.practice .qsrc{flex-wrap:nowrap;overflow-x:auto;margin:0 0 6px}
  body.practice .qles button,body.practice .qsrc button{flex:0 0 auto}
+ body.practice #fbox{display:none}
+ body.fopen #fbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+ body.fopen #fbox select{width:100%;min-width:0}
+ body.fopen #fbox #fq{grid-column:1/-1}
+ body.practice .count{margin:0 0 8px}
 }
+.fbtn{display:none}
+@media (max-width:700px){ body.practice .fbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:999px;padding:7px 14px;font-size:13px;font-family:inherit;cursor:pointer;margin:0 0 10px} }
+.q .meta .achip{max-width:calc(100% - 104px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q .meta .star{flex:0 0 auto}
+.chipbtn{border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:999px;padding:8px 12px;font-size:13.5px;font-family:inherit;cursor:pointer}
+.chipbtn[aria-pressed=true]{background:rgba(255,210,127,.16);border-color:#ffd27f;color:#ffd27f}
 body.practice #qlist .q.cur{border-color:var(--accent);padding:18px}
 body.practice #qlist .q.cur p.stem{font-size:21px;line-height:1.55;margin:0 0 16px}
 body.practice #qlist .q.cur .opts{gap:10px}
