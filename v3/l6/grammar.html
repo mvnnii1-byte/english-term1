@@ -1,0 +1,528 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرامر — الدرس 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{margin:0 0 20px}
+.fig img{width:100%;height:168px;object-fit:cover;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{height:210px}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 2 · الدرس 2<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit2.html">الوحدة 2</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">القسم <span class="num">2</span> من <span class="num">4</span></div>
+   <h1>جرامر</h1>
+   <div class="ssub">من كتاب الشرح · وأسئلة كتاب الأسئلة بعد كل جزء</div>
+ </div>
+ 
+ <div class="ins ar2" style="margin:2px 0 10px">11 قاعدة في هذا الدرس</div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص140</span><span class="ins" dir="ltr">Grammar Focus · Gerunds and infinitives</span></div><p class="bp">A verb that follows another verb takes one of two forms: the -ing form (gerund) or the infinitive (to + base verb). The first verb decides which one to use, so these patterns must be learned with the verb. A gerund works like a noun: it can be the subject of a sentence, the object of a verb or the word after a preposition.</p><p class="bp arp"><span class="ar" dir="rtl">القاعدة: بعض الأفعال يأتي بعدها</span> V-ing <span class="ar" dir="rtl">(مثل</span> enjoy, avoid, finish)<span class="ar" dir="rtl">، وبعضها يأتي بعدها</span> to + V1 <span class="ar" dir="rtl">(مثل</span> decide, hope, plan)<span class="ar" dir="rtl">، وبعضها يقبل الشكلين. وبعد حرف الجر نستخدم دائمًا</span> V-ing. <span class="ar" dir="rtl">والنفي بوضع</span> not <span class="ar" dir="rtl">قبل الصيغة.</span></p></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص140</span><span class="ins" dir="ltr">1. Verbs followed by the -ing form (gerund)</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Verb</th><th>Example</th></tr></thead><tbody><tr><td data-l="Verb">admit, deny</td><td data-l="Example">Karim admitted borrowing my pen without asking.</td></tr><tr><td data-l="Verb">appreciate</td><td data-l="Example">I appreciate having your help.</td></tr><tr><td data-l="Verb">avoid</td><td data-l="Example">The driver avoided hitting the motorbike.</td></tr><tr><td data-l="Verb">consider</td><td data-l="Example">She is considering joining the drama club.</td></tr><tr><td data-l="Verb">delay, postpone</td><td data-l="Example">They delayed starting the rehearsal.</td></tr><tr><td data-l="Verb">dislike, enjoy, fancy</td><td data-l="Example">He enjoys sleeping in the afternoon.</td></tr><tr><td data-l="Verb">finish</td><td data-l="Example">They have finished working.</td></tr><tr><td data-l="Verb">imagine</td><td data-l="Example">I can imagine living by the sea.</td></tr><tr><td data-l="Verb">include</td><td data-l="Example">The course includes learning to paint.</td></tr><tr><td data-l="Verb">keep</td><td data-l="Example">She keeps practising the piano.</td></tr><tr><td data-l="Verb">mind</td><td data-l="Example">Do you mind opening the window?</td></tr><tr><td data-l="Verb">miss</td><td data-l="Example">He misses playing football.</td></tr><tr><td data-l="Verb">practise</td><td data-l="Example">They practise playing tennis every day.</td></tr><tr><td data-l="Verb">risk</td><td data-l="Example">Do not risk losing your phone.</td></tr><tr><td data-l="Verb">suggest</td><td data-l="Example">My friend suggested going for a picnic.</td></tr></tbody></table></div><p class="bp">Negative: He suggested not going to the club.</p></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص140</span><span class="ins" dir="ltr">2. Verbs followed by the infinitive (to + V1)</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Verb</th><th>Example</th></tr></thead><tbody><tr><td data-l="Verb">afford</td><td data-l="Example">We cannot afford to buy a new instrument.</td></tr><tr><td data-l="Verb">agree, arrange, decide</td><td data-l="Example">Everyone agreed to meet at the airport.</td></tr><tr><td data-l="Verb">choose, deserve</td><td data-l="Example">She deserves to win.</td></tr><tr><td data-l="Verb">expect, hope, plan, intend</td><td data-l="Example">I hope to finish my homework this evening.</td></tr><tr><td data-l="Verb">fail, manage</td><td data-l="Example">He failed to arrive on time. She managed to finish the painting.</td></tr><tr><td data-l="Verb">help</td><td data-l="Example">They helped to organise the event.</td></tr><tr><td data-l="Verb">learn</td><td data-l="Example">I learned to swim when I was three.</td></tr><tr><td data-l="Verb">offer, promise, threaten</td><td data-l="Example">She promised to help her mother.</td></tr><tr><td data-l="Verb">pretend, seem</td><td data-l="Example">He pretended to sleep. She seems to enjoy art.</td></tr><tr><td data-l="Verb">refuse, want, wish, would like</td><td data-l="Example">What do you want to do in the summer?</td></tr><tr><td data-l="Verb">Negative: He intended not to go</td><td data-l="Example">to the club.</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص140</span><span class="ins" dir="ltr">3. Verbs that take both forms with the same meaning</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody><tr><td data-l="Pattern">love, like, hate, prefer</td><td data-l="Example">I like to draw / like drawing every day.</td></tr><tr><td data-l="Pattern">start, begin, continue</td><td data-l="Example">It has started to rain / started raining.</td></tr><tr><td data-l="Pattern">would love / would like / would prefer + to-infinitive only</td><td data-l="Example">I would love to go for a swim. (NOT would love going)</td></tr><tr><td data-l="Pattern">start / begin in the continuous + to-infinitive only</td><td data-l="Example">It was starting to rain. (NOT starting raining)</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص141</span><span class="ins" dir="ltr">4. Verbs that change meaning: stop, remember, forget, regret, try, go on</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Pattern</th><th>Meaning and example</th></tr></thead><tbody><tr><td data-l="Pattern">stop + V-ing</td><td data-l="Meaning and example">Leila stopped listening to the radio. (she ended the action)</td></tr><tr><td data-l="Pattern">stop + to V1</td><td data-l="Meaning and example">Leila stopped to listen to the radio. (she stopped another action in order to listen)</td></tr><tr><td data-l="Pattern">remember + V-ing</td><td data-l="Meaning and example">I remember phoning my mother. (I phoned, and I recall it)</td></tr><tr><td data-l="Pattern">remember + to V1</td><td data-l="Meaning and example">I remembered to phone my mother. (I did not forget)</td></tr><tr><td data-l="Pattern">forget + V-ing</td><td data-l="Meaning and example">I will never forget meeting the president.</td></tr><tr><td data-l="Pattern">forget + to V1</td><td data-l="Meaning and example">I forgot to bring my book.</td></tr><tr><td data-l="Pattern">regret + V-ing</td><td data-l="Meaning and example">I regret arriving late. (I am sorry about it)</td></tr><tr><td data-l="Pattern">regret + to V1</td><td data-l="Meaning and example">I regret to say that you cannot go. (formal: sorry to tell)</td></tr><tr><td data-l="Pattern">try + V-ing</td><td data-l="Meaning and example">Try logging off and on again. (an experiment)</td></tr><tr><td data-l="Pattern">try + to V1</td><td data-l="Meaning and example">He tried to control the children. (he made an effort)</td></tr><tr><td data-l="Pattern">go on + V-ing</td><td data-l="Meaning and example">He went on shouting. (continued)</td></tr><tr><td data-l="Pattern">go on + to V1</td><td data-l="Meaning and example">He finished maths, then went on to study physics. (the next action)</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص141</span><span class="ins" dir="ltr">5. Preposition + -ing</span></div><p class="bp">After any preposition we use the -ing form, never the infinitive: She is good at painting. He left without saying goodbye. Thank you for helping.</p><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody><tr><td data-l="Pattern">adapt to, get used to, be used to</td><td data-l="Example">I am used to spending the holidays in Sharm.</td></tr><tr><td data-l="Pattern">look forward to</td><td data-l="Example">We look forward to seeing you.</td></tr><tr><td data-l="Pattern">be accustomed to, take to</td><td data-l="Example">Rodayna took to living in Aswan.</td></tr><tr><td data-l="Pattern">object to, be opposed to</td><td data-l="Example">He objects to paying more.</td></tr><tr><td data-l="Pattern">contribute to, devote ... to, lead to</td><td data-l="Example">Reading contributes to improving your vocabulary.</td></tr><tr><td data-l="Pattern">prefer ... to ...</td><td data-l="Example">I prefer drinking coffee to eating sweets.</td></tr><tr><td data-l="Pattern">be interested in, be good at, be keen on</td><td data-l="Example">She is interested in learning calligraphy.</td></tr></tbody></table></div><p class="bp">✗ I look forward to see you. ✓ I look forward to seeing you. ✗ She is good at to paint. ✓ She is good at painting. ✗ He is used to get up early. (habit) ✓ He is used to getting up early.</p></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص141</span><span class="ins" dir="ltr">6. Fixed expressions followed by -ing</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Expression</th><th>Example</th></tr></thead><tbody><tr><td data-l="Expression">be busy, be worth</td><td data-l="Example">The film is worth watching. She is busy revising.</td></tr><tr><td data-l="Expression">can't help, can't stand</td><td data-l="Example">I can't help feeling sorry for him.</td></tr><tr><td data-l="Expression">It's no use, It's no good</td><td data-l="Example">It's no use complaining.</td></tr><tr><td data-l="Expression">It's a waste of time / money</td><td data-l="Example">It's a waste of money buying a second car.</td></tr><tr><td data-l="Expression">There is no point in</td><td data-l="Example">There is no point in arguing.</td></tr><tr><td data-l="Expression">spend / waste time</td><td data-l="Example">He spends hours drawing.</td></tr><tr><td data-l="Expression">go + activity</td><td data-l="Example">We went swimming and fishing.</td></tr><tr><td data-l="Expression">feel like, look forward to</td><td data-l="Example">I feel like having a walk.</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص142</span><span class="ins" dir="ltr">7. Verb + object + to-infinitive</span></div><p class="bp">Some verbs take an object and then the infinitive: My teacher advised me to read more. They invited us to join the club.</p><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Verbs</th><th>Example</th></tr></thead><tbody><tr><td data-l="Verbs">advise, allow, ask, beg</td><td data-l="Example">The school allows students to use phones at lunch.</td></tr><tr><td data-l="Verbs">challenge, choose, command</td><td data-l="Example">He challenged me to race him.</td></tr><tr><td data-l="Verbs">encourage, expect, forbid</td><td data-l="Example">Parents encourage children to read.</td></tr><tr><td data-l="Verbs">invite, motivate, order</td><td data-l="Example">The coach motivated the team to train harder.</td></tr><tr><td data-l="Verbs">permit, persuade, remind</td><td data-l="Example">I reminded him to bring the tickets.</td></tr><tr><td data-l="Verbs">teach, tell, warn</td><td data-l="Example">She warned them not to touch the paint.</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص142</span><span class="ins" dir="ltr">8. make, let, help and the senses</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody><tr><td data-l="Pattern">make + object + V1</td><td data-l="Example">The film made me cry.</td></tr><tr><td data-l="Pattern">let + object + V1</td><td data-l="Example">My mother let me go out.</td></tr><tr><td data-l="Pattern">help + object + (to) V1</td><td data-l="Example">He helped me (to) finish the work.</td></tr><tr><td data-l="Pattern">see, hear, watch + object + V1 (the whole action)</td><td data-l="Example">I saw him cross the road.</td></tr><tr><td data-l="Pattern">see, hear, watch + object + V-ing (action in progress)</td><td data-l="Example">I saw him crossing the road.</td></tr><tr><td data-l="Pattern">be made to / be let to (passive)</td><td data-l="Example">She was made to rewrite the essay.</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص142</span><span class="ins" dir="ltr">9. Purpose: to, in order to, so as to</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody><tr><td data-l="Pattern">to + V1</td><td data-l="Example">I study hard to get good marks.</td></tr><tr><td data-l="Pattern">in order to + V1</td><td data-l="Example">Sama went home early in order to welcome the visitors.</td></tr><tr><td data-l="Pattern">so as to + V1</td><td data-l="Example">We left early so as to avoid the traffic.</td></tr><tr><td data-l="Pattern">negative: in order not to / so as not to</td><td data-l="Example">He spoke quietly so as not to wake the baby.</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص142</span><span class="ins" dir="ltr">10. Adjective + to-infinitive, and the gerund as subject</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Pattern</th><th>Example</th></tr></thead><tbody><tr><td data-l="Pattern">It is + adjective + (for someone) + to V1</td><td data-l="Example">It is important to rest. It is easy for me to learn languages.</td></tr><tr><td data-l="Pattern">adjective + to V1</td><td data-l="Example">She is happy to help. He is able to play three instruments.</td></tr><tr><td data-l="Pattern">gerund as subject</td><td data-l="Example">Painting relaxes me. Reading is her favourite hobby.</td></tr><tr><td data-l="Pattern">too / enough + to V1</td><td data-l="Example">He is too shy to speak. She is old enough to travel alone.</td></tr><tr><td data-l="Pattern">passive gerund: being + V3</td><td data-l="Example">He hates being told what to do. She enjoys being invited.</td></tr></tbody></table></div><p class="bp">Common mistakes ✗ He enjoys to paint. ✓ He enjoys painting. ✗ She decided going home. ✓ She decided to go home. ✗ I want that you help me. ✓ I want you to help me. ✗ He suggested to go out. ✓ He suggested going out. ✗ She made me to laugh. ✓ She made me laugh. ✗ I stopped to smoke. (meaning: I quit) ✓ I stopped smoking.</p><p class="bp">Choose the right form</p><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Situation</th><th>Form</th></tr></thead><tbody><tr><td data-l="Situation">after enjoy, avoid, finish, suggest, mind, keep</td><td data-l="Form">V-ing</td></tr><tr><td data-l="Situation">after decide, hope, plan, agree, manage, refuse</td><td data-l="Form">to + V1</td></tr><tr><td data-l="Situation">after a preposition</td><td data-l="Form">V-ing</td></tr><tr><td data-l="Situation">after love / like / hate / prefer / start</td><td data-l="Form">either (same meaning)</td></tr><tr><td data-l="Situation">after stop, remember, forget, try, regret</td><td data-l="Form">depends on the meaning</td></tr><tr><td data-l="Situation">after make / let</td><td data-l="Form">V1 without to</td></tr><tr><td data-l="Situation">Exam Questions · Lesson 2</td><td data-l="Form">in printed order</td></tr><tr><td data-l="Situation">▶ The passage or script is printed</td><td data-l="Form">once in this lesson (see the text earlier in this lesson). The tasks below follow it in the</td></tr></tbody></table></div><h4 class="bh4">Complete or rewrite:</h4><p class="bp">1. She enjoys ........ (paint) in her free time.    2. He decided ........ (join) the school orchestra.    3. She is talented at ........ (paint).    4. They agreed ........ (meet) at six.    5. I look forward to ........ (see) you.    6. The film was worth ........ (watch).    7. My teacher advised me ........ (read) more.    8. He stopped ........ (buy) a brush on the way home. (to pause)    9. She kept ........ (practise) until she was perfect.    10. He went home early ........ (avoid) the traffic.    11. The school does not allow students ........ (use) phones.    12. It is no use ........ (complain).    13. He suggested ........ (not / go) to the club.    14. I forgot ........ (bring) my book, so I borrowed one.    15. They made him ........ (rewrite) the essay.</p><p class="bp">Answers: 1 painting · 2 to join · 3 painting · 4 to meet · 5 seeing · 6 watching · 7 to read · 8 to buy · 9 practising ·    10 to avoid · 11 to use · 12 complaining · 13 not going · 14 to bring · 15 rewrite</p></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="grammar">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="grammar">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"2.2.1.1": "vocab", "2.2.1.2": "vocab", "2.2.1.3": "vocab", "2.2.1.4": "vocab", "2.2.1.5": "vocab", "2.2.1.6": "vocab", "2.2.1.7": "vocab", "2.2.1.8": "vocab", "2.2.1.9": "vocab", "2.2.1.10": "vocab", "2.2.1.11": "vocab", "2.2.1.12": "vocab", "2.2.1.13": "vocab", "2.2.1.14": "vocab", "2.2.1.15": "vocab", "2.2.1.16": "vocab", "2.2.1.17": "vocab", "2.2.1.18": "vocab", "2.2.1.19": "vocab", "2.2.1.20": "vocab", "2.2.1.21": "vocab", "2.2.1.22": "vocab", "2.2.1.23": "vocab", "2.2.1.24": "vocab", "2.2.1.25": "vocab", "2.2.1.26": "vocab", "2.2.1.27": "vocab", "2.2.1.28": "vocab", "2.2.1.29": "vocab", "2.2.1.30": "vocab", "2.2.1.31": "vocab", "2.2.1.32": "vocab", "2.2.1.33": "vocab", "2.2.1.34": "vocab", "2.2.1.35": "vocab", "2.2.1.36": "vocab", "2.2.1.37": "vocab", "2.2.1.38": "vocab", "2.2.1.39": "vocab", "2.2.1.40": "vocab", "2.2.1.41": "vocab", "2.2.1.42": "vocab", "2.2.1.43": "vocab", "2.2.1.44": "vocab", "2.2.1.45": "vocab", "2.2.1.46": "vocab", "2.2.1.47": "vocab", "2.2.1.48": "vocab", "2.2.1.49": "vocab", "2.2.1.50": "vocab", "2.2.1.51": "vocab", "2.2.1.52": "vocab", "2.2.1.53": "vocab", "2.2.1.54": "vocab", "2.2.1.55": "vocab", "2.2.1.56": "vocab", "2.2.1.57": "vocab", "2.2.1.58": "vocab", "2.2.1.59": "vocab", "2.2.1.60": "vocab", "2.2.1.61": "vocab", "2.2.1.62": "vocab", "2.2.1.63": "vocab", "2.2.1.64": "vocab", "2.2.1.65": "vocab", "2.2.1.66": "vocab", "2.2.1.67": "vocab", "2.2.1.68": "vocab", "2.2.1.69": "vocab", "2.2.1.70": "vocab", "2.2.1.71": "vocab", "2.2.1.72": "vocab", "2.2.1.73": "vocab", "2.2.1.74": "vocab", "2.2.1.75": "vocab", "2.2.1.76": "vocab", "2.2.1.77": "vocab", "2.2.1.78": "vocab", "2.2.1.79": "vocab", "2.2.1.80": "vocab", "2.2.1.81": "vocab", "2.2.1.82": "vocab", "2.2.1.83": "vocab", "2.2.2.1": "vocab", "2.2.2.2": "vocab", "2.2.2.3": "vocab", "2.2.2.4": "vocab", "2.2.2.5": "vocab", "2.2.2.6": "vocab", "2.2.2.7": "vocab", "2.2.2.8": "vocab", "2.2.2.9": "vocab", "2.2.2.10": "vocab", "2.2.2.11": "vocab", "2.2.2.12": "vocab", "2.2.2.13": "vocab", "2.2.2.14": "vocab", "2.2.2.15": "vocab", "2.2.2.16": "vocab", "2.2.2.17": "vocab", "2.2.2.18": "vocab", "2.2.2.19": "vocab", "2.2.2.20": "vocab", "2.2.2.21": "vocab", "2.2.2.22": "vocab", "2.2.2.23": "vocab", "2.2.2.24": "vocab", "2.2.2.25": "vocab", "2.2.2.26": "vocab", "2.2.2.27": "vocab", "2.2.2.28": "vocab", "2.2.2.29": "vocab", "2.2.2.30": "vocab", "2.2.2.31": "vocab", "2.2.2.32": "vocab", "2.2.2.33": "vocab", "2.2.2.34": "vocab", "2.2.2.35": "vocab", "2.2.2.36": "vocab", "2.2.2.37": "vocab", "2.2.2.38": "vocab", "2.2.2.39": "vocab", "2.2.2.40": "vocab", "2.2.2.41": "vocab", "2.2.2.42": "vocab", "2.2.2.43": "vocab", "2.2.2.44": "vocab", "2.2.2.45": "vocab", "2.2.2.46": "vocab", "2.2.2.47": "vocab", "2.2.2.48": "vocab", "2.2.2.49": "vocab", "2.2.2.50": "vocab", "2.2.2.51": "vocab", "2.2.2.52": "vocab", "2.2.2.53": "vocab", "2.2.2.54": "vocab", "2.2.2.55": "vocab", "2.2.2.56": "vocab", "2.2.2.57": "vocab", "2.2.2.58": "vocab", "2.2.2.59": "vocab", "2.2.2.60": "vocab", "2.2.2.61": "vocab", "2.2.2.62": "vocab", "2.2.2.63": "vocab", "2.2.2.64": "vocab", "2.2.2.65": "vocab", "2.2.2.66": "vocab", "2.2.2.67": "vocab", "2.2.2.68": "vocab", "2.2.2.69": "vocab", "2.2.2.70": "vocab", "2.2.2.71": "vocab", "2.2.3.1": "vocab", "2.2.3.2": "vocab", "2.2.3.3": "vocab", "2.2.3.4": "vocab", "2.2.3.5": "vocab", "2.2.3.6": "vocab", "2.2.3.7": "vocab", "2.2.3.8": "vocab", "2.2.3.9": "vocab", "2.2.3.10": "vocab", "2.2.3.11": "vocab", "2.2.3.12": "vocab", "2.2.3.13": "vocab", "2.2.3.14": "vocab", "2.2.3.15": "vocab", "2.2.3.16": "vocab", "2.2.3.17": "vocab", "2.2.3.18": "vocab", "2.2.3.19": "vocab", "2.2.3.20": "vocab", "2.2.3.21": "vocab", "2.2.3.22": "vocab", "2.2.3.23": "vocab", "2.2.3.24": "vocab", "2.2.3.25": "vocab", "2.2.4.1": "vocab", "2.2.4.2": "vocab", "2.2.4.3": "vocab", "2.2.4.4": "vocab", "2.2.4.5": "vocab", "2.2.4.6": "vocab", "2.2.4.7": "vocab", "2.2.4.8": "vocab", "2.2.4.9": "vocab", "2.2.4.10": "vocab", "2.2.4.11": "vocab", "2.2.4.12": "vocab", "2.2.4.13": "vocab", "2.2.4.14": "vocab", "2.2.4.15": "vocab", "2.2.4.16": "vocab", "2.2.4.17": "vocab", "2.2.4.18": "vocab", "2.2.4.19": "vocab", "2.2.4.20": "vocab", "2.2.4.21": "vocab", "2.2.4.22": "vocab", "2.2.4.23": "vocab", "2.2.4.24": "vocab", "2.2.4.25": "vocab", "2.2.5.1": "vocab", "2.2.5.2": "vocab", "2.2.5.3": "vocab", "2.2.5.4": "vocab", "2.2.5.5": "vocab", "2.2.6.1": "reading", "2.2.6.2": "reading", "2.2.6.3": "reading", "2.2.6.4": "reading", "2.2.6.5": "reading", "2.2.6.6": "reading", "2.2.7.1": "skills", "2.2.7.2": "skills", "2.2.7.3": "skills", "2.2.7.4": "skills", "2.2.7.5": "skills"}, "tot": {"skills": 5, "grammar": 0, "vocab": 209, "reading": 6}, "words": 123, "total": 220}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل التسجيل':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit2.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>

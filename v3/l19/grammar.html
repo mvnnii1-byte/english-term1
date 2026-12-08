@@ -1,0 +1,528 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرامر — الدرس 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{margin:0 0 20px}
+.fig img{width:100%;height:168px;object-fit:cover;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{height:210px}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 5 · الدرس 3<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit5.html">الوحدة 5</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">القسم <span class="num">2</span> من <span class="num">4</span></div>
+   <h1>جرامر</h1>
+   <div class="ssub">من كتاب الشرح · وأسئلة كتاب الأسئلة بعد كل جزء</div>
+ </div>
+ 
+ <div class="ins ar2" style="margin:2px 0 10px">4 قاعدة في هذا الدرس</div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص377</span><span class="ins" dir="ltr">Language Focus · Adverbials of Degree and Frequency</span></div><p class="bp">An adverb is a word that tells us more about a verb, an adjective, another adverb or a whole sentence. It answers the questions how? when? where? why? how often? how much? An adverbial is any word or phrase that does the job of an adverb (quickly, every day, in the garden, to save money).</p><p class="bp arp"><span class="ar" dir="rtl">القاعدة: الحال أو الظرف</span> (Adverb) <span class="ar" dir="rtl">كلمة تصف الفعل أو الصفة أو ظرفًا آخر أو الجملة كلها، وتجيب عن:</span> how / when / where / why / how often / how much. <span class="ar" dir="rtl">أما</span> Adverbial <span class="ar" dir="rtl">فهو كلمة أو عبارة تؤدي وظيفة الظرف.</span></p></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص377</span><span class="ins" dir="ltr">1. The six kinds of adverbs</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Kind</th><th>Common examples</th><th>Example sentences</th></tr></thead><tbody><tr><td data-l="Kind">Frequency (how often?)</td><td data-l="Common examples">always, usually, often / frequently, sometimes, occasionally, rarely / seldom, never, consistently, regularly; once, twice, three times a week; every day</td><td data-l="Example sentences">Mr Nasser always arrives on time. I get up early every morning.</td></tr><tr><td data-l="Kind">Time (when?)</td><td data-l="Common examples">today, yesterday, now, still, currently, afterwards, before, later, yet</td><td data-l="Example sentences">I haven't done the shopping yet. She is still doing the shopping.</td></tr><tr><td data-l="Kind">Place (where?)</td><td data-l="Common examples">inside, outside, here, there, somewhere, everywhere, outdoors, indoors, upstairs</td><td data-l="Example sentences">The children are playing outdoors. I have lived here since I was born.</td></tr><tr><td data-l="Kind">Purpose (why?)</td><td data-l="Common examples">to + V1</td><td data-l="Example sentences">I follow a strict diet to lose weight. To overcome a challenge, you need to work hard.</td></tr><tr><td data-l="Kind">Degree (how much?)</td><td data-l="Common examples">quite, rather, so, very, extremely, completely, utterly, totally, absolutely, significantly, greatly, largely, considerably, slightly</td><td data-l="Example sentences">The weather is very hot. She is completely exhausted.</td></tr><tr><td data-l="Kind">Manner (how?)</td><td data-l="Common examples">well, quickly, carefully, beautifully, clearly, quietly, slowly</td><td data-l="Example sentences">A tortoise moves slowly. Rodayna spoke to me quietly.</td></tr></tbody></table></div></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص377</span><span class="ins" dir="ltr">2. Adverbs of frequency: position and use</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Point</th><th>Rule</th><th>Example</th></tr></thead><tbody><tr><td data-l="Point">Scale</td><td data-l="Rule">always (100%) &gt; usually &gt; often / frequently &gt; sometimes &gt; occasionally &gt; rarely / seldom &gt; never (0%)</td><td data-l="Example"></td></tr><tr><td data-l="Point">With be</td><td data-l="Rule">after the verb to be</td><td data-l="Example">Mr Nasser is always at work on time.</td></tr><tr><td data-l="Point">With other verbs</td><td data-l="Rule">before the main verb</td><td data-l="Example">Mr Nasser always arrives at work on time.</td></tr><tr><td data-l="Point">With auxiliaries</td><td data-l="Rule">after the first auxiliary, before the main verb</td><td data-l="Example">He has never been late. She doesn't often go out.</td></tr><tr><td data-l="Point">Sometimes, usually, often</td><td data-l="Rule">can also start or end the sentence</td><td data-l="Example">Sometimes, Yara prepares lunch. Yara prepares lunch sometimes.</td></tr><tr><td data-l="Point">Exact frequency</td><td data-l="Rule">once, twice, three times + a day / a week / a month / a year; every + morning / day / week / year</td><td data-l="Example">I go to the gym three times a week. Every morning, I get up early. = I get up early every morning.</td></tr><tr><td data-l="Point">Never / rarely / seldom / hardly ever</td><td data-l="Rule">already negative: do NOT add not</td><td data-l="Example">He never eats junk food. (NOT He doesn't never)</td></tr></tbody></table></div><p class="bp arp"><span class="ar" dir="rtl">ظروف التكرار: تأتي بعد</span> be <span class="ar" dir="rtl">وقبل الفعل الأساسي وبعد المساعد الأول. وكلمات</span> never / rarely / seldom <span class="ar" dir="rtl">نافية بنفسها فلا نضيف معها</span> not.</p></div><div class="bpart"><div class="block-h"><span class="ins">كتاب الشرح · ص377</span><span class="ins" dir="ltr">3. Adverbs of degree</span></div><div class="gtblwrap" dir="ltr"><table class="gtbl"><thead><tr><th>Group</th><th>Words</th><th>Example</th></tr></thead><tbody><tr><td data-l="Group">Strong</td><td data-l="Words">very, extremely, completely, utterly, totally, absolutely</td><td data-l="Example">She is completely exhausted. The film was absolutely wonderful.</td></tr><tr><td data-l="Group">Medium</td><td data-l="Words">quite, rather, fairly, so</td><td data-l="Example">It is quite cold. The test was rather difficult.</td></tr><tr><td data-l="Group">Weak</td><td data-l="Words">slightly, a little, somewhat</td><td data-l="Example">The price rose slightly.</td></tr><tr><td data-l="Group">Writing / argument</td><td data-l="Words">significantly, greatly, largely, considerably</td><td data-l="Example">Egypt has significantly reduced its reliance on fossil fuels.</td></tr><tr><td data-l="Group">Position</td><td data-l="Words">before the adjective, adverb or verb they modify; so / very before adjectives; extremely before gradable adjectives</td><td data-l="Example">He is extremely kind. It improved greatly.</td></tr><tr><td data-l="Group">Do NOT use very with absolute adjectives</td><td data-l="Words">use absolutely / completely with exhausted, impossible, perfect, wonderful</td><td data-l="Example">absolutely impossible (NOT very impossible)</td></tr><tr><td data-l="Group">comparison</td><td data-l="Words">more / less + adverb + than</td><td data-l="Example">Sama writes more carefully than Ahmed. I drive less quickly than Moataz.</td></tr><tr><td data-l="Group">adjective to adverb of probability</td><td data-l="Words">usually, probably, possibly, definitely</td><td data-l="Example">It is possible that he will visit us. = He will possibly visit us.</td></tr></tbody></table></div></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="grammar">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="grammar">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"5.3.1.1": "vocab", "5.3.1.2": "vocab", "5.3.1.3": "vocab", "5.3.1.4": "vocab", "5.3.1.5": "vocab", "5.3.1.6": "vocab", "5.3.1.7": "vocab", "5.3.1.8": "vocab", "5.3.1.9": "vocab", "5.3.1.10": "vocab", "5.3.1.11": "vocab", "5.3.1.12": "vocab", "5.3.1.13": "vocab", "5.3.1.14": "vocab", "5.3.1.15": "vocab", "5.3.1.16": "vocab", "5.3.1.17": "vocab", "5.3.1.18": "vocab", "5.3.1.19": "vocab", "5.3.1.20": "vocab", "5.3.1.21": "vocab", "5.3.1.22": "vocab", "5.3.1.23": "vocab", "5.3.1.24": "vocab", "5.3.1.25": "vocab", "5.3.1.26": "vocab", "5.3.1.27": "vocab", "5.3.1.28": "vocab", "5.3.1.29": "vocab", "5.3.2.1": "vocab", "5.3.2.2": "vocab", "5.3.2.3": "vocab", "5.3.2.4": "vocab", "5.3.2.5": "vocab", "5.3.2.6": "vocab", "5.3.2.7": "vocab", "5.3.2.8": "vocab", "5.3.2.9": "vocab", "5.3.2.10": "vocab", "5.3.2.11": "vocab", "5.3.2.12": "vocab", "5.3.2.13": "vocab", "5.3.2.14": "vocab", "5.3.2.15": "vocab", "5.3.2.16": "vocab", "5.3.2.17": "vocab", "5.3.2.18": "vocab", "5.3.2.19": "vocab", "5.3.2.20": "vocab", "5.3.2.21": "vocab", "5.3.2.22": "vocab", "5.3.2.23": "vocab", "5.3.2.24": "vocab", "5.3.3.1": "vocab", "5.3.3.2": "vocab", "5.3.3.3": "vocab", "5.3.3.4": "vocab", "5.3.3.5": "vocab", "5.3.3.6": "vocab", "5.3.3.7": "vocab", "5.3.3.8": "vocab", "5.3.3.9": "vocab", "5.3.3.10": "vocab", "5.3.3.11": "vocab", "5.3.3.12": "vocab", "5.3.3.13": "vocab", "5.3.3.14": "vocab", "5.3.3.15": "vocab", "5.3.3.16": "vocab", "5.3.3.17": "vocab", "5.3.4.1": "vocab", "5.3.4.2": "vocab", "5.3.4.3": "vocab", "5.3.4.4": "vocab", "5.3.4.5": "vocab", "5.3.4.6": "vocab", "5.3.4.7": "vocab", "5.3.4.8": "vocab", "5.3.4.9": "vocab", "5.3.4.10": "vocab", "5.3.4.11": "vocab", "5.3.4.12": "vocab", "5.3.4.13": "vocab", "5.3.4.14": "vocab", "5.3.4.15": "vocab", "5.3.4.16": "vocab", "5.3.4.17": "vocab", "5.3.5.1": "vocab", "5.3.5.2": "vocab", "5.3.5.3": "vocab", "5.3.5.4": "vocab", "5.3.5.5": "vocab", "5.3.6.1": "reading", "5.3.6.2": "reading", "5.3.6.3": "reading", "5.3.6.4": "reading", "5.3.6.5": "reading", "5.3.6.6": "reading", "5.3.7.1": "skills", "5.3.7.2": "skills", "5.3.7.3": "skills", "5.3.7.4": "skills", "5.3.7.5": "skills"}, "tot": {"skills": 5, "grammar": 0, "vocab": 92, "reading": 6}, "words": 60, "total": 103}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل التسجيل':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit5.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>
