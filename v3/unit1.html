@@ -6,7 +6,7 @@
 <style>
 :root{
  --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
- --ink:#ECECEC; --muted:#8C8C8C; --dim:#666666;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
  --foot-h:58px;
  --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
  --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
@@ -18,8 +18,8 @@ body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-.lab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.lab.big{font-size:11px;letter-spacing:.2em;color:var(--ink)}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .ar{font-family:var(--ar);direction:rtl;text-align:right}
 
@@ -61,12 +61,14 @@ button{font-family:inherit}
 .acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
 .accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
 .accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
 .acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
 .kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
-.kcard.off{opacity:.58}
+.kcard.off{border-style:dashed;background:transparent}
 .kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .kt{font-family:var(--ar);font-size:15px;font-weight:600}
-.kp{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
 .ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
 .ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
 .kbar{margin:12px 0 4px}
@@ -96,7 +98,7 @@ button{font-family:inherit}
 .lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
 .lrow .mid{flex:1;min-width:0}
 .lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
-.lrow .t small{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.04em;margin-inline-start:7px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
 .lrow .brow{display:flex;align-items:center;gap:9px}
 .lrow .brow .bar{flex:1}
 .lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
@@ -104,6 +106,9 @@ button{font-family:inherit}
 .lrow.done .go{border-color:var(--line);color:var(--muted)}
 .lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
 .donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
 .donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
 .donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
 
@@ -121,13 +126,15 @@ button{font-family:inherit}
 /* ---------- book text ---------- */
 .bpart{margin:18px 0 26px}
 .block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
-.ins{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ins.ar2{font-family:var(--ar);font-size:12.5px;letter-spacing:0;text-transform:none;line-height:1.8}
-.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#CFCFCF;unicode-bidi:plaintext;text-align:start}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
 .bp.bul{padding-inline-start:14px}
 .bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
-.bp.xbad{color:#B9B9B9}
-.bp.xgood{color:#DCDCDC}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
 .bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
 .tblwrap{overflow-x:auto;margin:8px 0 18px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -136,20 +143,18 @@ button{font-family:inherit}
 
 /* ---------- vocabulary ---------- */
 .vlist{margin-top:6px;border:1px dashed var(--line2);padding:2px 16px}
-.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left;cursor:pointer}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
 .vw:last-child{border-bottom:0}
 .vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
-.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
 .vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
 .vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
 .vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
-.vw .ex{font-size:14px;line-height:1.55;color:#C4C4C4;direction:ltr;text-align:left;margin-top:9px}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
 .vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
-.vw.rec{opacity:.42}
-.vw .ck{display:none;font-family:var(--mono);font-size:11px;color:var(--ink);border:1px solid var(--line2);padding:0 6px;line-height:1.7}
-.vw.rec .ck{display:inline-block}
+.vw.rec{border-inline-start:2px solid var(--ink);padding-inline-start:12px}
 
 /* ---------- questions ---------- */
 .qgroup{margin:22px 0 6px}
@@ -178,8 +183,8 @@ button{font-family:inherit}
 .ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
 .ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
 .ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
-.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#D4D4D4}
-.ans .where{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px;direction:ltr;text-align:left;letter-spacing:.04em}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
 .ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
 .ans.open .more{display:block}
 .btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
@@ -192,7 +197,7 @@ button{font-family:inherit}
 .pspeeds button.on{border-color:var(--ink);color:var(--ink)}
 .pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
 .passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
-.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#D6D6D6}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
 .passage p:last-child{margin-bottom:0}
 
 @media (max-width:720px){
@@ -220,7 +225,7 @@ button{font-family:inherit}
 }
 @media print{.topbar,.secfoot,.menu{display:none}}
 </style></head><body>
-<div class="topbar"><div class="tbin"><a class="tbtn" href="index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الرفاهية والإعلام<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>دروس الوحدة</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" href="./l1/"><span class="idx">01</span><span class="nm">الدرس 1 · Social Media and Self-Image</span><span class="pv">Social Media and Self-Image</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">02</span><span class="nm">الدرس 2 · Exploring Modern Lifestyles</span><span class="pv">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">03</span><span class="nm">الدرس 3 · Shared Responsibility</span><span class="pv">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">04</span><span class="nm">الدرس 4 · Living Under Pressure</span><span class="pv">قريبًا</span></a><div class="mfoot"><a href="./index.html">اللوحة</a><a href="./unit1.html">صفحة الوحدة</a></div></div></div>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الرفاهية والإعلام<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>دروس الوحدة</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" href="./l1/"><span class="idx">01</span><span class="nm">الدرس 1 · Social Media and Self-Image</span><span class="pv">Social Media and Self-Image</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">02</span><span class="nm">الدرس 2 · Exploring Modern Lifestyles</span><span class="pv ar">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">03</span><span class="nm">الدرس 3 · Shared Responsibility</span><span class="pv ar">قريبًا</span></a><a class="mrow" href="#" onclick="return false"><span class="idx">04</span><span class="nm">الدرس 4 · Living Under Pressure</span><span class="pv ar">قريبًا</span></a><div class="mfoot"><a href="./index.html">اللوحة</a><a href="./unit1.html">صفحة الوحدة</a></div></div></div>
 <div class="wrap dwrap">
  <div class="dhead"><h1>الوحدة 1 · الرفاهية والإعلام</h1>
  <div class="dsub">4 دروس · الدرس الأول فيه <span class="num">236</span> سؤال في 5 أقسام</div></div>
@@ -255,6 +260,8 @@ function paint(){
     if(d)el.classList.add('done');
     var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
   });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
   var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
   each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
   each('[data-anscount]',function(e){e.textContent=nAll()+' / '+D.total;});
@@ -286,9 +293,9 @@ if(sd){
 }
 
 each('.vw',function(r){
-  var w=r.getAttribute('data-w');
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
   if(S.v[w]==='recalled')r.classList.add('rec');
-  r.addEventListener('click',function(){
+  (wd||r).addEventListener('click',function(){
     if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
     else{S.v[w]='recalled';r.classList.add('rec');}
     save();paint();
@@ -350,6 +357,14 @@ if(fin){
       '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
       '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
   }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
 }
 paint();
 })();
