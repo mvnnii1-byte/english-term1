@@ -281,9 +281,9 @@ body.practice{padding-bottom:120px}
  body.practice .hero .chips{display:none!important}
  body.practice .tabs2{flex-wrap:nowrap;overflow-x:auto;margin:0 0 6px}
  body.practice .tabs2 button{flex:0 0 auto}
- body.practice .qmode{margin:0 0 4px}
- body.practice .qmode button{padding:5px 12px;font-size:12.5px}
- body.practice .fbtn{padding:5px 12px;margin:0 0 6px}
+ body.practice .qmode{margin:0 0 6px;flex-wrap:nowrap;gap:6px}
+ body.practice .qmode button{padding:6px 11px;font-size:12.5px;white-space:nowrap}
+ body.practice .qmode #fbtn{display:inline-flex}
  body.practice .q.cur{padding:14px}
  body.practice .q.cur .meta{margin-bottom:4px}
  body.practice .q.cur .opts{gap:8px}
@@ -303,10 +303,21 @@ body.practice{padding-bottom:120px}
 .chipbtn{border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:999px;padding:8px 12px;font-size:13.5px;font-family:inherit;cursor:pointer}
 .chipbtn[aria-pressed=true]{background:rgba(255,210,127,.16);border-color:#ffd27f;color:#ffd27f}
 body.practice #qlist .q.cur{border-color:var(--accent);padding:18px}
+body.practice #qlist h2.les,body.practice #qlist p.lesar{display:none}
 body.practice #qlist .q.cur p.stem{font-size:21px;line-height:1.55;margin:0 0 16px}
 body.practice #qlist .q.cur .opts{gap:10px}
 body.practice #qlist .q.cur .opts button{min-height:56px;font-size:17px;padding:12px 14px}
-#pbar{position:fixed;left:0;right:0;bottom:0;display:none;grid-template-columns:1fr auto auto auto auto;gap:8px 10px;align-items:center;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:rgba(11,20,22,.97);border-top:1px solid var(--line2);z-index:50}
+body.practice #qlist .q.cur.answered p.stem{font-size:15.5px;line-height:1.38;margin:0 0 8px}
+body.practice #qlist .q.cur.answered .opts{gap:6px}
+body.practice #qlist .q.cur.answered .opts button{min-height:40px;font-size:15px;padding:6px 12px}
+body.practice #qlist .q.cur.answered .ans{margin-top:6px;padding-top:6px}
+body.practice #qlist .q.cur.answered .meta{font-size:10px;margin-bottom:2px}
+body.practice #qlist .q.cur{padding:12px}
+body.practice #qlist .q.cur.answered .ans .a{font-size:14.5px}
+body.practice #qlist .q.cur.answered .why{font-size:12px;line-height:1.4;padding:6px 9px;margin-top:5px}
+body.practice #qlist .q.cur.answered .why b{font-size:10px;margin-bottom:1px}
+body.practice #qlist .q.cur.answered .rev{display:none}
+#pbar{position:fixed;left:0;right:0;bottom:0;display:none;grid-template-columns:1fr auto auto auto auto;gap:6px 10px;align-items:center;padding:4px 12px calc(4px + env(safe-area-inset-bottom));background:rgba(11,20,22,.97);border-top:1px solid var(--line2);z-index:50}
 body.practice #pbar{display:grid}
 #pbar .pg{grid-column:1/-1;height:4px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
 #pbar .pg i{display:block;height:100%;width:0;background:var(--accent)}
