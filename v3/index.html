@@ -51,7 +51,8 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .opt:hover{border-color:#3A3A3A}
 .opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
 .opt.chosen{border:1.5px solid var(--ink)}
-.opt.chosen::before{content:"×";position:absolute;left:7px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:#B4B4B4}
+.opt.chosen{padding-right:40px}
+.opt.chosen::before{content:"×";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:#B4B4B4}
 .opt.correct{background:var(--accent);border-color:var(--accent);color:#0A0A0A;font-weight:700}
 .opt.correct .ltr{color:#0A0A0A}
 .opt.correct::after{content:"✓";position:absolute;right:14px;font-weight:700}
@@ -86,8 +87,8 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .dot{width:15px;height:15px;border:1px solid var(--muted);background:transparent;cursor:pointer;padding:0;flex:none}
 .dot.seen{background:#3A3A3A;border-color:#3A3A3A}
 .dot.recalled{background:var(--accent);border-color:var(--accent)}
-.vtop{margin-bottom:6px;line-height:1.9}
-.vtop .dot{vertical-align:-2px;margin-inline-end:9px}
+.vtop{margin-bottom:6px;line-height:1.9;display:flex;flex-wrap:wrap;align-items:baseline}
+.vtop .dot{align-self:center;margin-inline-end:9px}
 .vline{display:inline}
 .vsep{color:#3A3A3A;margin:0 6px}
 .vfilter{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -124,6 +125,9 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
  .q .stem{font-size:17px}
  .vw{grid-template-columns:1fr;gap:6px;align-items:stretch}
  .vtop{line-height:1.7}
+ .vtop .ipa{order:3;flex-basis:100%;margin-inline-start:0;margin-top:1px}
+ .vtop .sepa{display:none}
+ .vtop .vline{display:contents}
  .ex{grid-template-columns:1fr;gap:2px;border-inline-start:0;padding-inline-start:0}
  .ex .n{margin-top:3px}
  .htitle{font-size:12px;line-height:1.6}
@@ -166,7 +170,7 @@ table.ledger td.dim{color:var(--muted)}
  <table class="ledger">
    <thead><tr><th>الدرس</th><th>كلمات متذكرة</th><th>أسئلة</th><th>الدقة</th><th>آخر مرة</th></tr></thead>
    <tbody>
-     <tr><td>الدرس 1 — Living Well in a Complex World</td><td class="n" data-w>0 / 63</td><td class="n" data-q>0 / 267</td><td class="n" data-a>—</td><td class="n dim" data-t>—</td></tr>
+     <tr><td>الدرس 1 — Social Media and Self-Image</td><td class="n" data-w>0 / 63</td><td class="n" data-q>0 / 267</td><td class="n" data-a>—</td><td class="n dim" data-t>—</td></tr>
      <tr><td class="dim">الدرس 2 — Exploring Modern Lifestyles</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr>
      <tr><td class="dim">الدرس 3 — Shared Responsibility</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr>
      <tr><td class="dim">الدرس 4 — Living Under Pressure</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td></tr>
