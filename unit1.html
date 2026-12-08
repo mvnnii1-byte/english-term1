@@ -438,6 +438,8 @@ document.querySelectorAll('#qlist .q.bank .opts button').forEach(b=>b.addEventLi
   q.querySelectorAll('.opts button').forEach(x=>x.classList.toggle('ok',x.dataset.k===key));
   if(b.dataset.k!==key)b.classList.add('no');
   q.classList.add('open');const r=q.querySelector('.rev');if(r)r.textContent='Hide answer';
+  const pan=q.querySelector('.ans');
+  if(pan&&window.innerWidth<=700)setTimeout(()=>pan.scrollIntoView({block:'start',behavior:'smooth'}),60);
   if(!Object.prototype.hasOwnProperty.call(ANS,q.dataset.id)){ANS[q.dataset.id]=(b.dataset.k===key)?1:0;saveAns();}
   render();
 }));
