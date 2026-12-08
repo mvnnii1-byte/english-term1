@@ -1,0 +1,1621 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرامر — الدرس 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
+.tbar a{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);padding:5px 10px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 4<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">القسم <span class="num">2</span> من <span class="num">5</span></div>
+   <h1>جرامر</h1>
+   <div class="ssub">من كتاب الشرح · وأسئلة كتاب الأسئلة بعد كل جزء</div>
+ </div>
+ 
+ <div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 3 · Conditional Structures (Hedging)</span><span class="ins">كتاب الشرح · ص97</span></div><p class="bp">Academic writing requires precision, caution and clarity. Conditionals let a writer express certainty, possibility or
+caution, which is an essential skill for JRE when you make claims based on evidence. A conditional sentence has an if-
+clause (the condition) and a main clause (the result). The two parts can be in either order. When the if-clause comes
+first, use a comma.</p><p class="bp">Type                              If-clause                              Main clause                       Use / example
+ Zero                              if + present simple                    present simple                    General truths: If ice gets hot,
+                                                                                                            it melts.
+ First (real)                      if + present simple                    will / can / may + base verb      Real, possible future: If
+                                                                                                            schools offer counseling,
+                                                                                                            stress levels may fall.
+ Second (hypothetical)             if + past simple                       would / could / might + base      Unreal or unlikely present: If
+                                                                          verb                              more schools offered
+                                                                                                            counseling, students would
+                                                                                                            most likely feel better
+                                                                                                            supported.
+ Third (unreal past)               if + past perfect                      would / could / might + have +    Imagined past: If the study had
+                                                                          p.p.                              included more schools, the
+                                                                                                            findings would have been
+                                                                                                            more conclusive.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">1. Zero conditional: facts and rules</span><span class="ins">كتاب الشرح · ص97</span></div><p class="bp">. when ‫ﺑـ‬if ‫وﻳﻤﻜﻦ اﺳﺘﺒﺪال‬. If + present simple, present simple :‫اﻟﺸﺮط اﻟﺼﻔﺮي ﻟﻠﺤﻘﺎﺋﻖ اﻟﻌﺎﻣﺔ واﻟﻘﻮاﻧﻴﻦ اﻟﻌﻠﻤﻴﺔ‬</p><p class="bp">Use for scientific facts and things that are always true. if = when. If you heat ice, it melts. When you leave iron in the
+open air, it rusts.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">2. First conditional (real possibility)</span><span class="ins">كتاب الشرح · ص97</span></div><p class="bp">. If + present simple, will / may / might / can + V1 :
+                                                                                                . hedging)) ‫ﻟﻠﺘﺨﻔﻴﻒ‬may / might ‫ﻧﺴﺘﺨﺪم‬</p><p class="bp">Form
+  If / Unless + present simple, will / can / may + base verb | Will / Can / May + subject + base verb + if + present
+  simple?</p><p class="bp">If he works hard, he'll pass the next exam. = He'll pass the next exam if he works hard.
+    Question: Will he pass the next exam if he works hard? / What will happen if he works hard?
+    If I have enough money, I will buy a car. (I believe I will have enough money)</p><p class="bp">2.1 Choosing the modal in the main clause (hedging)
+                                           .) ‫ )إﻣﻜﺎﻧﻴﺔ‬could / )‫ )ﻣﺘﻮﺳﻂ‬may, might / )‫ )ﻗﻮي‬will :‫اﺧﺘﻴﺎر اﻟﻔﻌﻞ اﻟﻤﺴﺎﻋﺪ ﻳﺤﺪد درﺟﺔ اﻟﻴﻘﻴﻦ‬</p><p class="bp">Modal                                            Meaning                                   Example
+ will                                             certain                                   If I feel hungry at work, I will have a snack.
+ may                                              probably                                  If I feel hungry at work, I may have a snack.
+ might                                            possibly                                  If I feel hungry at work, I might have a snack.
+ must                                             necessity                                 If I feel hungry at work, I must have a snack.
+ should                                           advice / suggestion                       If you can't do the job, you should apologize.
+ can                                              ability / possibility                     If I feel hungry at work, I can have a snack.</p><p class="bp">2.2 Other forms of the main clause</p><p class="bp">. ‫ﻓﻲ أول اﻟﺠﻤﻠﺔ أو آﺧﺮﻫﺎ‬if-clause‫ وﻳﻤﻜﻦ وﺿﻊ‬،modal ‫أو‬present simple ‫أو‬imperative))
+• Imperative: Don't eat too much fat if you want to lose weight.
+• Let's: Let's take a rest and have a drink if you are tired.
+• had better: You'd better work hard if you hope to succeed.
+• would rather: I'd rather stay at home if the weather is windy.
+• will + if with would like: If you would like to attend the party, I will go with you. (polite request in the if-clause)
+• Present continuous in if-clause: She won't go out if she is revising for her exams.
+• Present perfect in if-clause: If he has left home, you won't be able to meet him.</p><p class="bp">if or in case?
+ if = only when the condition happens. I'll stay at home if it rains. (but not if it doesn't rain) in case = as a precaution,
+ because it may happen. I'll stay at home in case it rains.</p><p class="bp">Never
+ Never use will in the if-clause. If I will follow a diet, I will get fit. is wrong. Say If I follow a diet, I will get fit.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">3. Second conditional (hypothetical / unlikely)</span><span class="ins">كتاب الشرح · ص98</span></div><p class="bp">‫ﻣﻊ ﺟﻤﻴﻊ‬were ‫وﻧﺴﺘﺨﺪم‬.If + past simple, would / could / might + V1 :‫اﻟﺸﺮط اﻟﺜﺎﻧﻲ ﻟﻠﻤﻮﻗﻒ اﻟﺨﻴﺎﻟﻲ أو ﻏﻴﺮ اﻟﻤﺤﺘﻤﻞ‬
+                                                                                                    . ‫اﻟﻀﻤﺎﺋﺮ ﻓﻲ اﻟﺮﺳﻤﻲ‬</p><p class="bp">Form
+ If / Unless + past simple, would / could / might + base verb | Would + subject + base verb + if + past simple?</p><p class="bp">If he trained hard, he'd win the match. = He'd win the match if he trained hard.
+     Would he win the match if he trained hard? / What would he do if he trained hard?
+     If social media were less popular, teenagers would feel less pressure.
+     If more schools offered counseling, students would most likely feel better supported.</p><p class="bp">3.1 Important notes</p><p class="bp">. ‫ﻟﻠﻨﺼﻴﺤﺔ‬If I were you ‫وﻧﺴﺘﺨﺪم‬if، ‫ﻓﻲ ﺟﻤﻠﺔ‬would                       :</p><p class="bp">• were for all persons: If he were taller, he'd be good at basketball. (was is accepted in informal English)
+• Advice: If I were you, I would see a doctor. You look very ill.
+• Facts that are not true now: Nada is ill today. If she were healthy, she would help you.
+• Verbs that do not change in the past (cut, put, hit, shut, read): the form shows the tense by the main clause. If he
+   shut the farm door, the animals wouldn't go out.
+• had + noun in the if-clause still needs would: If Abdu had a camera, I would borrow it.
+• had to + verb: If we had to work at the weekend, we would get a reward.
+• would have to + verb in the main clause: If Omar spent all his money, he would have to borrow.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">4. Third conditional (unreal past)</span><span class="ins">كتاب الشرح · ص98</span></div><p class="bp">. If + past perfect, would have + V3 :) ‫اﻟﺸﺮط اﻟﺜﺎﻟﺚ ﻟﻠﻤﺎﺿﻲ اﻟﻤﺴﺘﺤﻴﻞ) ﻧﺪم أو ﻟﻮم‬</p><p class="bp">Form
+ If + had + p.p., would / could / might + have + p.p. | Would + subject + have + p.p. + if + had + p.p.?</p><p class="bp">If he had won the competition, he'd have got the prize. = He'd have got the prize if he had won the competition.
+     Would he have got the prize if he had won the competition? / What would he have got if he had won the
+     competition?
+     I didn't feel ill yesterday. If I had felt ill, I would have stayed at home. (the opposite of what happened)
+     If schools had offered health support earlier, fewer students would have experienced stress.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">5. Other words that replace if</span><span class="ins">كتاب الشرح · ص99</span></div><p class="bp">. without ‫و‬but for ‫و‬otherwise ‫و‬in case ‫و‬providing ‫و‬provided that ‫و‬as long as ‫و‬if not) =( unless ‫ﺑـ‬if‫ﻳﻤﻜﻦ اﺳﺘﺒﺪال‬</p><p class="bp">Pattern                                         Original                                      Changed
+ if = as long as / providing (that) /            If Malak does exercise regularly, she         As long as Malak does exercise regularly, she
+ provided (that)                                 will keep fit.                                will keep fit.
+ if + verb = with / by / in case of +            If he works hard, he will achieve his         In case of working hard, he will achieve his
+ noun or V-ing                                   goals.                                        goals.
+ Unless (= if ... not) → Without / But           Unless he earns enough money, he              Without earning enough money, he will have
+ for + V-ing or noun                             will have to sell his car.                    to sell his car.
+ Unless + past → If it weren't for +             Unless he had enough time, he                 If it weren't for having enough time, he
+ noun / V-ing                                    wouldn't help me.                             wouldn't help me.
+ Unless + past perfect → If it hadn't            Unless he had arrived early, he would         If it hadn't been for arriving early, he would
+ been for                                        have missed the train.                        have missed the train.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">6. Inverted (formal) conditionals</span><span class="ins">كتاب الشرح · ص99</span></div><p class="bp">. if ‫ﺑﺪون‬Were + subject (second) / Had + subject + V3 (third) / Should + subject + V1 (first) : ‫اﻟﺸﺮط اﻟﻤﻘﻠﻮب رﺳﻤﻲ‬</p><p class="bp">Type                                            Normal                                        Inverted (no if)
+ First: Should + subject + verb                  If he has a lot of money, he will help        Should he have a lot of money, he will help
+                                                 poor children.                                poor children.
+ Second: Were + subject (+ to-verb)              If you phoned me, I would come. / If I        Were you to phone me, I would come. /
+                                                 were taller, I would join a team.             Were I taller, I would join a team.
+ Third: Had + subject + p.p.                     If he had finished the report, he would       Had he finished the report, he would have
+                                                 have left the office.                         left the office.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">7. Common mistakes</span><span class="ins">كتاب الشرح · ص99</span></div><p class="bp">.                                 if           would        ‫اﺳﺘﺨﺪام‬if ‫ أو‬، ‫ﺑﻌﺪ‬
+                                                                                                                        will ‫ وﺿﻊ‬:‫أﺧﻄﺎء ﺷﺎﺋﻌﺔ‬</p><p class="bp">✗ If I will follow a diet, I will get fit. ✓ If I follow a diet, I will get fit. (no will after if)
+✗ If I would have time, I would help you. ✓ If I had time, I would help you. (no would after if)
+✗ If I had known, I will tell you. ✓ If I had known, I would have told you. (third conditional pairs with would have)
+✗ If he studied hard, he will pass. ✓ If he studied hard, he would pass. / If he studies hard, he will pass.
+✗ If I was you, I would see a doctor. ✓ If I were you, I would see a doctor. (were is the formal form)</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">8. Conditionals in writing: hedging a claim</span><span class="ins">كتاب الشرح · ص99</span></div><p class="bp">. If social media is used wisely, it may improve well-being :</p><p class="bp">Plain claim: Counseling reduces stress. → Hedged: If schools offer counseling, stress levels may fall.
+    Plain claim: More schools would help. → Hedged: If more schools offered counseling, students would most likely
+    feel better supported.
+    Evaluating a study: If the study had included more schools, the findings would have been more conclusive.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">9. Practice: conditionals</span><span class="ins">كتاب الشرح · ص99</span></div><p class="bp">Complete or rewrite:
+   1. If teenagers exercise regularly, they ____ . (first conditional)
+   2. If schools had offered health support earlier, fewer students ____ stress. (experience)
+   3. If social media were less popular, teenagers ____ less pressure. (feel)
+   4. If you heat ice, it ____ . (melt)
+   5. If he ____ (have) a lot of money, he will help poor children. (first conditional)
+   6. I'd stay at home ____ the weather were windy. (if / unless)
+   7. If I ____ (be) you, I would see a doctor.
+  8. Rewrite with Should: If he has a lot of money, he will help poor children.
+  9. Rewrite with Had: If he had finished the report, he would have left the office.
+  10. Unless he earns enough money, he will have to sell his car. = ____ earning enough money, he will have to sell
+  his car.</p><p class="bp">Answers: 1 will / may feel less stressed · 2 would have experienced · 3 would feel · 4 melts · 5 has · 6 if · 7 were ·
+  8 Should he have a lot of money, he will help poor children. · 9 Had he finished the report, he would have left the office. ·
+  10 Without</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 3 (continued) · The ten if-alternatives</span><span class="ins">كتاب الشرح · ص100</span></div><p class="bp">There are ten structures that replace if and keep the same meaning. Learn the form, the meaning and the example for
+each.
+Structure                                       Meaning                                 Example
+1. provided / providing (that), on              Only if (on the condition that)         You may use my laptop provided that you
+condition (that), as long as                                                            return it before evening.
+2. unless + positive verb                       if ... not                              You won't pass the test unless you revise
+                                                                                        regularly. = ... if you don't revise regularly.
+3. in case of / in the event of + noun          if there is ...                         Keep this number nearby in case of an
+                                                                                        emergency. = ... if there is an emergency.
+4. without + V-ing / noun                       if ... not (second and third type)      Without his encouragement, I wouldn't have
+                                                                                        completed the race.
+5. but for + noun                               if ... not (third type)                 But for the doctor's quick action, the patient
+                                                                                        would have died. = If the doctor hadn't acted
+                                                                                        quickly, ...
+6. in case + clause                             to avoid a problem (different meaning   Save a copy of the file in case the computer
+                                                from if)                                crashes. (We cannot replace it with if.)
+7. Should + subject + infinitive                first conditional, formal               Should the weather improve, we will continue
+                                                                                        the trip.</p><p class="bp">8. Were + subject + noun /                      second conditional, formal              Were I sick, I'd consult a doctor. / Were the
+adjective / to-infinitive                                                               company to reduce prices, sales would
+                                                                                        increase.
+9. Had + subject + past participle              third conditional, formal               Had they informed us earlier, we would have
+(negative: Had + subject + not)                                                         attended the ceremony.
+10. Suppose / Supposing / Imagine               an imaginary situation; the result is   Imagine that you won a million pounds, what
+(that) + clause, question                       often a question                        would you spend it on?</p><p class="bp">Important notes
+• Unless is never followed by a negative verb: Unless you don't hurry is wrong.
+• In case means "to be ready if it happens". It does not mean "if" in all sentences.
+• In inverted forms, the negative goes after the subject: Had they not informed us ...
+• But for and without are followed by a noun or V-ing, never by a full clause.
+Complete or rewrite:
+  1. You can join the club ........ you follow its rules. (provided that / unless)
+  2. ........ the doctor's advice, he would have become ill. (But for / Unless)
+  3. ........ the weather improve, we will go out. (Should / Would)
+  4. Keep a torch in the car ........ the lights fail. (in case / if)
+  5. You won't succeed ........ you work hard. (unless / if)
+  6. Rewrite: If I were sick, I would see a doctor. (Were)
+  7. Rewrite: If they had informed us, we would have come. (Had)
+  8. Rewrite: Unless you leave now, you will miss the train. (if)
+  Answers: 1 provided that · 2 But for · 3 Should · 4 in case · 5 unless · 6 Were I sick, I would see a doctor. · 7 Had
+  they informed us, we would have come. · 8 If you don't leave now, you will miss the train.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 3 (continued) · Mixed conditionals, wishes and extra practice</span><span class="ins">كتاب الشرح · ص101</span></div><p class="bp">Mixed conditionals
+Sometimes the if-clause and the main clause refer to different times. The two common mixes are shown below.</p><p class="bp">Type                                         Form                                    Example
+ Past condition → present result              If + past perfect, would + V1           If I had slept earlier, I would feel better now.
+ Present condition → past result              If + past simple, would have + V3       If she were more careful, she would have
+                                                                                      checked the facts.</p><p class="bp">wish and if only
+ Pattern                                      Use                                     Example
+ wish + past simple                           a present situation we want to change   I wish I had more free time.
+ wish + past perfect                          regret about the past                   She wishes she had asked for help.
+ wish + would                                 annoyance about a habit                 I wish he would stop posting every hour.
+ If only + same forms                         stronger feeling                        If only I had listened to my teacher!</p><p class="bp">Conditionals with will, would and should: what to avoid
+✗ If it will rain, we will stay home. ✓ If it rains, we will stay home.
+✗ If I would be you, I would rest. ✓ If I were you, I would rest.
+✗ If he would have known, he would help. ✓ If he had known, he would have helped.
+✗ Unless you don't revise, you will fail. ✓ Unless you revise, you will fail.</p><p class="bp">Choosing the right conditional
+ Situation                                    Type                                    Example
+ Always true / science                        zero                                    If you heat ice, it melts.
+ Real future possibility                      first                                   If teenagers sleep more, they will concentrate
+                                                                                      better.
+ Unreal / unlikely present                    second                                  If I were a minister, I would fund more parks.
+ Imaginary past / regret                      third                                   If she had revised, she would have passed.</p><p class="bp">Complete or rewrite:
+  1. If she ........ (study) harder, she will pass.
+  2. If I ........ (be) you, I would apologise.
+  3. If they ........ (leave) earlier, they would have caught the train.
+  4. If you mix blue and yellow, you ........ (get) green.
+  5. I wish I ........ (have) a bigger room.
+  6. If only he ........ (listen) to advice yesterday!
+  7. Unless he ........ (hurry), he will be late.
+  8. If I had slept earlier, I ........ (not / be) tired now.
+  9. ........ (Should) you need help, call me. Rewrite with if.
+  10. ........ (Had) he known, he would have called. Rewrite with if.</p><p class="bp">Answers: 1 studies · 2 were · 3 had left · 4 get · 5 had · 6 had listened · 7 hurries · 8 would not be · 9 If you
+  should need help, call me. · 10 If he had known, he would have called.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 3 (continued) · Inversion in conditionals and more alternatives to if</span><span class="ins">كتاب الشرح · ص102</span></div><p class="bp">Rule. In formal English we can leave out if and put the auxiliary verb before the subject. This works with only three
+forms: were (second conditional), had (third conditional) and should (first conditional). The meaning does not change;
+the sentence only sounds more formal. It is common in academic writing and in exam questions.</p><p class="bp">،‫ﻟﻠﺸﺮط اﻟﺜﺎﻟﺚ‬Had ‫ و‬،‫ﻟﻠﺸﺮط اﻟﺜﺎﻧﻲ‬Were :                                                                       if        :
+                                                                      .                                          .               Should‫و‬</p><p class="bp">The three inverted forms
+ Type                                            Form                                     Example
+ Second conditional                              Were + subject + to + V1 / Were +        Were I you, I would rest. = If I were you, I
+                                                 subject + adjective or noun              would rest.
+                                                                                          Were schools to offer counselling, stress
+                                                                                          would fall.
+ Third conditional                               Had + subject + V3                       Had I known, I would have called. = If I had
+                                                                                          known, I would have called.
+                                                                                          Had the study included more schools, the
+                                                                                          results would have been clearer.
+ First conditional                               Should + subject + V1 (a small           Should you need help, ask your teacher. = If
+                                                 chance)                                  you should need help, ask your teacher.
+                                                                                          Should stress continue, see a counsellor.</p><p class="bp">Negative inversion
+Do not use a contraction. Put not after the subject: Had I not revised, I would have failed. (NOT Hadn't I revised). Were
+he not so tired, he would join us.
+ With if                                   Inverted
+ If I hadn't seen the post, I              Had I not seen the post, I would not have known.
+ wouldn't have known.
+ If he weren't so shy, he would            Were he not so shy, he would speak more.
+ speak more.
+ If you shouldn't understand, ask          Should you not understand, ask me.
+ me.</p><p class="bp">More alternatives to if
+ Pattern                                   Example
+ If it weren't for / Were it not for +     Were it not for sleep, we could not concentrate. (present, unreal)
+ noun
+ If it hadn't been for / Had it not        Had it not been for his teacher, he would have failed. (past, unreal)
+ been for + noun
+ Assuming / Supposing (that)               Supposing you won the prize, what would you do?
+ On condition that                         You may go on condition that you finish your homework.
+ So long as / As long as                   As long as you revise, you will pass.
+ Even if                                   Even if you are tired, finish the task. (the result stays the same)
+ Only if                                   You will succeed only if you work hard.
+ Only if + inversion                       Only if you work hard will you succeed.
+ Otherwise / or else                       Revise now; otherwise, you will fail.
+ In case                                   Take an umbrella in case it rains. (to be ready)
+ If + happen to                            If you happen to see her, tell her I called.</p><p class="bp">Common mistakes
+✗ Had I would known, I would have helped. ✓ Had I known, I would have helped.
+✗ Were I knew the answer, I would say it. ✓ Were I to know the answer, I would say it. / If I knew the answer, I would say
+it.</p><p class="bp">✗ Hadn't I known, I would have asked. ✓ Had I not known, I would have asked.
+✗ Should you will need help, call me. ✓ Should you need help, call me.
+✗ Were I be you, I would stay. ✓ Were I you, I would stay.
+✗ In case it will rain, take a coat. ✓ In case it rains, take a coat.</p><p class="bp">Which form to use?
+ Meaning                                           Form                                   Example
+ Past, unreal, regret                              Had + subject + V3, would have + V3    Had she asked, she would have got help.
+ Present or future, unreal                         Were + subject (+ to V1), would + V1   Were he here, he would help.
+ Future, small chance, polite                      Should + subject + V1, imperative /    Should you have questions, please ask.
+                                                   will</p><p class="bp">Complete or rewrite:
+      1. ........ I known about the test, I would have revised. (rewrite: If I had known)
+      2. ........ I you, I would apologise.
+      3. ........ you need more time, tell the teacher.
+      4. If she had not left early, she would have met him. = ........ she not left early, she would have met him.
+      5. If it weren't for his advice, I would be lost. = ........ it not for his advice, I would be lost.
+      6. Rewrite: If schools offered counselling, stress would fall. (inverted)
+      7. Rewrite: If you should have any doubts, call me. (inverted)
+      8. Rewrite: If he hadn't cheated, he wouldn't have been punished. (inverted)
+      9. Choose: Take a coat (unless / in case) it gets cold.
+      10. Choose: You can borrow it (as long as / even if) you return it.</p><p class="bp">Answers: 1 Had · 2 Were · 3 Should · 4 Had · 5 Were · 6 Were schools to offer counselling, stress would fall. · 7
+      Should you have any doubts, call me. · 8 Had he not cheated, he would not have been punished. · 9 in case · 10 as long
+      as</p><p class="bp">Unit 1 Grammar Review · all three grammar points</p><p class="bp">Mixed practice on relative clauses, participial phrases and conditionals, in the style of the unit tests.
+Complete or rewrite:
+      1. The woman ........ I met yesterday is a nurse. (who / whom / whose)
+      2. The man ........ car is red lives next door. (who / which / whose)
+      3. The article, ........ was long, was biased. (that / which)
+      4. The students ........ for the test passed. (study / studying / studied)
+      5. The book ........ by Naguib Mahfouz is famous. (writing / written)
+      6. ........ the report, she called him. (Having read / Read)
+      7. If you heat ice, it ........ . (melts / will melt)
+      8. If she ........ more, she would pass. (studies / studied)
+      9. If he had known, he ........ . (would help / would have helped)
+      10. ........ I you, I would rest. (Were / Had)
+      11. Unless you ........ , you will fail. (revise / don't revise)
+      12. Join with a relative clause: Cairo is crowded. It is the capital.
+      13. Reduce: The teens who use phones late sleep less.
+      14. Rewrite with if: Had she called, he would have come.
+      15. Choose: (Because / Being) tired, he left early.
+  16. Correct: The girl who she won the prize is my sister.
+  17. Correct: If it will rain, we will stay home.
+  18. Correct: Walked to school, I met Ali.
+  19. Combine with a participle: He opened the door. He saw a cat.
+  20. Complete: ........ you need help, call me. (Should / Would)</p><p class="bp">Answers: 1 whom · 2 whose · 3 which · 4 studying · 5 written · 6 Having read · 7 melts · 8 studied · 9 would have
+  helped · 10 Were · 11 revise · 12 Cairo, which is the capital, is crowded. · 13 The teens using phones late sleep less. ·
+  14 If she had called, he would have come. · 15 Being (or Because he was) · 16 The girl who won the prize is my sister. ·
+  17 If it rains, we will stay home. · 18 Walking to school, I met Ali. · 19 Opening the door, he saw a cat. · 20 Should</p><p class="bp">Grammar map of Unit 1
+Grammar point                                   Where                            What it covers
+Relative clauses                                Lesson 1                         defining / non-defining, who, whom, which,
+                                                                                 that, whose, when / where / why, with
+                                                                                 prepositions, sentential which, omission,
+                                                                                 reduction, quantifiers, that-only cases,
+                                                                                 punctuation, combining, tricky points
+Participial phrases                             Lesson 2                         present (V-ing), past (V3), perfect (Having
+                                                                                 V3), negative, with conjunctions, Being /
+                                                                                 Having been, with + noun, participial
+                                                                                 adjectives, dangling participles, position
+Conditionals                                    Lesson 4                         zero, first, second, third, mixed, wish / if only,
+                                                                                 unless and ten alternatives, inversion (Were /
+                                                                                 Had / Should), mistakes, choosing the type</p><p class="bp">JRE QUESTION
+      If schools offered more support, would teenagers be less stressed? Justify your answer, using a second
+      conditional.
+      J claim R because... E According to the text...</p></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Getting Started</span><span class="ins ar2 num">16 سؤال</span></div><article class="q" data-q="4.grammar.1" data-ans="melts" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">If ice gets hot, it ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.1"><span class="ltr">a</span><span>melts</span></button><button class="opt" data-l="b" data-q="4.grammar.1"><span class="ltr">b</span><span>won't melt</span></button><button class="opt" data-l="c" data-q="4.grammar.1"><span class="ltr">c</span><span>would melt</span></button><button class="opt" data-l="d" data-q="4.grammar.1"><span class="ltr">d</span><span>would have melted</span></button></div>
+  <div class="ans" data-panel="4.grammar.1">
+    <div class="bar" dir="ltr"><span>correct <b>melts</b></span><span class="verdict" data-verdict="4.grammar.1"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص69</div></div><button class="btn-step" data-more="4.grammar.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.2" data-ans="will see" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">If you look at the sky tonight, you ............. the stars.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.2"><span class="ltr">a</span><span>see</span></button><button class="opt" data-l="b" data-q="4.grammar.2"><span class="ltr">b</span><span>will see</span></button><button class="opt" data-l="c" data-q="4.grammar.2"><span class="ltr">c</span><span>don't see</span></button><button class="opt" data-l="d" data-q="4.grammar.2"><span class="ltr">d</span><span>would see</span></button></div>
+  <div class="ans" data-panel="4.grammar.2">
+    <div class="bar" dir="ltr"><span>correct <b>will see</b></span><span class="verdict" data-verdict="4.grammar.2"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص69</div></div><button class="btn-step" data-more="4.grammar.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.3" data-ans="are heated" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">If metals ............., they expand.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.3"><span class="ltr">a</span><span>heating</span></button><button class="opt" data-l="b" data-q="4.grammar.3"><span class="ltr">b</span><span>are heated</span></button><button class="opt" data-l="c" data-q="4.grammar.3"><span class="ltr">c</span><span>will heat</span></button><button class="opt" data-l="d" data-q="4.grammar.3"><span class="ltr">d</span><span>heated</span></button></div>
+  <div class="ans" data-panel="4.grammar.3">
+    <div class="bar" dir="ltr"><span>correct <b>are heated</b></span><span class="verdict" data-verdict="4.grammar.3"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص69</div></div><button class="btn-step" data-more="4.grammar.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.4" data-ans="rusts" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">When you leave iron in the open air, it ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.4"><span class="ltr">a</span><span>will rust</span></button><button class="opt" data-l="b" data-q="4.grammar.4"><span class="ltr">b</span><span>rust</span></button><button class="opt" data-l="c" data-q="4.grammar.4"><span class="ltr">c</span><span>rusts</span></button><button class="opt" data-l="d" data-q="4.grammar.4"><span class="ltr">d</span><span>would rust</span></button></div>
+  <div class="ans" data-panel="4.grammar.4">
+    <div class="bar" dir="ltr"><span>correct <b>rusts</b></span><span class="verdict" data-verdict="4.grammar.4"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص69</div></div><button class="btn-step" data-more="4.grammar.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.5" data-ans="would know" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">If he read the newspaper, he ............. the latest news.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.5"><span class="ltr">a</span><span>would know</span></button><button class="opt" data-l="b" data-q="4.grammar.5"><span class="ltr">b</span><span>will know</span></button><button class="opt" data-l="c" data-q="4.grammar.5"><span class="ltr">c</span><span>knows</span></button><button class="opt" data-l="d" data-q="4.grammar.5"><span class="ltr">d</span><span>would have known</span></button></div>
+  <div class="ans" data-panel="4.grammar.5">
+    <div class="bar" dir="ltr"><span>correct <b>would know</b></span><span class="verdict" data-verdict="4.grammar.5"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.6" data-ans="had been" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">If I ............. free yesterday, I would have met you.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.6"><span class="ltr">a</span><span>were</span></button><button class="opt" data-l="b" data-q="4.grammar.6"><span class="ltr">b</span><span>had been</span></button><button class="opt" data-l="c" data-q="4.grammar.6"><span class="ltr">c</span><span>am</span></button><button class="opt" data-l="d" data-q="4.grammar.6"><span class="ltr">d</span><span>would be</span></button></div>
+  <div class="ans" data-panel="4.grammar.6">
+    <div class="bar" dir="ltr"><span>correct <b>had been</b></span><span class="verdict" data-verdict="4.grammar.6"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.7" data-ans="had" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">I would buy that mobile if I ............. enough money.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.7"><span class="ltr">a</span><span>have</span></button><button class="opt" data-l="b" data-q="4.grammar.7"><span class="ltr">b</span><span>had</span></button><button class="opt" data-l="c" data-q="4.grammar.7"><span class="ltr">c</span><span>had had</span></button><button class="opt" data-l="d" data-q="4.grammar.7"><span class="ltr">d</span><span>will have</span></button></div>
+  <div class="ans" data-panel="4.grammar.7">
+    <div class="bar" dir="ltr"><span>correct <b>had</b></span><span class="verdict" data-verdict="4.grammar.7"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.8" data-ans="couldn't have walked" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">If he had broken his leg, he ............. to work.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.8"><span class="ltr">a</span><span>could walk</span></button><button class="opt" data-l="b" data-q="4.grammar.8"><span class="ltr">b</span><span>couldn't have walked</span></button><button class="opt" data-l="c" data-q="4.grammar.8"><span class="ltr">c</span><span>can walk</span></button><button class="opt" data-l="d" data-q="4.grammar.8"><span class="ltr">d</span><span>walks</span></button></div>
+  <div class="ans" data-panel="4.grammar.8">
+    <div class="bar" dir="ltr"><span>correct <b>couldn't have walked</b></span><span class="verdict" data-verdict="4.grammar.8"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.9" data-ans="would follow" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">If I were you, I ............. a plan.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.9"><span class="ltr">a</span><span>followed</span></button><button class="opt" data-l="b" data-q="4.grammar.9"><span class="ltr">b</span><span>had followed</span></button><button class="opt" data-l="c" data-q="4.grammar.9"><span class="ltr">c</span><span>would follow</span></button><button class="opt" data-l="d" data-q="4.grammar.9"><span class="ltr">d</span><span>will follow</span></button></div>
+  <div class="ans" data-panel="4.grammar.9">
+    <div class="bar" dir="ltr"><span>correct <b>would follow</b></span><span class="verdict" data-verdict="4.grammar.9"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.10" data-ans="would join" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">If I were tall enough, I ............. the basketball team.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.10"><span class="ltr">a</span><span>join</span></button><button class="opt" data-l="b" data-q="4.grammar.10"><span class="ltr">b</span><span>would join</span></button><button class="opt" data-l="c" data-q="4.grammar.10"><span class="ltr">c</span><span>will join</span></button><button class="opt" data-l="d" data-q="4.grammar.10"><span class="ltr">d</span><span>would have joined</span></button></div>
+  <div class="ans" data-panel="4.grammar.10">
+    <div class="bar" dir="ltr"><span>correct <b>would join</b></span><span class="verdict" data-verdict="4.grammar.10"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.11" data-ans="shouldn't have talked" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">He is sorry he hurt you. He ............. to you like that.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.11"><span class="ltr">a</span><span>should talk</span></button><button class="opt" data-l="b" data-q="4.grammar.11"><span class="ltr">b</span><span>shouldn't talk</span></button><button class="opt" data-l="c" data-q="4.grammar.11"><span class="ltr">c</span><span>should have talked</span></button><button class="opt" data-l="d" data-q="4.grammar.11"><span class="ltr">d</span><span>shouldn't have talked</span></button></div>
+  <div class="ans" data-panel="4.grammar.11">
+    <div class="bar" dir="ltr"><span>correct <b>shouldn't have talked</b></span><span class="verdict" data-verdict="4.grammar.11"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.12" data-ans="had studied" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q12</span></div>
+  <p class="stem">I wish I ............. medicine when I was at university.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.12"><span class="ltr">a</span><span>study</span></button><button class="opt" data-l="b" data-q="4.grammar.12"><span class="ltr">b</span><span>studied</span></button><button class="opt" data-l="c" data-q="4.grammar.12"><span class="ltr">c</span><span>had studied</span></button><button class="opt" data-l="d" data-q="4.grammar.12"><span class="ltr">d</span><span>would study</span></button></div>
+  <div class="ans" data-panel="4.grammar.12">
+    <div class="bar" dir="ltr"><span>correct <b>had studied</b></span><span class="verdict" data-verdict="4.grammar.12"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.12">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.13" data-ans="hadn't wasted" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q13</span></div>
+  <p class="stem">If I ............. my time last year, I would have passed.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.13"><span class="ltr">a</span><span>had wasted</span></button><button class="opt" data-l="b" data-q="4.grammar.13"><span class="ltr">b</span><span>hadn't wasted</span></button><button class="opt" data-l="c" data-q="4.grammar.13"><span class="ltr">c</span><span>wasted</span></button><button class="opt" data-l="d" data-q="4.grammar.13"><span class="ltr">d</span><span>didn't waste</span></button></div>
+  <div class="ans" data-panel="4.grammar.13">
+    <div class="bar" dir="ltr"><span>correct <b>hadn't wasted</b></span><span class="verdict" data-verdict="4.grammar.13"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.13">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.14" data-ans="had known" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q14</span></div>
+  <p class="stem">Would you have helped him if you ............. about his problem?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.14"><span class="ltr">a</span><span>had known</span></button><button class="opt" data-l="b" data-q="4.grammar.14"><span class="ltr">b</span><span>knew</span></button><button class="opt" data-l="c" data-q="4.grammar.14"><span class="ltr">c</span><span>would know</span></button><button class="opt" data-l="d" data-q="4.grammar.14"><span class="ltr">d</span><span>have known</span></button></div>
+  <div class="ans" data-panel="4.grammar.14">
+    <div class="bar" dir="ltr"><span>correct <b>had known</b></span><span class="verdict" data-verdict="4.grammar.14"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.14">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.15" data-ans="Would you be" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q15</span></div>
+  <p class="stem">............. happy if you achieved your goal?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.15"><span class="ltr">a</span><span>You would be</span></button><button class="opt" data-l="b" data-q="4.grammar.15"><span class="ltr">b</span><span>Would you have been</span></button><button class="opt" data-l="c" data-q="4.grammar.15"><span class="ltr">c</span><span>You will be</span></button><button class="opt" data-l="d" data-q="4.grammar.15"><span class="ltr">d</span><span>Would you be</span></button></div>
+  <div class="ans" data-panel="4.grammar.15">
+    <div class="bar" dir="ltr"><span>correct <b>Would you be</b></span><span class="verdict" data-verdict="4.grammar.15"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.15">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.16" data-ans="had been" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q16</span></div>
+  <p class="stem">If my money ............. enough, I would have bought the laptop.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.16"><span class="ltr">a</span><span>were</span></button><button class="opt" data-l="b" data-q="4.grammar.16"><span class="ltr">b</span><span>was</span></button><button class="opt" data-l="c" data-q="4.grammar.16"><span class="ltr">c</span><span>has been</span></button><button class="opt" data-l="d" data-q="4.grammar.16"><span class="ltr">d</span><span>had been</span></button></div>
+  <div class="ans" data-panel="4.grammar.16">
+    <div class="bar" dir="ltr"><span>correct <b>had been</b></span><span class="verdict" data-verdict="4.grammar.16"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص70</div></div><button class="btn-step" data-more="4.grammar.16">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Special Cases</span><span class="ins ar2 num">8 سؤال</span></div><article class="q" data-q="4.grammar.17" data-ans="If it hadn't been for" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q17</span></div>
+  <p class="stem">............. our goalkeeper, we would have lost the match.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.17"><span class="ltr">a</span><span>In case of</span></button><button class="opt" data-l="b" data-q="4.grammar.17"><span class="ltr">b</span><span>If it weren't for</span></button><button class="opt" data-l="c" data-q="4.grammar.17"><span class="ltr">c</span><span>Unless</span></button><button class="opt" data-l="d" data-q="4.grammar.17"><span class="ltr">d</span><span>If it hadn't been for</span></button></div>
+  <div class="ans" data-panel="4.grammar.17">
+    <div class="bar" dir="ltr"><span>correct <b>If it hadn't been for</b></span><span class="verdict" data-verdict="4.grammar.17"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص70</div></div><button class="btn-step" data-more="4.grammar.17">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.18" data-ans="would have arrived" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q18</span></div>
+  <p class="stem">Without the taxi, we ............. late.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.18"><span class="ltr">a</span><span>arrive</span></button><button class="opt" data-l="b" data-q="4.grammar.18"><span class="ltr">b</span><span>will arrive</span></button><button class="opt" data-l="c" data-q="4.grammar.18"><span class="ltr">c</span><span>would have arrived</span></button><button class="opt" data-l="d" data-q="4.grammar.18"><span class="ltr">d</span><span>had arrived</span></button></div>
+  <div class="ans" data-panel="4.grammar.18">
+    <div class="bar" dir="ltr"><span>correct <b>would have arrived</b></span><span class="verdict" data-verdict="4.grammar.18"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص70</div></div><button class="btn-step" data-more="4.grammar.18">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.19" data-ans="Should" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q19</span></div>
+  <p class="stem">............. he have enough money, he will buy the book.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.19"><span class="ltr">a</span><span>Should</span></button><button class="opt" data-l="b" data-q="4.grammar.19"><span class="ltr">b</span><span>Were</span></button><button class="opt" data-l="c" data-q="4.grammar.19"><span class="ltr">c</span><span>Had</span></button><button class="opt" data-l="d" data-q="4.grammar.19"><span class="ltr">d</span><span>Unless</span></button></div>
+  <div class="ans" data-panel="4.grammar.19">
+    <div class="bar" dir="ltr"><span>correct <b>Should</b></span><span class="verdict" data-verdict="4.grammar.19"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص70</div></div><button class="btn-step" data-more="4.grammar.19">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.20" data-ans="weren't" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q20</span></div>
+  <p class="stem">If it ............. for your mobile, I couldn't call the police.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.20"><span class="ltr">a</span><span>isn't</span></button><button class="opt" data-l="b" data-q="4.grammar.20"><span class="ltr">b</span><span>weren't</span></button><button class="opt" data-l="c" data-q="4.grammar.20"><span class="ltr">c</span><span>hadn't been</span></button><button class="opt" data-l="d" data-q="4.grammar.20"><span class="ltr">d</span><span>hasn't been</span></button></div>
+  <div class="ans" data-panel="4.grammar.20">
+    <div class="bar" dir="ltr"><span>correct <b>weren't</b></span><span class="verdict" data-verdict="4.grammar.20"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص70</div></div><button class="btn-step" data-more="4.grammar.20">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.21" data-ans="in case" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q21</span></div>
+  <p class="stem">Write your name inside the book ............. you lose it.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.21"><span class="ltr">a</span><span>if</span></button><button class="opt" data-l="b" data-q="4.grammar.21"><span class="ltr">b</span><span>in case</span></button><button class="opt" data-l="c" data-q="4.grammar.21"><span class="ltr">c</span><span>in case of</span></button><button class="opt" data-l="d" data-q="4.grammar.21"><span class="ltr">d</span><span>unless</span></button></div>
+  <div class="ans" data-panel="4.grammar.21">
+    <div class="bar" dir="ltr"><span>correct <b>in case</b></span><span class="verdict" data-verdict="4.grammar.21"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص71</div></div><button class="btn-step" data-more="4.grammar.21">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.22" data-ans="Were" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q22</span></div>
+  <p class="stem">............. Adel taller, he would join the basketball team.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.22"><span class="ltr">a</span><span>If</span></button><button class="opt" data-l="b" data-q="4.grammar.22"><span class="ltr">b</span><span>Should</span></button><button class="opt" data-l="c" data-q="4.grammar.22"><span class="ltr">c</span><span>Were</span></button><button class="opt" data-l="d" data-q="4.grammar.22"><span class="ltr">d</span><span>Had</span></button></div>
+  <div class="ans" data-panel="4.grammar.22">
+    <div class="bar" dir="ltr"><span>correct <b>Were</b></span><span class="verdict" data-verdict="4.grammar.22"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص71</div></div><button class="btn-step" data-more="4.grammar.22">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.23" data-ans="Had" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q23</span></div>
+  <p class="stem">............. they studied harder, they would have passed.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.23"><span class="ltr">a</span><span>If</span></button><button class="opt" data-l="b" data-q="4.grammar.23"><span class="ltr">b</span><span>Were</span></button><button class="opt" data-l="c" data-q="4.grammar.23"><span class="ltr">c</span><span>Should</span></button><button class="opt" data-l="d" data-q="4.grammar.23"><span class="ltr">d</span><span>Had</span></button></div>
+  <div class="ans" data-panel="4.grammar.23">
+    <div class="bar" dir="ltr"><span>correct <b>Had</b></span><span class="verdict" data-verdict="4.grammar.23"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص71</div></div><button class="btn-step" data-more="4.grammar.23">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.24" data-ans="Were" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q24</span></div>
+  <p class="stem">............. he a car, he would give me a lift.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.24"><span class="ltr">a</span><span>Were</span></button><button class="opt" data-l="b" data-q="4.grammar.24"><span class="ltr">b</span><span>Had</span></button><button class="opt" data-l="c" data-q="4.grammar.24"><span class="ltr">c</span><span>Should</span></button><button class="opt" data-l="d" data-q="4.grammar.24"><span class="ltr">d</span><span>If</span></button></div>
+  <div class="ans" data-panel="4.grammar.24">
+    <div class="bar" dir="ltr"><span>correct <b>Were</b></span><span class="verdict" data-verdict="4.grammar.24"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص71</div></div><button class="btn-step" data-more="4.grammar.24">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Check Your Understanding</span><span class="ins ar2 num">11 سؤال</span></div><article class="q" data-q="4.grammar.25" data-ans="if he weren't intelligent, he wouldn't succeed" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q25</span></div>
+  <p class="stem">Abdulrahman succeeds because he is intelligent. This means.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.25"><span class="ltr">a</span><span>if he is intelligent, he succeeds</span></button><button class="opt" data-l="b" data-q="4.grammar.25"><span class="ltr">b</span><span>if he weren't intelligent, he wouldn't succeed</span></button><button class="opt" data-l="c" data-q="4.grammar.25"><span class="ltr">c</span><span>if he were intelligent, he would fail</span></button><button class="opt" data-l="d" data-q="4.grammar.25"><span class="ltr">d</span><span>if he hadn't been intelligent, he would have succeeded</span></button></div>
+  <div class="ans" data-panel="4.grammar.25">
+    <div class="bar" dir="ltr"><span>correct <b>if he weren't intelligent, he wouldn't succeed</b></span><span class="verdict" data-verdict="4.grammar.25"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص71</div></div><button class="btn-step" data-more="4.grammar.25">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.26" data-ans="because I might feel sick" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q26</span></div>
+  <p class="stem">I'll take some medicine in case I feel sick. This means..............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.26"><span class="ltr">a</span><span>only if I feel sick</span></button><button class="opt" data-l="b" data-q="4.grammar.26"><span class="ltr">b</span><span>when I feel sick</span></button><button class="opt" data-l="c" data-q="4.grammar.26"><span class="ltr">c</span><span>because I might feel sick</span></button><button class="opt" data-l="d" data-q="4.grammar.26"><span class="ltr">d</span><span>because I feel sick</span></button></div>
+  <div class="ans" data-panel="4.grammar.26">
+    <div class="bar" dir="ltr"><span>correct <b>because I might feel sick</b></span><span class="verdict" data-verdict="4.grammar.26"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص71</div></div><button class="btn-step" data-more="4.grammar.26">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.27" data-ans="Unless you charge the phone tonight, it will switch off during the journey." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q27</span></div>
+  <p class="stem">"Tf you do not charge the phone tonight, it will switch off during the journey." Which of the following correctly rewrites the sentence using "unless"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.27"><span class="ltr">a</span><span>Unless you do not charge the phone tonight, it will switch off during the journey.</span></button><button class="opt" data-l="b" data-q="4.grammar.27"><span class="ltr">b</span><span>Unless you charge the phone tonight, it would switch off during the journey.</span></button><button class="opt" data-l="c" data-q="4.grammar.27"><span class="ltr">c</span><span>Unless you charge the phone tonight, it will switch off during the journey.</span></button><button class="opt" data-l="d" data-q="4.grammar.27"><span class="ltr">d</span><span>Unless you charged the phone tonight, it would have switched off during the journey.</span></button></div>
+  <div class="ans" data-panel="4.grammar.27">
+    <div class="bar" dir="ltr"><span>correct <b>Unless you charge the phone tonight, it will switch off during the journey.</b></span><span class="verdict" data-verdict="4.grammar.27"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص71</div></div><button class="btn-step" data-more="4.grammar.27">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.28" data-ans="Mariam will take a jacket with her in case the weather becomes cold." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q28</span></div>
+  <p class="stem">"The weather may become cold, so Mariam will take a jacket with her." Which of the following correctly combines the ideas using "in case"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.28"><span class="ltr">a</span><span>Mariam will take a jacket with her in case the weather becomes cold.</span></button><button class="opt" data-l="b" data-q="4.grammar.28"><span class="ltr">b</span><span>Mariam will take a jacket with her if the weather becomes cold.</span></button><button class="opt" data-l="c" data-q="4.grammar.28"><span class="ltr">c</span><span>Mariam would take a jacket with her in case the weather became cold.</span></button><button class="opt" data-l="d" data-q="4.grammar.28"><span class="ltr">d</span><span>Mariam will not take a jacket with her unless the weather becomes cold.</span></button></div>
+  <div class="ans" data-panel="4.grammar.28">
+    <div class="bar" dir="ltr"><span>correct <b>Mariam will take a jacket with her in case the weather becomes cold.</b></span><span class="verdict" data-verdict="4.grammar.28"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص71</div></div><button class="btn-step" data-more="4.grammar.28">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.29" data-ans="Should you need any help during the trip, you can call me." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q29</span></div>
+  <p class="stem">"If you need any help during the trip, you can call me." Which of the following correctly transforms the if-clause using "should"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.29"><span class="ltr">a</span><span>Should you need any help during the trip, you would call me.</span></button><button class="opt" data-l="b" data-q="4.grammar.29"><span class="ltr">b</span><span>Should you have needed any help during the trip, you could have called me.</span></button><button class="opt" data-l="c" data-q="4.grammar.29"><span class="ltr">c</span><span>Should you need any help during the trip, you will have called me.</span></button><button class="opt" data-l="d" data-q="4.grammar.29"><span class="ltr">d</span><span>Should you need any help during the trip, you can call me.</span></button></div>
+  <div class="ans" data-panel="4.grammar.29">
+    <div class="bar" dir="ltr"><span>correct <b>Should you need any help during the trip, you can call me.</b></span><span class="verdict" data-verdict="4.grammar.29"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص72</div></div><button class="btn-step" data-more="4.grammar.29">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.30" data-ans="If Hassan owned a bicycle, he could cycle to the farm." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q30</span></div>
+  <p class="stem">"Hassan does not own a bicycle, so he cannot cycle to the farm." Which of the following correctly expresses the same meaning using a conditional sentence?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.30"><span class="ltr">a</span><span>If Hassan had owned a bicycle, he could have cycled to the farm.</span></button><button class="opt" data-l="b" data-q="4.grammar.30"><span class="ltr">b</span><span>If Hassan owned a bicycle, he could cycle to the farm.</span></button><button class="opt" data-l="c" data-q="4.grammar.30"><span class="ltr">c</span><span>If Hassan owns a bicycle, he can cycle to the farm.</span></button><button class="opt" data-l="d" data-q="4.grammar.30"><span class="ltr">d</span><span>If Hassan owned a bicycle, he could have cycled to the farm.</span></button></div>
+  <div class="ans" data-panel="4.grammar.30">
+    <div class="bar" dir="ltr"><span>correct <b>If Hassan owned a bicycle, he could cycle to the farm.</b></span><span class="verdict" data-verdict="4.grammar.30"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص72</div></div><button class="btn-step" data-more="4.grammar.30">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.31" data-ans="If it hadn't been for Salma's directions, we would not have reached the village on time." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q31</span></div>
+  <p class="stem">"Thanks to Salma's directions, we reached the village on time." Which of the following correctly rewrites the sentence using "if it hadn't been for''?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.31"><span class="ltr">a</span><span>If it hadn't been for Salma's directions, we would not reach the village on time.</span></button><button class="opt" data-l="b" data-q="4.grammar.31"><span class="ltr">b</span><span>If it hadn't been for Salma's directions, we had not reached the village on time.</span></button><button class="opt" data-l="c" data-q="4.grammar.31"><span class="ltr">c</span><span>If it hadn't been for Salma's directions, we would not have reached the village on time.</span></button><button class="opt" data-l="d" data-q="4.grammar.31"><span class="ltr">d</span><span>If it hadn't been for Salma's directions, we will not have reached the village on time.</span></button></div>
+  <div class="ans" data-panel="4.grammar.31">
+    <div class="bar" dir="ltr"><span>correct <b>If it hadn't been for Salma's directions, we would not have reached the village on time.</b></span><span class="verdict" data-verdict="4.grammar.31"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص72</div></div><button class="btn-step" data-more="4.grammar.31">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.32" data-ans="If the rain stops this afternoon, we will walk to the market." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q32</span></div>
+  <p class="stem">Which sentence uses the first conditional to express a realistic future plan that depends on the weather?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.32"><span class="ltr">a</span><span>If the rain stopped this afternoon, we would walk to the market.</span></button><button class="opt" data-l="b" data-q="4.grammar.32"><span class="ltr">b</span><span>If the rain had stopped by noon, we would have walked to the market.</span></button><button class="opt" data-l="c" data-q="4.grammar.32"><span class="ltr">c</span><span>If the rain stops, we usually walk to the market.</span></button><button class="opt" data-l="d" data-q="4.grammar.32"><span class="ltr">d</span><span>If the rain stops this afternoon, we will walk to the market.</span></button></div>
+  <div class="ans" data-panel="4.grammar.32">
+    <div class="bar" dir="ltr"><span>correct <b>If the rain stops this afternoon, we will walk to the market.</b></span><span class="verdict" data-verdict="4.grammar.32"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص72</div></div><button class="btn-step" data-more="4.grammar.32">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.33" data-ans="If I were you, I would switch off the phone and let it cool down." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q33</span></div>
+  <p class="stem">Which sentence uses the second conditional to give advice about a present problem?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.33"><span class="ltr">a</span><span>If I were you, I would switch off the phone and let it cool down.</span></button><button class="opt" data-l="b" data-q="4.grammar.33"><span class="ltr">b</span><span>If you switch off the phone now, it will cool down.</span></button><button class="opt" data-l="c" data-q="4.grammar.33"><span class="ltr">c</span><span>If you had switched off the phone, it would have cooled down.</span></button><button class="opt" data-l="d" data-q="4.grammar.33"><span class="ltr">d</span><span>If the phone becomes too hot, switch it off immediately.</span></button></div>
+  <div class="ans" data-panel="4.grammar.33">
+    <div class="bar" dir="ltr"><span>correct <b>If I were you, I would switch off the phone and let it cool down.</b></span><span class="verdict" data-verdict="4.grammar.33"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص72</div></div><button class="btn-step" data-more="4.grammar.33">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.34" data-ans="If I had reached the station earlier, I would have caught the early bus." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q34</span></div>
+  <p class="stem">Which sentence uses the third conditional to express regret about a missed opportunity in the past?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.34"><span class="ltr">a</span><span>If I reach the station earlier tomorrow, I will catch the early bus.</span></button><button class="opt" data-l="b" data-q="4.grammar.34"><span class="ltr">b</span><span>If reached the station earlier, I would catch the early bus.</span></button><button class="opt" data-l="c" data-q="4.grammar.34"><span class="ltr">c</span><span>If I had reached the station earlier, I would have caught the early bus.</span></button><button class="opt" data-l="d" data-q="4.grammar.34"><span class="ltr">d</span><span>Whenever I reach the station early, I catch the early bus.</span></button></div>
+  <div class="ans" data-panel="4.grammar.34">
+    <div class="bar" dir="ltr"><span>correct <b>If I had reached the station earlier, I would have caught the early bus.</b></span><span class="verdict" data-verdict="4.grammar.34"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص72</div></div><button class="btn-step" data-more="4.grammar.34">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.35" data-ans="You can join the overnight trip as long as you bring written permission from a parent." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q35</span></div>
+  <p class="stem">Which sentence uses "as long as" to introduce a condition that must be met?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.35"><span class="ltr">a</span><span>The coach journey lasted as long as three hours because of the traffic.</span></button><button class="opt" data-l="b" data-q="4.grammar.35"><span class="ltr">b</span><span>You can join the overnight trip as long as you bring written permission from a parent.</span></button><button class="opt" data-l="c" data-q="4.grammar.35"><span class="ltr">c</span><span>The queue for the trip was as long as the station platform.</span></button><button class="opt" data-l="d" data-q="4.grammar.35"><span class="ltr">d</span><span>The guide continued speaking for as long as the journey lasted.</span></button></div>
+  <div class="ans" data-panel="4.grammar.35">
+    <div class="bar" dir="ltr"><span>correct <b>You can join the overnight trip as long as you bring written permission from a parent.</b></span><span class="verdict" data-verdict="4.grammar.35"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص73</div></div><button class="btn-step" data-more="4.grammar.35">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text A: Conditionals</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="4.grammar.36" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q36</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (1)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.36">
+    <div class="bar" dir="ltr"><span>correct <b>skips</b></span><span class="verdict" data-verdict="4.grammar.36"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.36">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.36">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.37" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q37</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (2)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.37">
+    <div class="bar" dir="ltr"><span>correct <b>has</b></span><span class="verdict" data-verdict="4.grammar.37"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.37">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.37">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.38" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q38</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (3)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.38">
+    <div class="bar" dir="ltr"><span>correct <b>call</b></span><span class="verdict" data-verdict="4.grammar.38"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.38">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.38">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.39" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q39</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (4)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.39">
+    <div class="bar" dir="ltr"><span>correct <b>continue</b></span><span class="verdict" data-verdict="4.grammar.39"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.39">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.39">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.40" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q40</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (5)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.40">
+    <div class="bar" dir="ltr"><span>correct <b>in case</b></span><span class="verdict" data-verdict="4.grammar.40"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.40">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.40">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text B: Conditionals</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="4.grammar.41" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q41</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (1)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.41">
+    <div class="bar" dir="ltr"><span>correct <b>are</b></span><span class="verdict" data-verdict="4.grammar.41"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.41">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.41">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.42" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q42</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (2)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.42">
+    <div class="bar" dir="ltr"><span>correct <b>is</b></span><span class="verdict" data-verdict="4.grammar.42"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.42">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.42">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.43" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q43</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (3)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.43">
+    <div class="bar" dir="ltr"><span>correct <b>Had</b></span><span class="verdict" data-verdict="4.grammar.43"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.43">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.43">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.44" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q44</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (4)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.44">
+    <div class="bar" dir="ltr"><span>correct <b>were</b></span><span class="verdict" data-verdict="4.grammar.44"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.44">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.44">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.45" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q45</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (5)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.45">
+    <div class="bar" dir="ltr"><span>correct <b>working</b></span><span class="verdict" data-verdict="4.grammar.45"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Conditionals · ص73</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.45">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.45">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text C: Conditionals (inversion)</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="4.grammar.46" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q46</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (1)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.46">
+    <div class="bar" dir="ltr"><span>correct <b>taken</b></span><span class="verdict" data-verdict="4.grammar.46"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text C: Conditionals (inversion) · ص74</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.46">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.46">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.47" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q47</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (2)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.47">
+    <div class="bar" dir="ltr"><span>correct <b>have arrived</b></span><span class="verdict" data-verdict="4.grammar.47"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text C: Conditionals (inversion) · ص74</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.47">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.47">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.48" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q48</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (3)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.48">
+    <div class="bar" dir="ltr"><span>correct <b>been</b></span><span class="verdict" data-verdict="4.grammar.48"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text C: Conditionals (inversion) · ص74</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.48">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.48">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.49" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q49</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (4)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.49">
+    <div class="bar" dir="ltr"><span>correct <b>become</b></span><span class="verdict" data-verdict="4.grammar.49"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text C: Conditionals (inversion) · ص74</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.49">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.49">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.50" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q50</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (5)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.50">
+    <div class="bar" dir="ltr"><span>correct <b>Were</b></span><span class="verdict" data-verdict="4.grammar.50"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text C: Conditionals (inversion) · ص74</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.50">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.50">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Only One Sentence Is Correct</span><span class="ins ar2 num">8 سؤال</span></div><article class="q" data-q="4.grammar.51" data-ans="If students feel appreciated, they usually smile." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q51</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.51"><span class="ltr">a</span><span>If students feel appreciated, they will usually smile.</span></button><button class="opt" data-l="b" data-q="4.grammar.51"><span class="ltr">b</span><span>If students felt appreciated, they usually smile.</span></button><button class="opt" data-l="c" data-q="4.grammar.51"><span class="ltr">c</span><span>If students feel appreciated, they usually smile.</span></button><button class="opt" data-l="d" data-q="4.grammar.51"><span class="ltr">d</span><span>If students are felt appreciated, they usually smile.</span></button></div>
+  <div class="ans" data-panel="4.grammar.51">
+    <div class="bar" dir="ltr"><span>correct <b>If students feel appreciated, they usually smile.</b></span><span class="verdict" data-verdict="4.grammar.51"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص74</div></div><button class="btn-step" data-more="4.grammar.51">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.52" data-ans="If our class starts a gratitude wall, students will write kind notes." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q52</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.52"><span class="ltr">a</span><span>If our class will start a gratitude wall, students will write kind notes.</span></button><button class="opt" data-l="b" data-q="4.grammar.52"><span class="ltr">b</span><span>If our class starts a gratitude wall, students will write kind notes.</span></button><button class="opt" data-l="c" data-q="4.grammar.52"><span class="ltr">c</span><span>If our class started a gratitude wall, students will write kind notes.</span></button><button class="opt" data-l="d" data-q="4.grammar.52"><span class="ltr">d</span><span>If our class starts a gratitude wall, students would write kind notes.</span></button></div>
+  <div class="ans" data-panel="4.grammar.52">
+    <div class="bar" dir="ltr"><span>correct <b>If our class starts a gratitude wall, students will write kind notes.</b></span><span class="verdict" data-verdict="4.grammar.52"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص74</div></div><button class="btn-step" data-more="4.grammar.52">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.53" data-ans="If I were the head teacher, I would give every class a kindness project." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q53</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.53"><span class="ltr">a</span><span>If I am the head teacher, I would give every class a kindness project.</span></button><button class="opt" data-l="b" data-q="4.grammar.53"><span class="ltr">b</span><span>If I were the head teacher, I will give every class a kindness project.</span></button><button class="opt" data-l="c" data-q="4.grammar.53"><span class="ltr">c</span><span>If I were the head teacher, I would give every class a kindness project.</span></button><button class="opt" data-l="d" data-q="4.grammar.53"><span class="ltr">d</span><span>If I had been the head teacher, I would give every class a kindness project.</span></button></div>
+  <div class="ans" data-panel="4.grammar.53">
+    <div class="bar" dir="ltr"><span>correct <b>If I were the head teacher, I would give every class a kindness project.</b></span><span class="verdict" data-verdict="4.grammar.53"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص74</div></div><button class="btn-step" data-more="4.grammar.53">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.54" data-ans="If the students had thanked the janitors yesterday, they would have felt happier." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q54</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.54"><span class="ltr">a</span><span>If the students thanked the janitors yesterday, they would have felt happier.</span></button><button class="opt" data-l="b" data-q="4.grammar.54"><span class="ltr">b</span><span>If the students had thanked the janitors yesterday, they will have felt happier.</span></button><button class="opt" data-l="c" data-q="4.grammar.54"><span class="ltr">c</span><span>If the students had thanked the janitors yesterday, they would feel happier.</span></button><button class="opt" data-l="d" data-q="4.grammar.54"><span class="ltr">d</span><span>If the students had thanked the janitors yesterday, they would have felt happier.</span></button></div>
+  <div class="ans" data-panel="4.grammar.54">
+    <div class="bar" dir="ltr"><span>correct <b>If the students had thanked the janitors yesterday, they would have felt happier.</b></span><span class="verdict" data-verdict="4.grammar.54"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص75</div></div><button class="btn-step" data-more="4.grammar.54">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.55" data-ans="Should students need support, their classmates can help them." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q55</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.55"><span class="ltr">a</span><span>Should students need support, their classmates can help them.</span></button><button class="opt" data-l="b" data-q="4.grammar.55"><span class="ltr">b</span><span>In case helping others, students feel more connected.</span></button><button class="opt" data-l="c" data-q="4.grammar.55"><span class="ltr">c</span><span>Unless students share kind words, the class would feel happier.</span></button><button class="opt" data-l="d" data-q="4.grammar.55"><span class="ltr">d</span><span>Had students help each other, the school community would improve.</span></button></div>
+  <div class="ans" data-panel="4.grammar.55">
+    <div class="bar" dir="ltr"><span>correct <b>Should students need support, their classmates can help them.</b></span><span class="verdict" data-verdict="4.grammar.55"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص75</div></div><button class="btn-step" data-more="4.grammar.55">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.56" data-ans="Had Salma left earlier, she would have caught the train." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q56</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.56"><span class="ltr">a</span><span>Had Salma left earlier, she would have catch the train.</span></button><button class="opt" data-l="b" data-q="4.grammar.56"><span class="ltr">b</span><span>Had Salma had left earlier, she would catch the train.</span></button><button class="opt" data-l="c" data-q="4.grammar.56"><span class="ltr">c</span><span>Had Salma left earlier, she will have caught the train.</span></button><button class="opt" data-l="d" data-q="4.grammar.56"><span class="ltr">d</span><span>Had Salma left earlier, she would have caught the train.</span></button></div>
+  <div class="ans" data-panel="4.grammar.56">
+    <div class="bar" dir="ltr"><span>correct <b>Had Salma left earlier, she would have caught the train.</b></span><span class="verdict" data-verdict="4.grammar.56"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص75</div></div><button class="btn-step" data-more="4.grammar.56">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.57" data-ans="Should the weather improve tomorrow, the competition will continue." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q57</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.57"><span class="ltr">a</span><span>Should the weather improved tomorrow, the competition will continue.</span></button><button class="opt" data-l="b" data-q="4.grammar.57"><span class="ltr">b</span><span>Should the weather improve tomorrow, the competition would continue.</span></button><button class="opt" data-l="c" data-q="4.grammar.57"><span class="ltr">c</span><span>Should the weather improve tomorrow, the competition will continue.</span></button><button class="opt" data-l="d" data-q="4.grammar.57"><span class="ltr">d</span><span>Should the weather will improve tomorrow, the competition continues.</span></button></div>
+  <div class="ans" data-panel="4.grammar.57">
+    <div class="bar" dir="ltr"><span>correct <b>Should the weather improve tomorrow, the competition will continue.</b></span><span class="verdict" data-verdict="4.grammar.57"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص75</div></div><button class="btn-step" data-more="4.grammar.57">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.58" data-ans="Keep this number in case you need help." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q58</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.58"><span class="ltr">a</span><span>Keep this number in case of you need help.</span></button><button class="opt" data-l="b" data-q="4.grammar.58"><span class="ltr">b</span><span>Keep this number in case you need help.</span></button><button class="opt" data-l="c" data-q="4.grammar.58"><span class="ltr">c</span><span>Keep this number in case you will need help.</span></button><button class="opt" data-l="d" data-q="4.grammar.58"><span class="ltr">d</span><span>Keep this number in case you needing help.</span></button></div>
+  <div class="ans" data-panel="4.grammar.58">
+    <div class="bar" dir="ltr"><span>correct <b>Keep this number in case you need help.</b></span><span class="verdict" data-verdict="4.grammar.58"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص75</div></div><button class="btn-step" data-more="4.grammar.58">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Conditional Types and Special Forms</span><span class="ins ar2 num">18 سؤال</span></div><article class="q" data-q="4.grammar.59" data-ans="heat" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q59</span></div>
+  <p class="stem">If you ............. water, it boils at 100 degrees Celsius.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.59"><span class="ltr">a</span><span>heat</span></button><button class="opt" data-l="b" data-q="4.grammar.59"><span class="ltr">b</span><span>will heat</span></button><button class="opt" data-l="c" data-q="4.grammar.59"><span class="ltr">c</span><span>heated</span></button><button class="opt" data-l="d" data-q="4.grammar.59"><span class="ltr">d</span><span>would heat</span></button></div>
+  <div class="ans" data-panel="4.grammar.59">
+    <div class="bar" dir="ltr"><span>correct <b>heat</b></span><span class="verdict" data-verdict="4.grammar.59"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص75</div></div><button class="btn-step" data-more="4.grammar.59">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.60" data-ans="won" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q60</span></div>
+  <p class="stem">If I ............. the lottery, I would travel around the world.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.60"><span class="ltr">a</span><span>win</span></button><button class="opt" data-l="b" data-q="4.grammar.60"><span class="ltr">b</span><span>won</span></button><button class="opt" data-l="c" data-q="4.grammar.60"><span class="ltr">c</span><span>will win</span></button><button class="opt" data-l="d" data-q="4.grammar.60"><span class="ltr">d</span><span>had won</span></button></div>
+  <div class="ans" data-panel="4.grammar.60">
+    <div class="bar" dir="ltr"><span>correct <b>won</b></span><span class="verdict" data-verdict="4.grammar.60"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص75</div></div><button class="btn-step" data-more="4.grammar.60">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.61" data-ans="would have caught" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q61</span></div>
+  <p class="stem">If she had left earlier, she ............. the train.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.61"><span class="ltr">a</span><span>would catch</span></button><button class="opt" data-l="b" data-q="4.grammar.61"><span class="ltr">b</span><span>will catch</span></button><button class="opt" data-l="c" data-q="4.grammar.61"><span class="ltr">c</span><span>would have caught</span></button><button class="opt" data-l="d" data-q="4.grammar.61"><span class="ltr">d</span><span>caught</span></button></div>
+  <div class="ans" data-panel="4.grammar.61">
+    <div class="bar" dir="ltr"><span>correct <b>would have caught</b></span><span class="verdict" data-verdict="4.grammar.61"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص75</div></div><button class="btn-step" data-more="4.grammar.61">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.62" data-ans="is good" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q62</span></div>
+  <p class="stem">If the weather ............. tomorrow, we will go to the beach.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.62"><span class="ltr">a</span><span>will be good</span></button><button class="opt" data-l="b" data-q="4.grammar.62"><span class="ltr">b</span><span>was good</span></button><button class="opt" data-l="c" data-q="4.grammar.62"><span class="ltr">c</span><span>would be good</span></button><button class="opt" data-l="d" data-q="4.grammar.62"><span class="ltr">d</span><span>is good</span></button></div>
+  <div class="ans" data-panel="4.grammar.62">
+    <div class="bar" dir="ltr"><span>correct <b>is good</b></span><span class="verdict" data-verdict="4.grammar.62"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.62">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.63" data-ans="were" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q63</span></div>
+  <p class="stem">If I ............. you, I would apologise to her.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.63"><span class="ltr">a</span><span>were</span></button><button class="opt" data-l="b" data-q="4.grammar.63"><span class="ltr">b</span><span>am</span></button><button class="opt" data-l="c" data-q="4.grammar.63"><span class="ltr">c</span><span>will be</span></button><button class="opt" data-l="d" data-q="4.grammar.63"><span class="ltr">d</span><span>had been</span></button></div>
+  <div class="ans" data-panel="4.grammar.63">
+    <div class="bar" dir="ltr"><span>correct <b>were</b></span><span class="verdict" data-verdict="4.grammar.63"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.63">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.64" data-ans="would have passed" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q64</span></div>
+  <p class="stem">Had he studied harder, he ............. the exam.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.64"><span class="ltr">a</span><span>would pass</span></button><button class="opt" data-l="b" data-q="4.grammar.64"><span class="ltr">b</span><span>would have passed</span></button><button class="opt" data-l="c" data-q="4.grammar.64"><span class="ltr">c</span><span>will pass</span></button><button class="opt" data-l="d" data-q="4.grammar.64"><span class="ltr">d</span><span>passed</span></button></div>
+  <div class="ans" data-panel="4.grammar.64">
+    <div class="bar" dir="ltr"><span>correct <b>would have passed</b></span><span class="verdict" data-verdict="4.grammar.64"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.64">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.65" data-ans="Should" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q65</span></div>
+  <p class="stem">............. you need help, call me. (formal)</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.65"><span class="ltr">a</span><span>Would</span></button><button class="opt" data-l="b" data-q="4.grammar.65"><span class="ltr">b</span><span>Had</span></button><button class="opt" data-l="c" data-q="4.grammar.65"><span class="ltr">c</span><span>Should</span></button><button class="opt" data-l="d" data-q="4.grammar.65"><span class="ltr">d</span><span>Were</span></button></div>
+  <div class="ans" data-panel="4.grammar.65">
+    <div class="bar" dir="ltr"><span>correct <b>Should</b></span><span class="verdict" data-verdict="4.grammar.65"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.65">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.66" data-ans="will be" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q66</span></div>
+  <p class="stem">If it rains, the match ............. cancelled.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.66"><span class="ltr">a</span><span>would be</span></button><button class="opt" data-l="b" data-q="4.grammar.66"><span class="ltr">b</span><span>would have been</span></button><button class="opt" data-l="c" data-q="4.grammar.66"><span class="ltr">c</span><span>is being</span></button><button class="opt" data-l="d" data-q="4.grammar.66"><span class="ltr">d</span><span>will be</span></button></div>
+  <div class="ans" data-panel="4.grammar.66">
+    <div class="bar" dir="ltr"><span>correct <b>will be</b></span><span class="verdict" data-verdict="4.grammar.66"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.66">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.67" data-ans="leave" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q67</span></div>
+  <p class="stem">Unless you ............. now, you will miss the bus.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.67"><span class="ltr">a</span><span>leave</span></button><button class="opt" data-l="b" data-q="4.grammar.67"><span class="ltr">b</span><span>will leave</span></button><button class="opt" data-l="c" data-q="4.grammar.67"><span class="ltr">c</span><span>left</span></button><button class="opt" data-l="d" data-q="4.grammar.67"><span class="ltr">d</span><span>would leave</span></button></div>
+  <div class="ans" data-panel="4.grammar.67">
+    <div class="bar" dir="ltr"><span>correct <b>leave</b></span><span class="verdict" data-verdict="4.grammar.67"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.67">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.68" data-ans="Were" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q68</span></div>
+  <p class="stem">............. I a millionaire, I would build a hospital.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.68"><span class="ltr">a</span><span>Had</span></button><button class="opt" data-l="b" data-q="4.grammar.68"><span class="ltr">b</span><span>Were</span></button><button class="opt" data-l="c" data-q="4.grammar.68"><span class="ltr">c</span><span>Should</span></button><button class="opt" data-l="d" data-q="4.grammar.68"><span class="ltr">d</span><span>Was</span></button></div>
+  <div class="ans" data-panel="4.grammar.68">
+    <div class="bar" dir="ltr"><span>correct <b>Were</b></span><span class="verdict" data-verdict="4.grammar.68"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.68">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.69" data-ans="as long as" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q69</span></div>
+  <p class="stem">You can borrow my notes ............. you return them tomorrow.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.69"><span class="ltr">a</span><span>unless</span></button><button class="opt" data-l="b" data-q="4.grammar.69"><span class="ltr">b</span><span>in case</span></button><button class="opt" data-l="c" data-q="4.grammar.69"><span class="ltr">c</span><span>as long as</span></button><button class="opt" data-l="d" data-q="4.grammar.69"><span class="ltr">d</span><span>as soon</span></button></div>
+  <div class="ans" data-panel="4.grammar.69">
+    <div class="bar" dir="ltr"><span>correct <b>as long as</b></span><span class="verdict" data-verdict="4.grammar.69"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.69">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.70" data-ans="in case" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q70</span></div>
+  <p class="stem">Take an umbrella ............. it rains.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.70"><span class="ltr">a</span><span>unless</span></button><button class="opt" data-l="b" data-q="4.grammar.70"><span class="ltr">b</span><span>as long as</span></button><button class="opt" data-l="c" data-q="4.grammar.70"><span class="ltr">c</span><span>if only</span></button><button class="opt" data-l="d" data-q="4.grammar.70"><span class="ltr">d</span><span>in case</span></button></div>
+  <div class="ans" data-panel="4.grammar.70">
+    <div class="bar" dir="ltr"><span>correct <b>in case</b></span><span class="verdict" data-verdict="4.grammar.70"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.70">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.71" data-ans="had read" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q71</span></div>
+  <p class="stem">If they ............. the instructions, they wouldn't have made mistakes.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.71"><span class="ltr">a</span><span>had read</span></button><button class="opt" data-l="b" data-q="4.grammar.71"><span class="ltr">b</span><span>read</span></button><button class="opt" data-l="c" data-q="4.grammar.71"><span class="ltr">c</span><span>would read</span></button><button class="opt" data-l="d" data-q="4.grammar.71"><span class="ltr">d</span><span>have read</span></button></div>
+  <div class="ans" data-panel="4.grammar.71">
+    <div class="bar" dir="ltr"><span>correct <b>had read</b></span><span class="verdict" data-verdict="4.grammar.71"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.71">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.72" data-ans="would have told" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q72</span></div>
+  <p class="stem">If I had known, I ............. you.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.72"><span class="ltr">a</span><span>would tell</span></button><button class="opt" data-l="b" data-q="4.grammar.72"><span class="ltr">b</span><span>would have told</span></button><button class="opt" data-l="c" data-q="4.grammar.72"><span class="ltr">c</span><span>will tell</span></button><button class="opt" data-l="d" data-q="4.grammar.72"><span class="ltr">d</span><span>told</span></button></div>
+  <div class="ans" data-panel="4.grammar.72">
+    <div class="bar" dir="ltr"><span>correct <b>would have told</b></span><span class="verdict" data-verdict="4.grammar.72"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.72">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.73" data-ans="get" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q73</span></div>
+  <p class="stem">If you mix red and blue, you ............. purple.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.73"><span class="ltr">a</span><span>will getting</span></button><button class="opt" data-l="b" data-q="4.grammar.73"><span class="ltr">b</span><span>would get</span></button><button class="opt" data-l="c" data-q="4.grammar.73"><span class="ltr">c</span><span>get</span></button><button class="opt" data-l="d" data-q="4.grammar.73"><span class="ltr">d</span><span>got</span></button></div>
+  <div class="ans" data-panel="4.grammar.73">
+    <div class="bar" dir="ltr"><span>correct <b>get</b></span><span class="verdict" data-verdict="4.grammar.73"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.73">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.74" data-ans="wouldn't have finished" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q74</span></div>
+  <p class="stem">But for your help, I ............. the project.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.74"><span class="ltr">a</span><span>won't finish</span></button><button class="opt" data-l="b" data-q="4.grammar.74"><span class="ltr">b</span><span>wouldn't finish</span></button><button class="opt" data-l="c" data-q="4.grammar.74"><span class="ltr">c</span><span>haven't finished</span></button><button class="opt" data-l="d" data-q="4.grammar.74"><span class="ltr">d</span><span>wouldn't have finished</span></button></div>
+  <div class="ans" data-panel="4.grammar.74">
+    <div class="bar" dir="ltr"><span>correct <b>wouldn't have finished</b></span><span class="verdict" data-verdict="4.grammar.74"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.74">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.75" data-ans="can't" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q75</span></div>
+  <p class="stem">Without sleep, students ............. concentrate in class.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.75"><span class="ltr">a</span><span>can't</span></button><button class="opt" data-l="b" data-q="4.grammar.75"><span class="ltr">b</span><span>didn't</span></button><button class="opt" data-l="c" data-q="4.grammar.75"><span class="ltr">c</span><span>wouldn't have</span></button><button class="opt" data-l="d" data-q="4.grammar.75"><span class="ltr">d</span><span>hadn't</span></button></div>
+  <div class="ans" data-panel="4.grammar.75">
+    <div class="bar" dir="ltr"><span>correct <b>can't</b></span><span class="verdict" data-verdict="4.grammar.75"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.75">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.76" data-ans="ate" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q76</span></div>
+  <p class="stem">She would be healthier if she ............. more vegetables.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.76"><span class="ltr">a</span><span>eats</span></button><button class="opt" data-l="b" data-q="4.grammar.76"><span class="ltr">b</span><span>ate</span></button><button class="opt" data-l="c" data-q="4.grammar.76"><span class="ltr">c</span><span>will eat</span></button><button class="opt" data-l="d" data-q="4.grammar.76"><span class="ltr">d</span><span>had eaten</span></button></div>
+  <div class="ans" data-panel="4.grammar.76">
+    <div class="bar" dir="ltr"><span>correct <b>ate</b></span><span class="verdict" data-verdict="4.grammar.76"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Conditional Types and Special Forms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Conditional Types and Special Forms · ص76</div></div><button class="btn-step" data-more="4.grammar.76">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Only One Sentence Is Correct (Practice)</span><span class="ins ar2 num">6 سؤال</span></div><article class="q" data-q="4.grammar.77" data-ans="If I see him, I will tell him." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q77</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.77"><span class="ltr">a</span><span>If I will see him, I will tell him.</span></button><button class="opt" data-l="b" data-q="4.grammar.77"><span class="ltr">b</span><span>If I see him, I will tell him.</span></button><button class="opt" data-l="c" data-q="4.grammar.77"><span class="ltr">c</span><span>If I saw him, I will tell him.</span></button><button class="opt" data-l="d" data-q="4.grammar.77"><span class="ltr">d</span><span>If I would see him, I will tell him.</span></button></div>
+  <div class="ans" data-panel="4.grammar.77">
+    <div class="bar" dir="ltr"><span>correct <b>If I see him, I will tell him.</b></span><span class="verdict" data-verdict="4.grammar.77"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص76</div></div><button class="btn-step" data-more="4.grammar.77">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.78" data-ans="If he had worked hard, he would have passed." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q78</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.78"><span class="ltr">a</span><span>If he had worked hard, he would pass.</span></button><button class="opt" data-l="b" data-q="4.grammar.78"><span class="ltr">b</span><span>If he worked hard, he would have passed.</span></button><button class="opt" data-l="c" data-q="4.grammar.78"><span class="ltr">c</span><span>If he had worked hard, he would have passed.</span></button><button class="opt" data-l="d" data-q="4.grammar.78"><span class="ltr">d</span><span>If he would work hard, he would have passed.</span></button></div>
+  <div class="ans" data-panel="4.grammar.78">
+    <div class="bar" dir="ltr"><span>correct <b>If he had worked hard, he would have passed.</b></span><span class="verdict" data-verdict="4.grammar.78"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص77</div></div><button class="btn-step" data-more="4.grammar.78">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.79" data-ans="Were I you, I would apologise." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q79</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.79"><span class="ltr">a</span><span>Were I you, I will apologise.</span></button><button class="opt" data-l="b" data-q="4.grammar.79"><span class="ltr">b</span><span>Were I you, I would apologise.</span></button><button class="opt" data-l="c" data-q="4.grammar.79"><span class="ltr">c</span><span>Had I you, I would apologise.</span></button><button class="opt" data-l="d" data-q="4.grammar.79"><span class="ltr">d</span><span>Should I you, I would apologise.</span></button></div>
+  <div class="ans" data-panel="4.grammar.79">
+    <div class="bar" dir="ltr"><span>correct <b>Were I you, I would apologise.</b></span><span class="verdict" data-verdict="4.grammar.79"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص77</div></div><button class="btn-step" data-more="4.grammar.79">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.80" data-ans="Should you need help, please call me." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q80</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.80"><span class="ltr">a</span><span>Should you need help, please call me.</span></button><button class="opt" data-l="b" data-q="4.grammar.80"><span class="ltr">b</span><span>Should you needed help, please call me.</span></button><button class="opt" data-l="c" data-q="4.grammar.80"><span class="ltr">c</span><span>Would you need help, please call me.</span></button><button class="opt" data-l="d" data-q="4.grammar.80"><span class="ltr">d</span><span>Should you will need help, please call me.</span></button></div>
+  <div class="ans" data-panel="4.grammar.80">
+    <div class="bar" dir="ltr"><span>correct <b>Should you need help, please call me.</b></span><span class="verdict" data-verdict="4.grammar.80"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص77</div></div><button class="btn-step" data-more="4.grammar.80">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.81" data-ans="Unless you hurry, you will miss the train." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q81</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.81"><span class="ltr">a</span><span>Unless you don't hurry, you will miss the train.</span></button><button class="opt" data-l="b" data-q="4.grammar.81"><span class="ltr">b</span><span>Unless you hurry, you will miss the train.</span></button><button class="opt" data-l="c" data-q="4.grammar.81"><span class="ltr">c</span><span>Unless you will hurry, you will miss the train.</span></button><button class="opt" data-l="d" data-q="4.grammar.81"><span class="ltr">d</span><span>Unless you hurried, you will miss the train.</span></button></div>
+  <div class="ans" data-panel="4.grammar.81">
+    <div class="bar" dir="ltr"><span>correct <b>Unless you hurry, you will miss the train.</b></span><span class="verdict" data-verdict="4.grammar.81"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص77</div></div><button class="btn-step" data-more="4.grammar.81">خطوة</button>
+  </div>
+</article><article class="q" data-q="4.grammar.82" data-ans="Had I known, I would have told you." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q82</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="4.grammar.82"><span class="ltr">a</span><span>Had I known, I would have told you.</span></button><button class="opt" data-l="b" data-q="4.grammar.82"><span class="ltr">b</span><span>Had I knew, I would have told you.</span></button><button class="opt" data-l="c" data-q="4.grammar.82"><span class="ltr">c</span><span>Had I known, I will tell you.</span></button><button class="opt" data-l="d" data-q="4.grammar.82"><span class="ltr">d</span><span>Have I known, I would have told you.</span></button></div>
+  <div class="ans" data-panel="4.grammar.82">
+    <div class="bar" dir="ltr"><span>correct <b>Had I known, I would have told you.</b></span><span class="verdict" data-verdict="4.grammar.82"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص77</div></div><button class="btn-step" data-more="4.grammar.82">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction (Spot the Mistake)</span><span class="ins ar2 num">8 سؤال</span></div><article class="q qopen" data-q="4.grammar.83" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q83</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">If I will see her, I will tell her.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.83">
+    <div class="bar" dir="ltr"><span>correct <b>If I see her, I will tell her. (Mistake: No will after if in the first conditional.)</b></span><span class="verdict" data-verdict="4.grammar.83"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص77</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.83">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.83">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.84" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q84</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">If he had studied, he would pass the exam.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.84">
+    <div class="bar" dir="ltr"><span>correct <b>If he had studied, he would have passed the exam. (Mistake: Third conditional: would have + past participle.)</b></span><span class="verdict" data-verdict="4.grammar.84"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص77</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.84">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.84">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.85" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q85</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">If I was you, I would apologise.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.85">
+    <div class="bar" dir="ltr"><span>correct <b>If I were you, I would apologise. (Mistake: Use were for all persons in the second conditional (formal).)</b></span><span class="verdict" data-verdict="4.grammar.85"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص77</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.85">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.85">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.86" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q86</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Unless you don't hurry, you will be late.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.86">
+    <div class="bar" dir="ltr"><span>correct <b>Unless you hurry, you will be late. (Mistake: Unless already means if not. Do not add another negative.)</b></span><span class="verdict" data-verdict="4.grammar.86"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص77</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.86">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.86">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.87" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q87</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Should you will need help, call me.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.87">
+    <div class="bar" dir="ltr"><span>correct <b>Should you need help, call me. (Mistake: After should, use the base form.)</b></span><span class="verdict" data-verdict="4.grammar.87"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.87">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.87">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.88" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q88</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Had I know the answer, I would have told you.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.88">
+    <div class="bar" dir="ltr"><span>correct <b>Had I known the answer, I would have told you. (Mistake: Had + past participle in inversion.)</b></span><span class="verdict" data-verdict="4.grammar.88"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.88">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.88">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.89" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q89</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Take your jacket in case it will rain.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.89">
+    <div class="bar" dir="ltr"><span>correct <b>Take your jacket in case it rains. (Mistake: No will after in case.)</b></span><span class="verdict" data-verdict="4.grammar.89"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.89">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.89">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.90" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q90</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">If you heat ice, it will melt.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.90">
+    <div class="bar" dir="ltr"><span>correct <b>If you heat ice, it melts. (Mistake: General truth: present simple in both clauses.)</b></span><span class="verdict" data-verdict="4.grammar.90"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.90">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.90">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Sentence Rewriting</span><span class="ins ar2 num">7 سؤال</span></div><article class="q qopen" data-q="4.grammar.91" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q91</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using an inversion (Should). If you need help, call me.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.91">
+    <div class="bar" dir="ltr"><span>correct <b>Should you need help, call me.</b></span><span class="verdict" data-verdict="4.grammar.91"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.91">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.91">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.92" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q92</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using an inversion (Were). If I were you, I would apologise.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.92">
+    <div class="bar" dir="ltr"><span>correct <b>Were I you, I would apologise.</b></span><span class="verdict" data-verdict="4.grammar.92"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.92">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.92">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.93" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q93</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using an inversion (Had). If he had left earlier, he would have caught the bus.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.93">
+    <div class="bar" dir="ltr"><span>correct <b>Had he left earlier, he would have caught the bus.</b></span><span class="verdict" data-verdict="4.grammar.93"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.93">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.93">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.94" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q94</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using unless. If you don't study, you will fail.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.94">
+    <div class="bar" dir="ltr"><span>correct <b>Unless you study, you will fail.</b></span><span class="verdict" data-verdict="4.grammar.94"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.94">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.94">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.95" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q95</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using as long as. You can come only if you promise to be quiet.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.95">
+    <div class="bar" dir="ltr"><span>correct <b>You can come as long as you promise to be quiet.</b></span><span class="verdict" data-verdict="4.grammar.95"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص78</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.95">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.95">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.96" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q96</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using but for. If it hadn't been for your help, we would have failed.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.96">
+    <div class="bar" dir="ltr"><span>correct <b>But for your help, we would have failed.</b></span><span class="verdict" data-verdict="4.grammar.96"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص79</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.96">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.96">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="4.grammar.97" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q97</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite using in case. Take an umbrella because it might rain.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="4.grammar.97">
+    <div class="bar" dir="ltr"><span>correct <b>Take an umbrella in case it rains.</b></span><span class="verdict" data-verdict="4.grammar.97"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص79</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="4.grammar.97">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="4.grammar.97">أجبتها غلط</button></div>
+  </div>
+</article></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="grammar">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="grammar">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"1.4.1.1": "vocab", "1.4.1.2": "vocab", "1.4.1.3": "vocab", "1.4.1.4": "vocab", "1.4.1.5": "vocab", "1.4.1.6": "vocab", "1.4.1.7": "vocab", "1.4.1.8": "vocab", "1.4.1.9": "vocab", "1.4.1.10": "vocab", "1.4.1.11": "vocab", "1.4.1.12": "vocab", "1.4.1.13": "vocab", "1.4.1.14": "vocab", "1.4.1.15": "vocab", "1.4.1.16": "vocab", "1.4.1.17": "vocab", "1.4.1.18": "vocab", "1.4.1.19": "vocab", "1.4.1.20": "vocab", "1.4.1.21": "vocab", "1.4.1.22": "vocab", "1.4.1.23": "vocab", "1.4.1.24": "vocab", "1.4.1.25": "vocab", "1.4.1.26": "vocab", "1.4.2.1": "vocab", "1.4.2.2": "vocab", "1.4.2.3": "vocab", "1.4.2.4": "vocab", "1.4.2.5": "vocab", "1.4.2.6": "vocab", "1.4.2.7": "vocab", "1.4.2.8": "vocab", "1.4.2.9": "vocab", "1.4.2.10": "vocab", "1.4.3.1": "vocab", "1.4.3.2": "vocab", "1.4.3.3": "vocab", "1.4.3.4": "vocab", "1.4.4.1": "reading", "1.4.4.2": "reading", "1.4.4.3": "reading", "1.4.4.4": "reading", "1.4.4.5": "reading", "1.4.4.6": "reading", "1.4.5.1": "vocab", "1.4.5.2": "vocab", "1.4.5.3": "vocab", "1.4.5.4": "vocab", "1.4.5.5": "vocab", "1.4.6.1": "reading", "1.4.6.2": "reading", "1.4.6.3": "reading", "1.4.6.4": "reading", "1.4.6.5": "reading", "1.4.6.6": "reading", "1.4.7.1": "vocab", "1.4.7.2": "vocab", "1.4.7.3": "vocab", "1.4.8.1": "vocab", "1.4.8.2": "vocab", "1.4.8.3": "vocab", "1.4.8.4": "vocab", "1.4.8.5": "vocab", "1.4.8.6": "vocab", "1.4.8.7": "vocab", "1.4.8.8": "vocab", "1.4.8.9": "vocab", "1.4.8.10": "vocab", "1.4.8.11": "vocab", "1.4.8.12": "vocab", "1.4.9.1": "grammar", "1.4.9.2": "grammar", "1.4.9.3": "grammar", "1.4.9.4": "grammar", "1.4.9.5": "grammar", "1.4.9.6": "grammar", "1.4.9.7": "grammar", "1.4.9.8": "grammar", "1.4.9.9": "grammar", "1.4.9.10": "grammar", "1.4.9.11": "grammar", "1.4.9.12": "grammar", "1.4.9.13": "grammar", "1.4.9.14": "grammar", "1.4.9.15": "grammar", "1.4.9.16": "grammar", "1.4.10.1": "grammar", "1.4.10.2": "grammar", "1.4.10.3": "grammar", "1.4.10.4": "grammar", "1.4.10.5": "grammar", "1.4.10.6": "grammar", "1.4.10.7": "grammar", "1.4.10.8": "grammar", "1.4.11.1": "grammar", "1.4.11.2": "grammar", "1.4.11.3": "grammar", "1.4.11.4": "grammar", "1.4.11.5": "grammar", "1.4.11.6": "grammar", "1.4.11.7": "grammar", "1.4.11.8": "grammar", "1.4.11.9": "grammar", "1.4.11.10": "grammar", "1.4.11.11": "grammar", "1.4.12.1": "grammar", "1.4.12.2": "grammar", "1.4.12.3": "grammar", "1.4.12.4": "grammar", "1.4.12.5": "grammar", "1.4.13.1": "grammar", "1.4.13.2": "grammar", "1.4.13.3": "grammar", "1.4.13.4": "grammar", "1.4.13.5": "grammar", "1.4.14.1": "grammar", "1.4.14.2": "grammar", "1.4.14.3": "grammar", "1.4.14.4": "grammar", "1.4.14.5": "grammar", "1.4.15.1": "grammar", "1.4.15.2": "grammar", "1.4.15.3": "grammar", "1.4.15.4": "grammar", "1.4.15.5": "grammar", "1.4.15.6": "grammar", "1.4.15.7": "grammar", "1.4.15.8": "grammar", "1.4.16.1": "grammar", "1.4.16.2": "grammar", "1.4.16.3": "grammar", "1.4.16.4": "grammar", "1.4.16.5": "grammar", "1.4.16.6": "grammar", "1.4.16.7": "grammar", "1.4.16.8": "grammar", "1.4.16.9": "grammar", "1.4.16.10": "grammar", "1.4.16.11": "grammar", "1.4.16.12": "grammar", "1.4.16.13": "grammar", "1.4.16.14": "grammar", "1.4.16.15": "grammar", "1.4.16.16": "grammar", "1.4.16.17": "grammar", "1.4.16.18": "grammar", "1.4.17.1": "grammar", "1.4.17.2": "grammar", "1.4.17.3": "grammar", "1.4.17.4": "grammar", "1.4.17.5": "grammar", "1.4.17.6": "grammar", "1.4.18.1": "grammar", "1.4.18.2": "grammar", "1.4.18.3": "grammar", "1.4.18.4": "grammar", "1.4.18.5": "grammar", "1.4.18.6": "grammar", "1.4.18.7": "grammar", "1.4.18.8": "grammar", "1.4.19.1": "grammar", "1.4.19.2": "grammar", "1.4.19.3": "grammar", "1.4.19.4": "grammar", "1.4.19.5": "grammar", "1.4.19.6": "grammar", "1.4.19.7": "grammar", "1.4.20.1": "listening", "1.4.20.2": "listening", "1.4.20.3": "listening", "1.4.20.4": "listening", "1.4.20.5": "listening", "1.4.20.6": "listening", "1.4.20.7": "listening", "1.4.20.8": "listening", "1.4.21.1": "reading", "1.4.21.2": "reading", "1.4.22.1": "skills", "1.4.22.2": "skills", "1.4.23.1": "skills", "1.4.23.2": "skills", "1.4.23.3": "skills", "1.4.23.4": "skills", "1.4.23.5": "skills", "1.4.23.6": "skills"}, "tot": {"skills": 8, "grammar": 97, "vocab": 60, "reading": 14, "listening": 8}, "words": 125, "total": 187}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل السكريبت':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>

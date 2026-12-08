@@ -1,0 +1,2045 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فوكاب — الدرس 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
+.tbar a{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);padding:5px 10px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 3<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="vocab" href="vocab.html"><span class="idx">02</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">03</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">04</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">القسم <span class="num">2</span> من <span class="num">4</span></div>
+   <h1>فوكاب</h1>
+   <div class="ssub">كلمات الدرس من الكتاب والترجمة بتاعتنا</div>
+ </div>
+ <div class="ins ar2" style="margin:2px 0 10px">دوس على الكلمة لما تحس إنك عرفتها، هتتشال من كلمات المراجعة</div>
+ <div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Vocabulary: word tables</span><span class="ins">كتاب الشرح · pp65-72</span></div><div class="vlist"><div class="vw" data-w="agency">
+  <div class="vtop"><span class="w">agency</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">القدرة على الفعل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Agency lets people take control of their lives.</div>
+  <div class="coll">agency over + noun; have agency</div>
+  <div class="dfn">the power to make choices and take independent action</div>
+</div><div class="vw" data-w="disempowering">
+  <div class="vtop"><span class="w">disempowering</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">القوة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Blaming others can be disempowering.</div>
+  
+  <div class="dfn">making someone feel less capable or in control</div>
+</div><div class="vw" data-w="locus of control">
+  <div class="vtop"><span class="w">locus of control</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مركز التحكم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">An internal locus of control supports healthy habits.</div>
+  
+  <div class="dfn">a person's belief about whether they control their own life</div>
+</div><div class="vw" data-w="nudge">
+  <div class="vtop"><span class="w">nudge</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">دفعة خفيفة تلميح</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A sugar tax is a policy nudge.</div>
+  <div class="coll">nudge A towards + noun / V-ing; nudge A to + infinitive</div>
+  <div class="dfn">a gentle push towards a certain behavior without force</div>
+</div><div class="vw" data-w="resilience">
+  <div class="vtop"><span class="w">resilience</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">المرونة القدرة على التعافي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Resilience helps people deal with failure.</div>
+  <div class="coll">resilience to / against + noun</div>
+  <div class="dfn">the ability to recover and adapt in the face of difficulty</div>
+</div><div class="vw" data-w="self-efficacy">
+  <div class="vtop"><span class="w">self-efficacy</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الكفاءة الذاتية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">High self-efficacy helps people keep healthy habits.</div>
+  <div class="coll">self-efficacy + noun</div>
+  <div class="dfn">the belief in one's own capacity to succeed</div>
+</div><div class="vw" data-w="structural barrier">
+  <div class="vtop"><span class="w">structural barrier</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عائق هيكلي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">No safe parks is a structural barrier to exercise.</div>
+  
+  <div class="dfn">an obstacle built into society or the environment that limits genuine choice</div>
+</div><div class="vw" data-w="abandon">
+  <div class="vtop"><span class="w">abandon</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتخلى عن</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The city abandoned the old plan.</div>
+  <div class="coll">abandon + noun / V- ing (abandon the habit)</div>
+  <div class="dfn">to leave or give up something completely</div>
+</div><div class="vw" data-w="accessible">
+  <div class="vtop"><span class="w">accessible</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">متاح يسهل الوصول إليه</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The app is accessible to all students.</div>
+  <div class="coll">accessible to + noun</div>
+  <div class="dfn">easy to reach, use or get</div>
+</div><div class="vw" data-w="adolescent">
+  <div class="vtop"><span class="w">adolescent</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مراهق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Adolescents are easily influenced by advertising.</div>
+  
+  <div class="dfn">a young person who is growing into an adult</div>
+</div><div class="vw" data-w="advocate">
+  <div class="vtop"><span class="w">advocate</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مناصر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">She is an advocate of personal responsibility.</div>
+  <div class="coll">advocate of / for + noun; advocate + V- ing</div>
+  <div class="dfn">a person who publicly supports an idea or plan</div>
+</div><div class="vw" data-w="affordable">
+  <div class="vtop"><span class="w">affordable</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بسعر مناسب</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Affordable sports facilities help young people.</div>
+  <div class="coll">affordable for + noun</div>
+  <div class="dfn">not too expensive</div>
+</div><div class="vw" data-w="attribute">
+  <div class="vtop"><span class="w">attribute</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ينسب إلى</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some people attribute their choices to outside forces.</div>
+  <div class="coll">attribute A to B</div>
+  <div class="dfn">to say that something is the result of something else</div>
+</div><div class="vw" data-w="background">
+  <div class="vtop"><span class="w">background</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خلفية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Her background shaped her choices.</div>
+  
+  <div class="dfn">a person's family, education and social experience</div>
+</div><div class="vw" data-w="behavior">
+  <div class="vtop"><span class="w">behavior</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سلوك</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Advertising can change behavior.</div>
+  
+  <div class="dfn">the way a person acts</div>
+</div><div class="vw" data-w="brand">
+  <div class="vtop"><span class="w">brand</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Brands spend billions on campaigns.</div>
+  
+  <div class="dfn">a product name made by a particular company</div>
+</div><div class="vw" data-w="campaign">
+  <div class="vtop"><span class="w">campaign</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حملة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The government launched a health campaign.</div>
+  <div class="coll">campaign for / against + noun</div>
+  <div class="dfn">a planned set of actions to achieve a goal</div>
+</div><div class="vw" data-w="capacity">
+  <div class="vtop"><span class="w">capacity</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قدرة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Humans have the capacity to choose and act.</div>
+  <div class="coll">capacity for + noun / V-ing; capacity to + infinitive</div>
+  <div class="dfn">the ability to do or hold something</div>
+</div><div class="vw" data-w="central">
+  <div class="vtop"><span class="w">central</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">محوري أساسي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Confidence is central to a positive identity.</div>
+  
+  <div class="dfn">most important</div>
+</div><div class="vw" data-w="challenge">
+  <div class="vtop"><span class="w">challenge</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">في</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social scientists challenge this idea.</div>
+  <div class="coll">challenge + noun / A to + infinitive</div>
+  <div class="dfn">to question whether something is right or true</div>
+</div><div class="vw" data-w="community">
+  <div class="vtop"><span class="w">community</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مجتمع محلي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The community built a new park.</div>
+  
+  <div class="dfn">a group of people living in the same area</div>
+</div><div class="vw" data-w="confidence">
+  <div class="vtop"><span class="w">confidence</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ثقة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Taking ownership builds confidence.</div>
+  <div class="coll">confidence in + noun / V-ing</div>
+  <div class="dfn">belief in yourself or in something</div>
+</div><div class="vw" data-w="context">
+  <div class="vtop"><span class="w">context</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سياق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Small changes in context can shift behavior.</div>
+  <div class="coll">in the context of + noun</div>
+  <div class="dfn">the situation in which something happens</div>
+</div><div class="vw" data-w="demonstrate">
+  <div class="vtop"><span class="w">demonstrate</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Research demonstrates that environment shapes choices.</div>
+  <div class="coll">demonstrate + that- clause / noun</div>
+  <div class="dfn">to show clearly that something is true</div>
+</div><div class="vw" data-w="determine">
+  <div class="vtop"><span class="w">determine</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Our actions determine outcomes.</div>
+  <div class="coll">determine + noun / wh- clause</div>
+  <div class="dfn">to decide or control what will happen</div>
+</div><div class="vw" data-w="economic">
+  <div class="vtop"><span class="w">economic</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">اقتصادي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Economic problems can limit choices.</div>
+  
+  <div class="dfn">connected with money and trade</div>
+</div><div class="vw" data-w="exert">
+  <div class="vtop"><span class="w">exert</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Advertising exerts pressure on teenagers.</div>
+  <div class="coll">exert + influence / pressure on + noun</div>
+  <div class="dfn">to use power or influence strongly</div>
+</div><div class="vw" data-w="external">
+  <div class="vtop"><span class="w">external</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خارجي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">External forces affect our decisions.</div>
+  <div class="coll">external + noun</div>
+  <div class="dfn">coming from outside</div>
+</div><div class="vw" data-w="facility">
+  <div class="vtop"><span class="w">facility</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مرفق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The sports centre is an important facility.</div>
+  
+  <div class="dfn">a place or building for a particular activity</div>
+</div><div class="vw" data-w="factor">
+  <div class="vtop"><span class="w">factor</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عامل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Family income is a factor in diet.</div>
+  <div class="coll">factor in / behind + noun</div>
+  <div class="dfn">one of the things that causes a result</div>
+</div><div class="vw" data-w="force">
+  <div class="vtop"><span class="w">force</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قوة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Outside forces can limit choice.</div>
+  <div class="coll">force A to + infinitive</div>
+  <div class="dfn">a power that changes something</div>
+</div><div class="vw" data-w="freedom">
+  <div class="vtop"><span class="w">freedom</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حرية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Nudges do not remove freedom.</div>
+  <div class="coll">freedom of + noun; freedom to + infinitive</div>
+  <div class="dfn">the power to act and choose without being controlled</div>
+</div><div class="vw" data-w="genuine">
+  <div class="vtop"><span class="w">genuine</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حقيقي صادق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Poverty can restrict genuine choice.</div>
+  
+  <div class="dfn">real, not false</div>
+</div><div class="vw" data-w="healthy choice">
+  <div class="vtop"><span class="w">healthy choice</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">اختيار صحي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Make the healthy choice the easy choice.</div>
+  
+  <div class="dfn">a decision that is good for your health</div>
+</div><div class="vw" data-w="impressionable">
+  <div class="vtop"><span class="w">impressionable</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سهل التأثر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Teenagers are at an impressionable stage.</div>
+  <div class="coll">impressionable + noun</div>
+  <div class="dfn">easily influenced because of being young</div>
+</div><div class="vw" data-w="individual">
+  <div class="vtop"><span class="w">individual</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">فرد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The individual is responsible for some choices.</div>
+  
+  <div class="dfn">one single person</div>
+</div><div class="vw" data-w="influence">
+  <div class="vtop"><span class="w">influence</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يؤثر في</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Friends influence our habits.</div>
+  <div class="coll">influence + noun; influence on / over + noun</div>
+  <div class="dfn">to affect how someone thinks or acts</div>
+</div><div class="vw" data-w="internal">
+  <div class="vtop"><span class="w">internal</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">داخلي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">An internal locus of control is a belief in yourself.</div>
+  
+  <div class="dfn">coming from inside a person</div>
+</div><div class="vw" data-w="introduce">
+  <div class="vtop"><span class="w">introduce</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">The government introduced new health policies.</div>
+  <div class="coll">introduce A to B; introduce + noun</div>
+  <div class="dfn">to bring something in for the first time</div>
+</div><div class="vw" data-w="journal">
+  <div class="vtop"><span class="w">journal</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مجلة علمية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The study was published in a scientific journal.</div>
+  
+  <div class="dfn">a serious magazine with articles on a subject</div>
+</div><div class="vw" data-w="landmark study">
+  <div class="vtop"><span class="w">landmark study</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">دراسة محورية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A landmark study changed how we see self-efficacy.</div>
+  
+  <div class="dfn">a very important piece of research</div>
+</div><div class="vw" data-w="limited income">
+  <div class="vtop"><span class="w">limited income</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">دخل محدود</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A family with limited income may buy cheap food.</div>
+  
+  <div class="dfn">a small amount of money earned</div>
+</div><div class="vw" data-w="maintain">
+  <div class="vtop"><span class="w">maintain</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يحافظ على</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Exercise helps maintain health.</div>
+  <div class="coll">maintain + noun</div>
+  <div class="dfn">to keep something in good condition</div>
+</div><div class="vw" data-w="manage">
+  <div class="vtop"><span class="w">manage</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Students should manage their time.</div>
+  <div class="coll">manage to + infinitive; manage + noun</div>
+  <div class="dfn">to deal with something successfully</div>
+</div><div class="vw" data-w="measure">
+  <div class="vtop"><span class="w">measure</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مقياس إجراء</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Self-efficacy measures were used.</div>
+  <div class="coll">measure + noun; take measures to + infinitive</div>
+  <div class="dfn">a method or test used to judge something</div>
+</div><div class="vw" data-w="neighborhood">
+  <div class="vtop"><span class="w">neighborhood</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">There are no parks in my neighborhood.</div>
+  
+  <div class="dfn">an area of a town where people live</div>
+</div><div class="vw" data-w="outcome">
+  <div class="vtop"><span class="w">outcome</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نتيجة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The outcome of the program was better health.</div>
+  <div class="coll">outcome of + noun</div>
+  <div class="dfn">the final result of something</div>
+</div><div class="vw" data-w="outside force">
+  <div class="vtop"><span class="w">outside force</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قوة خارجية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some people blame outside forces for their choices.</div>
+  
+  <div class="dfn">something from outside a person that affects them</div>
+</div><div class="vw" data-w="ownership">
+  <div class="vtop"><span class="w">ownership</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">المسؤولية الملكية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Taking ownership builds confidence.</div>
+  <div class="coll">ownership of + noun</div>
+  <div class="dfn">the state of taking charge of something</div>
+</div><div class="vw" data-w="peer pressure">
+  <div class="vtop"><span class="w">peer pressure</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Peer pressure can change teenagers' behavior.</div>
+  <div class="coll">peer pressure to + infinitive</div>
+  <div class="dfn">the strong influence of people your own age</div>
+</div><div class="vw" data-w="philosopher">
+  <div class="vtop"><span class="w">philosopher</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">فيلسوف</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Philosophers argue about responsibility.</div>
+  
+  <div class="dfn">a person who studies ideas about life and knowledge</div>
+</div><div class="vw" data-w="policy">
+  <div class="vtop"><span class="w">policy</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سياسة قرار رسمي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The government started a new health policy.</div>
+  <div class="coll">policy on / towards + noun</div>
+  <div class="dfn">a plan of action agreed by a government or organisation</div>
+</div><div class="vw" data-w="preference">
+  <div class="vtop"><span class="w">preference</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تفضيل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Adverts shape our preferences.</div>
+  <div class="coll">preference for + noun; in preference to</div>
+  <div class="dfn">a choice of one thing over another</div>
+</div><div class="vw" data-w="prioritize">
+  <div class="vtop"><span class="w">prioritize</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">A poor family may struggle to prioritize fresh vegetables.</div>
+  <div class="coll">prioritize + noun / V- ing</div>
+  <div class="dfn">to treat something as more important than other things</div>
+</div><div class="vw" data-w="proponent">
+  <div class="vtop"><span class="w">proponent</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مؤيد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Proponents argue that nudges keep freedom.</div>
+  <div class="coll">proponent of + noun</div>
+  <div class="dfn">a person who supports an idea</div>
+</div><div class="vw" data-w="psychology">
+  <div class="vtop"><span class="w">psychology</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">علم النفس</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Psychology explains our choices.</div>
+  
+  <div class="dfn">the study of the mind and behavior</div>
+</div><div class="vw" data-w="public health">
+  <div class="vtop"><span class="w">public health</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الصحة العامة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Public health policies reduce sugar intake.</div>
+  
+  <div class="dfn">the health of all the people in a community</div>
+</div><div class="vw" data-w="purpose">
+  <div class="vtop"><span class="w">purpose</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">هدف غرض</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Ownership gives a sense of purpose.</div>
+  <div class="coll">the purpose of + noun / V-ing; for the purpose of + V-ing</div>
+  <div class="dfn">the reason for which something is done</div>
+</div><div class="vw" data-w="responsibility">
+  <div class="vtop"><span class="w">responsibility</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مسؤولية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Responsibility can be shared.</div>
+  <div class="coll">responsibility for + noun / V-ing; responsibility to + infinitive</div>
+  <div class="dfn">a duty to deal with something or take care of someone</div>
+</div><div class="vw" data-w="restrict">
+  <div class="vtop"><span class="w">restrict</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Barriers restrict genuine choice.</div>
+  <div class="coll">restrict A to B; restrict + noun</div>
+  <div class="dfn">to limit something</div>
+</div><div class="vw" data-w="restriction">
+  <div class="vtop"><span class="w">restriction</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قيد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">There are restrictions on junk food adverts near schools.</div>
+  <div class="coll">restriction on + noun</div>
+  <div class="dfn">a rule that limits what people can do</div>
+</div><div class="vw" data-w="socioeconomic">
+  <div class="vtop"><span class="w">socioeconomic</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">اجتماعي واقتصادي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Her socioeconomic background was limited.</div>
+  
+  <div class="dfn">connected with both social and money matters</div>
+</div><div class="vw" data-w="sociology">
+  <div class="vtop"><span class="w">sociology</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Sociology shows how place shapes choices.</div>
+  
+  <div class="dfn">the study of how societies work</div>
+</div><div class="vw" data-w="struggle">
+  <div class="vtop"><span class="w">struggle</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يكافح يجد صعوبة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Poor families struggle to buy healthy food.</div>
+  <div class="coll">struggle with + noun; struggle to + infinitive</div>
+  <div class="dfn">to try very hard to do something difficult</div>
+</div><div class="vw" data-w="target">
+  <div class="vtop"><span class="w">target</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يستهدف</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Brands target teenagers.</div>
+  <div class="coll">target + noun / V-ing (target audience)</div>
+  <div class="dfn">to aim something at a particular group</div>
+</div><div class="vw" data-w="willpower">
+  <div class="vtop"><span class="w">willpower</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Poor choices are not always a failure of willpower.</div>
+  <div class="coll">willpower to + infinitive</div>
+  <div class="dfn">the ability to control yourself and keep a plan</div>
+</div><div class="vw" data-w="structural barriers">
+  <div class="vtop"><span class="w">structural barriers</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عوائق هيكلية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Structural barriers limit access to sports facilities.</div>
+  <div class="coll">structural barriers to + noun</div>
+  <div class="dfn">problems in society that make change difficult</div>
+</div><div class="vw" data-w="advocates">
+  <div class="vtop"><span class="w">advocates</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مؤيدون</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Advocates of public health call for healthier school meals.</div>
+  <div class="coll">advocate of / for + noun</div>
+  <div class="dfn">people who publicly support an idea</div>
+</div><div class="vw" data-w="factors">
+  <div class="vtop"><span class="w">factors</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عوامل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Many factors affect well-being.</div>
+  <div class="coll">factors in / behind + noun</div>
+  <div class="dfn">things that influence a result</div>
+</div><div class="vw" data-w="possess">
+  <div class="vtop"><span class="w">possess</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يمتلك</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some people possess strong willpower.</div>
+  <div class="coll">possess + noun</div>
+  <div class="dfn">to have or own</div>
+</div><div class="vw" data-w="failures">
+  <div class="vtop"><span class="w">failures</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">إخفاقات</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Failures can teach us useful lessons.</div>
+  <div class="coll">failure to + infinitive; failure of + noun</div>
+  <div class="dfn">times when something does not succeed</div>
+</div><div class="vw" data-w="argue">
+  <div class="vtop"><span class="w">argue</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يجادل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some experts argue that individuals are responsible.</div>
+  <div class="coll">argue that + clause; argue with + person; argue for / against + noun</div>
+  <div class="dfn">to give reasons to support an opinion</div>
+</div><div class="vw" data-w="income">
+  <div class="vtop"><span class="w">income</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">دخل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Families with low income may not afford gyms.</div>
+  <div class="coll">income from + noun; low / high income</div>
+  <div class="dfn">money a person earns</div>
+</div><div class="vw" data-w="available">
+  <div class="vtop"><span class="w">available</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">متاح</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Healthy food is not available everywhere.</div>
+  <div class="coll">available to + noun; available for + noun</div>
+  <div class="dfn">able to be used or reached</div>
+</div><div class="vw" data-w="professionals">
+  <div class="vtop"><span class="w">professionals</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">محترفون مختصون</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Health professionals recommend regular exercise.</div>
+  <div class="coll">professionals in + field</div>
+  <div class="dfn">people with expert training in a field</div>
+</div><div class="vw" data-w="profound">
+  <div class="vtop"><span class="w">profound</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عميق</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Environment has a profound effect on habits.</div>
+  <div class="coll">profound effect on + noun</div>
+  <div class="dfn">very strong or deep</div>
+</div><div class="vw" data-w="promote">
+  <div class="vtop"><span class="w">promote</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Schools should promote healthy habits.</div>
+  <div class="coll">promote + noun</div>
+  <div class="dfn">to support or encourage something</div>
+</div><div class="vw" data-w="independent">
+  <div class="vtop"><span class="w">independent</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مستقل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Independent research gives balanced results.</div>
+  <div class="coll">independent of + noun</div>
+  <div class="dfn">not controlled by others</div>
+</div><div class="vw" data-w="proponents">
+  <div class="vtop"><span class="w">proponents</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مناصرون</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Proponents of the tax believe it will cut sugar use.</div>
+  <div class="coll">proponent of + noun</div>
+  <div class="dfn">people who support an idea or plan</div>
+</div><div class="vw" data-w="raise">
+  <div class="vtop"><span class="w">raise</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يرفع يثير</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The campaign raised awareness of healthy eating.</div>
+  <div class="coll">raise + noun</div>
+  <div class="dfn">to lift or increase; to bring up a topic</div>
+</div><div class="vw" data-w="belief">
+  <div class="vtop"><span class="w">belief</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">اعتقاد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Her belief in hard work shaped her choices.</div>
+  <div class="coll">belief in + noun; belief that + clause</div>
+  <div class="dfn">something you think is true</div>
+</div><div class="vw" data-w="invest">
+  <div class="vtop"><span class="w">invest</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يستثمر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Governments should invest in public parks.</div>
+  <div class="coll">invest in + noun / V- ing</div>
+  <div class="dfn">to spend money or effort to get a future benefit</div>
+</div><div class="vw" data-w="research">
+  <div class="vtop"><span class="w">research</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بحث</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Research suggests that sleep affects mood.</div>
+  <div class="coll">research on / into + noun</div>
+  <div class="dfn">careful study to find facts</div>
+</div><div class="vw" data-w="benefits">
+  <div class="vtop"><span class="w">benefits</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">فوائد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Exercise has many benefits.</div>
+  <div class="coll">benefits of + noun / V-ing; benefit from + noun</div>
+  <div class="dfn">good results or advantages</div>
+</div><div class="vw" data-w="capture">
+  <div class="vtop"><span class="w">capture</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يلتقط يجسد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The study captures how teenagers feel.</div>
+  <div class="coll">capture + noun</div>
+  <div class="dfn">to record or express something fully</div>
+</div><div class="vw" data-w="measures">
+  <div class="vtop"><span class="w">measures</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">إجراءات</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The ministry introduced measures to reduce stress.</div>
+  <div class="coll">measures to + infinitive; measures against + noun</div>
+  <div class="dfn">actions taken to achieve something</div>
+</div><div class="vw" data-w="case">
+  <div class="vtop"><span class="w">case</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حالة قضية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">In this case, the school is responsible.</div>
+  <div class="coll">case of + noun; in case of + noun</div>
+  <div class="dfn">an example of something; an argument</div>
+</div><div class="vw" data-w="concept">
+  <div class="vtop"><span class="w">concept</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مفهوم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Agency is a key concept in psychology.</div>
+  <div class="coll">concept of + noun</div>
+  <div class="dfn">an idea about how something is</div>
+</div><div class="vw" data-w="conditions">
+  <div class="vtop"><span class="w">conditions</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ظروف</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Living conditions affect health.</div>
+  <div class="coll">conditions for + noun / V-ing</div>
+  <div class="dfn">the situation in which people live or work</div>
+</div><div class="vw" data-w="entirely">
+  <div class="vtop"><span class="w">entirely</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بالكامل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The problem is not entirely personal.</div>
+  <div class="coll">entirely + adjective / verb</div>
+  <div class="dfn">completely</div>
+</div><div class="vw" data-w="nutritiously">
+  <div class="vtop"><span class="w">nutritiously</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Families need money to eat nutritiously.</div>
+  <div class="coll">eat nutritiously</div>
+  <div class="dfn">in a way that gives the body what it needs</div>
+</div><div class="vw" data-w="sports facilities">
+  <div class="vtop"><span class="w">sports facilities</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مرافق رياضية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Many neighborhoods lack sports facilities.</div>
+  <div class="coll">sports facilities for + noun</div>
+  <div class="dfn">places and equipment for sport</div>
+</div><div class="vw" data-w="obstacles">
+  <div class="vtop"><span class="w">obstacles</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عقبات</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Cost is a major obstacle to healthy eating.</div>
+  <div class="coll">obstacle to + noun / V-ing</div>
+  <div class="dfn">things that make it hard to do something</div>
+</div><div class="vw" data-w="outcomes">
+  <div class="vtop"><span class="w">outcomes</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نتائج</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Outcomes depend on both choices and conditions.</div>
+  <div class="coll">outcome of + noun</div>
+  <div class="dfn">results of an action or process</div>
+</div><div class="vw" data-w="taxes">
+  <div class="vtop"><span class="w">taxes</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ضرائب</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Higher taxes may reduce sugar consumption.</div>
+  <div class="coll">tax on + noun</div>
+  <div class="dfn">money paid to the government</div>
+</div><div class="vw" data-w="viewpoint">
+  <div class="vtop"><span class="w">viewpoint</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">وجهة نظر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Each viewpoint deserves fair consideration.</div>
+  <div class="coll">viewpoint on + noun</div>
+  <div class="dfn">a way of thinking about a topic</div>
+</div><div class="vw" data-w="passive">
+  <div class="vtop"><span class="w">passive</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سلبي غير نشط</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Passive screen time does not use energy.</div>
+  <div class="coll">passive + noun</div>
+  <div class="dfn">accepting things without taking action</div>
+</div><div class="vw" data-w="ability">
+  <div class="vtop"><span class="w">ability</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قدرة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Sleep improves a student's ability to concentrate.</div>
+  <div class="coll">ability to + infinitive</div>
+  <div class="dfn">the power or skill to do something</div>
+</div><div class="vw" data-w="advertising">
+  <div class="vtop"><span class="w">advertising</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Advertising can influence what teenagers buy.</div>
+  <div class="coll">advertising of + noun</div>
+  <div class="dfn">the activity of promoting products to the public</div>
+</div><div class="vw" data-w="believe">
+  <div class="vtop"><span class="w">believe</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعتقد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Many teenagers believe everything they read online.</div>
+  <div class="coll">believe + that-clause; believe in + noun / V- ing</div>
+  <div class="dfn">to think that something is true</div>
+</div><div class="vw" data-w="billion">
+  <div class="vtop"><span class="w">billion</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مليار</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Billions of people use social media worldwide.</div>
+  <div class="coll">billions of + plural noun</div>
+  <div class="dfn">a thousand million</div>
+</div><div class="vw" data-w="cultural">
+  <div class="vtop"><span class="w">cultural</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ثقافي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Cultural background affects how teenagers cope with stress.</div>
+  <div class="coll">cultural + noun</div>
+  <div class="dfn">connected with the customs and ideas of a society</div>
+</div><div class="vw" data-w="design">
+  <div class="vtop"><span class="w">design</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يصمم تصميم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Apps are designed to keep users online.</div>
+  <div class="coll">be designed to + infinitive; design of + noun</div>
+  <div class="dfn">to plan how something will be made</div>
+</div><div class="vw" data-w="determinant">
+  <div class="vtop"><span class="w">determinant</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عامل محدد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social determinants of health include income and housing.</div>
+  <div class="coll">determinant of + noun</div>
+  <div class="dfn">a factor that decides an outcome</div>
+</div><div class="vw" data-w="economist">
+  <div class="vtop"><span class="w">economist</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خبير اقتصادي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The economist proposed a new policy.</div>
+  <div class="coll">economist + verb</div>
+  <div class="dfn">a person who studies money and trade</div>
+</div><div class="vw" data-w="enormous">
+  <div class="vtop"><span class="w">enormous</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ضخم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The pressure on teenagers is enormous.</div>
+  <div class="coll">enormous + noun</div>
+  <div class="dfn">extremely large</div>
+</div><div class="vw" data-w="environment">
+  <div class="vtop"><span class="w">environment</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بيئة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A supportive environment helps people live healthily.</div>
+  <div class="coll">environment for + noun; in an environment of + noun</div>
+  <div class="dfn">the conditions around a person or thing</div>
+</div><div class="vw" data-w="environmental">
+  <div class="vtop"><span class="w">environmental</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بيئي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Social and environmental influences shape behaviour.</div>
+  <div class="coll">environmental + noun</div>
+  <div class="dfn">connected with the natural world or surroundings</div>
+</div><div class="vw" data-w="evaluate">
+  <div class="vtop"><span class="w">evaluate</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Students learn to evaluate online claims.</div>
+  <div class="coll">evaluate + noun</div>
+  <div class="dfn">to judge how good or true something is</div>
+</div><div class="vw" data-w="expression">
+  <div class="vtop"><span class="w">expression</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تعبير</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The writer uses emotional expressions.</div>
+  <div class="coll">expression of + noun</div>
+  <div class="dfn">a word or phrase; showing a feeling</div>
+</div><div class="vw" data-w="framework">
+  <div class="vtop"><span class="w">framework</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">إطار عمل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The study used a framework from psychology.</div>
+  <div class="coll">framework for + noun</div>
+  <div class="dfn">a set of ideas used to understand something</div>
+</div><div class="vw" data-w="frame">
+  <div class="vtop"><span class="w">frame</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يصيغ يؤطر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Writers frame events to persuade readers.</div>
+  <div class="coll">frame + noun; frame A as B</div>
+  <div class="dfn">to present something in a particular way</div>
+</div><div class="vw" data-w="fresh">
+  <div class="vtop"><span class="w">fresh</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">طازج جديد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Fresh fruit is part of a balanced diet.</div>
+  <div class="coll">fresh + noun</div>
+  <div class="dfn">recently made or new</div>
+</div><div class="vw" data-w="increasingly">
+  <div class="vtop"><span class="w">increasingly</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بشكل متزايد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Teenagers are increasingly dependent on screens.</div>
+  <div class="coll">increasingly + adjective</div>
+  <div class="dfn">more and more</div>
+</div><div class="vw" data-w="moreover">
+  <div class="vtop"><span class="w">moreover</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Moreover, exercise improves concentration.</div>
+  <div class="coll">Moreover, + clause</div>
+  <div class="dfn">in addition (formal)</div>
+</div><div class="vw" data-w="precisely">
+  <div class="vtop"><span class="w">precisely</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بدقة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Precisely this gap makes comparison dangerous.</div>
+  <div class="coll">precisely + adjective / clause</div>
+  <div class="dfn">exactly</div>
+</div><div class="vw" data-w="regardless">
+  <div class="vtop"><span class="w">regardless</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بغض النظر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The advice applies regardless of age.</div>
+  <div class="coll">regardless of + noun</div>
+  <div class="dfn">without considering something</div>
+</div><div class="vw" data-w="remove">
+  <div class="vtop"><span class="w">remove</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يزيل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Removing screens before bed improves sleep.</div>
+  <div class="coll">remove A from B</div>
+  <div class="dfn">to take something away</div>
+</div><div class="vw" data-w="score">
+  <div class="vtop"><span class="w">score</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يسجل درجة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Students who scored high on stress rarely slept well.</div>
+  <div class="coll">score + number; score on + noun</div>
+  <div class="dfn">to get a mark or result</div>
+</div><div class="vw" data-w="scientist">
+  <div class="vtop"><span class="w">scientist</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عالم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Scientists measured stress hormones.</div>
+  <div class="coll">scientist + verb</div>
+  <div class="dfn">a person who studies science</div>
+</div><div class="vw" data-w="theory">
+  <div class="vtop"><span class="w">theory</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نظرية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Self-Efficacy Theory explains why belief matters.</div>
+  <div class="coll">theory of + noun; in theory</div>
+  <div class="dfn">an idea that explains something</div>
+</div><div class="vw" data-w="values">
+  <div class="vtop"><span class="w">values</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قيم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Families with collectivist values seek family support.</div>
+  <div class="coll">values of + noun</div>
+  <div class="dfn">beliefs about what is right and important</div>
+</div><div class="vw" data-w="safe">
+  <div class="vtop"><span class="w">safe</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">آمن</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A safe environment encourages play.</div>
+  <div class="coll">safe for + noun / to + infinitive</div>
+  <div class="dfn">not likely to cause harm</div>
+</div><div class="vw" data-w="responsible">
+  <div class="vtop"><span class="w">responsible</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مسؤول</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Parents are responsible for their children's habits.</div>
+  <div class="coll">responsible for + noun / V-ing; responsible to + person</div>
+  <div class="dfn">having a duty to take care of something</div>
+</div><div class="vw" data-w="accountable">
+  <div class="vtop"><span class="w">accountable</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Governments should be accountable for public health.</div>
+  <div class="coll">accountable for + noun; accountable to + person</div>
+  <div class="dfn">required to explain your actions</div>
+</div><div class="vw" data-w="blame">
+  <div class="vtop"><span class="w">blame</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يلوم لوم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">It is unfair to blame teenagers alone.</div>
+  <div class="coll">blame A for B; blame for + noun</div>
+  <div class="dfn">to say someone is responsible for something bad</div>
+</div><div class="vw" data-w="obligation">
+  <div class="vtop"><span class="w">obligation</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">التزام</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Schools have an obligation to protect students.</div>
+  <div class="coll">obligation to + infinitive</div>
+  <div class="dfn">something you must do</div>
+</div><div class="vw" data-w="duty">
+  <div class="vtop"><span class="w">duty</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">واجب</span><span class="src">من الكتاب</span></div>
+  <div class="ex">It is the duty of the state to provide clean water.</div>
+  <div class="coll">duty to + infinitive; duty of + noun</div>
+  <div class="dfn">something you are expected to do</div>
+</div><div class="vw" data-w="individual">
+  <div class="vtop"><span class="w">individual</span><span class="pos">adj / n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">فردي فرد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Individual choices matter.</div>
+  <div class="coll">individual + noun</div>
+  <div class="dfn">single; one person</div>
+</div><div class="vw" data-w="collective">
+  <div class="vtop"><span class="w">collective</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">جماعي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Collective action can change communities.</div>
+  <div class="coll">collective + noun</div>
+  <div class="dfn">done by a group together</div>
+</div><div class="vw" data-w="society">
+  <div class="vtop"><span class="w">society</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مجتمع</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Society shapes our habits.</div>
+  <div class="coll">society + verb</div>
+  <div class="dfn">all the people living together in a country</div>
+</div><div class="vw" data-w="government">
+  <div class="vtop"><span class="w">government</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حكومة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The government funds public hospitals.</div>
+  <div class="coll">government + verb</div>
+  <div class="dfn">the group that rules a country</div>
+</div><div class="vw" data-w="regulation">
+  <div class="vtop"><span class="w">regulation</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تنظيمي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">New regulations control food advertising.</div>
+  <div class="coll">regulation of / on + noun</div>
+  <div class="dfn">an official rule</div>
+</div><div class="vw" data-w="legislation">
+  <div class="vtop"><span class="w">legislation</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تشريعات</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Legislation can limit unhealthy ads.</div>
+  <div class="coll">legislation on / against + noun</div>
+  <div class="dfn">laws made by a government</div>
+</div><div class="vw" data-w="subsidize">
+  <div class="vtop"><span class="w">subsidize</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">The state subsidizes healthy school meals.</div>
+  <div class="coll">subsidize + noun</div>
+  <div class="dfn">to pay part of the cost to make something cheaper</div>
+</div><div class="vw" data-w="access">
+  <div class="vtop"><span class="w">access</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">إمكانية الوصول</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Access to clean water is a basic right.</div>
+  <div class="coll">access to + noun; have access to + noun</div>
+  <div class="dfn">the ability to reach or use something</div>
+</div><div class="vw" data-w="inequality">
+  <div class="vtop"><span class="w">inequality</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عدم المساواة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Economic inequality affects health.</div>
+  <div class="coll">inequality between A and B; inequality in + noun</div>
+  <div class="dfn">an unfair difference between groups</div>
+</div><div class="vw" data-w="deprived">
+  <div class="vtop"><span class="w">deprived</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">محروم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Deprived areas often lack green spaces.</div>
+  <div class="coll">deprived of + noun</div>
+  <div class="dfn">lacking basic things</div>
+</div><div class="vw" data-w="fund">
+  <div class="vtop"><span class="w">fund</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">The ministry funds youth sports.</div>
+  <div class="coll">fund + noun; funding for + noun</div>
+  <div class="dfn">to provide money for something</div>
+</div><div class="vw" data-w="infrastructure">
+  <div class="vtop"><span class="w">infrastructure</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بنية تحتية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Good infrastructure encourages walking.</div>
+  <div class="coll">infrastructure for + noun</div>
+  <div class="dfn">basic systems such as roads and schools</div>
+</div><div class="vw" data-w="awareness campaign">
+  <div class="vtop"><span class="w">awareness campaign</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حملة توعية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">The awareness campaign targeted teenagers.</div>
+  <div class="coll">awareness campaign on + noun</div>
+  <div class="dfn">an effort to teach people about an issue</div>
+</div><div class="vw" data-w="mandatory">
+  <div class="vtop"><span class="w">mandatory</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">إلزامي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Physical education is mandatory in many schools.</div>
+  <div class="coll">mandatory for + noun</div>
+  <div class="dfn">required by law or rule</div>
+</div><div class="vw" data-w="voluntary">
+  <div class="vtop"><span class="w">voluntary</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تطوعي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Voluntary programs rely on volunteers.</div>
+  <div class="coll">voluntary + noun</div>
+  <div class="dfn">done by choice</div>
+</div><div class="vw" data-w="incentive">
+  <div class="vtop"><span class="w">incentive</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حافز</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Lower prices are an incentive to buy healthy food.</div>
+  <div class="coll">incentive to + infinitive; incentive for + noun</div>
+  <div class="dfn">something that encourages you to act</div>
+</div><div class="vw" data-w="consequence">
+  <div class="vtop"><span class="w">consequence</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نتيجة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Poor sleep has serious consequences.</div>
+  <div class="coll">consequence of + noun; as a consequence of + noun</div>
+  <div class="dfn">a result, often a bad one</div>
+</div><div class="vw" data-w="shift">
+  <div class="vtop"><span class="w">shift</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تحول يتحول</span><span class="src">من الكتاب</span></div>
+  <div class="ex">There has been a shift in attitudes to health.</div>
+  <div class="coll">shift in / towards + noun; shift from A to B</div>
+  <div class="dfn">a change in position or opinion</div>
+</div><div class="vw" data-w="shape">
+  <div class="vtop"><span class="w">shape</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Peers shape teenagers' choices.</div>
+  <div class="coll">shape + noun</div>
+  <div class="dfn">to influence the form or development of something</div>
+</div><div class="vw" data-w="empower">
+  <div class="vtop"><span class="w">empower</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Education empowers young people.</div>
+  <div class="coll">empower A to + infinitive</div>
+  <div class="dfn">to give someone more control</div>
+</div><div class="vw" data-w="mindset">
+  <div class="vtop"><span class="w">mindset</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عقلية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A positive mindset helps you cope with stress.</div>
+  <div class="coll">mindset + noun</div>
+  <div class="dfn">a set of attitudes and beliefs</div>
+</div><div class="vw" data-w="oppose">
+  <div class="vtop"><span class="w">oppose</span><span class="pos">v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعارض</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some people oppose a sugar tax.</div>
+  <div class="coll">oppose + noun / V- ing</div>
+  <div class="dfn">to disagree with and try to stop</div>
+</div><div class="vw" data-w="support">
+  <div class="vtop"><span class="w">support</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يدعم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Many parents support the new policy.</div>
+  <div class="coll">support + noun; support for + noun</div>
+  <div class="dfn">to agree with and help</div>
+</div><div class="vw" data-w="decision">
+  <div class="vtop"><span class="w">decision</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قرار</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Healthy decisions start at home.</div>
+  <div class="coll">decision on / about + noun; make a decision</div>
+  <div class="dfn">a choice that you make</div>
+</div><div class="vw" data-w="consequence">
+  <div class="vtop"><span class="w">consequence</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نتيجة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Every choice has consequences.</div>
+  <div class="coll">consequence of + noun</div>
+  <div class="dfn">a result of an action</div>
+</div><div class="vw" data-w="fairness">
+  <div class="vtop"><span class="w">fairness</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">العدالة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Fairness matters in public policy.</div>
+  <div class="coll">fairness of + noun</div>
+  <div class="dfn">treating people equally</div>
+</div><div class="vw" data-w="privilege">
+  <div class="vtop"><span class="w">privilege</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">امتياز</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Not everyone has the privilege of a gym.</div>
+  <div class="coll">privilege of + V-ing</div>
+  <div class="dfn">a special advantage</div>
+</div><div class="vw" data-w="opportunity">
+  <div class="vtop"><span class="w">opportunity</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">فرصة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Schools should offer equal opportunities.</div>
+  <div class="coll">opportunity to + infinitive; opportunity for + noun</div>
+  <div class="dfn">a chance to do something good</div>
+</div><div class="vw" data-w="poverty">
+  <div class="vtop"><span class="w">poverty</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الفقر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Poverty limits access to healthy food.</div>
+  <div class="coll">poverty in + noun; live in poverty</div>
+  <div class="dfn">the state of being very poor</div>
+</div><div class="vw" data-w="wealth">
+  <div class="vtop"><span class="w">wealth</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الثروة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Wealth affects access to healthcare.</div>
+  <div class="coll">wealth of + noun</div>
+  <div class="dfn">a large amount of money</div>
+</div><div class="vw" data-w="healthcare">
+  <div class="vtop"><span class="w">healthcare</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الرعاية الصحية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Free healthcare helps families.</div>
+  <div class="coll">healthcare for + noun</div>
+  <div class="dfn">medical services</div>
+</div><div class="vw" data-w="education">
+  <div class="vtop"><span class="w">education</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">التعليم</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Education shapes habits.</div>
+  <div class="coll">education on + noun</div>
+  <div class="dfn">the process of learning at school</div>
+</div><div class="vw" data-w="literacy">
+  <div class="vtop"><span class="w">literacy</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">والكتابة الوعي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Health literacy helps people choose well.</div>
+  <div class="coll">literacy in + noun</div>
+  <div class="dfn">the ability to read and understand</div>
+</div><div class="vw" data-w="priority">
+  <div class="vtop"><span class="w">priority</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">أولوية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Health should be a priority.</div>
+  <div class="coll">priority over + noun; give priority to + noun</div>
+  <div class="dfn">something more important than other things</div>
+</div><div class="vw" data-w="resource">
+  <div class="vtop"><span class="w">resource</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مورد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Libraries are a free resource.</div>
+  <div class="coll">resource for + noun</div>
+  <div class="dfn">something useful that people can use</div>
+</div><div class="vw" data-w="social media influencer">
+  <div class="vtop"><span class="w">social media influencer</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مؤثر على وسائل التواصل</span><span class="src">من الكتاب</span></div>
+  <div class="ex">An influencer can change habits.</div>
+  <div class="coll">influencer + verb</div>
+  <div class="dfn">a person with many online followers</div>
+</div><div class="vw" data-w="role model">
+  <div class="vtop"><span class="w">role model</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قدوة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Parents are role models.</div>
+  <div class="coll">role model for + noun</div>
+  <div class="dfn">a person that others copy</div>
+</div><div class="vw" data-w="upbringing">
+  <div class="vtop"><span class="w">upbringing</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">التنشئة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Upbringing shapes values.</div>
+  <div class="coll">upbringing of + noun</div>
+  <div class="dfn">the way parents raise a child</div>
+</div><div class="vw" data-w="cultural norm">
+  <div class="vtop"><span class="w">cultural norm</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عرف ثقافي</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Cultural norms shape behaviour.</div>
+  <div class="coll">norm of + noun</div>
+  <div class="dfn">a standard of behaviour in a society</div>
+</div><div class="vw" data-w="stereotype">
+  <div class="vtop"><span class="w">stereotype</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">صورة نمطية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Stereotypes can be unfair.</div>
+  <div class="coll">stereotype of / about + noun</div>
+  <div class="dfn">a fixed idea about a group</div>
+</div><div class="vw" data-w="discrimination">
+  <div class="vtop"><span class="w">discrimination</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تمييز</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Discrimination affects mental health.</div>
+  <div class="coll">discrimination against + noun</div>
+  <div class="dfn">unfair treatment of a group</div>
+</div><div class="vw" data-w="tax">
+  <div class="vtop"><span class="w">tax</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ضريبة يفرض ضريبة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A sugar tax may reduce consumption.</div>
+  <div class="coll">tax on + noun</div>
+  <div class="dfn">money paid to the government</div>
+</div><div class="vw" data-w="ban">
+  <div class="vtop"><span class="w">ban</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حظر يحظر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Some countries ban junk-food ads.</div>
+  <div class="coll">ban on + noun; ban A from V-ing</div>
+  <div class="dfn">an official rule that forbids something</div>
+</div><div class="vw" data-w="law">
+  <div class="vtop"><span class="w">law</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قانون</span><span class="src">من الكتاب</span></div>
+  <div class="ex">A new law protects children.</div>
+  <div class="coll">law on / against + noun</div>
+  <div class="dfn">a rule made by a government</div>
+</div><div class="vw" data-w="authority">
+  <div class="vtop"><span class="w">authority</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سلطة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Local authorities build parks.</div>
+  <div class="coll">authority over + noun</div>
+  <div class="dfn">the power to give orders</div>
+</div><div class="vw" data-w="public">
+  <div class="vtop"><span class="w">public</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عام</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Public parks are free.</div>
+  <div class="coll">public + noun</div>
+  <div class="dfn">connected with people in general</div>
+</div><div class="vw" data-w="private">
+  <div class="vtop"><span class="w">private</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خاص</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Private gyms are expensive.</div>
+  <div class="coll">private + noun</div>
+  <div class="dfn">belonging to one person or group</div>
+</div><div class="vw" data-w="affordable">
+  <div class="vtop"><span class="w">affordable</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">بسعر معقول</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Affordable food helps families.</div>
+  <div class="coll">affordable for + noun</div>
+  <div class="dfn">not too expensive</div>
+</div><div class="vw" data-w="healthy living">
+  <div class="vtop"><span class="w">healthy living</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حياة صحية</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Healthy living starts with small habits.</div>
+  <div class="coll">healthy living + noun</div>
+  <div class="dfn">a lifestyle that supports good health</div>
+</div><div class="vw" data-w="free will">
+  <div class="vtop"><span class="w">free will</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  
+  <div class="ex">Some argue that free will drives behaviour.</div>
+  <div class="coll">free will + verb</div>
+  <div class="dfn">the ability to choose without being forced</div>
+</div><div class="vw" data-w="determination">
+  <div class="vtop"><span class="w">determination</span><span class="pos">n</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">عزيمة</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Determination helps athletes succeed.</div>
+  <div class="coll">determination to + infinitive</div>
+  <div class="dfn">a strong decision to keep trying</div>
+</div><div class="vw" data-w="willing">
+  <div class="vtop"><span class="w">willing</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">راغب</span><span class="src">من الكتاب</span></div>
+  <div class="ex">Are you willing to change?</div>
+  <div class="coll">willing to + infinitive</div>
+  <div class="dfn">ready to do something</div>
+</div><div class="vw" data-w="reluctant">
+  <div class="vtop"><span class="w">reluctant</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">متردد</span><span class="src">من الكتاب</span></div>
+  <div class="ex">He was reluctant to join the club.</div>
+  <div class="coll">reluctant to + infinitive</div>
+  <div class="dfn">not wanting to do something</div>
+</div><div class="vw" data-w="capable">
+  <div class="vtop"><span class="w">capable</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قادر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">She is capable of leading the team.</div>
+  <div class="coll">capable of + V-ing</div>
+  <div class="dfn">able to do something</div>
+</div><div class="vw" data-w="influential">
+  <div class="vtop"><span class="w">influential</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مؤثر</span><span class="src">من الكتاب</span></div>
+  <div class="ex">An influential study changed policy.</div>
+  <div class="coll">influential in + V-ing</div>
+  <div class="dfn">having great influence</div>
+</div></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Key and Important Vocabulary in Context</span><span class="ins ar2 num">24 سؤال</span></div><article class="q" data-q="3.vocab.1" data-ans="resilience" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">A person with strong............. can recover quickly after difficulties.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.1"><span class="ltr">a</span><span>pressure</span></button><button class="opt" data-l="b" data-q="3.vocab.1"><span class="ltr">b</span><span>facility</span></button><button class="opt" data-l="c" data-q="3.vocab.1"><span class="ltr">c</span><span>resilience</span></button><button class="opt" data-l="d" data-q="3.vocab.1"><span class="ltr">d</span><span>policy</span></button></div>
+  <div class="ans" data-panel="3.vocab.1">
+    <div class="bar" dir="ltr"><span>correct <b>resilience</b></span><span class="verdict" data-verdict="3.vocab.1"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص49</div></div><button class="btn-step" data-more="3.vocab.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.2" data-ans="nudge" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">A small reminder can be a helpful............. towards better habits.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.2"><span class="ltr">a</span><span>nudge</span></button><button class="opt" data-l="b" data-q="3.vocab.2"><span class="ltr">b</span><span>outcome</span></button><button class="opt" data-l="c" data-q="3.vocab.2"><span class="ltr">c</span><span>brand</span></button><button class="opt" data-l="d" data-q="3.vocab.2"><span class="ltr">d</span><span>journal</span></button></div>
+  <div class="ans" data-panel="3.vocab.2">
+    <div class="bar" dir="ltr"><span>correct <b>nudge</b></span><span class="verdict" data-verdict="3.vocab.2"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص49</div></div><button class="btn-step" data-more="3.vocab.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.3" data-ans="disempowering" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">Blaming students all the time can be............. for them.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.3"><span class="ltr">a</span><span>affordable</span></button><button class="opt" data-l="b" data-q="3.vocab.3"><span class="ltr">b</span><span>internal</span></button><button class="opt" data-l="c" data-q="3.vocab.3"><span class="ltr">c</span><span>accessible</span></button><button class="opt" data-l="d" data-q="3.vocab.3"><span class="ltr">d</span><span>disempowering</span></button></div>
+  <div class="ans" data-panel="3.vocab.3">
+    <div class="bar" dir="ltr"><span>correct <b>disempowering</b></span><span class="verdict" data-verdict="3.vocab.3"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص49</div></div><button class="btn-step" data-more="3.vocab.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.4" data-ans="structural barrier" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">Lack of safe parks can be ............. to healthy living.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.4"><span class="ltr">a</span><span>responsibility</span></button><button class="opt" data-l="b" data-q="3.vocab.4"><span class="ltr">b</span><span>preference</span></button><button class="opt" data-l="c" data-q="3.vocab.4"><span class="ltr">c</span><span>structural barrier</span></button><button class="opt" data-l="d" data-q="3.vocab.4"><span class="ltr">d</span><span>brand</span></button></div>
+  <div class="ans" data-panel="3.vocab.4">
+    <div class="bar" dir="ltr"><span>correct <b>structural barrier</b></span><span class="verdict" data-verdict="3.vocab.4"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.5" data-ans="locus of control" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">Someone with an internal............. believes effort can change results.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.5"><span class="ltr">a</span><span>campaign</span></button><button class="opt" data-l="b" data-q="3.vocab.5"><span class="ltr">b</span><span>measure</span></button><button class="opt" data-l="c" data-q="3.vocab.5"><span class="ltr">c</span><span>force</span></button><button class="opt" data-l="d" data-q="3.vocab.5"><span class="ltr">d</span><span>locus of control</span></button></div>
+  <div class="ans" data-panel="3.vocab.5">
+    <div class="bar" dir="ltr"><span>correct <b>locus of control</b></span><span class="verdict" data-verdict="3.vocab.5"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.6" data-ans="agency" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">Students need............. to make choices about their own learning.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.6"><span class="ltr">a</span><span>barrier</span></button><button class="opt" data-l="b" data-q="3.vocab.6"><span class="ltr">b</span><span>agency</span></button><button class="opt" data-l="c" data-q="3.vocab.6"><span class="ltr">c</span><span>campaign</span></button><button class="opt" data-l="d" data-q="3.vocab.6"><span class="ltr">d</span><span>restriction</span></button></div>
+  <div class="ans" data-panel="3.vocab.6">
+    <div class="bar" dir="ltr"><span>correct <b>agency</b></span><span class="verdict" data-verdict="3.vocab.6"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.7" data-ans="self-efficacy" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">Students with high............. believe they can succeed.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.7"><span class="ltr">a</span><span>community</span></button><button class="opt" data-l="b" data-q="3.vocab.7"><span class="ltr">b</span><span>self-efficacy</span></button><button class="opt" data-l="c" data-q="3.vocab.7"><span class="ltr">c</span><span>adolescent</span></button><button class="opt" data-l="d" data-q="3.vocab.7"><span class="ltr">d</span><span>background</span></button></div>
+  <div class="ans" data-panel="3.vocab.7">
+    <div class="bar" dir="ltr"><span>correct <b>self-efficacy</b></span><span class="verdict" data-verdict="3.vocab.7"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.8" data-ans="Before joining a sports center, Hany compares the available activities and chooses the program that suits his own goals." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">"When her family redecorated their flat, Laila chose how to arrange her own room and which belongings to keep. Having this agency made her feel more involved in the change." Which situation best illustrates "agency"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.8"><span class="ltr">a</span><span>Before joining a sports center, Hany compares the available activities and chooses the program that suits his own goals.</span></button><button class="opt" data-l="b" data-q="3.vocab.8"><span class="ltr">b</span><span>Hany is placed in a program chosen entirely by someone else and is not offered another option.</span></button><button class="opt" data-l="c" data-q="3.vocab.8"><span class="ltr">c</span><span>Hany is given a fixed program and told that members are not allowed to change any part of it.</span></button><button class="opt" data-l="d" data-q="3.vocab.8"><span class="ltr">d</span><span>Hany is moved to a different program without being consulted about the change.</span></button></div>
+  <div class="ans" data-panel="3.vocab.8">
+    <div class="bar" dir="ltr"><span>correct <b>Before joining a sports center, Hany compares the available activities and chooses the program that suits his own goals.</b></span><span class="verdict" data-verdict="3.vocab.8"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.9" data-ans="A coach refuses to trust his players with even simple decisions and constantly takes control whenever they try to act for themselves." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">At home, Tarek's older brother took over even simple tasks that Tarek could manage himself and often answered questions for him. Over time, Tarek found this disempowering and became less willing to act on his own. Which situation best reflects the meaning of "disempowering"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.9"><span class="ltr">a</span><span>A coach criticises a player's weak performance but asks him to suggest how he could improve.</span></button><button class="opt" data-l="b" data-q="3.vocab.9"><span class="ltr">b</span><span>A coach sets strict safety rules but allows players to make decisions during the match.</span></button><button class="opt" data-l="c" data-q="3.vocab.9"><span class="ltr">c</span><span>A coach refuses to trust his players with even simple decisions and constantly takes control whenever they try to act for themselves.</span></button><button class="opt" data-l="d" data-q="3.vocab.9"><span class="ltr">d</span><span>A coach replaces the team captain after repeated lateness but explains the reason clearly to everyone.</span></button></div>
+  <div class="ans" data-panel="3.vocab.9">
+    <div class="bar" dir="ltr"><span>correct <b>A coach refuses to trust his players with even simple decisions and constantly takes control whenever they try to act for themselves.</b></span><span class="verdict" data-verdict="3.vocab.9"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.10" data-ans="A runner studies what went wrong in his preparation and adjusts his routine before the next race." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">After missing the bus twice, Taha stopped blaming traffic and began leaving home earlier. His response showed an internal locus of control because he focused on what he could change himself. Living Well in a Complex World Which situation reflects the same kind of "locus of control'?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.10"><span class="ltr">a</span><span>A shop owner says poor sales are entirely a matter of luck and sees no reason to change anything.</span></button><button class="opt" data-l="b" data-q="3.vocab.10"><span class="ltr">b</span><span>A footballer believes every poor result is caused by referees and never examines his own performance.</span></button><button class="opt" data-l="c" data-q="3.vocab.10"><span class="ltr">c</span><span>A traveler says delays are beyond anyone's control, so preparation makes no difference.</span></button><button class="opt" data-l="d" data-q="3.vocab.10"><span class="ltr">d</span><span>A runner studies what went wrong in his preparation and adjusts his routine before the next race.</span></button></div>
+  <div class="ans" data-panel="3.vocab.10">
+    <div class="bar" dir="ltr"><span>correct <b>A runner studies what went wrong in his preparation and adjusts his routine before the next race.</b></span><span class="verdict" data-verdict="3.vocab.10"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص50</div></div><button class="btn-step" data-more="3.vocab.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.11" data-ans="A phone displays a gentle "Time for a break?" message after an hour, but the user can dismiss it and continue." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">A supermarket placed fruit near the checkout, where customers would notice it easily, while sweets remained available on another shelf. Fruit sales increased after this nudge was introduced. Which situation best illustrates a "nudge"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.11"><span class="ltr">a</span><span>A phone blocks all social-media apps after one hour and does not allow the user to reopen them that day.</span></button><button class="opt" data-l="b" data-q="3.vocab.11"><span class="ltr">b</span><span>A phone displays a gentle "Time for a break?" message after an hour, but the user can dismiss it and continue.</span></button><button class="opt" data-l="c" data-q="3.vocab.11"><span class="ltr">c</span><span>A phone gives users shopping points whenever they spend less than thirty minutes online.</span></button><button class="opt" data-l="d" data-q="3.vocab.11"><span class="ltr">d</span><span>A phone shows users a detailed weekly record of their screen time without suggesting any action.</span></button></div>
+  <div class="ans" data-panel="3.vocab.11">
+    <div class="bar" dir="ltr"><span>correct <b>A phone displays a gentle "Time for a break?" message after an hour, but the user can dismiss it and continue.</b></span><span class="verdict" data-verdict="3.vocab.11"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص51</div></div><button class="btn-step" data-more="3.vocab.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.12" data-ans="After moving to a new town, Salma gradually builds a new routine, joins a local art group, and begins adjusting to her new surroundings." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q12</span></div>
+  <p class="stem">Huda's first handmade products did not sell well, but she adjusted her plans and continued working instead of abandoning the idea. Her resilience helped her deal with the disappointment. Which situation is the clearest example of "resilience"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.12"><span class="ltr">a</span><span>After moving to a new town, Salma keeps comparing everything with her old home and refuses all invitations to go out.</span></button><button class="opt" data-l="b" data-q="3.vocab.12"><span class="ltr">b</span><span>After moving to a new town, Salma waits for her family to solve every difficulty she faces there.</span></button><button class="opt" data-l="c" data-q="3.vocab.12"><span class="ltr">c</span><span>After moving to a new town, Salma pretends the change does not affect her but stops doing the activities she once enjoyed.</span></button><button class="opt" data-l="d" data-q="3.vocab.12"><span class="ltr">d</span><span>After moving to a new town, Salma gradually builds a new routine, joins a local art group, and begins adjusting to her new surroundings.</span></button></div>
+  <div class="ans" data-panel="3.vocab.12">
+    <div class="bar" dir="ltr"><span>correct <b>After moving to a new town, Salma gradually builds a new routine, joins a local art group, and begins adjusting to her new surroundings.</b></span><span class="verdict" data-verdict="3.vocab.12"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص51</div></div><button class="btn-step" data-more="3.vocab.12">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.13" data-ans="After successfully repairing two bicycle punctures with help before, Ahmed starts fixing his own flat tyre when the problem happens again." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q13</span></div>
+  <p class="stem">After successfully preparing several meals with her aunt, Sama offered to cook dinner by herself for the first time. Her growing self-efficacy influenced her decision to take on the task. Which situation best demonstrates "self-efficacy"?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.13"><span class="ltr">a</span><span>After successfully repairing two bicycle punctures with help before, Ahmed starts fixing his own flat tyre when the problem happens again.</span></button><button class="opt" data-l="b" data-q="3.vocab.13"><span class="ltr">b</span><span>Ahmed buys the most expensive repair tools because his friends tell him that good equipment guarantees success.</span></button><button class="opt" data-l="c" data-q="3.vocab.13"><span class="ltr">c</span><span>Ahmed tells everyone he is the best bicycle mechanic although he has never repaired a bicycle.</span></button><button class="opt" data-l="d" data-q="3.vocab.13"><span class="ltr">d</span><span>Ahmed refuses to touch the bicycle unless his brother stands beside him and tells</span></button></div>
+  <div class="ans" data-panel="3.vocab.13">
+    <div class="bar" dir="ltr"><span>correct <b>After successfully repairing two bicycle punctures with help before, Ahmed starts fixing his own flat tyre when the problem happens again.</b></span><span class="verdict" data-verdict="3.vocab.13"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص51</div></div><button class="btn-step" data-more="3.vocab.13">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.14" data-ans="manage" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q14</span></div>
+  <p class="stem">Students should learn to............. their time during exams.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.14"><span class="ltr">a</span><span>manage</span></button><button class="opt" data-l="b" data-q="3.vocab.14"><span class="ltr">b</span><span>target</span></button><button class="opt" data-l="c" data-q="3.vocab.14"><span class="ltr">c</span><span>challenge</span></button><button class="opt" data-l="d" data-q="3.vocab.14"><span class="ltr">d</span><span>abandon</span></button></div>
+  <div class="ans" data-panel="3.vocab.14">
+    <div class="bar" dir="ltr"><span>correct <b>manage</b></span><span class="verdict" data-verdict="3.vocab.14"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص51</div></div><button class="btn-step" data-more="3.vocab.14">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.15" data-ans="peer pressure" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q15</span></div>
+  <p class="stem">Teenagers may change their behavior because of.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.15"><span class="ltr">a</span><span>agency</span></button><button class="opt" data-l="b" data-q="3.vocab.15"><span class="ltr">b</span><span>resilience</span></button><button class="opt" data-l="c" data-q="3.vocab.15"><span class="ltr">c</span><span>facility</span></button><button class="opt" data-l="d" data-q="3.vocab.15"><span class="ltr">d</span><span>peer pressure</span></button></div>
+  <div class="ans" data-panel="3.vocab.15">
+    <div class="bar" dir="ltr"><span>correct <b>peer pressure</b></span><span class="verdict" data-verdict="3.vocab.15"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص51</div></div><button class="btn-step" data-more="3.vocab.15">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.16" data-ans="outcome" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q16</span></div>
+  <p class="stem">The final............. of the program was better health for citizens.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.16"><span class="ltr">a</span><span>pressure</span></button><button class="opt" data-l="b" data-q="3.vocab.16"><span class="ltr">b</span><span>factor</span></button><button class="opt" data-l="c" data-q="3.vocab.16"><span class="ltr">c</span><span>outcome</span></button><button class="opt" data-l="d" data-q="3.vocab.16"><span class="ltr">d</span><span>journal</span></button></div>
+  <div class="ans" data-panel="3.vocab.16">
+    <div class="bar" dir="ltr"><span>correct <b>outcome</b></span><span class="verdict" data-verdict="3.vocab.16"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص51</div></div><button class="btn-step" data-more="3.vocab.16">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.17" data-ans="policy" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q17</span></div>
+  <p class="stem">The government started a new health............. for comprehensive health care.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.17"><span class="ltr">a</span><span>journal</span></button><button class="opt" data-l="b" data-q="3.vocab.17"><span class="ltr">b</span><span>policy</span></button><button class="opt" data-l="c" data-q="3.vocab.17"><span class="ltr">c</span><span>outcome</span></button><button class="opt" data-l="d" data-q="3.vocab.17"><span class="ltr">d</span><span>factor</span></button></div>
+  <div class="ans" data-panel="3.vocab.17">
+    <div class="bar" dir="ltr"><span>correct <b>policy</b></span><span class="verdict" data-verdict="3.vocab.17"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.17">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.18" data-ans="introduce" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q18</span></div>
+  <p class="stem">The hospital will............. a new program for mental health.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.18"><span class="ltr">a</span><span>abandon</span></button><button class="opt" data-l="b" data-q="3.vocab.18"><span class="ltr">b</span><span>introduce</span></button><button class="opt" data-l="c" data-q="3.vocab.18"><span class="ltr">c</span><span>restrict</span></button><button class="opt" data-l="d" data-q="3.vocab.18"><span class="ltr">d</span><span>struggle</span></button></div>
+  <div class="ans" data-panel="3.vocab.18">
+    <div class="bar" dir="ltr"><span>correct <b>introduce</b></span><span class="verdict" data-verdict="3.vocab.18"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.18">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.19" data-ans="accessible" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q19</span></div>
+  <p class="stem">The new health app is.............. to most students because it is free and easy to use.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.19"><span class="ltr">a</span><span>accessible</span></button><button class="opt" data-l="b" data-q="3.vocab.19"><span class="ltr">b</span><span>internal</span></button><button class="opt" data-l="c" data-q="3.vocab.19"><span class="ltr">c</span><span>external</span></button><button class="opt" data-l="d" data-q="3.vocab.19"><span class="ltr">d</span><span>disempowering</span></button></div>
+  <div class="ans" data-panel="3.vocab.19">
+    <div class="bar" dir="ltr"><span>correct <b>accessible</b></span><span class="verdict" data-verdict="3.vocab.19"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.19">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.20" data-ans="restrict" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q20</span></div>
+  <p class="stem">The new update will............. hackers' ability to attack secret data.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.20"><span class="ltr">a</span><span>manage</span></button><button class="opt" data-l="b" data-q="3.vocab.20"><span class="ltr">b</span><span>struggle</span></button><button class="opt" data-l="c" data-q="3.vocab.20"><span class="ltr">c</span><span>determine</span></button><button class="opt" data-l="d" data-q="3.vocab.20"><span class="ltr">d</span><span>restrict</span></button></div>
+  <div class="ans" data-panel="3.vocab.20">
+    <div class="bar" dir="ltr"><span>correct <b>restrict</b></span><span class="verdict" data-verdict="3.vocab.20"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.20">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.21" data-ans="public" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q21</span></div>
+  <p class="stem">The program aims to improve............. health.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.21"><span class="ltr">a</span><span>journal</span></button><button class="opt" data-l="b" data-q="3.vocab.21"><span class="ltr">b</span><span>force</span></button><button class="opt" data-l="c" data-q="3.vocab.21"><span class="ltr">c</span><span>public</span></button><button class="opt" data-l="d" data-q="3.vocab.21"><span class="ltr">d</span><span>limited</span></button></div>
+  <div class="ans" data-panel="3.vocab.21">
+    <div class="bar" dir="ltr"><span>correct <b>public</b></span><span class="verdict" data-verdict="3.vocab.21"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.21">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.22" data-ans="facility" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q22</span></div>
+  <p class="stem">The sports center is an important............. in the neighborhood.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.22"><span class="ltr">a</span><span>policy</span></button><button class="opt" data-l="b" data-q="3.vocab.22"><span class="ltr">b</span><span>campaign</span></button><button class="opt" data-l="c" data-q="3.vocab.22"><span class="ltr">c</span><span>facility</span></button><button class="opt" data-l="d" data-q="3.vocab.22"><span class="ltr">d</span><span>responsibility</span></button></div>
+  <div class="ans" data-panel="3.vocab.22">
+    <div class="bar" dir="ltr"><span>correct <b>facility</b></span><span class="verdict" data-verdict="3.vocab.22"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.22">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.23" data-ans="journal" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q23</span></div>
+  <p class="stem">The study was published in a famous scientific.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.23"><span class="ltr">a</span><span>behavior</span></button><button class="opt" data-l="b" data-q="3.vocab.23"><span class="ltr">b</span><span>factor</span></button><button class="opt" data-l="c" data-q="3.vocab.23"><span class="ltr">c</span><span>journal</span></button><button class="opt" data-l="d" data-q="3.vocab.23"><span class="ltr">d</span><span>willpower</span></button></div>
+  <div class="ans" data-panel="3.vocab.23">
+    <div class="bar" dir="ltr"><span>correct <b>journal</b></span><span class="verdict" data-verdict="3.vocab.23"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.23">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.24" data-ans="measures" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q24</span></div>
+  <p class="stem">That survey used clear............. to understand students' habits.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.24"><span class="ltr">a</span><span>income</span></button><button class="opt" data-l="b" data-q="3.vocab.24"><span class="ltr">b</span><span>measures</span></button><button class="opt" data-l="c" data-q="3.vocab.24"><span class="ltr">c</span><span>adolescents</span></button><button class="opt" data-l="d" data-q="3.vocab.24"><span class="ltr">d</span><span>forces</span></button></div>
+  <div class="ans" data-panel="3.vocab.24">
+    <div class="bar" dir="ltr"><span>correct <b>measures</b></span><span class="verdict" data-verdict="3.vocab.24"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Key and Important Vocabulary in Context.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Key and Important Vocabulary in Context · ص52</div></div><button class="btn-step" data-more="3.vocab.24">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Definitions</span><span class="ins ar2 num">7 سؤال</span></div><article class="q" data-q="3.vocab.25" data-ans="the ability to make personal decisions and act independently" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q25</span></div>
+  <p class="stem">When he decided to change his study plans without asking anyone for permission first, he was exercising his own agency. Based on the sentence above, what does "agency" mean?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.25"><span class="ltr">a</span><span>a strong desire to please one's family members</span></button><button class="opt" data-l="b" data-q="3.vocab.25"><span class="ltr">b</span><span>the ability to make personal decisions and act independently</span></button><button class="opt" data-l="c" data-q="3.vocab.25"><span class="ltr">c</span><span>a formal permission granted by an authority figure</span></button><button class="opt" data-l="d" data-q="3.vocab.25"><span class="ltr">d</span><span>a business that manages travel or bookings on someone's behalf</span></button></div>
+  <div class="ans" data-panel="3.vocab.25">
+    <div class="bar" dir="ltr"><span>correct <b>the ability to make personal decisions and act independently</b></span><span class="verdict" data-verdict="3.vocab.25"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص52</div></div><button class="btn-step" data-more="3.vocab.25">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.26" data-ans="making someone feel less capable and unwilling to try again" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q26</span></div>
+  <p class="stem">After receiving some discouraging comments about her cooking, she found the feedback disempowering and stopped trying new recipes for a while. What does "disempowering" mean in this context?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.26"><span class="ltr">a</span><span>making someone feel proud and encouraged to try harder</span></button><button class="opt" data-l="b" data-q="3.vocab.26"><span class="ltr">b</span><span>causing someone to become more skilled through practice</span></button><button class="opt" data-l="c" data-q="3.vocab.26"><span class="ltr">c</span><span>making someone feel less capable and unwilling to try again</span></button><button class="opt" data-l="d" data-q="3.vocab.26"><span class="ltr">d</span><span>giving someone extra motivation to prove others wrong</span></button></div>
+  <div class="ans" data-panel="3.vocab.26">
+    <div class="bar" dir="ltr"><span>correct <b>making someone feel less capable and unwilling to try again</b></span><span class="verdict" data-verdict="3.vocab.26"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص52</div></div><button class="btn-step" data-more="3.vocab.26">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.27" data-ans="aperson's belief about how much control they have over the outcomes in their life" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q27</span></div>
+  <p class="stem">Whenever Laila does badly on a test, she immediately reviews her study habits and plans to work differently next time, rather than blaming the exam questions or her teacher; her friends often say she has a strong internal locus of control. Which definition describes the meaning of "locus of control'?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.27"><span class="ltr">a</span><span>aperson's belief about how much control they have over the outcomes in their life</span></button><button class="opt" data-l="b" data-q="3.vocab.27"><span class="ltr">b</span><span>a fixed opinion that cannot be changed regardless of new evidence</span></button><button class="opt" data-l="c" data-q="3.vocab.27"><span class="ltr">c</span><span>a habit of blaming others whenever something goes wrong</span></button><button class="opt" data-l="d" data-q="3.vocab.27"><span class="ltr">d</span><span>a skill that is developed only through years of professional training</span></button></div>
+  <div class="ans" data-panel="3.vocab.27">
+    <div class="bar" dir="ltr"><span>correct <b>aperson's belief about how much control they have over the outcomes in their life</b></span><span class="verdict" data-verdict="3.vocab.27"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص53</div></div><button class="btn-step" data-more="3.vocab.27">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.28" data-ans="a gentle suggestion that guides someone toward an action without forcing it" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q28</span></div>
+  <p class="stem">The reminder notification on Hana's phone was a small nudge that encouraged her to drink more water throughout the day. In the sentence above, "nudge" most nearly means..............,</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.28"><span class="ltr">a</span><span>a strict rule that must be followed immediately</span></button><button class="opt" data-l="b" data-q="3.vocab.28"><span class="ltr">b</span><span>a loud alert meant to alarm someone into action</span></button><button class="opt" data-l="c" data-q="3.vocab.28"><span class="ltr">c</span><span>a gentle suggestion that guides someone toward an action without forcing it</span></button><button class="opt" data-l="d" data-q="3.vocab.28"><span class="ltr">d</span><span>a physical reminder device worn on a person's wrist</span></button></div>
+  <div class="ans" data-panel="3.vocab.28">
+    <div class="bar" dir="ltr"><span>correct <b>a gentle suggestion that guides someone toward an action without forcing it</b></span><span class="verdict" data-verdict="3.vocab.28"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص53</div></div><button class="btn-step" data-more="3.vocab.28">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.29" data-ans="the ability to recover quickly and keep going after a setback" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q29</span></div>
+  <p class="stem">Even after losing the final match, the young swimmer showed great resilience by training harder the following season. Which meaning best matches "resilience" as used in this sentence?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.29"><span class="ltr">a</span><span>a strong desire to win every competition</span></button><button class="opt" data-l="b" data-q="3.vocab.29"><span class="ltr">b</span><span>the ability to recover quickly and keep going after a setback</span></button><button class="opt" data-l="c" data-q="3.vocab.29"><span class="ltr">c</span><span>a feeling of anger after an unfair loss</span></button><button class="opt" data-l="d" data-q="3.vocab.29"><span class="ltr">d</span><span>a natural talent that needs no practice</span></button></div>
+  <div class="ans" data-panel="3.vocab.29">
+    <div class="bar" dir="ltr"><span>correct <b>the ability to recover quickly and keep going after a setback</b></span><span class="verdict" data-verdict="3.vocab.29"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص53</div></div><button class="btn-step" data-more="3.vocab.29">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.30" data-ans="a belief in one's own ability to complete a task successfully" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q30</span></div>
+  <p class="stem">Because she had baked several difficult cakes expertly before, Mariam began preparing the elaborate wedding cake with strong self-efficacy, confident she could manage each tricky step. Based on the sentence above, what does "self-efficacy" mean?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.30"><span class="ltr">a</span><span>a fear of failing at new or difficult tasks</span></button><button class="opt" data-l="b" data-q="3.vocab.30"><span class="ltr">b</span><span>a belief in one's own ability to complete a task successfully</span></button><button class="opt" data-l="c" data-q="3.vocab.30"><span class="ltr">c</span><span>a natural talent that requires no effort or practice</span></button><button class="opt" data-l="d" data-q="3.vocab.30"><span class="ltr">d</span><span>a habit of asking for help before attempting something alone</span></button></div>
+  <div class="ans" data-panel="3.vocab.30">
+    <div class="bar" dir="ltr"><span>correct <b>a belief in one's own ability to complete a task successfully</b></span><span class="verdict" data-verdict="3.vocab.30"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص53</div></div><button class="btn-step" data-more="3.vocab.30">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.31" data-ans="an obstacle built into a system that limits people's real choices" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q31</span></div>
+  <p class="stem">Even though Omar wanted to open a small shop, the high registration fees acted as a Structural barrier that most young people in his village could not overcome. What does "structural barrier" mean in this context?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.31"><span class="ltr">a</span><span>an obstacle built into a system that limits people's real choices</span></button><button class="opt" data-l="b" data-q="3.vocab.31"><span class="ltr">b</span><span>a personal fear that stops someone from trying something new</span></button><button class="opt" data-l="c" data-q="3.vocab.31"><span class="ltr">c</span><span>a temporary shortage of products in local markets</span></button><button class="opt" data-l="d" data-q="3.vocab.31"><span class="ltr">d</span><span>a person's limited experience in running a business</span></button></div>
+  <div class="ans" data-panel="3.vocab.31">
+    <div class="bar" dir="ltr"><span>correct <b>an obstacle built into a system that limits people's real choices</b></span><span class="verdict" data-verdict="3.vocab.31"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Definitions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Definitions · ص53</div></div><button class="btn-step" data-more="3.vocab.31">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Synonyms</span><span class="ins ar2 num">5 سؤال</span></div><article class="q" data-q="3.vocab.32" data-ans="power" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q32</span></div>
+  <p class="stem">"Students need agency to make independent choices." The underlined noun 'agency' here is closest in meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.32"><span class="ltr">a</span><span>helplessness</span></button><button class="opt" data-l="b" data-q="3.vocab.32"><span class="ltr">b</span><span>power</span></button><button class="opt" data-l="c" data-q="3.vocab.32"><span class="ltr">c</span><span>dependence</span></button><button class="opt" data-l="d" data-q="3.vocab.32"><span class="ltr">d</span><span>weakness</span></button></div>
+  <div class="ans" data-panel="3.vocab.32">
+    <div class="bar" dir="ltr"><span>correct <b>power</b></span><span class="verdict" data-verdict="3.vocab.32"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص54</div></div><button class="btn-step" data-more="3.vocab.32">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.33" data-ans="discouraging" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q33</span></div>
+  <p class="stem">"Constant blame can be disempowering for young people." The underlined adjective "'disempowering' here can be replaced by.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.33"><span class="ltr">a</span><span>empowering</span></button><button class="opt" data-l="b" data-q="3.vocab.33"><span class="ltr">b</span><span>encouraging</span></button><button class="opt" data-l="c" data-q="3.vocab.33"><span class="ltr">c</span><span>discouraging</span></button><button class="opt" data-l="d" data-q="3.vocab.33"><span class="ltr">d</span><span>enabling</span></button></div>
+  <div class="ans" data-panel="3.vocab.33">
+    <div class="bar" dir="ltr"><span>correct <b>discouraging</b></span><span class="verdict" data-verdict="3.vocab.33"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص54</div></div><button class="btn-step" data-more="3.vocab.33">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.34" data-ans="prompt" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q34</span></div>
+  <p class="stem">"A reminder message can be a useful nudge toward better habits." The underlined noun 'nudge' here has a similar meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.34"><span class="ltr">a</span><span>force</span></button><button class="opt" data-l="b" data-q="3.vocab.34"><span class="ltr">b</span><span>pressure</span></button><button class="opt" data-l="c" data-q="3.vocab.34"><span class="ltr">c</span><span>compulsion</span></button><button class="opt" data-l="d" data-q="3.vocab.34"><span class="ltr">d</span><span>prompt</span></button></div>
+  <div class="ans" data-panel="3.vocab.34">
+    <div class="bar" dir="ltr"><span>correct <b>prompt</b></span><span class="verdict" data-verdict="3.vocab.34"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص54</div></div><button class="btn-step" data-more="3.vocab.34">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.35" data-ans="adaptability" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q35</span></div>
+  <p class="stem">"Teenagers need resilience when they face difficulties." In this utterance, the underlined noun 'resilience' is near in meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.35"><span class="ltr">a</span><span>adaptability</span></button><button class="opt" data-l="b" data-q="3.vocab.35"><span class="ltr">b</span><span>weakness</span></button><button class="opt" data-l="c" data-q="3.vocab.35"><span class="ltr">c</span><span>fragili</span></button><button class="opt" data-l="d" data-q="3.vocab.35"><span class="ltr">d</span><span>vulnerability</span></button></div>
+  <div class="ans" data-panel="3.vocab.35">
+    <div class="bar" dir="ltr"><span>correct <b>adaptability</b></span><span class="verdict" data-verdict="3.vocab.35"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص54</div></div><button class="btn-step" data-more="3.vocab.35">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.36" data-ans="confidence" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q36</span></div>
+  <p class="stem">"'Self-efficacy' is to '............. ' as 'resilience' is to 'adaptability'."</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.36"><span class="ltr">a</span><span>insecurity</span></button><button class="opt" data-l="b" data-q="3.vocab.36"><span class="ltr">b</span><span>confidence</span></button><button class="opt" data-l="c" data-q="3.vocab.36"><span class="ltr">c</span><span>self-doubt</span></button><button class="opt" data-l="d" data-q="3.vocab.36"><span class="ltr">d</span><span>low confidence</span></button></div>
+  <div class="ans" data-panel="3.vocab.36">
+    <div class="bar" dir="ltr"><span>correct <b>confidence</b></span><span class="verdict" data-verdict="3.vocab.36"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Synonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Synonyms · ص54</div></div><button class="btn-step" data-more="3.vocab.36">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Antonyms</span><span class="ins ar2 num">4 سؤال</span></div><article class="q" data-q="3.vocab.37" data-ans="helplessness" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q37</span></div>
+  <p class="stem">"Students need agency to make real choices." The underlined noun 'agency' here is opposite in meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.37"><span class="ltr">a</span><span>power</span></button><button class="opt" data-l="b" data-q="3.vocab.37"><span class="ltr">b</span><span>control</span></button><button class="opt" data-l="c" data-q="3.vocab.37"><span class="ltr">c</span><span>helplessness</span></button><button class="opt" data-l="d" data-q="3.vocab.37"><span class="ltr">d</span><span>capacity</span></button></div>
+  <div class="ans" data-panel="3.vocab.37">
+    <div class="bar" dir="ltr"><span>correct <b>helplessness</b></span><span class="verdict" data-verdict="3.vocab.37"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص55</div></div><button class="btn-step" data-more="3.vocab.37">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.38" data-ans="empowering" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q38</span></div>
+  <p class="stem">"A negative message can be disempowering." The underlined adjective 'disempowering' here is antonymous with.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.38"><span class="ltr">a</span><span>limiting</span></button><button class="opt" data-l="b" data-q="3.vocab.38"><span class="ltr">b</span><span>empowering</span></button><button class="opt" data-l="c" data-q="3.vocab.38"><span class="ltr">c</span><span>weakening</span></button><button class="opt" data-l="d" data-q="3.vocab.38"><span class="ltr">d</span><span>discouraging</span></button></div>
+  <div class="ans" data-panel="3.vocab.38">
+    <div class="bar" dir="ltr"><span>correct <b>empowering</b></span><span class="verdict" data-verdict="3.vocab.38"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص55</div></div><button class="btn-step" data-more="3.vocab.38">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.39" data-ans="force" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q39</span></div>
+  <p class="stem">"A school reminder can be a useful nudge." The underlined noun 'nudge' here has an antonymous meaning to.............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.39"><span class="ltr">a</span><span>prompt</span></button><button class="opt" data-l="b" data-q="3.vocab.39"><span class="ltr">b</span><span>encouragement</span></button><button class="opt" data-l="c" data-q="3.vocab.39"><span class="ltr">c</span><span>gentle push</span></button><button class="opt" data-l="d" data-q="3.vocab.39"><span class="ltr">d</span><span>force</span></button></div>
+  <div class="ans" data-panel="3.vocab.39">
+    <div class="bar" dir="ltr"><span>correct <b>force</b></span><span class="verdict" data-verdict="3.vocab.39"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص55</div></div><button class="btn-step" data-more="3.vocab.39">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.40" data-ans="fragility" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q40</span></div>
+  <p class="stem">"Young people need resilience during hard times." In this utterance, the underlined noun 'resilience' is the opposite of..............</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.40"><span class="ltr">a</span><span>fragility</span></button><button class="opt" data-l="b" data-q="3.vocab.40"><span class="ltr">b</span><span>toughness</span></button><button class="opt" data-l="c" data-q="3.vocab.40"><span class="ltr">c</span><span>adaptability</span></button><button class="opt" data-l="d" data-q="3.vocab.40"><span class="ltr">d</span><span>ability to recover</span></button></div>
+  <div class="ans" data-panel="3.vocab.40">
+    <div class="bar" dir="ltr"><span>correct <b>fragility</b></span><span class="verdict" data-verdict="3.vocab.40"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Antonyms.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Antonyms · ص55</div></div><button class="btn-step" data-more="3.vocab.40">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Collocations, Expressions, Idioms and Prepositions</span><span class="ins ar2 num">7 سؤال</span></div><article class="q" data-q="3.vocab.41" data-ans="to" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q41</span></div>
+  <p class="stem">Doctors often attribute constant tiredness............. lack of sleep.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.41"><span class="ltr">a</span><span>for</span></button><button class="opt" data-l="b" data-q="3.vocab.41"><span class="ltr">b</span><span>in</span></button><button class="opt" data-l="c" data-q="3.vocab.41"><span class="ltr">c</span><span>to</span></button><button class="opt" data-l="d" data-q="3.vocab.41"><span class="ltr">d</span><span>into</span></button></div>
+  <div class="ans" data-panel="3.vocab.41">
+    <div class="bar" dir="ltr"><span>correct <b>to</b></span><span class="verdict" data-verdict="3.vocab.41"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص55</div></div><button class="btn-step" data-more="3.vocab.41">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.42" data-ans="into" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q42</span></div>
+  <p class="stem">Mariam built a short walk............. her daily routine to stay active.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.42"><span class="ltr">a</span><span>to</span></button><button class="opt" data-l="b" data-q="3.vocab.42"><span class="ltr">b</span><span>for</span></button><button class="opt" data-l="c" data-q="3.vocab.42"><span class="ltr">c</span><span>into</span></button><button class="opt" data-l="d" data-q="3.vocab.42"><span class="ltr">d</span><span>up</span></button></div>
+  <div class="ans" data-panel="3.vocab.42">
+    <div class="bar" dir="ltr"><span>correct <b>into</b></span><span class="verdict" data-verdict="3.vocab.42"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص55</div></div><button class="btn-step" data-more="3.vocab.42">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.43" data-ans="in" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q43</span></div>
+  <p class="stem">My grandfather strongly believes............. helping neighbors when they need support.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.43"><span class="ltr">a</span><span>for</span></button><button class="opt" data-l="b" data-q="3.vocab.43"><span class="ltr">b</span><span>to</span></button><button class="opt" data-l="c" data-q="3.vocab.43"><span class="ltr">c</span><span>up</span></button><button class="opt" data-l="d" data-q="3.vocab.43"><span class="ltr">d</span><span>in</span></button></div>
+  <div class="ans" data-panel="3.vocab.43">
+    <div class="bar" dir="ltr"><span>correct <b>in</b></span><span class="verdict" data-verdict="3.vocab.43"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص56</div></div><button class="btn-step" data-more="3.vocab.43">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.44" data-ans="for" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q44</span></div>
+  <p class="stem">Parents are responsible............. keeping young children safe near busy roads.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.44"><span class="ltr">a</span><span>to</span></button><button class="opt" data-l="b" data-q="3.vocab.44"><span class="ltr">b</span><span>for</span></button><button class="opt" data-l="c" data-q="3.vocab.44"><span class="ltr">c</span><span>into</span></button><button class="opt" data-l="d" data-q="3.vocab.44"><span class="ltr">d</span><span>in</span></button></div>
+  <div class="ans" data-panel="3.vocab.44">
+    <div class="bar" dir="ltr"><span>correct <b>for</b></span><span class="verdict" data-verdict="3.vocab.44"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص56</div></div><button class="btn-step" data-more="3.vocab.44">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.45" data-ans="to" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q45</span></div>
+  <p class="stem">The problems in the film closely relate............. difficulties many families face.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.45"><span class="ltr">a</span><span>to</span></button><button class="opt" data-l="b" data-q="3.vocab.45"><span class="ltr">b</span><span>into</span></button><button class="opt" data-l="c" data-q="3.vocab.45"><span class="ltr">c</span><span>for</span></button><button class="opt" data-l="d" data-q="3.vocab.45"><span class="ltr">d</span><span>in</span></button></div>
+  <div class="ans" data-panel="3.vocab.45">
+    <div class="bar" dir="ltr"><span>correct <b>to</b></span><span class="verdict" data-verdict="3.vocab.45"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص56</div></div><button class="btn-step" data-more="3.vocab.45">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.46" data-ans="to" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q46</span></div>
+  <p class="stem">The rules restrict each team............. five foreign players.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.46"><span class="ltr">a</span><span>for</span></button><button class="opt" data-l="b" data-q="3.vocab.46"><span class="ltr">b</span><span>in</span></button><button class="opt" data-l="c" data-q="3.vocab.46"><span class="ltr">c</span><span>to</span></button><button class="opt" data-l="d" data-q="3.vocab.46"><span class="ltr">d</span><span>into</span></button></div>
+  <div class="ans" data-panel="3.vocab.46">
+    <div class="bar" dir="ltr"><span>correct <b>to</b></span><span class="verdict" data-verdict="3.vocab.46"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص56</div></div><button class="btn-step" data-more="3.vocab.46">خطوة</button>
+  </div>
+</article><article class="q" data-q="3.vocab.47" data-ans="build" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q47</span></div>
+  <p class="stem">The captain used to............. confidence in all the players.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="3.vocab.47"><span class="ltr">a</span><span>belong</span></button><button class="opt" data-l="b" data-q="3.vocab.47"><span class="ltr">b</span><span>control</span></button><button class="opt" data-l="c" data-q="3.vocab.47"><span class="ltr">c</span><span>build</span></button><button class="opt" data-l="d" data-q="3.vocab.47"><span class="ltr">d</span><span>remember</span></button></div>
+  <div class="ans" data-panel="3.vocab.47">
+    <div class="bar" dir="ltr"><span>correct <b>build</b></span><span class="verdict" data-verdict="3.vocab.47"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Collocations, Expressions, Idioms and Prepositions.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Collocations, Expressions, Idioms and Prepositions · ص56</div></div><button class="btn-step" data-more="3.vocab.47">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Word Family</span><span class="ins ar2 num">9 سؤال</span></div><article class="q qopen" data-q="3.vocab.48" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q48</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">After losing the first match, the team remained remarkably ............. (resilience) and won the next two.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.48">
+    <div class="bar" dir="ltr"><span>correct <b>resilient</b></span><span class="verdict" data-verdict="3.vocab.48"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.48">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.48">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.49" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q49</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">The organisation gives local people greater ............. (agent) by involving them in important decisions.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.49">
+    <div class="bar" dir="ltr"><span>correct <b>agency</b></span><span class="verdict" data-verdict="3.vocab.49"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.49">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.49">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.50" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q50</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Being excluded from every family decision can be deeply ............. (empower) for a young person.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.50">
+    <div class="bar" dir="ltr"><span>correct <b>disempowering</b></span><span class="verdict" data-verdict="3.vocab.50"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.50">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.50">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.51" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q51</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">The new bridge has removed a ............. (structure) barrier that once separated the two communities.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.51">
+    <div class="bar" dir="ltr"><span>correct <b>structural</b></span><span class="verdict" data-verdict="3.vocab.51"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.51">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.51">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.52" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q52</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Regular practice can ............. (strong) a young athlete's confidence.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.52">
+    <div class="bar" dir="ltr"><span>correct <b>strengthen</b></span><span class="verdict" data-verdict="3.vocab.52"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.52">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.52">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.53" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q53</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">A person's belief in their ability to complete a task is known as self-............. (effective).</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.53">
+    <div class="bar" dir="ltr"><span>correct <b>efficacy</b></span><span class="verdict" data-verdict="3.vocab.53"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.53">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.53">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.54" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q54</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">People with an internal locus of control usually accept greater ............. (responsible) for their choices.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.54">
+    <div class="bar" dir="ltr"><span>correct <b>responsibility</b></span><span class="verdict" data-verdict="3.vocab.54"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.54">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.54">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.55" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q55</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">After studying the players' recent results, the coach expressed well-founded ............. (confident) in the team's ability to recover.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.55">
+    <div class="bar" dir="ltr"><span>correct <b>confidence</b></span><span class="verdict" data-verdict="3.vocab.55"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.55">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.55">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="3.vocab.56" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q56</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Clear daily goals can ............. (able) young people to manage their time better.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="3.vocab.56">
+    <div class="bar" dir="ltr"><span>correct <b>enable</b></span><span class="verdict" data-verdict="3.vocab.56"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Word Family · ص56</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="3.vocab.56">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="3.vocab.56">أجبتها غلط</button></div>
+  </div>
+</article></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="vocab">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="vocab">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"1.3.1.1": "vocab", "1.3.1.2": "vocab", "1.3.1.3": "vocab", "1.3.1.4": "vocab", "1.3.1.5": "vocab", "1.3.1.6": "vocab", "1.3.1.7": "vocab", "1.3.1.8": "vocab", "1.3.1.9": "vocab", "1.3.1.10": "vocab", "1.3.1.11": "vocab", "1.3.1.12": "vocab", "1.3.1.13": "vocab", "1.3.1.14": "vocab", "1.3.1.15": "vocab", "1.3.1.16": "vocab", "1.3.1.17": "vocab", "1.3.1.18": "vocab", "1.3.1.19": "vocab", "1.3.1.20": "vocab", "1.3.1.21": "vocab", "1.3.1.22": "vocab", "1.3.1.23": "vocab", "1.3.1.24": "vocab", "1.3.2.1": "vocab", "1.3.2.2": "vocab", "1.3.2.3": "vocab", "1.3.2.4": "vocab", "1.3.2.5": "vocab", "1.3.2.6": "vocab", "1.3.2.7": "vocab", "1.3.3.1": "vocab", "1.3.3.2": "vocab", "1.3.3.3": "vocab", "1.3.3.4": "vocab", "1.3.3.5": "vocab", "1.3.4.1": "reading", "1.3.4.2": "reading", "1.3.4.3": "reading", "1.3.4.4": "reading", "1.3.4.5": "reading", "1.3.4.6": "reading", "1.3.5.1": "vocab", "1.3.5.2": "vocab", "1.3.5.3": "vocab", "1.3.5.4": "vocab", "1.3.6.1": "reading", "1.3.6.2": "reading", "1.3.6.3": "reading", "1.3.6.4": "reading", "1.3.6.5": "reading", "1.3.7.1": "vocab", "1.3.7.2": "vocab", "1.3.7.3": "vocab", "1.3.7.4": "vocab", "1.3.7.5": "vocab", "1.3.7.6": "vocab", "1.3.7.7": "vocab", "1.3.8.1": "vocab", "1.3.8.2": "vocab", "1.3.8.3": "vocab", "1.3.8.4": "vocab", "1.3.8.5": "vocab", "1.3.8.6": "vocab", "1.3.8.7": "vocab", "1.3.8.8": "vocab", "1.3.8.9": "vocab", "1.3.9.1": "listening", "1.3.9.2": "listening", "1.3.9.3": "listening", "1.3.9.4": "listening", "1.3.9.5": "listening", "1.3.9.6": "listening", "1.3.9.7": "listening", "1.3.9.8": "listening", "1.3.10.1": "reading", "1.3.10.2": "reading", "1.3.11.1": "skills", "1.3.11.2": "skills", "1.3.11.3": "skills", "1.3.11.4": "skills", "1.3.11.5": "skills", "1.3.11.6": "skills"}, "tot": {"skills": 6, "vocab": 56, "reading": 13, "listening": 8}, "words": 183, "total": 83}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل السكريبت':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>

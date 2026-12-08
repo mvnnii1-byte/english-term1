@@ -1,0 +1,1471 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرامر — الدرس 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
+.tbar a{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);padding:5px 10px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:center;margin-top:12px}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:66ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 2<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
+<div class="wrap">
+ <div class="shead">
+   <div class="lab">القسم <span class="num">2</span> من <span class="num">5</span></div>
+   <h1>جرامر</h1>
+   <div class="ssub">من كتاب الشرح · وأسئلة كتاب الأسئلة بعد كل جزء</div>
+ </div>
+ 
+ <div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 2 · Participial Phrases</span><span class="ins">كتاب الشرح · ص49</span></div><p class="bp">A participial phrase begins with a verb in its -ing or -ed / past participle form. It adds detail to the main clause and
+lets you pack more information into one sentence without losing clarity. In academic writing it presents evidence
+efficiently while the claim stays in the main clause.</p><p class="bp">The golden rule
+  The participial phrase and the main clause must have the same subject. The subject of the main clause is the
+  person or thing that does (or receives) the action in the participial phrase.</p><p class="bp">Type                                          Form                                        Example
+ Present participle                            V-ing (active meaning)                      Looking in the mirror, she didn't like her new
+                                                                                           blouse.
+ Past participle                               V3 / p.p. (passive meaning)                 Arrested by the police, the thief was taken to
+                                                                                           prison.
+ Perfect participle                            Having + p.p. (action finished before)      Having done my homework, I went to bed.
+ Negative                                      Not + participle                            Not wanting to miss the bus, they ran to the
+                                                                                           bus stop.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">1. Present participial phrases (V-ing): active meaning</span><span class="ins">كتاب الشرح · ص49</span></div><p class="bp">‫ ﺑﺸﺮط أن ﻳﻜﻮن ﻓﺎﻋﻞ‬،because / while / if                                                                       V-ing)) ‫اﺳﻢ اﻟﻔﺎﻋﻞ‬
+                                                                                                  .     Not                 .</p><p class="bp">Use V-ing when the subject does the action. It can replace many kinds of clauses:</p><p class="bp">Replaces                                      Full sentence                               Participial phrase
+ While / As + active clause                    While I was walking in the street, I lost   Walking in the street, I lost my keys.
+                                               my keys.
+ When + active clause                          When I opened the door of the room, I       Opening the door of the room, I realised that
+                                               realised that Ahmed was asleep.             Ahmed was asleep.
+ After / As soon as / Once + active            As soon as Sama arrives home, she           Arriving home, Sama takes a rest.
+ clause                                        takes a rest.
+ Because / As / Since + active                 Because I was very ill, I didn't go to      Being very ill, I didn't go to school.
+ clause (reason)                               school.
+ By + V-ing (means)                            By wearing a lot of clothes, I kept         Wearing a lot of clothes, I kept warm in the
+                                               warm in the cold weather.                   cold weather.
+ who / which / that + active clause            The man who is wearing a black              The man wearing a black jacket is my uncle.
+                                               jacket is my uncle.
+ If + active clause (condition)                If you take this medicine, you will         Taking this medicine, you will recover quickly.
+                                               recover quickly.
+ and + result                                  The storm destroyed many houses,            The storm destroyed many houses, leaving
+                                               and it left many people homeless.           many people homeless.</p><p class="bp">Negative: put Not directly before the participle. Because I didn't arrive in time, I had to apologize to the manager. = Not
+arriving in time, I had to apologize to the manager.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">2. Past participial phrases (V3): passive meaning</span><span class="ins">كتاب الشرح · ص49</span></div><p class="bp">. ‫اﻟﻤﺒﻨﻴﺔ ﻟﻠﻤﺠﻬﻮل‬because / if ‫ أو ﺑﺪل ﺟﻤﻠﺔ‬،to be +                                                              V3)) ‫اﺳﻢ اﻟﻤﻔﻌﻮل‬</p><p class="bp">Use the past participle when the subject receives the action (the original clause is passive). Delete the conjunction and
+was / is / were.
+ Replaces                                      Full sentence                               Participial phrase
+ When / As + passive clause                     When my car was repaired by the         Repaired by the mechanic, my car worked
+                                                mechanic, it worked better.             better.
+ After / Once + passive clause                  After lunch was prepared by the cook,   Prepared by the cook, lunch was served to
+                                                it was served to the guests.            the guests.
+ Because + passive clause                       Because Nada is supported by her        Supported by her family, Nada feels
+                                                family, she feels confident.            confident.
+ Negative                                       Because he was not punished for his     Not punished for his mistakes, he repeated
+                                                mistakes, he repeated them.             them.
+ If + passive clause                            When food is cooked well, it is both    Cooked well, food is both healthy and
+                                                healthy and delicious.                  delicious.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">3. Perfect participial phrases (Having + p.p.)</span><span class="ins">كتاب الشرح · ص50</span></div><p class="bp">. Not having + V3 : ‫وﻟﻠﻨﻔﻲ‬. after)      )                                                     Having + V3</p><p class="bp">Use Having + p.p. when the action in the phrase finished before the action in the main clause. It replaces after, as
+soon as, once, when, the moment + past perfect or past simple.
+     After I had done my homework, I went to bed. = Having done my homework, I went to bed.
+     As soon as Ayman finished the report, he took a rest. = Having finished the report, Ayman took a rest.
+     Passive: After my flat had been decorated, it looked fantastic. = Having been decorated, my flat looked fantastic.
+     After the car had been checked by the mechanic, it used less petrol. = Having been checked by the mechanic, the
+     car used less petrol.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">4. Participial phrase or relative clause?</span><span class="ins">كتاب الشرح · ص50</span></div><p class="bp">.</p><p class="bp">The two structures give the same meaning. Choose the participial phrase when you want a shorter, more academic
+style.
+ Relative clause                          Participial phrase
+ People who eat healthy food stay         People eating healthy food stay fit and active.
+ fit and active.
+ Adolescents who sleep fewer              Adolescents sleeping fewer than seven hours are more likely to report anxiety.
+ than seven hours are more likely
+ to report anxiety.
+ Research which was published in Research published in 2023 found...
+ 2023 found...</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">5. Common mistakes</span><span class="ins">كتاب الشرح · ص50</span></div><p class="bp">. dangling participle                                                                                       :</p><p class="bp">✗ Walking to school, the rain started. (the rain was not walking) ✓ Walking to school, the students got wet. (same subject)
+✗ Having finished the report, the phone rang. ✓ Having finished the report, Ayman took a rest.
+✗ Not arrived in time, I apologized. ✓ Not arriving in time, I apologized. (not + V-ing)
+✗ Repairing by the mechanic, my car worked better. ✓ Repaired by the mechanic, my car worked better. (passive meaning
+= p.p.)</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">6. Using participial phrases in a JRE answer</span><span class="ins">كتاب الشرح · ص50</span></div><p class="bp">Exercising regularly, people reduce the risk of serious diseases. (claim + reason in one sentence)
+     Motivated by their health goals, many individuals choose to adopt a more active lifestyle.
+     Published in the Journal of Health Psychology, the study found that self-efficacy predicts healthy behavior.
+     (evidence)
+     Teenagers following healthy habits improve their well-being.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">7. Practice: participial phrases</span><span class="ins">كتاب الشرح · ص51</span></div><p class="bp">Complete or rewrite:</p><p class="bp">1. ____ in the mirror, she didn't like her new blouse. (look)
+   2. ____ the door, I realised Ahmed was asleep. (open)
+   3. ____ by the police, the thief was taken to prison. (arrest)
+   4. ____ the report, Ayman took a rest. (finish; action done before)
+   5. ____ in time, I had to apologize to the manager. (not arrive)
+   6. ____ by her family, Nada feels confident. (support)
+   7. The man ____ a black jacket is my uncle. (wear)
+   8. The storm destroyed many houses, ____ many people homeless. (leave)
+   9. Combine: Teenagers follow healthy habits. As a result, they improve their well-being.
+   10. Reduce: The advice which was given by the nutritionist was useful.</p><p class="bp">Answers: 1 Looking · 2 Opening · 3 Arrested · 4 Having finished · 5 Not arriving · 6 Supported · 7 wearing · 8
+   leaving · 9 Following healthy habits, teenagers improve their well-being. · 10 The advice given by the nutritionist was
+   useful.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 2 (continued) · More about participles</span><span class="ins">كتاب الشرح · ص51</span></div><p class="bp">Grammar Focus 2 (continued) · More about participles</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">8. Participial adjectives: -ing or -ed?</span><span class="ins">كتاب الشرح · ص51</span></div><p class="bp">-ing adjectives describe the thing or person that causes the feeling. -ed adjectives describe the person who feels it.
+ Pair                                          -ing (cause)                       -ed (feeling)
+ boring / bored                                The lecture was boring.            The students were bored.
+ interesting / interested                      The study is interesting.          I am interested in the study.
+ tiring / tired                                A tiring day.                      He felt tired.
+ confusing / confused                          The rules are confusing.           The users were confused.
+ worrying / worried                            These results are worrying.        Parents are worried.
+ surprising / surprised                        A surprising finding.              We were surprised.</p><p class="bp">✗ I am boring in this lesson. ✓ I am bored in this lesson.
+✗ The film was very excited. ✓ The film was very exciting.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">9. Participles after time words and prepositions</span><span class="ins">كتاب الشرح · ص51</span></div><p class="bp">After after, before, while, when, since, on, by, without, instead of we can use a V-ing form when the subject is the
+same. This keeps the sentence short and formal.
+    After finishing the survey, the researchers analysed the answers.
+    Before posting, check the facts.
+    While scrolling, she noticed a biased headline.
+    On reading the report, he changed his mind.
+    He left without saying goodbye.
+    By exercising regularly, you can improve your mood.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">10. Dangling participles: how to fix them</span><span class="ins">كتاب الشرح · ص51</span></div><p class="bp">✗ Walking down the street, the trees looked beautiful. ✓ Walking down the street, I saw beautiful trees.
+✗ Having finished the exam, the bell rang. ✓ Having finished the exam, the students left.
+✗ Tired after the trip, the bed looked inviting. ✓ Tired after the trip, she went straight to bed.
+Rule: the subject that comes after the comma must be the person or thing that does the action in the participial phrase.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">11. Participial phrases in a different position</span><span class="ins">كتاب الشرح · ص52</span></div><p class="bp">The researchers, working in six schools, collected the data.
+      The report, published last year, changed school policy.
+      Many teenagers, feeling pressured, compare themselves to others.
+      The storm destroyed the village, leaving thousands homeless.
+Complete or rewrite:
+     1. ........ for hours, she felt tired. (Studying / Studied)
+     2. The letter ........ yesterday has arrived. (sending / sent)
+     3. ........ the report, he made a decision. (Having read / Having been read)
+     4. The film was so ........ that we left early. (bored / boring)
+     5. We were ........ by the results. (surprising / surprised)
+     6. Rewrite: After he had eaten, he went out. (Having)
+     7. Rewrite: Because she was frightened, she screamed. (Frightened)
+     8. Rewrite: The girl who is sitting there is my sister. (sitting)
+     9. Rewrite: If it is taken daily, the medicine helps. (Taken)
+     10. Rewrite: She did not know the answer, so she stayed silent. (Not)</p><p class="bp">Answers: 1 Studying · 2 sent · 3 Having read · 4 boring · 5 surprised · 6 Having eaten, he went out. · 7 Frightened,
+     she screamed. · 8 The girl sitting there is my sister. · 9 Taken daily, the medicine helps. · 10 Not knowing the answer, she
+     stayed silent.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Grammar Focus 2 (continued) · Special cases of participial phrases</span><span class="ins">كتاب الشرح · ص52</span></div><p class="bp">while / when / after / before /( ‫ وﻳﻤﻜﻦ إﺑﻘﺎء ﺣﺮف اﻟﺮﺑﻂ‬،‫ﻓﻲ أول اﻟﺠﻤﻠﺔ‬Having been ‫و‬Being            :
+                                        .                                  Not + V-ing‫ وﺻﻴﻐﺔ اﻟﻨﻔﻲ‬،‫)ﻟﺘﻮﺿﻴﺢ اﻟﻤﻌﻨﻰ‬although</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">1. Being and Having been can be dropped</span><span class="ins">كتاب الشرح · ص52</span></div><p class="bp">Pattern                                    Example
+Being + V3 (reason or state)               Being tired, he went to bed. = Because he was tired, he went to bed. / Tired, he went to
+                                           bed.
+Having been + V3 (earlier                  Having been warned twice, he stopped. = Because he had been warned twice, he
+passive action)                            stopped. / Warned twice, he stopped.
+Adjective alone                            Worried about the exam, she could not sleep.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">2. Keeping the conjunction</span><span class="ins">كتاب الشرح · ص52</span></div><p class="bp">Conjunction                                Example
+while + V-ing                              While studying, he listened to music.
+when + V-ing                               When crossing the road, look both ways.
+after + V-ing                              After finishing the report, she sent it.
+before + V-ing                             Before answering, read the text.
+although + V-ing / V3                      Although tired, he finished the task.
+by / on / without + V-ing                  On hearing the news, she smiled. Without asking, he left.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">3. Participle clauses with with</span><span class="ins">كتاب الشرح · ص52</span></div><p class="bp">Use with + noun + participle to give a situation: With the exam approaching, students feel stress. With the work
+finished, we went home.</p></div><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">4. Participial phrase and tense meaning</span><span class="ins">كتاب الشرح · ص52</span></div><p class="bp">Form                                       Example
+ V-ing = at the same time                 Walking home, I saw an accident. (while I was walking)
+ Having V3 = earlier action               Having finished the test, I left. (after I had finished)
+ V3 = passive meaning                     Written in 1990, the book is still popular. (which was written)</p><p class="bp">Not + participle                         Not knowing the answer, she guessed.</p><p class="bp">✗ Walked home, I saw an accident. ✓ Walking home, I saw an accident.
+✗ Seeing from the roof, the city looked small. ✓ Seen from the roof, the city looked small.
+✗ Having finish the task, he left. ✓ Having finished the task, he left.
+✗ Not having knowing the answer, she guessed. ✓ Not knowing the answer, she guessed.
+✗ Opening the door, the room was cold. ✓ Opening the door, I found the room cold.
+Complete or rewrite:
+  1. ........ tired, he slept early. (Being / Been)
+  2. ........ the news, she cried. (On hearing / On heard)
+  3. ........ twice, he stopped. (Having warned / Having been warned)
+  4. ........ the exam approaching, we revised. (With / Of)
+  5. Rewrite with a participle: Because she was afraid, she stayed home.
+  6. Rewrite: After he had read the text, he answered.
+  7. Rewrite: The book which was written in 1990 is famous.
+  8. Correct: Entering the room, the lights were off.
+  9. Rewrite: He did not know the way, so he asked.
+  10. Choose: (Though / Although) tired, he finished.</p><p class="bp">Answers: 1 Being · 2 On hearing · 3 Having been warned · 4 With · 5 Being afraid, she stayed home. / Afraid, she
+  stayed home. · 6 Having read the text, he answered. · 7 The book written in 1990 is famous. · 8 Entering the room, I saw
+  that the lights were off. · 9 Not knowing the way, he asked. · 10 Although</p><p class="bp">JRE QUESTION
+    Participial phrases make writing shorter. Do you agree that shorter sentences always read better? Justify your
+    answer, using one participial phrase.
+    J claim R because... E According to the text...</p></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Getting Started</span><span class="ins ar2 num">20 سؤال</span></div><article class="q" data-q="2.grammar.1" data-ans="forgot" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
+  <p class="stem">Seeing her son, she ............. everything around her.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.1"><span class="ltr">a</span><span>forgot</span></button><button class="opt" data-l="b" data-q="2.grammar.1"><span class="ltr">b</span><span>forgotten</span></button><button class="opt" data-l="c" data-q="2.grammar.1"><span class="ltr">c</span><span>had forgotten</span></button><button class="opt" data-l="d" data-q="2.grammar.1"><span class="ltr">d</span><span>was forgotten</span></button></div>
+  <div class="ans" data-panel="2.grammar.1">
+    <div class="bar" dir="ltr"><span>correct <b>forgot</b></span><span class="verdict" data-verdict="2.grammar.1"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.1">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.2" data-ans="Worried" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q02</span></div>
+  <p class="stem">............. about his family, the man called his wife from the airport.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.2"><span class="ltr">a</span><span>To worry</span></button><button class="opt" data-l="b" data-q="2.grammar.2"><span class="ltr">b</span><span>Worries</span></button><button class="opt" data-l="c" data-q="2.grammar.2"><span class="ltr">c</span><span>Worried</span></button><button class="opt" data-l="d" data-q="2.grammar.2"><span class="ltr">d</span><span>Worry</span></button></div>
+  <div class="ans" data-panel="2.grammar.2">
+    <div class="bar" dir="ltr"><span>correct <b>Worried</b></span><span class="verdict" data-verdict="2.grammar.2"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.2">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.3" data-ans="Being" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q03</span></div>
+  <p class="stem">............. vegetarians, they don't eat meat.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.3"><span class="ltr">a</span><span>Been</span></button><button class="opt" data-l="b" data-q="2.grammar.3"><span class="ltr">b</span><span>Being</span></button><button class="opt" data-l="c" data-q="2.grammar.3"><span class="ltr">c</span><span>Not being</span></button><button class="opt" data-l="d" data-q="2.grammar.3"><span class="ltr">d</span><span>Having been</span></button></div>
+  <div class="ans" data-panel="2.grammar.3">
+    <div class="bar" dir="ltr"><span>correct <b>Being</b></span><span class="verdict" data-verdict="2.grammar.3"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.3">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.4" data-ans="found" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q04</span></div>
+  <p class="stem">Tidying up her room, she ............. some old photos.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.4"><span class="ltr">a</span><span>find</span></button><button class="opt" data-l="b" data-q="2.grammar.4"><span class="ltr">b</span><span>finding</span></button><button class="opt" data-l="c" data-q="2.grammar.4"><span class="ltr">c</span><span>found</span></button><button class="opt" data-l="d" data-q="2.grammar.4"><span class="ltr">d</span><span>had found</span></button></div>
+  <div class="ans" data-panel="2.grammar.4">
+    <div class="bar" dir="ltr"><span>correct <b>found</b></span><span class="verdict" data-verdict="2.grammar.4"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.4">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.5" data-ans="Being" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q05</span></div>
+  <p class="stem">............. a good daughter, she helped her mother in the kitchen.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.5"><span class="ltr">a</span><span>To be</span></button><button class="opt" data-l="b" data-q="2.grammar.5"><span class="ltr">b</span><span>Not to be</span></button><button class="opt" data-l="c" data-q="2.grammar.5"><span class="ltr">c</span><span>Being</span></button><button class="opt" data-l="d" data-q="2.grammar.5"><span class="ltr">d</span><span>Not being</span></button></div>
+  <div class="ans" data-panel="2.grammar.5">
+    <div class="bar" dir="ltr"><span>correct <b>Being</b></span><span class="verdict" data-verdict="2.grammar.5"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.5">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.6" data-ans="reading" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q06</span></div>
+  <p class="stem">The man was sitting in the cafe ............. a paper.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.6"><span class="ltr">a</span><span>to reading</span></button><button class="opt" data-l="b" data-q="2.grammar.6"><span class="ltr">b</span><span>reading</span></button><button class="opt" data-l="c" data-q="2.grammar.6"><span class="ltr">c</span><span>had read</span></button><button class="opt" data-l="d" data-q="2.grammar.6"><span class="ltr">d</span><span>reads</span></button></div>
+  <div class="ans" data-panel="2.grammar.6">
+    <div class="bar" dir="ltr"><span>correct <b>reading</b></span><span class="verdict" data-verdict="2.grammar.6"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.6">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.7" data-ans="Not feeling" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q07</span></div>
+  <p class="stem">............. well, I didn't go to the cinema.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.7"><span class="ltr">a</span><span>To feel</span></button><button class="opt" data-l="b" data-q="2.grammar.7"><span class="ltr">b</span><span>Not to feel</span></button><button class="opt" data-l="c" data-q="2.grammar.7"><span class="ltr">c</span><span>Feeling</span></button><button class="opt" data-l="d" data-q="2.grammar.7"><span class="ltr">d</span><span>Not feeling</span></button></div>
+  <div class="ans" data-panel="2.grammar.7">
+    <div class="bar" dir="ltr"><span>correct <b>Not feeling</b></span><span class="verdict" data-verdict="2.grammar.7"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.7">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.8" data-ans="Being" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q08</span></div>
+  <p class="stem">............. a footballer, Salah knew the importance of exercise.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.8"><span class="ltr">a</span><span>Been</span></button><button class="opt" data-l="b" data-q="2.grammar.8"><span class="ltr">b</span><span>Having been</span></button><button class="opt" data-l="c" data-q="2.grammar.8"><span class="ltr">c</span><span>Being</span></button><button class="opt" data-l="d" data-q="2.grammar.8"><span class="ltr">d</span><span>Was</span></button></div>
+  <div class="ans" data-panel="2.grammar.8">
+    <div class="bar" dir="ltr"><span>correct <b>Being</b></span><span class="verdict" data-verdict="2.grammar.8"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.8">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.9" data-ans="going" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q09</span></div>
+  <p class="stem">He saw his friend ............. out with Sue.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.9"><span class="ltr">a</span><span>goes</span></button><button class="opt" data-l="b" data-q="2.grammar.9"><span class="ltr">b</span><span>went</span></button><button class="opt" data-l="c" data-q="2.grammar.9"><span class="ltr">c</span><span>going</span></button><button class="opt" data-l="d" data-q="2.grammar.9"><span class="ltr">d</span><span>gone</span></button></div>
+  <div class="ans" data-panel="2.grammar.9">
+    <div class="bar" dir="ltr"><span>correct <b>going</b></span><span class="verdict" data-verdict="2.grammar.9"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.9">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.10" data-ans="doing" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q10</span></div>
+  <p class="stem">Peter hurt his leg ............. karate.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.10"><span class="ltr">a</span><span>do</span></button><button class="opt" data-l="b" data-q="2.grammar.10"><span class="ltr">b</span><span>does</span></button><button class="opt" data-l="c" data-q="2.grammar.10"><span class="ltr">c</span><span>done</span></button><button class="opt" data-l="d" data-q="2.grammar.10"><span class="ltr">d</span><span>doing</span></button></div>
+  <div class="ans" data-panel="2.grammar.10">
+    <div class="bar" dir="ltr"><span>correct <b>doing</b></span><span class="verdict" data-verdict="2.grammar.10"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.10">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.11" data-ans="talking" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q11</span></div>
+  <p class="stem">I heard my mother ............. on the phone.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.11"><span class="ltr">a</span><span>talking</span></button><button class="opt" data-l="b" data-q="2.grammar.11"><span class="ltr">b</span><span>talked</span></button><button class="opt" data-l="c" data-q="2.grammar.11"><span class="ltr">c</span><span>to talk</span></button><button class="opt" data-l="d" data-q="2.grammar.11"><span class="ltr">d</span><span>talks</span></button></div>
+  <div class="ans" data-panel="2.grammar.11">
+    <div class="bar" dir="ltr"><span>correct <b>talking</b></span><span class="verdict" data-verdict="2.grammar.11"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.11">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.12" data-ans="walking" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q12</span></div>
+  <p class="stem">Looking down from the tower, we saw many people ............. in the streets.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.12"><span class="ltr">a</span><span>having walked</span></button><button class="opt" data-l="b" data-q="2.grammar.12"><span class="ltr">b</span><span>to walk</span></button><button class="opt" data-l="c" data-q="2.grammar.12"><span class="ltr">c</span><span>walking</span></button><button class="opt" data-l="d" data-q="2.grammar.12"><span class="ltr">d</span><span>walked</span></button></div>
+  <div class="ans" data-panel="2.grammar.12">
+    <div class="bar" dir="ltr"><span>correct <b>walking</b></span><span class="verdict" data-verdict="2.grammar.12"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.12">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.13" data-ans="stolen" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q13</span></div>
+  <p class="stem">The people drove off in a ............. car.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.13"><span class="ltr">a</span><span>stolen</span></button><button class="opt" data-l="b" data-q="2.grammar.13"><span class="ltr">b</span><span>stealing</span></button><button class="opt" data-l="c" data-q="2.grammar.13"><span class="ltr">c</span><span>stole</span></button><button class="opt" data-l="d" data-q="2.grammar.13"><span class="ltr">d</span><span>steal</span></button></div>
+  <div class="ans" data-panel="2.grammar.13">
+    <div class="bar" dir="ltr"><span>correct <b>stolen</b></span><span class="verdict" data-verdict="2.grammar.13"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.13">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.14" data-ans="waiting" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q14</span></div>
+  <p class="stem">I am sorry to have kept you ............. so long.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.14"><span class="ltr">a</span><span>to wait</span></button><button class="opt" data-l="b" data-q="2.grammar.14"><span class="ltr">b</span><span>waiting</span></button><button class="opt" data-l="c" data-q="2.grammar.14"><span class="ltr">c</span><span>be waiting</span></button><button class="opt" data-l="d" data-q="2.grammar.14"><span class="ltr">d</span><span>be waited</span></button></div>
+  <div class="ans" data-panel="2.grammar.14">
+    <div class="bar" dir="ltr"><span>correct <b>waiting</b></span><span class="verdict" data-verdict="2.grammar.14"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.14">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.15" data-ans="disturbing" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q15</span></div>
+  <p class="stem">A noise that disturbs someone is a ............. noise.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.15"><span class="ltr">a</span><span>disturbing</span></button><button class="opt" data-l="b" data-q="2.grammar.15"><span class="ltr">b</span><span>disturbed</span></button><button class="opt" data-l="c" data-q="2.grammar.15"><span class="ltr">c</span><span>disturb</span></button><button class="opt" data-l="d" data-q="2.grammar.15"><span class="ltr">d</span><span>disturbance</span></button></div>
+  <div class="ans" data-panel="2.grammar.15">
+    <div class="bar" dir="ltr"><span>correct <b>disturbing</b></span><span class="verdict" data-verdict="2.grammar.15"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.15">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.16" data-ans="disappointing" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q16</span></div>
+  <p class="stem">A: How was the party last night? B: It was ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.16"><span class="ltr">a</span><span>disappointment</span></button><button class="opt" data-l="b" data-q="2.grammar.16"><span class="ltr">b</span><span>disappoint</span></button><button class="opt" data-l="c" data-q="2.grammar.16"><span class="ltr">c</span><span>disappointed</span></button><button class="opt" data-l="d" data-q="2.grammar.16"><span class="ltr">d</span><span>disappointing</span></button></div>
+  <div class="ans" data-panel="2.grammar.16">
+    <div class="bar" dir="ltr"><span>correct <b>disappointing</b></span><span class="verdict" data-verdict="2.grammar.16"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.16">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.17" data-ans="exhausted" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q17</span></div>
+  <p class="stem">A worker on an exhausting job is an ............. worker.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.17"><span class="ltr">a</span><span>to exhaust</span></button><button class="opt" data-l="b" data-q="2.grammar.17"><span class="ltr">b</span><span>exhausting</span></button><button class="opt" data-l="c" data-q="2.grammar.17"><span class="ltr">c</span><span>exhausted</span></button><button class="opt" data-l="d" data-q="2.grammar.17"><span class="ltr">d</span><span>exhaust</span></button></div>
+  <div class="ans" data-panel="2.grammar.17">
+    <div class="bar" dir="ltr"><span>correct <b>exhausted</b></span><span class="verdict" data-verdict="2.grammar.17"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص34</div></div><button class="btn-step" data-more="2.grammar.17">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.18" data-ans="decorated" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q18</span></div>
+  <p class="stem">A well-............. apartment is more valuable now than before.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.18"><span class="ltr">a</span><span>decorating</span></button><button class="opt" data-l="b" data-q="2.grammar.18"><span class="ltr">b</span><span>having decorated</span></button><button class="opt" data-l="c" data-q="2.grammar.18"><span class="ltr">c</span><span>decorated</span></button><button class="opt" data-l="d" data-q="2.grammar.18"><span class="ltr">d</span><span>decorates</span></button></div>
+  <div class="ans" data-panel="2.grammar.18">
+    <div class="bar" dir="ltr"><span>correct <b>decorated</b></span><span class="verdict" data-verdict="2.grammar.18"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص35</div></div><button class="btn-step" data-more="2.grammar.18">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.19" data-ans="wounded" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q19</span></div>
+  <p class="stem">The ............. deer found it difficult to escape from the lion.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.19"><span class="ltr">a</span><span>wounding</span></button><button class="opt" data-l="b" data-q="2.grammar.19"><span class="ltr">b</span><span>wounded</span></button><button class="opt" data-l="c" data-q="2.grammar.19"><span class="ltr">c</span><span>to wound</span></button><button class="opt" data-l="d" data-q="2.grammar.19"><span class="ltr">d</span><span>wounds</span></button></div>
+  <div class="ans" data-panel="2.grammar.19">
+    <div class="bar" dir="ltr"><span>correct <b>wounded</b></span><span class="verdict" data-verdict="2.grammar.19"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص35</div></div><button class="btn-step" data-more="2.grammar.19">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.20" data-ans="Knocking" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q20</span></div>
+  <p class="stem">............. hard on the wall, the workers drove the people crazy.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.20"><span class="ltr">a</span><span>Knocking</span></button><button class="opt" data-l="b" data-q="2.grammar.20"><span class="ltr">b</span><span>To knock</span></button><button class="opt" data-l="c" data-q="2.grammar.20"><span class="ltr">c</span><span>Knocked</span></button><button class="opt" data-l="d" data-q="2.grammar.20"><span class="ltr">d</span><span>Have knocked</span></button></div>
+  <div class="ans" data-panel="2.grammar.20">
+    <div class="bar" dir="ltr"><span>correct <b>Knocking</b></span><span class="verdict" data-verdict="2.grammar.20"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Getting Started.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Getting Started · ص35</div></div><button class="btn-step" data-more="2.grammar.20">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Special Cases</span><span class="ins ar2 num">9 سؤال</span></div><article class="q" data-q="2.grammar.21" data-ans="parked" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q21</span></div>
+  <p class="stem">She hurried to her car ............. at the back of the garage.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.21"><span class="ltr">a</span><span>parked</span></button><button class="opt" data-l="b" data-q="2.grammar.21"><span class="ltr">b</span><span>parking</span></button><button class="opt" data-l="c" data-q="2.grammar.21"><span class="ltr">c</span><span>having parked</span></button><button class="opt" data-l="d" data-q="2.grammar.21"><span class="ltr">d</span><span>park</span></button></div>
+  <div class="ans" data-panel="2.grammar.21">
+    <div class="bar" dir="ltr"><span>correct <b>parked</b></span><span class="verdict" data-verdict="2.grammar.21"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.21">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.22" data-ans="exhibited" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q22</span></div>
+  <p class="stem">My father encouraged me in my painting, but never lived to see any of my works ............. in public.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.22"><span class="ltr">a</span><span>exhibited</span></button><button class="opt" data-l="b" data-q="2.grammar.22"><span class="ltr">b</span><span>having exhibited</span></button><button class="opt" data-l="c" data-q="2.grammar.22"><span class="ltr">c</span><span>exhibit</span></button><button class="opt" data-l="d" data-q="2.grammar.22"><span class="ltr">d</span><span>exhibiting</span></button></div>
+  <div class="ans" data-panel="2.grammar.22">
+    <div class="bar" dir="ltr"><span>correct <b>exhibited</b></span><span class="verdict" data-verdict="2.grammar.22"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.22">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.23" data-ans="Pushed" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q23</span></div>
+  <p class="stem">............. by the crowd, he found himself outside the gate.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.23"><span class="ltr">a</span><span>Be pushing</span></button><button class="opt" data-l="b" data-q="2.grammar.23"><span class="ltr">b</span><span>To push</span></button><button class="opt" data-l="c" data-q="2.grammar.23"><span class="ltr">c</span><span>Pushing</span></button><button class="opt" data-l="d" data-q="2.grammar.23"><span class="ltr">d</span><span>Pushed</span></button></div>
+  <div class="ans" data-panel="2.grammar.23">
+    <div class="bar" dir="ltr"><span>correct <b>Pushed</b></span><span class="verdict" data-verdict="2.grammar.23"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.23">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.24" data-ans="burning" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q24</span></div>
+  <p class="stem">The ............. candle was extremely bright in the darkness.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.24"><span class="ltr">a</span><span>burn</span></button><button class="opt" data-l="b" data-q="2.grammar.24"><span class="ltr">b</span><span>burns</span></button><button class="opt" data-l="c" data-q="2.grammar.24"><span class="ltr">c</span><span>burned</span></button><button class="opt" data-l="d" data-q="2.grammar.24"><span class="ltr">d</span><span>burning</span></button></div>
+  <div class="ans" data-panel="2.grammar.24">
+    <div class="bar" dir="ltr"><span>correct <b>burning</b></span><span class="verdict" data-verdict="2.grammar.24"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.24">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.25" data-ans="worried" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q25</span></div>
+  <p class="stem">The captain, ............. by the weather report, radioed to shore.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.25"><span class="ltr">a</span><span>worry</span></button><button class="opt" data-l="b" data-q="2.grammar.25"><span class="ltr">b</span><span>is worried</span></button><button class="opt" data-l="c" data-q="2.grammar.25"><span class="ltr">c</span><span>worried</span></button><button class="opt" data-l="d" data-q="2.grammar.25"><span class="ltr">d</span><span>is worrying</span></button></div>
+  <div class="ans" data-panel="2.grammar.25">
+    <div class="bar" dir="ltr"><span>correct <b>worried</b></span><span class="verdict" data-verdict="2.grammar.25"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.25">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.26" data-ans="sitting" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q26</span></div>
+  <p class="stem">That is Nada ............. over there.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.26"><span class="ltr">a</span><span>being sat</span></button><button class="opt" data-l="b" data-q="2.grammar.26"><span class="ltr">b</span><span>to be sat</span></button><button class="opt" data-l="c" data-q="2.grammar.26"><span class="ltr">c</span><span>to sit</span></button><button class="opt" data-l="d" data-q="2.grammar.26"><span class="ltr">d</span><span>sitting</span></button></div>
+  <div class="ans" data-panel="2.grammar.26">
+    <div class="bar" dir="ltr"><span>correct <b>sitting</b></span><span class="verdict" data-verdict="2.grammar.26"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.26">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.27" data-ans="driving" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q27</span></div>
+  <p class="stem">The bus crashed into the blue car ............. down the hill.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.27"><span class="ltr">a</span><span>drove</span></button><button class="opt" data-l="b" data-q="2.grammar.27"><span class="ltr">b</span><span>driving</span></button><button class="opt" data-l="c" data-q="2.grammar.27"><span class="ltr">c</span><span>having driven</span></button><button class="opt" data-l="d" data-q="2.grammar.27"><span class="ltr">d</span><span>drives</span></button></div>
+  <div class="ans" data-panel="2.grammar.27">
+    <div class="bar" dir="ltr"><span>correct <b>driving</b></span><span class="verdict" data-verdict="2.grammar.27"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.27">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.28" data-ans="found" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q28</span></div>
+  <p class="stem">The handbag ............. at the bus stop belongs to Rodayna.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.28"><span class="ltr">a</span><span>found</span></button><button class="opt" data-l="b" data-q="2.grammar.28"><span class="ltr">b</span><span>finding</span></button><button class="opt" data-l="c" data-q="2.grammar.28"><span class="ltr">c</span><span>having found</span></button><button class="opt" data-l="d" data-q="2.grammar.28"><span class="ltr">d</span><span>being found</span></button></div>
+  <div class="ans" data-panel="2.grammar.28">
+    <div class="bar" dir="ltr"><span>correct <b>found</b></span><span class="verdict" data-verdict="2.grammar.28"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.28">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.29" data-ans="Not having" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q29</span></div>
+  <p class="stem">............. enough money, they spent their vacations at home last year.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.29"><span class="ltr">a</span><span>To have</span></button><button class="opt" data-l="b" data-q="2.grammar.29"><span class="ltr">b</span><span>Not to have</span></button><button class="opt" data-l="c" data-q="2.grammar.29"><span class="ltr">c</span><span>Having</span></button><button class="opt" data-l="d" data-q="2.grammar.29"><span class="ltr">d</span><span>Not having</span></button></div>
+  <div class="ans" data-panel="2.grammar.29">
+    <div class="bar" dir="ltr"><span>correct <b>Not having</b></span><span class="verdict" data-verdict="2.grammar.29"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Special Cases.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Special Cases · ص35</div></div><button class="btn-step" data-more="2.grammar.29">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Check Your Understanding</span><span class="ins ar2 num">11 سؤال</span></div><article class="q" data-q="2.grammar.30" data-ans="Tom nodded his head and left the room." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q30</span></div>
+  <p class="stem">Asked if he could come to the party that night, ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.30"><span class="ltr">a</span><span>nobody said nothing.</span></button><button class="opt" data-l="b" data-q="2.grammar.30"><span class="ltr">b</span><span>nothing was said by him.</span></button><button class="opt" data-l="c" data-q="2.grammar.30"><span class="ltr">c</span><span>they did not get an answer from him.</span></button><button class="opt" data-l="d" data-q="2.grammar.30"><span class="ltr">d</span><span>Tom nodded his head and left the room.</span></button></div>
+  <div class="ans" data-panel="2.grammar.30">
+    <div class="bar" dir="ltr"><span>correct <b>Tom nodded his head and left the room.</b></span><span class="verdict" data-verdict="2.grammar.30"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص35</div></div><button class="btn-step" data-more="2.grammar.30">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.31" data-ans="I met several groups of fishermen" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q31</span></div>
+  <p class="stem">Walking along the Nile bank, ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.31"><span class="ltr">a</span><span>I met several groups of fishermen</span></button><button class="opt" data-l="b" data-q="2.grammar.31"><span class="ltr">b</span><span>it was several groups of fishermen</span></button><button class="opt" data-l="c" data-q="2.grammar.31"><span class="ltr">c</span><span>the river met several groups of fishermen</span></button><button class="opt" data-l="d" data-q="2.grammar.31"><span class="ltr">d</span><span>we met by several groups of fishermen</span></button></div>
+  <div class="ans" data-panel="2.grammar.31">
+    <div class="bar" dir="ltr"><span>correct <b>I met several groups of fishermen</b></span><span class="verdict" data-verdict="2.grammar.31"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.31">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.32" data-ans="a few seats left" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q32</span></div>
+  <p class="stem">The room is crowded, but there are ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.32"><span class="ltr">a</span><span>a few seats to leave</span></button><button class="opt" data-l="b" data-q="2.grammar.32"><span class="ltr">b</span><span>few seats left</span></button><button class="opt" data-l="c" data-q="2.grammar.32"><span class="ltr">c</span><span>few seats to leave</span></button><button class="opt" data-l="d" data-q="2.grammar.32"><span class="ltr">d</span><span>a few seats left</span></button></div>
+  <div class="ans" data-panel="2.grammar.32">
+    <div class="bar" dir="ltr"><span>correct <b>a few seats left</b></span><span class="verdict" data-verdict="2.grammar.32"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.32">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.33" data-ans="As I was" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q33</span></div>
+  <p class="stem">"Being ill, I wasn't able to go to school." The word 'being' can be replaced by ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.33"><span class="ltr">a</span><span>As</span></button><button class="opt" data-l="b" data-q="2.grammar.33"><span class="ltr">b</span><span>As I was</span></button><button class="opt" data-l="c" data-q="2.grammar.33"><span class="ltr">c</span><span>On</span></button><button class="opt" data-l="d" data-q="2.grammar.33"><span class="ltr">d</span><span>Been</span></button></div>
+  <div class="ans" data-panel="2.grammar.33">
+    <div class="bar" dir="ltr"><span>correct <b>As I was</b></span><span class="verdict" data-verdict="2.grammar.33"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.33">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.34" data-ans="Having been decorated, the house was furnished." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q34</span></div>
+  <p class="stem">"After decorating the house, we furnished it." Which of the following gives the same meaning?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.34"><span class="ltr">a</span><span>Having decorated the house, it furnished.</span></button><button class="opt" data-l="b" data-q="2.grammar.34"><span class="ltr">b</span><span>Having been decorated, the house was furnished.</span></button><button class="opt" data-l="c" data-q="2.grammar.34"><span class="ltr">c</span><span>After decorating, the house was furnished.</span></button><button class="opt" data-l="d" data-q="2.grammar.34"><span class="ltr">d</span><span>Having furnished the house, it was decorated.</span></button></div>
+  <div class="ans" data-panel="2.grammar.34">
+    <div class="bar" dir="ltr"><span>correct <b>Having been decorated, the house was furnished.</b></span><span class="verdict" data-verdict="2.grammar.34"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.34">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.35" data-ans="I ate the sandwich made by mom." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q35</span></div>
+  <p class="stem">"I ate a sandwich. Mom had made it." This exactly means ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.35"><span class="ltr">a</span><span>Making the sandwich, mom ate it.</span></button><button class="opt" data-l="b" data-q="2.grammar.35"><span class="ltr">b</span><span>Making the sandwich, I ate it.</span></button><button class="opt" data-l="c" data-q="2.grammar.35"><span class="ltr">c</span><span>I ate the sandwich which mom made it.</span></button><button class="opt" data-l="d" data-q="2.grammar.35"><span class="ltr">d</span><span>I ate the sandwich made by mom.</span></button></div>
+  <div class="ans" data-panel="2.grammar.35">
+    <div class="bar" dir="ltr"><span>correct <b>I ate the sandwich made by mom.</b></span><span class="verdict" data-verdict="2.grammar.35"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.35">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.36" data-ans="Walking along the beach, Mariam found a beautiful shell." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q36</span></div>
+  <p class="stem">"While Mariam was walking along the beach, she found a beautiful shell." Which of the following correctly rewrites the sentence using a participle clause?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.36"><span class="ltr">a</span><span>Walking along the beach, Mariam found a beautiful shell.</span></button><button class="opt" data-l="b" data-q="2.grammar.36"><span class="ltr">b</span><span>Having walked along the beach, Mariam found a beautiful shell.</span></button><button class="opt" data-l="c" data-q="2.grammar.36"><span class="ltr">c</span><span>Walking along the beach, a beautiful shell was found by Mariam.</span></button><button class="opt" data-l="d" data-q="2.grammar.36"><span class="ltr">d</span><span>Walked along the beach, Mariam found a beautiful shell.</span></button></div>
+  <div class="ans" data-panel="2.grammar.36">
+    <div class="bar" dir="ltr"><span>correct <b>Walking along the beach, Mariam found a beautiful shell.</b></span><span class="verdict" data-verdict="2.grammar.36"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.36">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.37" data-ans="Not invited to the family dinner, Karim stayed at home." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q37</span></div>
+  <p class="stem">"Because Karim was not invited to the family dinner, he stayed at home." Which of the following correctly transforms the sentence using a participle clause?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.37"><span class="ltr">a</span><span>Not invited to the family dinner, Karim stayed at home.</span></button><button class="opt" data-l="b" data-q="2.grammar.37"><span class="ltr">b</span><span>Not invited to the family dinner, Karim's decision was to stay at home.</span></button><button class="opt" data-l="c" data-q="2.grammar.37"><span class="ltr">c</span><span>Invited to the family dinner, Karim stayed at home.</span></button><button class="opt" data-l="d" data-q="2.grammar.37"><span class="ltr">d</span><span>Not inviting the family to dinner, Karim stayed at home.</span></button></div>
+  <div class="ans" data-panel="2.grammar.37">
+    <div class="bar" dir="ltr"><span>correct <b>Not invited to the family dinner, Karim stayed at home.</b></span><span class="verdict" data-verdict="2.grammar.37"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.37">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.38" data-ans="Having finished the phone call, Salma turned off her phone." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q38</span></div>
+  <p class="stem">"After Salma had finished the phone call, she turned off her phone." Which of the following correctly rewrites the sentence using a perfect participle clause?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.38"><span class="ltr">a</span><span>Having finished the phone call, her phone was turned off by Salma.</span></button><button class="opt" data-l="b" data-q="2.grammar.38"><span class="ltr">b</span><span>Having finished the phone call, Salma turned off her phone.</span></button><button class="opt" data-l="c" data-q="2.grammar.38"><span class="ltr">c</span><span>Having been finished the phone call, Salma turned off her phone.</span></button><button class="opt" data-l="d" data-q="2.grammar.38"><span class="ltr">d</span><span>Having finished the phone call, Salma was turning off her phone.</span></button></div>
+  <div class="ans" data-panel="2.grammar.38">
+    <div class="bar" dir="ltr"><span>correct <b>Having finished the phone call, Salma turned off her phone.</b></span><span class="verdict" data-verdict="2.grammar.38"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص36</div></div><button class="btn-step" data-more="2.grammar.38">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.39" data-ans="Having been decorated, the hall looked much brighter." data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q39</span></div>
+  <p class="stem">"After the hall had been decorated, it looked much brighter." Which of the following correctly rewrites the sentence using a perfect passive participle clause?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.39"><span class="ltr">a</span><span>Having decorated the hall, it looked much brighter.</span></button><button class="opt" data-l="b" data-q="2.grammar.39"><span class="ltr">b</span><span>Being decorated, the hall looked much brighter.</span></button><button class="opt" data-l="c" data-q="2.grammar.39"><span class="ltr">c</span><span>Having been decorated, the workers thought the hall looked much brighter.</span></button><button class="opt" data-l="d" data-q="2.grammar.39"><span class="ltr">d</span><span>Having been decorated, the hall looked much brighter.</span></button></div>
+  <div class="ans" data-panel="2.grammar.39">
+    <div class="bar" dir="ltr"><span>correct <b>Having been decorated, the hall looked much brighter.</b></span><span class="verdict" data-verdict="2.grammar.39"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص37</div></div><button class="btn-step" data-more="2.grammar.39">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.40" data-ans="The woman carrying the red bag is my aunt." data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q40</span></div>
+  <p class="stem">"The woman who is carrying the red bag is my aunt." Which of the following correctly reduces the relative clause without changing its meaning?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.40"><span class="ltr">a</span><span>The woman who carrying the red bag is my aunt.</span></button><button class="opt" data-l="b" data-q="2.grammar.40"><span class="ltr">b</span><span>The woman having carried the red bag is my aunt.</span></button><button class="opt" data-l="c" data-q="2.grammar.40"><span class="ltr">c</span><span>The woman carrying the red bag is my aunt.</span></button><button class="opt" data-l="d" data-q="2.grammar.40"><span class="ltr">d</span><span>The woman carried the red bag is my aunt.</span></button></div>
+  <div class="ans" data-panel="2.grammar.40">
+    <div class="bar" dir="ltr"><span>correct <b>The woman carrying the red bag is my aunt.</b></span><span class="verdict" data-verdict="2.grammar.40"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Check Your Understanding.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Check Your Understanding · ص37</div></div><button class="btn-step" data-more="2.grammar.40">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Advanced</span><span class="ins ar2 num">9 سؤال</span></div><article class="q" data-q="2.grammar.41" data-ans="Disappointed" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q41</span></div>
+  <p class="stem">............., the woman stood up and left angrily.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.41"><span class="ltr">a</span><span>To be disappointed</span></button><button class="opt" data-l="b" data-q="2.grammar.41"><span class="ltr">b</span><span>Disappoint</span></button><button class="opt" data-l="c" data-q="2.grammar.41"><span class="ltr">c</span><span>Disappointing</span></button><button class="opt" data-l="d" data-q="2.grammar.41"><span class="ltr">d</span><span>Disappointed</span></button></div>
+  <div class="ans" data-panel="2.grammar.41">
+    <div class="bar" dir="ltr"><span>correct <b>Disappointed</b></span><span class="verdict" data-verdict="2.grammar.41"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.41">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.42" data-ans="washed" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q42</span></div>
+  <p class="stem">They got their car ............. at the garage.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.42"><span class="ltr">a</span><span>to wash</span></button><button class="opt" data-l="b" data-q="2.grammar.42"><span class="ltr">b</span><span>washing</span></button><button class="opt" data-l="c" data-q="2.grammar.42"><span class="ltr">c</span><span>being washed</span></button><button class="opt" data-l="d" data-q="2.grammar.42"><span class="ltr">d</span><span>washed</span></button></div>
+  <div class="ans" data-panel="2.grammar.42">
+    <div class="bar" dir="ltr"><span>correct <b>washed</b></span><span class="verdict" data-verdict="2.grammar.42"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.42">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.43" data-ans="having been addressed" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q43</span></div>
+  <p class="stem">My letter, ............. to the wrong address, reached him late.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.43"><span class="ltr">a</span><span>to have addressed</span></button><button class="opt" data-l="b" data-q="2.grammar.43"><span class="ltr">b</span><span>being addressed</span></button><button class="opt" data-l="c" data-q="2.grammar.43"><span class="ltr">c</span><span>having been addressed</span></button><button class="opt" data-l="d" data-q="2.grammar.43"><span class="ltr">d</span><span>to have been addressed</span></button></div>
+  <div class="ans" data-panel="2.grammar.43">
+    <div class="bar" dir="ltr"><span>correct <b>having been addressed</b></span><span class="verdict" data-verdict="2.grammar.43"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.43">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.44" data-ans="as it does" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q44</span></div>
+  <p class="stem">Standing ............. on a hill, his villa commands a fine view.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.44"><span class="ltr">a</span><span>as it was</span></button><button class="opt" data-l="b" data-q="2.grammar.44"><span class="ltr">b</span><span>as it does</span></button><button class="opt" data-l="c" data-q="2.grammar.44"><span class="ltr">c</span><span>as he does</span></button><button class="opt" data-l="d" data-q="2.grammar.44"><span class="ltr">d</span><span>as it is</span></button></div>
+  <div class="ans" data-panel="2.grammar.44">
+    <div class="bar" dir="ltr"><span>correct <b>as it does</b></span><span class="verdict" data-verdict="2.grammar.44"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.44">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.45" data-ans="as it was" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q45</span></div>
+  <p class="stem">Hidden ............. by a big tree, his house was not to be seen.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.45"><span class="ltr">a</span><span>as it was</span></button><button class="opt" data-l="b" data-q="2.grammar.45"><span class="ltr">b</span><span>as it is</span></button><button class="opt" data-l="c" data-q="2.grammar.45"><span class="ltr">c</span><span>as it did</span></button><button class="opt" data-l="d" data-q="2.grammar.45"><span class="ltr">d</span><span>as he did</span></button></div>
+  <div class="ans" data-panel="2.grammar.45">
+    <div class="bar" dir="ltr"><span>correct <b>as it was</b></span><span class="verdict" data-verdict="2.grammar.45"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.45">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.46" data-ans="permitting" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q46</span></div>
+  <p class="stem">We will go for a walk in the Grand Park tomorrow, weather ............. .</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.46"><span class="ltr">a</span><span>permitting</span></button><button class="opt" data-l="b" data-q="2.grammar.46"><span class="ltr">b</span><span>to permit</span></button><button class="opt" data-l="c" data-q="2.grammar.46"><span class="ltr">c</span><span>permitted</span></button><button class="opt" data-l="d" data-q="2.grammar.46"><span class="ltr">d</span><span>having permitted</span></button></div>
+  <div class="ans" data-panel="2.grammar.46">
+    <div class="bar" dir="ltr"><span>correct <b>permitting</b></span><span class="verdict" data-verdict="2.grammar.46"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.46">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.47" data-ans="wounded" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q47</span></div>
+  <p class="stem">Having severely ............. my leg, I had to go to hospital.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.47"><span class="ltr">a</span><span>wound</span></button><button class="opt" data-l="b" data-q="2.grammar.47"><span class="ltr">b</span><span>wounded</span></button><button class="opt" data-l="c" data-q="2.grammar.47"><span class="ltr">c</span><span>wounding</span></button><button class="opt" data-l="d" data-q="2.grammar.47"><span class="ltr">d</span><span>have wounded</span></button></div>
+  <div class="ans" data-panel="2.grammar.47">
+    <div class="bar" dir="ltr"><span>correct <b>wounded</b></span><span class="verdict" data-verdict="2.grammar.47"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.47">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.48" data-ans="is" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q48</span></div>
+  <p class="stem">How much ............. this flat worth?</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.48"><span class="ltr">a</span><span>is</span></button><button class="opt" data-l="b" data-q="2.grammar.48"><span class="ltr">b</span><span>has</span></button><button class="opt" data-l="c" data-q="2.grammar.48"><span class="ltr">c</span><span>does</span></button><button class="opt" data-l="d" data-q="2.grammar.48"><span class="ltr">d</span><span>did</span></button></div>
+  <div class="ans" data-panel="2.grammar.48">
+    <div class="bar" dir="ltr"><span>correct <b>is</b></span><span class="verdict" data-verdict="2.grammar.48"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.48">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.49" data-ans="Thinking" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q49</span></div>
+  <p class="stem">............. herself alone, Rodayna began to sing.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.49"><span class="ltr">a</span><span>To think</span></button><button class="opt" data-l="b" data-q="2.grammar.49"><span class="ltr">b</span><span>Thought</span></button><button class="opt" data-l="c" data-q="2.grammar.49"><span class="ltr">c</span><span>Being thought</span></button><button class="opt" data-l="d" data-q="2.grammar.49"><span class="ltr">d</span><span>Thinking</span></button></div>
+  <div class="ans" data-panel="2.grammar.49">
+    <div class="bar" dir="ltr"><span>correct <b>Thinking</b></span><span class="verdict" data-verdict="2.grammar.49"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Advanced.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Advanced · ص37</div></div><button class="btn-step" data-more="2.grammar.49">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text A: Participial phrases</span><span class="ins ar2 num">4 سؤال</span></div><article class="q qopen" data-q="2.grammar.50" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q50</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (1)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.50">
+    <div class="bar" dir="ltr"><span>correct <b>walking</b></span><span class="verdict" data-verdict="2.grammar.50"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.50">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.50">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.51" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q51</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (2)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.51">
+    <div class="bar" dir="ltr"><span>correct <b>selling</b></span><span class="verdict" data-verdict="2.grammar.51"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.51">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.51">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.52" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q52</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (3)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.52">
+    <div class="bar" dir="ltr"><span>correct <b>feeling</b></span><span class="verdict" data-verdict="2.grammar.52"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.52">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.52">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.53" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q53</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (4)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.53">
+    <div class="bar" dir="ltr"><span>correct <b>Being</b></span><span class="verdict" data-verdict="2.grammar.53"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text A: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.53">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.53">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Text B: Participial phrases</span><span class="ins ar2 num">5 سؤال</span></div><article class="q qopen" data-q="2.grammar.54" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q54</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (1)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.54">
+    <div class="bar" dir="ltr"><span>correct <b>Displayed</b></span><span class="verdict" data-verdict="2.grammar.54"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.54">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.54">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.55" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q55</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (2)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.55">
+    <div class="bar" dir="ltr"><span>correct <b>Repaired</b></span><span class="verdict" data-verdict="2.grammar.55"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.55">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.55">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.56" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q56</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (3)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.56">
+    <div class="bar" dir="ltr"><span>correct <b>Surrounded</b></span><span class="verdict" data-verdict="2.grammar.56"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.56">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.56">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.57" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q57</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (4)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.57">
+    <div class="bar" dir="ltr"><span>correct <b>altered</b></span><span class="verdict" data-verdict="2.grammar.57"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.57">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.57">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.58" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q58</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Blank (5)</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.58">
+    <div class="bar" dir="ltr"><span>correct <b>been repaired</b></span><span class="verdict" data-verdict="2.grammar.58"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Text B: Participial phrases · ص38</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.58">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.58">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Only One Sentence Is Correct</span><span class="ins ar2 num">5 سؤال</span></div><article class="q" data-q="2.grammar.59" data-ans="Walking to school, Ahmed found a wallet" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q59</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.59"><span class="ltr">a</span><span>Walking to school, Ahmed found a wallet</span></button><button class="opt" data-l="b" data-q="2.grammar.59"><span class="ltr">b</span><span>Walking to school, a wallet was found by Ahmed</span></button><button class="opt" data-l="c" data-q="2.grammar.59"><span class="ltr">c</span><span>Walked to school, Ahmed found a wallet</span></button><button class="opt" data-l="d" data-q="2.grammar.59"><span class="ltr">d</span><span>To walking to school, Ahmed found a wallet</span></button></div>
+  <div class="ans" data-panel="2.grammar.59">
+    <div class="bar" dir="ltr"><span>correct <b>Walking to school, Ahmed found a wallet</b></span><span class="verdict" data-verdict="2.grammar.59"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص38</div></div><button class="btn-step" data-more="2.grammar.59">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.60" data-ans="Repaired by the mechanic, the car ran smoothly" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q60</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.60"><span class="ltr">a</span><span>Repairing by the mechanic, the car ran smoothly</span></button><button class="opt" data-l="b" data-q="2.grammar.60"><span class="ltr">b</span><span>Repaired by the mechanic, the car ran smoothly</span></button><button class="opt" data-l="c" data-q="2.grammar.60"><span class="ltr">c</span><span>Repaired by the mechanic, we drove the car smoothly</span></button><button class="opt" data-l="d" data-q="2.grammar.60"><span class="ltr">d</span><span>Been repaired by the mechanic, the car ran smoothly</span></button></div>
+  <div class="ans" data-panel="2.grammar.60">
+    <div class="bar" dir="ltr"><span>correct <b>Repaired by the mechanic, the car ran smoothly</b></span><span class="verdict" data-verdict="2.grammar.60"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص38</div></div><button class="btn-step" data-more="2.grammar.60">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.61" data-ans="Not understanding the map, we asked a guide for help" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q61</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.61"><span class="ltr">a</span><span>Not understood the map, we asked a guide for help</span></button><button class="opt" data-l="b" data-q="2.grammar.61"><span class="ltr">b</span><span>Not to understand the map, we asked a guide for help</span></button><button class="opt" data-l="c" data-q="2.grammar.61"><span class="ltr">c</span><span>Not understanding the map, we asked a guide for help</span></button><button class="opt" data-l="d" data-q="2.grammar.61"><span class="ltr">d</span><span>Not understanding the map, a guide was asked for help</span></button></div>
+  <div class="ans" data-panel="2.grammar.61">
+    <div class="bar" dir="ltr"><span>correct <b>Not understanding the map, we asked a guide for help</b></span><span class="verdict" data-verdict="2.grammar.61"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص39</div></div><button class="btn-step" data-more="2.grammar.61">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.62" data-ans="Having finished the report, Salma sent it to her teacher" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q62</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.62"><span class="ltr">a</span><span>Having finish the report, Salma sent it to her teacher</span></button><button class="opt" data-l="b" data-q="2.grammar.62"><span class="ltr">b</span><span>Having been finished the report, Salma sent it to her teacher</span></button><button class="opt" data-l="c" data-q="2.grammar.62"><span class="ltr">c</span><span>Having finished the report, Salma sent it to her teacher</span></button><button class="opt" data-l="d" data-q="2.grammar.62"><span class="ltr">d</span><span>Finished the report, Salma sent it to her teacher</span></button></div>
+  <div class="ans" data-panel="2.grammar.62">
+    <div class="bar" dir="ltr"><span>correct <b>Having finished the report, Salma sent it to her teacher</b></span><span class="verdict" data-verdict="2.grammar.62"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص39</div></div><button class="btn-step" data-more="2.grammar.62">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.63" data-ans="Having been cleaned, the classroom looked tidy" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q63</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.63"><span class="ltr">a</span><span>Having cleaned, the classroom looked tidy</span></button><button class="opt" data-l="b" data-q="2.grammar.63"><span class="ltr">b</span><span>Having been cleaning, the classroom looked tidy</span></button><button class="opt" data-l="c" data-q="2.grammar.63"><span class="ltr">c</span><span>Having clean, the classroom looked tidy</span></button><button class="opt" data-l="d" data-q="2.grammar.63"><span class="ltr">d</span><span>Having been cleaned, the classroom looked tidy</span></button></div>
+  <div class="ans" data-panel="2.grammar.63">
+    <div class="bar" dir="ltr"><span>correct <b>Having been cleaned, the classroom looked tidy</b></span><span class="verdict" data-verdict="2.grammar.63"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct · ص39</div></div><button class="btn-step" data-more="2.grammar.63">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Active and Passive Participles</span><span class="ins ar2 num">12 سؤال</span></div><article class="q" data-q="2.grammar.64" data-ans="Hearing" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q64</span></div>
+  <p class="stem">............. the news, Karim phoned his mother immediately.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.64"><span class="ltr">a</span><span>Hearing</span></button><button class="opt" data-l="b" data-q="2.grammar.64"><span class="ltr">b</span><span>Heard</span></button><button class="opt" data-l="c" data-q="2.grammar.64"><span class="ltr">c</span><span>Having hear</span></button><button class="opt" data-l="d" data-q="2.grammar.64"><span class="ltr">d</span><span>To hearing</span></button></div>
+  <div class="ans" data-panel="2.grammar.64">
+    <div class="bar" dir="ltr"><span>correct <b>Hearing</b></span><span class="verdict" data-verdict="2.grammar.64"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.64">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.65" data-ans="sitting" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q65</span></div>
+  <p class="stem">The girl ............. on the bench is my sister.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.65"><span class="ltr">a</span><span>sat</span></button><button class="opt" data-l="b" data-q="2.grammar.65"><span class="ltr">b</span><span>sitting</span></button><button class="opt" data-l="c" data-q="2.grammar.65"><span class="ltr">c</span><span>sits</span></button><button class="opt" data-l="d" data-q="2.grammar.65"><span class="ltr">d</span><span>to sit</span></button></div>
+  <div class="ans" data-panel="2.grammar.65">
+    <div class="bar" dir="ltr"><span>correct <b>sitting</b></span><span class="verdict" data-verdict="2.grammar.65"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.65">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.66" data-ans="Frightened" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q66</span></div>
+  <p class="stem">............. by the loud noise, the baby began to cry.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.66"><span class="ltr">a</span><span>Frightening</span></button><button class="opt" data-l="b" data-q="2.grammar.66"><span class="ltr">b</span><span>Having frighten</span></button><button class="opt" data-l="c" data-q="2.grammar.66"><span class="ltr">c</span><span>Frightened</span></button><button class="opt" data-l="d" data-q="2.grammar.66"><span class="ltr">d</span><span>To frighten</span></button></div>
+  <div class="ans" data-panel="2.grammar.66">
+    <div class="bar" dir="ltr"><span>correct <b>Frightened</b></span><span class="verdict" data-verdict="2.grammar.66"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.66">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.67" data-ans="displayed" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q67</span></div>
+  <p class="stem">The photographs ............. in the gallery are very old.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.67"><span class="ltr">a</span><span>displaying</span></button><button class="opt" data-l="b" data-q="2.grammar.67"><span class="ltr">b</span><span>displays</span></button><button class="opt" data-l="c" data-q="2.grammar.67"><span class="ltr">c</span><span>to display</span></button><button class="opt" data-l="d" data-q="2.grammar.67"><span class="ltr">d</span><span>displayed</span></button></div>
+  <div class="ans" data-panel="2.grammar.67">
+    <div class="bar" dir="ltr"><span>correct <b>displayed</b></span><span class="verdict" data-verdict="2.grammar.67"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.67">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.68" data-ans="Having finished" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q68</span></div>
+  <p class="stem">............. her homework, Salma went out to play.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.68"><span class="ltr">a</span><span>Having finished</span></button><button class="opt" data-l="b" data-q="2.grammar.68"><span class="ltr">b</span><span>Having been finished</span></button><button class="opt" data-l="c" data-q="2.grammar.68"><span class="ltr">c</span><span>Finishing it</span></button><button class="opt" data-l="d" data-q="2.grammar.68"><span class="ltr">d</span><span>Finished it</span></button></div>
+  <div class="ans" data-panel="2.grammar.68">
+    <div class="bar" dir="ltr"><span>correct <b>Having finished</b></span><span class="verdict" data-verdict="2.grammar.68"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.68">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.69" data-ans="Leaving" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q69</span></div>
+  <p class="stem">............. in a hurry, he forgot his keys.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.69"><span class="ltr">a</span><span>Left</span></button><button class="opt" data-l="b" data-q="2.grammar.69"><span class="ltr">b</span><span>Leaving</span></button><button class="opt" data-l="c" data-q="2.grammar.69"><span class="ltr">c</span><span>Leave</span></button><button class="opt" data-l="d" data-q="2.grammar.69"><span class="ltr">d</span><span>To leave</span></button></div>
+  <div class="ans" data-panel="2.grammar.69">
+    <div class="bar" dir="ltr"><span>correct <b>Leaving</b></span><span class="verdict" data-verdict="2.grammar.69"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.69">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.70" data-ans="taking" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q70</span></div>
+  <p class="stem">The students ............. the exam were nervous.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.70"><span class="ltr">a</span><span>taken</span></button><button class="opt" data-l="b" data-q="2.grammar.70"><span class="ltr">b</span><span>took</span></button><button class="opt" data-l="c" data-q="2.grammar.70"><span class="ltr">c</span><span>taking</span></button><button class="opt" data-l="d" data-q="2.grammar.70"><span class="ltr">d</span><span>been taking</span></button></div>
+  <div class="ans" data-panel="2.grammar.70">
+    <div class="bar" dir="ltr"><span>correct <b>taking</b></span><span class="verdict" data-verdict="2.grammar.70"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.70">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.71" data-ans="Explained" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q71</span></div>
+  <p class="stem">............. by the teacher, the poem was easy to understand.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.71"><span class="ltr">a</span><span>Explaining</span></button><button class="opt" data-l="b" data-q="2.grammar.71"><span class="ltr">b</span><span>Having explain</span></button><button class="opt" data-l="c" data-q="2.grammar.71"><span class="ltr">c</span><span>Being explaining</span></button><button class="opt" data-l="d" data-q="2.grammar.71"><span class="ltr">d</span><span>Explained</span></button></div>
+  <div class="ans" data-panel="2.grammar.71">
+    <div class="bar" dir="ltr"><span>correct <b>Explained</b></span><span class="verdict" data-verdict="2.grammar.71"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.71">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.72" data-ans="knowing" data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q72</span></div>
+  <p class="stem">Not ............. the answer, he asked a friend.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.72"><span class="ltr">a</span><span>knowing</span></button><button class="opt" data-l="b" data-q="2.grammar.72"><span class="ltr">b</span><span>known</span></button><button class="opt" data-l="c" data-q="2.grammar.72"><span class="ltr">c</span><span>to know</span></button><button class="opt" data-l="d" data-q="2.grammar.72"><span class="ltr">d</span><span>know</span></button></div>
+  <div class="ans" data-panel="2.grammar.72">
+    <div class="bar" dir="ltr"><span>correct <b>knowing</b></span><span class="verdict" data-verdict="2.grammar.72"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.72">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.73" data-ans="served" data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q73</span></div>
+  <p class="stem">The food ............. at the party was delicious.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.73"><span class="ltr">a</span><span>serving</span></button><button class="opt" data-l="b" data-q="2.grammar.73"><span class="ltr">b</span><span>served</span></button><button class="opt" data-l="c" data-q="2.grammar.73"><span class="ltr">c</span><span>serves</span></button><button class="opt" data-l="d" data-q="2.grammar.73"><span class="ltr">d</span><span>having serve</span></button></div>
+  <div class="ans" data-panel="2.grammar.73">
+    <div class="bar" dir="ltr"><span>correct <b>served</b></span><span class="verdict" data-verdict="2.grammar.73"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص39</div></div><button class="btn-step" data-more="2.grammar.73">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.74" data-ans="Having" data-al="c">
+  <div class="meta"><span class="ins" dir="ltr">Q74</span></div>
+  <p class="stem">............. been warned about the storm, the sailors stayed in port.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.74"><span class="ltr">a</span><span>Be</span></button><button class="opt" data-l="b" data-q="2.grammar.74"><span class="ltr">b</span><span>Being</span></button><button class="opt" data-l="c" data-q="2.grammar.74"><span class="ltr">c</span><span>Having</span></button><button class="opt" data-l="d" data-q="2.grammar.74"><span class="ltr">d</span><span>Have</span></button></div>
+  <div class="ans" data-panel="2.grammar.74">
+    <div class="bar" dir="ltr"><span>correct <b>Having</b></span><span class="verdict" data-verdict="2.grammar.74"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص40</div></div><button class="btn-step" data-more="2.grammar.74">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.75" data-ans="carrying" data-al="d">
+  <div class="meta"><span class="ins" dir="ltr">Q75</span></div>
+  <p class="stem">Anyone ............. a phone near the exam hall will be asked to switch it off.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.75"><span class="ltr">a</span><span>carried</span></button><button class="opt" data-l="b" data-q="2.grammar.75"><span class="ltr">b</span><span>carries</span></button><button class="opt" data-l="c" data-q="2.grammar.75"><span class="ltr">c</span><span>to carry</span></button><button class="opt" data-l="d" data-q="2.grammar.75"><span class="ltr">d</span><span>carrying</span></button></div>
+  <div class="ans" data-panel="2.grammar.75">
+    <div class="bar" dir="ltr"><span>correct <b>carrying</b></span><span class="verdict" data-verdict="2.grammar.75"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Active and Passive Participles.</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Active and Passive Participles · ص40</div></div><button class="btn-step" data-more="2.grammar.75">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Only One Sentence Is Correct (Practice)</span><span class="ins ar2 num">6 سؤال</span></div><article class="q" data-q="2.grammar.76" data-ans="Having completed the survey, the researchers published the results." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q76</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.76"><span class="ltr">a</span><span>Having completed the survey, the results were published.</span></button><button class="opt" data-l="b" data-q="2.grammar.76"><span class="ltr">b</span><span>Having completed the survey, the researchers published the results.</span></button><button class="opt" data-l="c" data-q="2.grammar.76"><span class="ltr">c</span><span>Completed the survey, the researchers published the results.</span></button><button class="opt" data-l="d" data-q="2.grammar.76"><span class="ltr">d</span><span>Having been completed the survey, the researchers published the results.</span></button></div>
+  <div class="ans" data-panel="2.grammar.76">
+    <div class="bar" dir="ltr"><span>correct <b>Having completed the survey, the researchers published the results.</b></span><span class="verdict" data-verdict="2.grammar.76"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص40</div></div><button class="btn-step" data-more="2.grammar.76">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.77" data-ans="Walking home, I was almost hit by a car." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q77</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.77"><span class="ltr">a</span><span>Walking home, a car almost hit me.</span></button><button class="opt" data-l="b" data-q="2.grammar.77"><span class="ltr">b</span><span>Walking home, I was almost hit by a car.</span></button><button class="opt" data-l="c" data-q="2.grammar.77"><span class="ltr">c</span><span>Walked home, I was almost hit by a car.</span></button><button class="opt" data-l="d" data-q="2.grammar.77"><span class="ltr">d</span><span>To walk home, I was almost hit by a car.</span></button></div>
+  <div class="ans" data-panel="2.grammar.77">
+    <div class="bar" dir="ltr"><span>correct <b>Walking home, I was almost hit by a car.</b></span><span class="verdict" data-verdict="2.grammar.77"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص40</div></div><button class="btn-step" data-more="2.grammar.77">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.78" data-ans="Exhausted after the match, the players slept." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q78</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.78"><span class="ltr">a</span><span>Exhausting after the match, the players slept.</span></button><button class="opt" data-l="b" data-q="2.grammar.78"><span class="ltr">b</span><span>Exhausted after the match, the players slept.</span></button><button class="opt" data-l="c" data-q="2.grammar.78"><span class="ltr">c</span><span>Exhaust after the match, the players slept.</span></button><button class="opt" data-l="d" data-q="2.grammar.78"><span class="ltr">d</span><span>Having exhausted after the match, the players slept.</span></button></div>
+  <div class="ans" data-panel="2.grammar.78">
+    <div class="bar" dir="ltr"><span>correct <b>Exhausted after the match, the players slept.</b></span><span class="verdict" data-verdict="2.grammar.78"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص40</div></div><button class="btn-step" data-more="2.grammar.78">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.79" data-ans="Not wanting to be late, Hana took a taxi." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q79</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.79"><span class="ltr">a</span><span>Not wanting to be late, Hana took a taxi.</span></button><button class="opt" data-l="b" data-q="2.grammar.79"><span class="ltr">b</span><span>Not wanted to be late, Hana took a taxi.</span></button><button class="opt" data-l="c" data-q="2.grammar.79"><span class="ltr">c</span><span>Not to wanting be late, Hana took a taxi.</span></button><button class="opt" data-l="d" data-q="2.grammar.79"><span class="ltr">d</span><span>Wanting not to be late, Hana took a taxi.</span></button></div>
+  <div class="ans" data-panel="2.grammar.79">
+    <div class="bar" dir="ltr"><span>correct <b>Not wanting to be late, Hana took a taxi.</b></span><span class="verdict" data-verdict="2.grammar.79"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص40</div></div><button class="btn-step" data-more="2.grammar.79">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.80" data-ans="Built in 1900, the hotel attracts many visitors." data-al="a">
+  <div class="meta"><span class="ins" dir="ltr">Q80</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.80"><span class="ltr">a</span><span>Built in 1900, the hotel attracts many visitors.</span></button><button class="opt" data-l="b" data-q="2.grammar.80"><span class="ltr">b</span><span>Building in 1900, the hotel attracts many visitors.</span></button><button class="opt" data-l="c" data-q="2.grammar.80"><span class="ltr">c</span><span>Having building in 1900, the hotel attracts many visitors.</span></button><button class="opt" data-l="d" data-q="2.grammar.80"><span class="ltr">d</span><span>Be built in 1900, the hotel attracts many visitors.</span></button></div>
+  <div class="ans" data-panel="2.grammar.80">
+    <div class="bar" dir="ltr"><span>correct <b>Built in 1900, the hotel attracts many visitors.</b></span><span class="verdict" data-verdict="2.grammar.80"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص40</div></div><button class="btn-step" data-more="2.grammar.80">خطوة</button>
+  </div>
+</article><article class="q" data-q="2.grammar.81" data-ans="The boy kicking the ball is my cousin." data-al="b">
+  <div class="meta"><span class="ins" dir="ltr">Q81</span></div>
+  <p class="stem">Only one sentence is grammatically correct.</p>
+  <div class="opts"><button class="opt" data-l="a" data-q="2.grammar.81"><span class="ltr">a</span><span>The boy kicked the ball is my cousin.</span></button><button class="opt" data-l="b" data-q="2.grammar.81"><span class="ltr">b</span><span>The boy kicking the ball is my cousin.</span></button><button class="opt" data-l="c" data-q="2.grammar.81"><span class="ltr">c</span><span>The boy kicks the ball is my cousin.</span></button><button class="opt" data-l="d" data-q="2.grammar.81"><span class="ltr">d</span><span>The boy to kick the ball is my cousin.</span></button></div>
+  <div class="ans" data-panel="2.grammar.81">
+    <div class="bar" dir="ltr"><span>correct <b>The boy kicking the ball is my cousin.</b></span><span class="verdict" data-verdict="2.grammar.81"></span></div>
+    <div class="rule1"><span class="rl">rule</span>الإجابة من قسم Only One Sentence Is Correct (Practice).</div>
+    <div class="more"><div class="ins">من الكتاب</div><div class="where">Only One Sentence Is Correct (Practice) · ص40</div></div><button class="btn-step" data-more="2.grammar.81">خطوة</button>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Error Correction (Spot the Mistake)</span><span class="ins ar2 num">7 سؤال</span></div><article class="q qopen" data-q="2.grammar.82" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q82</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Walk home, I met my teacher.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.82">
+    <div class="bar" dir="ltr"><span>correct <b>Walking home, I met my teacher. (Mistake: Use the -ing form for an active action at the same time.)</b></span><span class="verdict" data-verdict="2.grammar.82"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص40</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.82">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.82">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.83" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q83</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Surprising by the news, she sat down.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.83">
+    <div class="bar" dir="ltr"><span>correct <b>Surprised by the news, she sat down. (Mistake: Use the past participle for a passive meaning.)</b></span><span class="verdict" data-verdict="2.grammar.83"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.83">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.83">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.84" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q84</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Having finish the report, he left.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.84">
+    <div class="bar" dir="ltr"><span>correct <b>Having finished the report, he left. (Mistake: Perfect participle: having + past participle.)</b></span><span class="verdict" data-verdict="2.grammar.84"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.84">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.84">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.85" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q85</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">The man stand at the door is my uncle.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.85">
+    <div class="bar" dir="ltr"><span>correct <b>The man standing at the door is my uncle. (Mistake:</b></span><span class="verdict" data-verdict="2.grammar.85"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.85">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.85">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.86" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q86</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Not understanding the question, the answer was wrong.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.86">
+    <div class="bar" dir="ltr"><span>correct <b>Not understanding the question, he gave the wrong answer. (Mistake: The participle's subject must be the subject of the main clause.)</b></span><span class="verdict" data-verdict="2.grammar.86"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.86">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.86">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.87" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q87</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">The letter writing in 1990 is still here.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.87">
+    <div class="bar" dir="ltr"><span>correct <b>The letter written in 1990 is still here. (Mistake: Use the past participle for a passive meaning.)</b></span><span class="verdict" data-verdict="2.grammar.87"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.87">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.87">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.88" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q88</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Having been decorate, the hall looked brighter.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.88">
+    <div class="bar" dir="ltr"><span>correct <b>Having been decorated, the hall looked brighter. (Mistake: Perfect passive: having been + past participle.)</b></span><span class="verdict" data-verdict="2.grammar.88"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Error Correction (Spot the Mistake) · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.88">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.88">أجبتها غلط</button></div>
+  </div>
+</article></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Sentence Rewriting</span><span class="ins ar2 num">7 سؤال</span></div><article class="q qopen" data-q="2.grammar.89" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q89</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Reduce the relative clause using a participle. The boy who is sitting on the bench is my cousin.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.89">
+    <div class="bar" dir="ltr"><span>correct <b>The boy sitting on the bench is my cousin.</b></span><span class="verdict" data-verdict="2.grammar.89"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.89">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.89">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.90" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q90</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Reduce the relative clause using a participle. The photographs that were taken last year are on the wall.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.90">
+    <div class="bar" dir="ltr"><span>correct <b>The photographs taken last year are on the wall.</b></span><span class="verdict" data-verdict="2.grammar.90"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.90">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.90">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.91" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q91</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite the sentence with a participle clause. As she felt tired, she went to bed early.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.91">
+    <div class="bar" dir="ltr"><span>correct <b>Feeling tired, she went to bed early.</b></span><span class="verdict" data-verdict="2.grammar.91"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص41</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.91">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.91">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.92" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q92</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite the sentence with a perfect participle clause. After he had finished his homework, he played football.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.92">
+    <div class="bar" dir="ltr"><span>correct <b>Having finished his homework, he played football.</b></span><span class="verdict" data-verdict="2.grammar.92"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص42</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.92">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.92">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.93" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q93</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite the sentence with a perfect passive participle clause. After the room had been cleaned, it looked tidy.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.93">
+    <div class="bar" dir="ltr"><span>correct <b>Having been cleaned, the room looked tidy.</b></span><span class="verdict" data-verdict="2.grammar.93"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص42</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.93">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.93">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.94" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q94</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite the sentence with a negative participle clause. Because she did not know the answer, she asked her teacher.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.94">
+    <div class="bar" dir="ltr"><span>correct <b>Not knowing the answer, she asked her teacher.</b></span><span class="verdict" data-verdict="2.grammar.94"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص42</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.94">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.94">أجبتها غلط</button></div>
+  </div>
+</article><article class="q qopen" data-q="2.grammar.95" data-kind="open">
+  <div class="meta"><span class="ins" dir="ltr">Q95</span><span class="ins">إجابة من كتاب الإجابات</span></div>
+  <p class="stem">Rewrite the sentence using a participle clause. Because it was written in simple English, the book was easy to read.</p>
+  <button class="btn-step rev" type="button">شوف إجابة الكتاب</button>
+  <div class="ans" data-panel="2.grammar.95">
+    <div class="bar" dir="ltr"><span>correct <b>Written in simple English, the book was easy to read.</b></span><span class="verdict" data-verdict="2.grammar.95"></span></div>
+    <div class="rule1"><span class="rl">rule</span>Sentence Rewriting · ص42</div>
+    <div class="self"><span class="ins">قيّم نفسك</span>
+      <button class="btn-step" type="button" data-self="ok" data-for="2.grammar.95">أجبتها صح</button>
+      <button class="btn-step" type="button" data-self="no" data-for="2.grammar.95">أجبتها غلط</button></div>
+  </div>
+</article></div>
+</div>
+<div class="secfoot"><div class="sfin" data-sec="grammar">
+ <span class="pct" data-p>0%</span>
+ <span class="bar"><i></i></span>
+ <button class="sdone" id="sdone" data-id="grammar">خلصت القسم</button>
+</div></div><script id="pdata" type="application/json">{"qsec": {"1.2.1.1": "vocab", "1.2.1.2": "vocab", "1.2.1.3": "vocab", "1.2.1.4": "vocab", "1.2.1.5": "vocab", "1.2.1.6": "vocab", "1.2.1.7": "vocab", "1.2.1.8": "vocab", "1.2.1.9": "vocab", "1.2.1.10": "vocab", "1.2.1.11": "vocab", "1.2.1.12": "vocab", "1.2.1.13": "vocab", "1.2.1.14": "vocab", "1.2.1.15": "vocab", "1.2.1.16": "vocab", "1.2.1.17": "vocab", "1.2.1.18": "vocab", "1.2.1.19": "vocab", "1.2.1.20": "vocab", "1.2.1.21": "vocab", "1.2.1.22": "vocab", "1.2.1.23": "vocab", "1.2.1.24": "vocab", "1.2.1.25": "vocab", "1.2.1.26": "vocab", "1.2.1.27": "vocab", "1.2.2.1": "vocab", "1.2.2.2": "vocab", "1.2.2.3": "vocab", "1.2.2.4": "vocab", "1.2.2.5": "vocab", "1.2.2.6": "vocab", "1.2.2.7": "vocab", "1.2.3.1": "vocab", "1.2.3.2": "vocab", "1.2.3.3": "vocab", "1.2.3.4": "vocab", "1.2.3.5": "vocab", "1.2.4.1": "reading", "1.2.4.2": "reading", "1.2.4.3": "reading", "1.2.4.4": "reading", "1.2.4.5": "reading", "1.2.4.6": "reading", "1.2.5.1": "vocab", "1.2.5.2": "vocab", "1.2.5.3": "vocab", "1.2.5.4": "vocab", "1.2.6.1": "reading", "1.2.6.2": "reading", "1.2.6.3": "reading", "1.2.6.4": "reading", "1.2.6.5": "reading", "1.2.7.1": "vocab", "1.2.7.2": "vocab", "1.2.7.3": "vocab", "1.2.7.4": "vocab", "1.2.7.5": "vocab", "1.2.7.6": "vocab", "1.2.8.1": "vocab", "1.2.8.2": "vocab", "1.2.8.3": "vocab", "1.2.8.4": "vocab", "1.2.8.5": "vocab", "1.2.8.6": "vocab", "1.2.8.7": "vocab", "1.2.9.1": "grammar", "1.2.9.2": "grammar", "1.2.9.3": "grammar", "1.2.9.4": "grammar", "1.2.9.5": "grammar", "1.2.9.6": "grammar", "1.2.9.7": "grammar", "1.2.9.8": "grammar", "1.2.9.9": "grammar", "1.2.9.10": "grammar", "1.2.9.11": "grammar", "1.2.9.12": "grammar", "1.2.9.13": "grammar", "1.2.9.14": "grammar", "1.2.9.15": "grammar", "1.2.9.16": "grammar", "1.2.9.17": "grammar", "1.2.9.18": "grammar", "1.2.9.19": "grammar", "1.2.9.20": "grammar", "1.2.10.1": "grammar", "1.2.10.2": "grammar", "1.2.10.3": "grammar", "1.2.10.4": "grammar", "1.2.10.5": "grammar", "1.2.10.6": "grammar", "1.2.10.7": "grammar", "1.2.10.8": "grammar", "1.2.10.9": "grammar", "1.2.11.1": "grammar", "1.2.11.2": "grammar", "1.2.11.3": "grammar", "1.2.11.4": "grammar", "1.2.11.5": "grammar", "1.2.11.6": "grammar", "1.2.11.7": "grammar", "1.2.11.8": "grammar", "1.2.11.9": "grammar", "1.2.11.10": "grammar", "1.2.11.11": "grammar", "1.2.12.1": "grammar", "1.2.12.2": "grammar", "1.2.12.3": "grammar", "1.2.12.4": "grammar", "1.2.12.5": "grammar", "1.2.12.6": "grammar", "1.2.12.7": "grammar", "1.2.12.8": "grammar", "1.2.12.9": "grammar", "1.2.13.1": "grammar", "1.2.13.2": "grammar", "1.2.13.3": "grammar", "1.2.13.4": "grammar", "1.2.14.1": "grammar", "1.2.14.2": "grammar", "1.2.14.3": "grammar", "1.2.14.4": "grammar", "1.2.14.5": "grammar", "1.2.15.1": "grammar", "1.2.15.2": "grammar", "1.2.15.3": "grammar", "1.2.15.4": "grammar", "1.2.15.5": "grammar", "1.2.16.1": "grammar", "1.2.16.2": "grammar", "1.2.16.3": "grammar", "1.2.16.4": "grammar", "1.2.16.5": "grammar", "1.2.16.6": "grammar", "1.2.16.7": "grammar", "1.2.16.8": "grammar", "1.2.16.9": "grammar", "1.2.16.10": "grammar", "1.2.16.11": "grammar", "1.2.16.12": "grammar", "1.2.17.1": "grammar", "1.2.17.2": "grammar", "1.2.17.3": "grammar", "1.2.17.4": "grammar", "1.2.17.5": "grammar", "1.2.17.6": "grammar", "1.2.18.1": "grammar", "1.2.18.2": "grammar", "1.2.18.3": "grammar", "1.2.18.4": "grammar", "1.2.18.5": "grammar", "1.2.18.6": "grammar", "1.2.18.7": "grammar", "1.2.19.1": "grammar", "1.2.19.2": "grammar", "1.2.19.3": "grammar", "1.2.19.4": "grammar", "1.2.19.5": "grammar", "1.2.19.6": "grammar", "1.2.19.7": "grammar", "1.2.20.1": "listening", "1.2.20.2": "listening", "1.2.20.3": "listening", "1.2.20.4": "listening", "1.2.20.5": "listening", "1.2.20.6": "listening", "1.2.20.7": "listening", "1.2.20.8": "listening", "1.2.21.1": "reading", "1.2.21.2": "reading", "1.2.21.3": "reading", "1.2.22.1": "skills", "1.2.22.2": "skills", "1.2.22.3": "skills", "1.2.22.4": "skills", "1.2.22.5": "skills", "1.2.22.6": "skills", "1.2.22.7": "skills", "1.2.22.8": "skills", "1.2.22.9": "skills", "1.2.22.10": "skills", "1.2.23.1": "skills", "1.2.23.2": "skills", "1.2.23.3": "skills", "1.2.23.4": "skills", "1.2.23.5": "skills", "1.2.23.6": "skills"}, "tot": {"skills": 16, "grammar": 95, "vocab": 56, "reading": 14, "listening": 8}, "words": 191, "total": 189}</script><script>
+(function(){
+var KEY='eng2.v2';
+var S=(function(){
+  var s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  return s;
+})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var D=JSON.parse(document.getElementById('pdata').textContent);
+var QSEC=D.qsec,TOT=D.tot;
+function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
+function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
+function isDone(id){return pct(id)===100;}
+function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
+function nAll(){return Object.keys(S.q).length;}
+function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+
+function paint(){
+  each('[data-sec]',function(el){
+    var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
+    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
+    if(d)el.classList.add('done');
+    var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'راجع':(p?'كمّل':'ابدأ');
+  });
+  var T=0,A=0; for(var k in TOT){T+=TOT[k];A+=nAns(k);}
+  each('[data-unitp]',function(e){e.textContent=(T?Math.round(A*100/T):0)+'%';});
+  var acc=nAll()?Math.round(nRight()*100/nAll())+'%':'—';
+  each('[data-acc]',function(e){e.textContent=acc;e.classList.toggle('zero',acc==='—');});
+  each('[data-anscount]',function(e){e.textContent=nAll();});
+  each('[data-review]',function(e){e.innerHTML='<span class="num">'+(D.words-nRec())+'</span> من <span class="num">'+D.words+'</span>';});
+  each('[data-lesson]',function(card){
+    var t=0,a=0,all=true;
+    for(var id in TOT){t+=TOT[id];a+=nAns(id);if(!isDone(id))all=false;}
+    var p=t?Math.round(a*100/t):0;
+    var b=card.querySelector('.kbar i'); if(b)b.style.width=p+'%';
+    each('[data-lp]',function(e){e.textContent=p+'%';});
+    var lb=card.querySelector('[data-lbtn]');
+    if(lb)lb.textContent=all?'راجع الدرس':(p?'كمّل الدرس':'ابدأ الدرس');
+    card.classList.toggle('done',all);
+  });
+}
+
+var mb=document.getElementById('morebtn'), mn=document.getElementById('menu');
+if(mb&&mn){
+  mb.addEventListener('click',function(){mn.classList.add('open');});
+  var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
+  mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+}
+
+var sd=document.getElementById('sdone');
+if(sd){
+  var sid=sd.getAttribute('data-id');
+  if(isDone(sid)){sd.classList.add('off');sd.textContent='القسم خلصان';}
+  else{sd.addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});}
+}
+
+each('.vw',function(r){
+  var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
+  if(S.v[w]==='recalled')r.classList.add('rec');
+  (wd||r).addEventListener('click',function(){
+    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    else{S.v[w]='recalled';r.classList.add('rec');}
+    save();paint();
+  });
+});
+
+(function(){
+  var p=document.querySelector('.player'); if(!p)return;
+  var btn=p.querySelector('.pbtn'), rates=p.querySelectorAll('[data-rate]'), au=p.querySelector('audio');
+  if(!au)return;
+  function lab(){btn.textContent=au.paused?'▶ تشغيل السكريبت':'■ وقف';}
+  btn.addEventListener('click',function(){if(au.paused){au.play();}else{au.pause();au.currentTime=0;}});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);au.addEventListener('ended',lab);
+  Array.prototype.forEach.call(rates,function(r){
+    r.addEventListener('click',function(){
+      Array.prototype.forEach.call(rates,function(x){x.classList.remove('on');});
+      r.classList.add('on'); au.playbackRate=parseFloat(r.dataset.rate);
+    });
+  });
+})();
+
+function paintQ(q){if(q.getAttribute('data-kind')==='open')return;
+  var id=q.getAttribute('data-q'), st=S.q[id], ans=q.getAttribute('data-al');
+  var panel=q.querySelector('[data-panel]');
+  if(!st){
+    panel.style.display='none';
+    each('.opt',function(){});
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.classList.remove('chosen','correct','wrong');b.disabled=false;});
+    return;
+  }
+  panel.style.display='block';
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.disabled=true; b.classList.remove('chosen','correct','wrong');
+    if(b.getAttribute('data-l')===ans)b.classList.add('correct');
+    else if(b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    if(b.getAttribute('data-l')===st.a&&st.a!==ans)b.classList.add('chosen');
+  });
+  var v=q.querySelector('[data-verdict]');
+  if(v)v.textContent=st.a===ans?'إجابتك صح':'إجابتك غلط';
+  var more=q.querySelector('[data-more]');
+  if(more)more.onclick=function(){panel.classList.toggle('open');};
+}
+each('.q',function(q){
+  paintQ(q);
+  Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(S.q[q.getAttribute('data-q')])return;
+      S.q[q.getAttribute('data-q')]={a:b.getAttribute('data-l'),ok:b.getAttribute('data-l')===q.getAttribute('data-al'),t:Date.now()};
+      save();paintQ(q);paint();
+    });
+  });
+});
+
+var fin=document.getElementById('finish');
+if(fin){
+  var all=true; for(var id in TOT){if(!isDone(id))all=false;}
+  if(all){
+    fin.innerHTML='<div class="donebar"><div class="dl">الدرس خلصان ✓</div>'+
+      '<div class="ds">الأقسام الخمسة اخلصت · دقة الإجابات <span class="num" data-acc>—</span></div>'+
+      '<a class="btn" href="../unit1.html">رجوع للوحدة</a></div>';
+  }
+}
+var nb=document.getElementById('nextbtn');
+if(nb){
+  var T2=0,A2=0,first=null;
+  for(var id in TOT){T2+=TOT[id];A2+=nAns(id);if(!first&&!isDone(id))first=id;}
+  if(first){nb.setAttribute('href',first+'.html');nb.textContent='ابدأ من أول قسم ناقص';}
+  else{nb.setAttribute('href','skills.html');nb.textContent='راجع الدرس من الأول';}
+  each('[data-rem]',function(e){e.textContent=(T2-A2);});
+}
+paint();
+})();
+</script><script>
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('eng2.v2')||'{}');}catch(e){S={};}
+S.q=S.q||{};S.v=S.v||{};
+function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
+Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
+  var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  function show(){panel.style.display='block';q.classList.add('revealed');}
+  if(S.q[id])show();
+  rev.addEventListener('click',show);
+  Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(b){
+    b.addEventListener('click',function(){
+      S.q[id]={a:'self',ok:b.getAttribute('data-self')==='ok',t:Date.now()};save();
+      var v=q.querySelector('[data-verdict]');
+      if(v)v.textContent=b.getAttribute('data-self')==='ok'?'إجابتك صح':'إجابتك غلط';
+      Array.prototype.forEach.call(q.querySelectorAll('[data-self]'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+});
+})();
+</script></body></html>
