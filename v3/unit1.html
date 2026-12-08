@@ -304,6 +304,7 @@ button{font-family:inherit}
 .fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
 .figp img{height:210px}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
 @media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
 
 .tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
@@ -319,6 +320,16 @@ table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--
 table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
 table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
 table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:38px;max-width:1180px;align-items:start}
+ .wrap > *{grid-column:1;min-width:0}
+ .wrap > .shead{grid-column:1/-1}
+ .wrap > .fig{grid-column:2;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
+ .wrap > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap > .fig.figd img{object-fit:contain}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الرفاهية والإعلام<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>دروس الوحدة</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" href="./l1/"><span class="idx">01</span><span class="nm">الدرس 1 · Social Media and Self-Image</span><span class="pv">Social Media and Self-Image</span></a><a class="mrow" href="./l2/"><span class="idx">02</span><span class="nm">الدرس 2 · Exploring Modern Lifestyles</span><span class="pv">Exploring Modern Lifestyles</span></a><a class="mrow" href="./l3/"><span class="idx">03</span><span class="nm">الدرس 3 · Shared Responsibility</span><span class="pv">Shared Responsibility</span></a><a class="mrow" href="./l4/"><span class="idx">04</span><span class="nm">الدرس 4 · Living Under Pressure</span><span class="pv">Living Under Pressure</span></a><div class="mfoot"><a href="./index.html">اللوحة</a><a href="./unit1.html">صفحة الوحدة</a></div></div></div>
 <div class="wrap dwrap">
