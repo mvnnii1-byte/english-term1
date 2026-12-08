@@ -181,8 +181,8 @@ button{font-family:inherit}
 .step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
 .lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
 
-.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
-.tbar a{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);padding:5px 10px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;flex:none}
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
 .tbar a .n{color:var(--muted);font-size:10px}
 .tb{scroll-margin-top:112px}
 .noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
@@ -305,6 +305,11 @@ button{font-family:inherit}
 .fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
 .figp img{height:210px}
 @media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 4<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
 <div class="wrap">
@@ -314,7 +319,7 @@ button{font-family:inherit}
    <div class="ssub">كلمات الدرس من الكتاب والترجمة بتاعتنا</div>
  </div>
  <div class="ins ar2" style="margin:2px 0 10px">دوس على الكلمة لما تحس إنك عرفتها، هتتشال من كلمات المراجعة</div>
- <figure class="fig"><img src="../img/l4_vocab.jpg" alt="" loading="lazy"><figcaption>Internet Archive Book Images · No restrictions · <a href="https://commons.wikimedia.org/wiki/File:A_comprehensive_dictionary_of_the_Bible_(1871)_(14763325272).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Vocabulary: word tables</span><span class="ins">كتاب الشرح · pp86-91</span></div><div class="vlist"><div class="vw" data-w="collectivist">
+ <div class="tbar" dir="ltr"><a href="#tv0">A<span class="n">10</span></a><a href="#tv1">B<span class="n">32</span></a><a href="#tv2">C<span class="n">18</span></a><a href="#tv3">D<span class="n">13</span></a><a href="#tv4">E<span class="n">52</span></a><a href="#tv5" class="wide">Verbal collocations (verb + noun)<span class="n">22</span></a><a href="#tv6" class="wide">Expressions and idioms<span class="n">24</span></a><a href="#tv7" class="wide">Verb + preposition<span class="n">9</span></a></div><div class="tb" id="tv0"><div class="block-h"><span class="ins">10 كلمة · كتاب الشرح · pp86-87</span><span class="ins" dir="ltr">A · A. Key vocabulary</span></div><div class="vlist"><div class="vw" data-w="collectivist">
   <div class="vtop"><span class="w">collectivist</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">جماعي</span><span class="src">من الكتاب</span></div>
   <div class="ex">Collectivist families offer emotional support.</div>
@@ -346,7 +351,7 @@ button{font-family:inherit}
   <div class="dfn">to communicate with or affect one another</div>
 </div><div class="vw" data-w="rank">
   <div class="vtop"><span class="w">rank</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يرتّب / يصنّف</span><span class="src">من الكتاب</span></div>
   <div class="ex">Students ranked academic pressure first.</div>
   <div class="coll">rank A as B; rank among + noun</div>
   <div class="dfn">to place people or things in order of importance</div>
@@ -358,7 +363,7 @@ button{font-family:inherit}
   <div class="dfn">connected with the countryside</div>
 </div><div class="vw" data-w="targeted">
   <div class="vtop"><span class="w">targeted</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">موجّه</span><span class="src">من الكتاب</span></div>
   <div class="ex">Targeted support can reduce stress.</div>
   
   <div class="dfn">directed at a particular group, problem or purpose</div>
@@ -370,11 +375,11 @@ button{font-family:inherit}
   <div class="dfn">connected with a town or city</div>
 </div><div class="vw" data-w="variable">
   <div class="vtop"><span class="w">variable</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">متغيّر</span><span class="src">من الكتاب</span></div>
   <div class="ex">Sleep was an important variable in the study.</div>
   
   <div class="dfn">a factor or quantity that can change</div>
-</div><div class="vw" data-w="academic">
+</div></div></div><div class="tb" id="tv1"><div class="block-h"><span class="ins">32 كلمة · كتاب الشرح · pp87-88</span><span class="ins" dir="ltr">B · B. Important vocabulary</span></div><div class="vlist"><div class="vw" data-w="academic">
   <div class="vtop"><span class="w">academic</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">أكاديمي دراسي</span><span class="src">من الكتاب</span></div>
   <div class="ex">Academic pressure is a main cause of stress.</div>
@@ -382,7 +387,7 @@ button{font-family:inherit}
   <div class="dfn">connected with school or study</div>
 </div><div class="vw" data-w="adopt">
   <div class="vtop"><span class="w">adopt</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يتبنّى / يعتمد</span><span class="src">من الكتاب</span></div>
   <div class="ex">Teenagers adopt different coping strategies.</div>
   <div class="coll">adopt + noun</div>
   <div class="dfn">to start using a plan, idea or habit</div>
@@ -466,7 +471,7 @@ button{font-family:inherit}
   <div class="dfn">a large organisation such as a school or hospital</div>
 </div><div class="vw" data-w="insufficient">
   <div class="vtop"><span class="w">insufficient</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">غير كافٍ</span><span class="src">من الكتاب</span></div>
   <div class="ex">Insufficient sleep causes stress.</div>
   <div class="coll">insufficient for + noun; insufficient to + infinitive</div>
   <div class="dfn">not enough</div>
@@ -526,7 +531,7 @@ button{font-family:inherit}
   <div class="dfn">to depend on someone or something</div>
 </div><div class="vw" data-w="report">
   <div class="vtop"><span class="w">report</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يذكر / يبلّغ عن</span><span class="src">من الكتاب</span></div>
   <div class="ex">68% reported high stress.</div>
   <div class="coll">report + that-clause / on + noun</div>
   <div class="dfn">to say or write that something happened</div>
@@ -538,7 +543,7 @@ button{font-family:inherit}
   <div class="dfn">a person who answers a survey</div>
 </div><div class="vw" data-w="sample">
   <div class="vtop"><span class="w">sample</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">عيّنة</span><span class="src">من الكتاب</span></div>
   <div class="ex">The sample included 450 students.</div>
   
   <div class="dfn">a small group chosen to represent a larger group</div>
@@ -566,7 +571,7 @@ button{font-family:inherit}
   <div class="ex">Collectivist values stress family.</div>
   <div class="coll">value + noun; the value of + noun / V- ing</div>
   <div class="dfn">a belief about what is important</div>
-</div><div class="vw" data-w="aspects">
+</div></div></div><div class="tb" id="tv2"><div class="block-h"><span class="ins">18 كلمة · كتاب الشرح · p88</span><span class="ins" dir="ltr">C · C. Core lesson vocabulary</span></div><div class="vlist"><div class="vw" data-w="aspects">
   <div class="vtop"><span class="w">aspects</span><span class="pos">n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">جوانب</span><span class="src">من الكتاب</span></div>
   <div class="ex">Stress affects many aspects of life.</div>
@@ -628,7 +633,7 @@ button{font-family:inherit}
   <div class="dfn">large organizations such as schools</div>
 </div><div class="vw" data-w="define">
   <div class="vtop"><span class="w">define</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يعرّف</span><span class="src">من الكتاب</span></div>
   <div class="ex">The study defines stress as a response to demands.</div>
   <div class="coll">define A as B</div>
   <div class="dfn">to say exactly what something means</div>
@@ -674,7 +679,7 @@ button{font-family:inherit}
   <div class="ex">Peers influence teenagers' behavior.</div>
   <div class="coll">peers + verb</div>
   <div class="dfn">people of the same age or group</div>
-</div><div class="vw" data-w="aim">
+</div></div></div><div class="tb" id="tv3"><div class="block-h"><span class="ins">13 كلمة · كتاب الشرح · p89</span><span class="ins" dir="ltr">D · D. Words from the lesson texts</span></div><div class="vlist"><div class="vw" data-w="aim">
   <div class="vtop"><span class="w">aim</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">يهدف هدف</span><span class="src">من الكتاب</span></div>
   <div class="ex">The study aimed to find the main causes of stress.</div>
@@ -694,13 +699,13 @@ button{font-family:inherit}
   <div class="dfn">by a large amount</div>
 </div><div class="vw" data-w="defined">
   <div class="vtop"><span class="w">defined</span><span class="pos">adj / v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">محدد / عُرِّف</span><span class="src">من الكتاب</span></div>
   <div class="ex">Exercise is defined as at least 30 minutes of activity.</div>
   <div class="coll">be defined as + noun</div>
   <div class="dfn">having a clear form; explained exactly</div>
 </div><div class="vw" data-w="effective">
   <div class="vtop"><span class="w">effective</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">فعّال</span><span class="src">من الكتاب</span></div>
   <div class="ex">Is the nudge an effective way to change habits?</div>
   <div class="coll">effective in / at + V- ing; effective for + noun</div>
   <div class="dfn">producing the result that you want</div>
@@ -718,7 +723,7 @@ button{font-family:inherit}
   <div class="dfn">a number; a shape</div>
 </div><div class="vw" data-w="note">
   <div class="vtop"><span class="w">note</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يلاحظ</span><span class="src">من الكتاب</span></div>
   <div class="ex">The researchers noted a gap in access to counseling.</div>
   <div class="coll">note that + clause; note + noun</div>
   <div class="dfn">to notice and mention something</div>
@@ -752,7 +757,7 @@ button{font-family:inherit}
   <div class="ex">Strong support networks reduce stress.</div>
   <div class="coll">strong + noun</div>
   <div class="dfn">having great power or effect</div>
-</div><div class="vw" data-w="cope with">
+</div></div></div><div class="tb" id="tv4"><div class="block-h"><span class="ins">52 كلمة · كتاب الشرح · pp89-91</span><span class="ins" dir="ltr">E · E. More useful words</span></div><div class="vlist"><div class="vw" data-w="cope with">
   <div class="vtop"><span class="w">cope with</span><span class="pos">v</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">يتعامل مع يتكيف</span><span class="src">من الكتاب</span></div>
   <div class="ex">Students cope with exams in different ways.</div>
@@ -760,7 +765,7 @@ button{font-family:inherit}
   <div class="dfn">to deal successfully with a difficult situation</div>
 </div><div class="vw" data-w="overwhelmed">
   <div class="vtop"><span class="w">overwhelmed</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">مُثقل / غارق</span><span class="src">من الكتاب</span></div>
   <div class="ex">He felt overwhelmed by homework.</div>
   <div class="coll">overwhelmed by / with + noun</div>
   <div class="dfn">feeling that you cannot manage everything</div>
@@ -796,13 +801,13 @@ button{font-family:inherit}
   <div class="dfn">a person trained to give advice on personal problems</div>
 </div><div class="vw" data-w="therapy">
   <div class="vtop"><span class="w">therapy</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">علاج نفسي</span><span class="src">من الكتاب</span></div>
   <div class="ex">Therapy helps people understand their feelings.</div>
   <div class="coll">therapy for + noun</div>
   <div class="dfn">treatment for mental problems by talking</div>
 </div><div class="vw" data-w="vent">
   <div class="vtop"><span class="w">vent</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يفرّغ مشاعره</span><span class="src">من الكتاب</span></div>
   <div class="ex">It helps to vent to a friend.</div>
   <div class="coll">vent + noun; vent to + person</div>
   <div class="dfn">to express strong feelings</div>
@@ -868,7 +873,7 @@ button{font-family:inherit}
   <div class="dfn">how well a person feels and copes</div>
 </div><div class="vw" data-w="trigger">
   <div class="vtop"><span class="w">trigger</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">مُحفّز / يسبب</span><span class="src">من الكتاب</span></div>
   <div class="ex">Exams are a common trigger of stress.</div>
   <div class="coll">trigger of + noun; trigger + noun</div>
   <div class="dfn">something that causes a reaction</div>
@@ -1064,6 +1069,270 @@ button{font-family:inherit}
   <div class="ex">Resilient students bounce back.</div>
   <div class="coll">bounce back from + noun</div>
   <div class="dfn">to recover quickly after trouble</div>
+</div></div></div><div class="tb" id="tv5"><div class="block-h"><span class="ins">22 صف · كتاب الشرح · pp92-93</span><span class="ins" dir="ltr">Verbal collocations (verb + noun)</span></div><div class="vlist"><div class="vw" data-w="adopt">
+  <div class="vtop"><span class="w">adopt</span><span class="coll2">coping strategies</span></div>
+  
+</div><div class="vw" data-w="manage">
+  <div class="vtop"><span class="w">manage</span><span class="coll2">stress</span></div>
+  
+</div><div class="vw" data-w="control for">
+  <div class="vtop"><span class="w">control for</span><span class="coll2">academic performance variables</span></div>
+  
+</div><div class="vw" data-w="offer">
+  <div class="vtop"><span class="w">offer</span><span class="coll2">counseling</span></div>
+  
+</div><div class="vw" data-w="rank">
+  <div class="vtop"><span class="w">rank</span><span class="coll2">academic pressure first</span></div>
+  
+</div><div class="vw" data-w="rely on">
+  <div class="vtop"><span class="w">rely on</span><span class="coll2">individual coping strategies</span></div>
+  
+</div><div class="vw" data-w="gather">
+  <div class="vtop"><span class="w">gather</span><span class="coll2">data</span></div>
+  
+</div><div class="vw" data-w="identify">
+  <div class="vtop"><span class="w">identify</span><span class="coll2">primary sources of stress</span></div>
+  
+</div><div class="vw" data-w="seek">
+  <div class="vtop"><span class="w">seek</span><span class="coll2">emotional support</span></div>
+  
+</div><div class="vw" data-w="report">
+  <div class="vtop"><span class="w">report</span><span class="coll2">stress levels</span></div>
+  
+</div><div class="vw" data-w="suffer from">
+  <div class="vtop"><span class="w">suffer from</span><span class="coll2">stress, anxiety, depression, insomnia</span></div>
+  
+</div><div class="vw" data-w="cope with">
+  <div class="vtop"><span class="w">cope with</span><span class="coll2">stress, pressure, failure, loss, change</span></div>
+  
+</div><div class="vw" data-w="deal with">
+  <div class="vtop"><span class="w">deal with</span><span class="coll2">problems, emotions, exam pressure</span></div>
+  
+</div><div class="vw" data-w="reach out to">
+  <div class="vtop"><span class="w">reach out to</span><span class="coll2">friends, family, a counsellor</span></div>
+  
+</div><div class="vw" data-w="provide">
+  <div class="vtop"><span class="w">provide</span><span class="coll2">support, counselling, guidance, access</span></div>
+  
+</div><div class="vw" data-w="reduce">
+  <div class="vtop"><span class="w">reduce</span><span class="coll2">stress, anxiety, pressure, the risk</span></div>
+  
+</div><div class="vw" data-w="relieve">
+  <div class="vtop"><span class="w">relieve</span><span class="coll2">stress, tension, pain, pressure</span></div>
+  
+</div><div class="vw" data-w="conduct">
+  <div class="vtop"><span class="w">conduct</span><span class="coll2">a survey, a study, research, an interview</span></div>
+  
+</div><div class="vw" data-w="cause">
+  <div class="vtop"><span class="w">cause</span><span class="coll2">stress, anxiety, harm, concern</span></div>
+  
+</div><div class="vw" data-w="show">
+  <div class="vtop"><span class="w">show</span><span class="coll2">signs of stress, symptoms, improvement</span></div>
+  
+</div><div class="vw" data-w="take">
+  <div class="vtop"><span class="w">take</span><span class="coll2">a break, a test, a deep breath, time off</span></div>
+  
+</div><div class="vw" data-w="draw">
+  <div class="vtop"><span class="w">draw</span><span class="coll2">a conclusion, attention to, on research</span></div>
+  
+</div></div></div><div class="tb" id="tv6"><div class="block-h"><span class="ins">24 كلمة · كتاب الشرح · p93</span><span class="ins" dir="ltr">Expressions and idioms</span></div><div class="vlist"><div class="vw" data-w="at least">
+  <div class="vtop"><span class="w">at least</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">على الأقل</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="even after">
+  <div class="vtop"><span class="w">even after</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حتى بعد</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="in contrast">
+  <div class="vtop"><span class="w">in contrast</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">على النقيض</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="moderate to high levels">
+  <div class="vtop"><span class="w">moderate to high levels</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مستويات متوسطة إلى عالية</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="primary sources of stress">
+  <div class="vtop"><span class="w">primary sources of stress</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">المصادر الأساسية للتوتر</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a significant gap in access">
+  <div class="vtop"><span class="w">a significant gap in access</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">فجوة كبيرة في الوصول</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="under pressure">
+  <div class="vtop"><span class="w">under pressure</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تحت الضغط</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="stressed out">
+  <div class="vtop"><span class="w">stressed out</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مضغوط بشدة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="on edge">
+  <div class="vtop"><span class="w">on edge</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">متوتر</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="at the end of one's tether">
+  <div class="vtop"><span class="w">at the end of one's tether</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">وصل إلى آخر طاقته</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a weight off one's shoulders">
+  <div class="vtop"><span class="w">a weight off one's shoulders</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">زال عنه حمل ثقيل</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="burn out">
+  <div class="vtop"><span class="w">burn out</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يحترق نفسيًا من الإرهاق</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a shoulder to cry on">
+  <div class="vtop"><span class="w">a shoulder to cry on</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">من يواسيك وتبكي عنده</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="keep calm and carry on">
+  <div class="vtop"><span class="w">keep calm and carry on</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حافظ على هدوئك وواصل</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="in the same boat">
+  <div class="vtop"><span class="w">in the same boat</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">في نفس الموقف</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="get something off your chest">
+  <div class="vtop"><span class="w">get something off your chest</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يبوح بما في صدره</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="bottle up your feelings">
+  <div class="vtop"><span class="w">bottle up your feelings</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يكبت مشاعره</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="lose sleep over">
+  <div class="vtop"><span class="w">lose sleep over</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يفقد نومه بسبب</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a vicious circle">
+  <div class="vtop"><span class="w">a vicious circle</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حلقة مفرغة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="take it one day at a time">
+  <div class="vtop"><span class="w">take it one day at a time</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خذها يومًا بيوم</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="look on the bright side">
+  <div class="vtop"><span class="w">look on the bright side</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">انظر إلى الجانب المشرق</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="bounce back">
+  <div class="vtop"><span class="w">bounce back</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتعافى بسرعة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="rise to the challenge">
+  <div class="vtop"><span class="w">rise to the challenge</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يرتقي لمستوى التحدي</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a blessing in disguise">
+  <div class="vtop"><span class="w">a blessing in disguise</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نعمة في ثوب نقمة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div></div></div><div class="tb" id="tv7"><div class="block-h"><span class="ins">9 كلمة · كتاب الشرح · p93</span><span class="ins" dir="ltr">Verb + preposition</span></div><div class="vlist"><div class="vw" data-w="be drawn from">
+  <div class="vtop"><span class="w">be drawn from</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يُسحب من</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">be drawn from</div>
+  
+</div><div class="vw" data-w="be followed by">
+  <div class="vtop"><span class="w">be followed by</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتبعه</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">be followed by</div>
+  
+</div><div class="vw" data-w="drop to">
+  <div class="vtop"><span class="w">drop to</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ينخفض إلى</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">drop to</div>
+  
+</div><div class="vw" data-w="rely on">
+  <div class="vtop"><span class="w">rely on</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعتمد على</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">rely on</div>
+  
+</div><div class="vw" data-w="seek support from">
+  <div class="vtop"><span class="w">seek support from</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يطلب الدعم من</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">seek support from</div>
+  
+</div><div class="vw" data-w="suffer from">
+  <div class="vtop"><span class="w">suffer from</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعاني من</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">suffer from</div>
+  
+</div><div class="vw" data-w="cope with">
+  <div class="vtop"><span class="w">cope with</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتعامل مع</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">cope with</div>
+  
+</div><div class="vw" data-w="worry about">
+  <div class="vtop"><span class="w">worry about</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يقلق بشأن</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">worry about</div>
+  
+</div><div class="vw" data-w="be worried about">
+  <div class="vtop"><span class="w">be worried about</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">قلق بشأن</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">be worried about</div>
+  
 </div></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Key and Important Vocabulary in Context</span><span class="ins ar2 num">26 سؤال</span></div><article class="q" data-q="4.vocab.1" data-ans="targeted" data-al="c">
   <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
   <p class="stem">A free offer was sent only to student customers; it was..............</p>
@@ -1634,7 +1903,7 @@ button{font-family:inherit}
  <span class="pct" data-p>0%</span>
  <span class="bar"><i></i></span>
  <button class="sdone" id="sdone" data-id="vocab">خلصت القسم</button>
-</div></div><script id="pdata" type="application/json">{"qsec": {"1.4.1.1": "vocab", "1.4.1.2": "vocab", "1.4.1.3": "vocab", "1.4.1.4": "vocab", "1.4.1.5": "vocab", "1.4.1.6": "vocab", "1.4.1.7": "vocab", "1.4.1.8": "vocab", "1.4.1.9": "vocab", "1.4.1.10": "vocab", "1.4.1.11": "vocab", "1.4.1.12": "vocab", "1.4.1.13": "vocab", "1.4.1.14": "vocab", "1.4.1.15": "vocab", "1.4.1.16": "vocab", "1.4.1.17": "vocab", "1.4.1.18": "vocab", "1.4.1.19": "vocab", "1.4.1.20": "vocab", "1.4.1.21": "vocab", "1.4.1.22": "vocab", "1.4.1.23": "vocab", "1.4.1.24": "vocab", "1.4.1.25": "vocab", "1.4.1.26": "vocab", "1.4.2.1": "vocab", "1.4.2.2": "vocab", "1.4.2.3": "vocab", "1.4.2.4": "vocab", "1.4.2.5": "vocab", "1.4.2.6": "vocab", "1.4.2.7": "vocab", "1.4.2.8": "vocab", "1.4.2.9": "vocab", "1.4.2.10": "vocab", "1.4.3.1": "vocab", "1.4.3.2": "vocab", "1.4.3.3": "vocab", "1.4.3.4": "vocab", "1.4.4.1": "reading", "1.4.4.2": "reading", "1.4.4.3": "reading", "1.4.4.4": "reading", "1.4.4.5": "reading", "1.4.4.6": "reading", "1.4.5.1": "vocab", "1.4.5.2": "vocab", "1.4.5.3": "vocab", "1.4.5.4": "vocab", "1.4.5.5": "vocab", "1.4.6.1": "reading", "1.4.6.2": "reading", "1.4.6.3": "reading", "1.4.6.4": "reading", "1.4.6.5": "reading", "1.4.6.6": "reading", "1.4.7.1": "vocab", "1.4.7.2": "vocab", "1.4.7.3": "vocab", "1.4.8.1": "vocab", "1.4.8.2": "vocab", "1.4.8.3": "vocab", "1.4.8.4": "vocab", "1.4.8.5": "vocab", "1.4.8.6": "vocab", "1.4.8.7": "vocab", "1.4.8.8": "vocab", "1.4.8.9": "vocab", "1.4.8.10": "vocab", "1.4.8.11": "vocab", "1.4.8.12": "vocab", "1.4.9.1": "grammar", "1.4.9.2": "grammar", "1.4.9.3": "grammar", "1.4.9.4": "grammar", "1.4.9.5": "grammar", "1.4.9.6": "grammar", "1.4.9.7": "grammar", "1.4.9.8": "grammar", "1.4.9.9": "grammar", "1.4.9.10": "grammar", "1.4.9.11": "grammar", "1.4.9.12": "grammar", "1.4.9.13": "grammar", "1.4.9.14": "grammar", "1.4.9.15": "grammar", "1.4.9.16": "grammar", "1.4.10.1": "grammar", "1.4.10.2": "grammar", "1.4.10.3": "grammar", "1.4.10.4": "grammar", "1.4.10.5": "grammar", "1.4.10.6": "grammar", "1.4.10.7": "grammar", "1.4.10.8": "grammar", "1.4.11.1": "grammar", "1.4.11.2": "grammar", "1.4.11.3": "grammar", "1.4.11.4": "grammar", "1.4.11.5": "grammar", "1.4.11.6": "grammar", "1.4.11.7": "grammar", "1.4.11.8": "grammar", "1.4.11.9": "grammar", "1.4.11.10": "grammar", "1.4.11.11": "grammar", "1.4.12.1": "grammar", "1.4.12.2": "grammar", "1.4.12.3": "grammar", "1.4.12.4": "grammar", "1.4.12.5": "grammar", "1.4.13.1": "grammar", "1.4.13.2": "grammar", "1.4.13.3": "grammar", "1.4.13.4": "grammar", "1.4.13.5": "grammar", "1.4.14.1": "grammar", "1.4.14.2": "grammar", "1.4.14.3": "grammar", "1.4.14.4": "grammar", "1.4.14.5": "grammar", "1.4.15.1": "grammar", "1.4.15.2": "grammar", "1.4.15.3": "grammar", "1.4.15.4": "grammar", "1.4.15.5": "grammar", "1.4.15.6": "grammar", "1.4.15.7": "grammar", "1.4.15.8": "grammar", "1.4.16.1": "grammar", "1.4.16.2": "grammar", "1.4.16.3": "grammar", "1.4.16.4": "grammar", "1.4.16.5": "grammar", "1.4.16.6": "grammar", "1.4.16.7": "grammar", "1.4.16.8": "grammar", "1.4.16.9": "grammar", "1.4.16.10": "grammar", "1.4.16.11": "grammar", "1.4.16.12": "grammar", "1.4.16.13": "grammar", "1.4.16.14": "grammar", "1.4.16.15": "grammar", "1.4.16.16": "grammar", "1.4.16.17": "grammar", "1.4.16.18": "grammar", "1.4.17.1": "grammar", "1.4.17.2": "grammar", "1.4.17.3": "grammar", "1.4.17.4": "grammar", "1.4.17.5": "grammar", "1.4.17.6": "grammar", "1.4.18.1": "grammar", "1.4.18.2": "grammar", "1.4.18.3": "grammar", "1.4.18.4": "grammar", "1.4.18.5": "grammar", "1.4.18.6": "grammar", "1.4.18.7": "grammar", "1.4.18.8": "grammar", "1.4.19.1": "grammar", "1.4.19.2": "grammar", "1.4.19.3": "grammar", "1.4.19.4": "grammar", "1.4.19.5": "grammar", "1.4.19.6": "grammar", "1.4.19.7": "grammar", "1.4.20.1": "listening", "1.4.20.2": "listening", "1.4.20.3": "listening", "1.4.20.4": "listening", "1.4.20.5": "listening", "1.4.20.6": "listening", "1.4.20.7": "listening", "1.4.20.8": "listening", "1.4.21.1": "reading", "1.4.21.2": "reading", "1.4.22.1": "skills", "1.4.22.2": "skills", "1.4.23.1": "skills", "1.4.23.2": "skills", "1.4.23.3": "skills", "1.4.23.4": "skills", "1.4.23.5": "skills", "1.4.23.6": "skills"}, "tot": {"skills": 8, "grammar": 97, "vocab": 60, "reading": 14, "listening": 8}, "words": 125, "total": 187}</script><script>
+</div></div><script id="pdata" type="application/json">{"qsec": {"1.4.1.1": "vocab", "1.4.1.2": "vocab", "1.4.1.3": "vocab", "1.4.1.4": "vocab", "1.4.1.5": "vocab", "1.4.1.6": "vocab", "1.4.1.7": "vocab", "1.4.1.8": "vocab", "1.4.1.9": "vocab", "1.4.1.10": "vocab", "1.4.1.11": "vocab", "1.4.1.12": "vocab", "1.4.1.13": "vocab", "1.4.1.14": "vocab", "1.4.1.15": "vocab", "1.4.1.16": "vocab", "1.4.1.17": "vocab", "1.4.1.18": "vocab", "1.4.1.19": "vocab", "1.4.1.20": "vocab", "1.4.1.21": "vocab", "1.4.1.22": "vocab", "1.4.1.23": "vocab", "1.4.1.24": "vocab", "1.4.1.25": "vocab", "1.4.1.26": "vocab", "1.4.2.1": "vocab", "1.4.2.2": "vocab", "1.4.2.3": "vocab", "1.4.2.4": "vocab", "1.4.2.5": "vocab", "1.4.2.6": "vocab", "1.4.2.7": "vocab", "1.4.2.8": "vocab", "1.4.2.9": "vocab", "1.4.2.10": "vocab", "1.4.3.1": "vocab", "1.4.3.2": "vocab", "1.4.3.3": "vocab", "1.4.3.4": "vocab", "1.4.4.1": "reading", "1.4.4.2": "reading", "1.4.4.3": "reading", "1.4.4.4": "reading", "1.4.4.5": "reading", "1.4.4.6": "reading", "1.4.5.1": "vocab", "1.4.5.2": "vocab", "1.4.5.3": "vocab", "1.4.5.4": "vocab", "1.4.5.5": "vocab", "1.4.6.1": "reading", "1.4.6.2": "reading", "1.4.6.3": "reading", "1.4.6.4": "reading", "1.4.6.5": "reading", "1.4.6.6": "reading", "1.4.7.1": "vocab", "1.4.7.2": "vocab", "1.4.7.3": "vocab", "1.4.8.1": "vocab", "1.4.8.2": "vocab", "1.4.8.3": "vocab", "1.4.8.4": "vocab", "1.4.8.5": "vocab", "1.4.8.6": "vocab", "1.4.8.7": "vocab", "1.4.8.8": "vocab", "1.4.8.9": "vocab", "1.4.8.10": "vocab", "1.4.8.11": "vocab", "1.4.8.12": "vocab", "1.4.9.1": "grammar", "1.4.9.2": "grammar", "1.4.9.3": "grammar", "1.4.9.4": "grammar", "1.4.9.5": "grammar", "1.4.9.6": "grammar", "1.4.9.7": "grammar", "1.4.9.8": "grammar", "1.4.9.9": "grammar", "1.4.9.10": "grammar", "1.4.9.11": "grammar", "1.4.9.12": "grammar", "1.4.9.13": "grammar", "1.4.9.14": "grammar", "1.4.9.15": "grammar", "1.4.9.16": "grammar", "1.4.10.1": "grammar", "1.4.10.2": "grammar", "1.4.10.3": "grammar", "1.4.10.4": "grammar", "1.4.10.5": "grammar", "1.4.10.6": "grammar", "1.4.10.7": "grammar", "1.4.10.8": "grammar", "1.4.11.1": "grammar", "1.4.11.2": "grammar", "1.4.11.3": "grammar", "1.4.11.4": "grammar", "1.4.11.5": "grammar", "1.4.11.6": "grammar", "1.4.11.7": "grammar", "1.4.11.8": "grammar", "1.4.11.9": "grammar", "1.4.11.10": "grammar", "1.4.11.11": "grammar", "1.4.12.1": "grammar", "1.4.12.2": "grammar", "1.4.12.3": "grammar", "1.4.12.4": "grammar", "1.4.12.5": "grammar", "1.4.13.1": "grammar", "1.4.13.2": "grammar", "1.4.13.3": "grammar", "1.4.13.4": "grammar", "1.4.13.5": "grammar", "1.4.14.1": "grammar", "1.4.14.2": "grammar", "1.4.14.3": "grammar", "1.4.14.4": "grammar", "1.4.14.5": "grammar", "1.4.15.1": "grammar", "1.4.15.2": "grammar", "1.4.15.3": "grammar", "1.4.15.4": "grammar", "1.4.15.5": "grammar", "1.4.15.6": "grammar", "1.4.15.7": "grammar", "1.4.15.8": "grammar", "1.4.16.1": "grammar", "1.4.16.2": "grammar", "1.4.16.3": "grammar", "1.4.16.4": "grammar", "1.4.16.5": "grammar", "1.4.16.6": "grammar", "1.4.16.7": "grammar", "1.4.16.8": "grammar", "1.4.16.9": "grammar", "1.4.16.10": "grammar", "1.4.16.11": "grammar", "1.4.16.12": "grammar", "1.4.16.13": "grammar", "1.4.16.14": "grammar", "1.4.16.15": "grammar", "1.4.16.16": "grammar", "1.4.16.17": "grammar", "1.4.16.18": "grammar", "1.4.17.1": "grammar", "1.4.17.2": "grammar", "1.4.17.3": "grammar", "1.4.17.4": "grammar", "1.4.17.5": "grammar", "1.4.17.6": "grammar", "1.4.18.1": "grammar", "1.4.18.2": "grammar", "1.4.18.3": "grammar", "1.4.18.4": "grammar", "1.4.18.5": "grammar", "1.4.18.6": "grammar", "1.4.18.7": "grammar", "1.4.18.8": "grammar", "1.4.19.1": "grammar", "1.4.19.2": "grammar", "1.4.19.3": "grammar", "1.4.19.4": "grammar", "1.4.19.5": "grammar", "1.4.19.6": "grammar", "1.4.19.7": "grammar", "1.4.20.1": "listening", "1.4.20.2": "listening", "1.4.20.3": "listening", "1.4.20.4": "listening", "1.4.20.5": "listening", "1.4.20.6": "listening", "1.4.20.7": "listening", "1.4.20.8": "listening", "1.4.21.1": "reading", "1.4.21.2": "reading", "1.4.22.1": "skills", "1.4.22.2": "skills", "1.4.23.1": "skills", "1.4.23.2": "skills", "1.4.23.3": "skills", "1.4.23.4": "skills", "1.4.23.5": "skills", "1.4.23.6": "skills"}, "tot": {"skills": 8, "grammar": 97, "vocab": 60, "reading": 14, "listening": 8}, "words": 180, "total": 187}</script><script>
 (function(){
 var KEY='eng2.v2';
 var S=(function(){

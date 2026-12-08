@@ -181,8 +181,8 @@ button{font-family:inherit}
 .step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
 .lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
 
-.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
-.tbar a{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);padding:5px 10px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;flex:none}
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
 .tbar a .n{color:var(--muted);font-size:10px}
 .tb{scroll-margin-top:112px}
 .noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
@@ -305,6 +305,11 @@ button{font-family:inherit}
 .fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
 .figp img{height:210px}
 @media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 2<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
 <div class="wrap">
@@ -314,7 +319,7 @@ button{font-family:inherit}
    <div class="ssub">كلمات الدرس من الكتاب والترجمة بتاعتنا</div>
  </div>
  <div class="ins ar2" style="margin:2px 0 10px">دوس على الكلمة لما تحس إنك عرفتها، هتتشال من كلمات المراجعة</div>
- <figure class="fig"><img src="../img/l2_vocab.jpg" alt="" loading="lazy"><figcaption>Government of Zambia (flag) and Scarecrow Press · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Historical_Dictionary_of_Zambia.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><div class="bpart"><div class="block-h"><span class="ins" dir="ltr">Vocabulary: word tables</span><span class="ins">كتاب الشرح · pp36-43</span></div><div class="vlist"><div class="vw" data-w="measurable">
+ <div class="tbar" dir="ltr"><a href="#tv0">A<span class="n">8</span></a><a href="#tv1">B<span class="n">48</span></a><a href="#tv2">C<span class="n">27</span></a><a href="#tv3">D<span class="n">42</span></a><a href="#tv4">E<span class="n">66</span></a><a href="#tv5" class="wide">Verbal collocations (verb + noun)<span class="n">22</span></a><a href="#tv6" class="wide">Expressions and idioms<span class="n">10</span></a><a href="#tv7" class="wide">Verb + preposition<span class="n">5</span></a></div><div class="tb" id="tv0"><div class="block-h"><span class="ins">8 كلمة · كتاب الشرح · p36</span><span class="ins" dir="ltr">A · A. Key vocabulary</span></div><div class="vlist"><div class="vw" data-w="measurable">
   <div class="vtop"><span class="w">measurable</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">قابل للقياس</span><span class="src">من الكتاب</span></div>
   <div class="ex">Sara's fitness improvement was measurable.</div>
@@ -340,13 +345,13 @@ button{font-family:inherit}
   <div class="dfn">a state of being comfortable, healthy, and happy</div>
 </div><div class="vw" data-w="process / processed">
   <div class="vtop"><span class="w">process / processed</span><span class="pos">n-v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يعالج / مُصنَّع</span><span class="src">من الكتاب</span></div>
   <div class="ex">Processed foods are changed from their natural state.</div>
   
   <div class="dfn">to change something by a series of steps</div>
 </div><div class="vw" data-w="processed food">
   <div class="vtop"><span class="w">processed food</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يعالج / مُصنَّع</span><span class="src">من الكتاب</span></div>
   <div class="ex">Chips are a processed food.</div>
   
   <div class="dfn">food that has been changed from its natural state, often by adding sugar, salt, or chemicals to last longer</div>
@@ -358,11 +363,11 @@ button{font-family:inherit}
   <div class="dfn">involving little physical movement</div>
 </div><div class="vw" data-w="underestimated">
   <div class="vtop"><span class="w">underestimated</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">مُستهان به</span><span class="src">من الكتاب</span></div>
   <div class="ex">Sleep is often underestimated.</div>
   
   <div class="dfn">not valued enough</div>
-</div><div class="vw" data-w="absorb">
+</div></div></div><div class="tb" id="tv1"><div class="block-h"><span class="ins">48 كلمة · كتاب الشرح · pp36-38</span><span class="ins" dir="ltr">B · B. Important vocabulary</span></div><div class="vlist"><div class="vw" data-w="absorb">
   <div class="vtop"><span class="w">absorb</span><span class="pos">v</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">يمتص</span><span class="src">من الكتاب</span></div>
   <div class="ex">The body absorbs nutrients from food.</div>
@@ -370,7 +375,7 @@ button{font-family:inherit}
   <div class="dfn">to take in a substance, liquid or information</div>
 </div><div class="vw" data-w="academic performance">
   <div class="vtop"><span class="w">academic performance</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">الأداء الدراسي</span><span class="src">من الكتاب</span></div>
   <div class="ex">Poor sleep affects academic performance.</div>
   
   <div class="dfn">how well a student does in school work</div>
@@ -388,7 +393,7 @@ button{font-family:inherit}
   <div class="dfn">food that contains the right amount of each food group</div>
 </div><div class="vw" data-w="boost">
   <div class="vtop"><span class="w">boost</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يعزّز / يرفع</span><span class="src">من الكتاب</span></div>
   <div class="ex">A short walk can boost your energy.</div>
   <div class="coll">boost + noun (boost confidence)</div>
   <div class="dfn">to increase or improve something</div>
@@ -424,7 +429,7 @@ button{font-family:inherit}
   <div class="dfn">the ability to keep your attention on one thing</div>
 </div><div class="vw" data-w="conscious">
   <div class="vtop"><span class="w">conscious</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">واعٍ</span><span class="src">من الكتاب</span></div>
   <div class="ex">She is a conscious consumer who checks labels.</div>
   <div class="coll">conscious of + noun / V-ing</div>
   <div class="dfn">aware of something</div>
@@ -436,7 +441,7 @@ button{font-family:inherit}
   <div class="dfn">to eat, drink or use something</div>
 </div><div class="vw" data-w="consumption">
   <div class="vtop"><span class="w">consumption</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">استهلاك</span><span class="src">من الكتاب</span></div>
   <div class="ex">Mindful consumption means paying attention to what we take in.</div>
   <div class="coll">consumption of + noun</div>
   <div class="dfn">the act of eating, drinking or using something</div>
@@ -448,7 +453,7 @@ button{font-family:inherit}
   <div class="dfn">to deal successfully with a difficult situation</div>
 </div><div class="vw" data-w="deliberate">
   <div class="vtop"><span class="w">deliberate</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">متعمَّد</span><span class="src">من الكتاب</span></div>
   <div class="ex">Our parents made a deliberate plan to reduce screen time.</div>
   <div class="coll">deliberate + noun</div>
   <div class="dfn">done on purpose after thought</div>
@@ -550,7 +555,7 @@ button{font-family:inherit}
   <div class="dfn">the condition of a person's mind and emotions</div>
 </div><div class="vw" data-w="meditation">
   <div class="vtop"><span class="w">meditation</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">تأمّل</span><span class="src">من الكتاب</span></div>
   <div class="ex">Meditation can reduce stress.</div>
   
   <div class="dfn">the practice of calming the mind with quiet thought</div>
@@ -574,7 +579,7 @@ button{font-family:inherit}
   <div class="dfn">not criticising or judging</div>
 </div><div class="vw" data-w="perception">
   <div class="vtop"><span class="w">perception</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">إدراك / تصوّر</span><span class="src">من الكتاب</span></div>
   <div class="ex">Media shapes our perception of beauty.</div>
   <div class="coll">perception of + noun</div>
   <div class="dfn">the way you see or understand something</div>
@@ -598,7 +603,7 @@ button{font-family:inherit}
   <div class="dfn">getting better after tiredness, illness or effort</div>
 </div><div class="vw" data-w="reduce">
   <div class="vtop"><span class="w">reduce</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يقلّل</span><span class="src">من الكتاب</span></div>
   <div class="ex">Exercise reduces stress.</div>
   <div class="coll">reduce + noun; reduce A by 10%; reduce A to B</div>
   <div class="dfn">to make something smaller or less</div>
@@ -610,7 +615,7 @@ button{font-family:inherit}
   <div class="dfn">a decrease in size, amount or level</div>
 </div><div class="vw" data-w="release">
   <div class="vtop"><span class="w">release</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يُطلق / يفرز</span><span class="src">من الكتاب</span></div>
   <div class="ex">Exercise causes the body to release endorphins.</div>
   <div class="coll">release + noun</div>
   <div class="dfn">to let something out or free</div>
@@ -640,7 +645,7 @@ button{font-family:inherit}
   <div class="dfn">a feeling of worry and pressure</div>
 </div><div class="vw" data-w="survey">
   <div class="vtop"><span class="w">survey</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">استطلاع رأي</span><span class="src">من الكتاب</span></div>
   <div class="ex">A survey of 450 teenagers was carried out.</div>
   <div class="coll">survey of / on + noun</div>
   <div class="dfn">a set of questions asked to many people to find out their views</div>
@@ -650,7 +655,7 @@ button{font-family:inherit}
   <div class="ex">Her daily target is 60 minutes of activity.</div>
   <div class="coll">target + noun / V-ing (target audience)</div>
   <div class="dfn">a goal you try to reach</div>
-</div><div class="vw" data-w="activity">
+</div></div></div><div class="tb" id="tv2"><div class="block-h"><span class="ins">27 كلمة · كتاب الشرح · pp38-39</span><span class="ins" dir="ltr">C · C. Core lesson vocabulary</span></div><div class="vlist"><div class="vw" data-w="activity">
   <div class="vtop"><span class="w">activity</span><span class="pos">n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">نشاط</span><span class="src">من الكتاب</span></div>
   <div class="ex">Daily activity keeps the body strong.</div>
@@ -700,7 +705,7 @@ button{font-family:inherit}
   <div class="dfn">time spent giving full attention to others</div>
 </div><div class="vw" data-w="furthermore">
   <div class="vtop"><span class="w">furthermore</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">علاوة على ذلك</span><span class="src">من الكتاب</span></div>
   <div class="ex">Furthermore, exercise improves sleep.</div>
   <div class="coll">Furthermore, + clause</div>
   <div class="dfn">in addition (used in formal writing)</div>
@@ -802,7 +807,7 @@ button{font-family:inherit}
   <div class="dfn">a group with a shared purpose</div>
 </div><div class="vw" data-w="well-documented">
   <div class="vtop"><span class="w">well-documented</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">موثق جيدًا</span><span class="src">من الكتاب</span></div>
   <div class="ex">The link between sleep and memory is well-documented.</div>
   <div class="coll">well-documented + noun</div>
   <div class="dfn">supported by a lot of written evidence</div>
@@ -812,9 +817,9 @@ button{font-family:inherit}
   <div class="ex">Millions of people worldwide suffer from stress.</div>
   <div class="coll">worldwide + noun</div>
   <div class="dfn">in all parts of the world</div>
-</div><div class="vw" data-w="adapt">
+</div></div></div><div class="tb" id="tv3"><div class="block-h"><span class="ins">42 كلمة · كتاب الشرح · pp40-41</span><span class="ins" dir="ltr">D · D. Words from the lesson texts</span></div><div class="vlist"><div class="vw" data-w="adapt">
   <div class="vtop"><span class="w">adapt</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يكيّف / يتأقلم</span><span class="src">من الكتاب</span></div>
   <div class="ex">The team adapted the guidelines for schools.</div>
   <div class="coll">adapt A to B; adapt to + noun</div>
   <div class="dfn">to change something so that it suits a new purpose</div>
@@ -910,7 +915,7 @@ button{font-family:inherit}
   <div class="dfn">an emotion or physical sensation</div>
 </div><div class="vw" data-w="finally">
   <div class="vtop"><span class="w">finally</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">أخيرًا</span><span class="src">من الكتاب</span></div>
   <div class="ex">Finally, social connection plays a key role.</div>
   <div class="coll">Finally, + clause</div>
   <div class="dfn">after a long time; as the last point</div>
@@ -982,7 +987,7 @@ button{font-family:inherit}
   <div class="dfn">often and at fixed times</div>
 </div><div class="vw" data-w="setting">
   <div class="vtop"><span class="w">setting</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">المكان / الإعداد</span><span class="src">من الكتاب</span></div>
   <div class="ex">A calm setting helps mindfulness.</div>
   <div class="coll">in a setting of + noun</div>
   <div class="dfn">the place where something happens</div>
@@ -1064,7 +1069,7 @@ button{font-family:inherit}
   <div class="ex">Regular exercise improves mood.</div>
   <div class="coll">regular + noun</div>
   <div class="dfn">happening at fixed times</div>
-</div><div class="vw" data-w="habit">
+</div></div></div><div class="tb" id="tv4"><div class="block-h"><span class="ins">66 كلمة · كتاب الشرح · pp41-43</span><span class="ins" dir="ltr">E · E. More useful words</span></div><div class="vlist"><div class="vw" data-w="habit">
   <div class="vtop"><span class="w">habit</span><span class="pos">n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">عادة</span><span class="src">من الكتاب</span></div>
   <div class="ex">Reading daily is a good habit.</div>
@@ -1108,7 +1113,7 @@ button{font-family:inherit}
   <div class="dfn">a period of relaxing or sleeping</div>
 </div><div class="vw" data-w="exhausted">
   <div class="vtop"><span class="w">exhausted</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">مُنهك</span><span class="src">من الكتاب</span></div>
   <div class="ex">She felt exhausted after the exam.</div>
   <div class="coll">exhausted by / from + noun</div>
   <div class="dfn">extremely tired</div>
@@ -1216,7 +1221,7 @@ button{font-family:inherit}
   <div class="dfn">able to continue for a long time</div>
 </div><div class="vw" data-w="moderation">
   <div class="vtop"><span class="w">moderation</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">الاعتدال</span><span class="src">من الكتاب</span></div>
   <div class="ex">Enjoy sweets in moderation.</div>
   <div class="coll">in moderation</div>
   <div class="dfn">avoiding too much or too little</div>
@@ -1252,7 +1257,7 @@ button{font-family:inherit}
   <div class="dfn">treating food or data in stages</div>
 </div><div class="vw" data-w="indifference">
   <div class="vtop"><span class="w">indifference</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">لامبالاة</span><span class="src">من الكتاب</span></div>
   <div class="ex">His indifference worried his teacher.</div>
   <div class="coll">indifference to / towards + noun</div>
   <div class="dfn">lack of interest or care</div>
@@ -1366,7 +1371,7 @@ button{font-family:inherit}
   <div class="dfn">to miss something</div>
 </div><div class="vw" data-w="overeat">
   <div class="vtop"><span class="w">overeat</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">يفرط في الأكل</span><span class="src">من الكتاب</span></div>
   <div class="ex">People overeat when they are stressed.</div>
   <div class="coll">overeat + noun</div>
   <div class="dfn">to eat too much</div>
@@ -1384,7 +1389,7 @@ button{font-family:inherit}
   <div class="dfn">a strong wish for something</div>
 </div><div class="vw" data-w="insomnia">
   <div class="vtop"><span class="w">insomnia</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">الأرق</span><span class="src">من الكتاب</span></div>
   <div class="ex">Stress can cause insomnia.</div>
   <div class="coll">insomnia + noun</div>
   <div class="dfn">a long-term difficulty in sleeping</div>
@@ -1414,7 +1419,7 @@ button{font-family:inherit}
   <div class="dfn">a state of being calm</div>
 </div><div class="vw" data-w="calm">
   <div class="vtop"><span class="w">calm</span><span class="pos">adj / v</span><span class="known">عرفتها</span></div>
-  
+  <div class="armean"><span class="arv">هادئ / يهدّئ</span><span class="src">من الكتاب</span></div>
   <div class="ex">Deep breathing calms the body.</div>
   <div class="coll">calm + noun</div>
   <div class="dfn">peaceful; to make quiet</div>
@@ -1460,6 +1465,162 @@ button{font-family:inherit}
   <div class="ex">Leisure activities lift your mood.</div>
   <div class="coll">leisure + noun</div>
   <div class="dfn">free time</div>
+</div></div></div><div class="tb" id="tv5"><div class="block-h"><span class="ins">22 صف · كتاب الشرح · p45</span><span class="ins" dir="ltr">Verbal collocations (verb + noun)</span></div><div class="vlist"><div class="vw" data-w="boost">
+  <div class="vtop"><span class="w">boost</span><span class="coll2">mood</span></div>
+  
+</div><div class="vw" data-w="cope with">
+  <div class="vtop"><span class="w">cope with</span><span class="coll2">life's pressures</span></div>
+  
+</div><div class="vw" data-w="limit">
+  <div class="vtop"><span class="w">limit</span><span class="coll2">intake of processed foods</span></div>
+  
+</div><div class="vw" data-w="release">
+  <div class="vtop"><span class="w">release</span><span class="coll2">endorphins</span></div>
+  
+</div><div class="vw" data-w="require">
+  <div class="vtop"><span class="w">require</span><span class="coll2">eight to ten hours of sleep</span></div>
+  
+</div><div class="vw" data-w="shape">
+  <div class="vtop"><span class="w">shape</span><span class="coll2">identity and sense of self</span></div>
+  
+</div><div class="vw" data-w="support">
+  <div class="vtop"><span class="w">support</span><span class="coll2">brain development</span></div>
+  
+</div><div class="vw" data-w="take">
+  <div class="vtop"><span class="w">take</span><span class="coll2">exercise, a nap, a deep breath, a break, care of yourself</span></div>
+  
+</div><div class="vw" data-w="get">
+  <div class="vtop"><span class="w">get</span><span class="coll2">enough sleep, fit, in shape, a good night's rest</span></div>
+  
+</div><div class="vw" data-w="do">
+  <div class="vtop"><span class="w">do</span><span class="coll2">exercise, yoga, sport, 60 minutes a day</span></div>
+  
+</div><div class="vw" data-w="go for">
+  <div class="vtop"><span class="w">go for</span><span class="coll2">a walk, a run, a swim, a jog</span></div>
+  
+</div><div class="vw" data-w="lead">
+  <div class="vtop"><span class="w">lead</span><span class="coll2">a healthy lifestyle, an active life, a sedentary life</span></div>
+  
+</div><div class="vw" data-w="follow">
+  <div class="vtop"><span class="w">follow</span><span class="coll2">a balanced diet, a routine, advice</span></div>
+  
+</div><div class="vw" data-w="skip">
+  <div class="vtop"><span class="w">skip</span><span class="coll2">breakfast, a meal, a workout</span></div>
+  
+</div><div class="vw" data-w="reduce">
+  <div class="vtop"><span class="w">reduce</span><span class="coll2">stress, the risk of illness, screen time</span></div>
+  
+</div><div class="vw" data-w="maintain">
+  <div class="vtop"><span class="w">maintain</span><span class="coll2">a healthy weight, a routine, good habits</span></div>
+  
+</div><div class="vw" data-w="suffer from">
+  <div class="vtop"><span class="w">suffer from</span><span class="coll2">stress, insomnia, back pain, fatigue</span></div>
+  
+</div><div class="vw" data-w="burn">
+  <div class="vtop"><span class="w">burn</span><span class="coll2">calories, energy, fat</span></div>
+  
+</div><div class="vw" data-w="build">
+  <div class="vtop"><span class="w">build</span><span class="coll2">strength, stamina, muscle, a habit</span></div>
+  
+</div><div class="vw" data-w="keep">
+  <div class="vtop"><span class="w">keep</span><span class="coll2">fit, healthy, a diary, a routine</span></div>
+  
+</div><div class="vw" data-w="practise">
+  <div class="vtop"><span class="w">practise</span><span class="coll2">mindfulness, yoga, meditation, gratitude</span></div>
+  
+</div><div class="vw" data-w="catch">
+  <div class="vtop"><span class="w">catch</span><span class="coll2">a cold, up on sleep, your breath</span></div>
+  
+</div></div></div><div class="tb" id="tv6"><div class="block-h"><span class="ins">10 كلمة · كتاب الشرح · p45</span><span class="ins" dir="ltr">Expressions and idioms</span></div><div class="vlist"><div class="vw" data-w="burn the candle at both ends">
+  <div class="vtop"><span class="w">burn the candle at both ends</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يرهق نفسه بالسهر والعمل</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="sleep like a log">
+  <div class="vtop"><span class="w">sleep like a log</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ينام كالقتيل</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a couch potato">
+  <div class="vtop"><span class="w">a couch potato</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">شخص كسول يجلس أمام التلفاز</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="under the weather">
+  <div class="vtop"><span class="w">under the weather</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">متوعّك قليلًا</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="full of beans">
+  <div class="vtop"><span class="w">full of beans</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مليء بالنشاط</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="on the go">
+  <div class="vtop"><span class="w">on the go</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">دائم الحركة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="take it easy">
+  <div class="vtop"><span class="w">take it easy</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خذ الأمور ببساطة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="keep fit">
+  <div class="vtop"><span class="w">keep fit</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">حافظ على لياقتك</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="recharge your batteries">
+  <div class="vtop"><span class="w">recharge your batteries</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">أعد شحن طاقتك</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a healthy balance">
+  <div class="vtop"><span class="w">a healthy balance</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">توازن صحي</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div></div></div><div class="tb" id="tv7"><div class="block-h"><span class="ins">5 كلمة · كتاب الشرح · p46</span><span class="ins" dir="ltr">Verb + preposition</span></div><div class="vlist"><div class="vw" data-w="cope with">
+  <div class="vtop"><span class="w">cope with</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتعامل مع</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">cope with</div>
+  
+</div><div class="vw" data-w="consist of">
+  <div class="vtop"><span class="w">consist of</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتكون من</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">consist of</div>
+  
+</div><div class="vw" data-w="depend on">
+  <div class="vtop"><span class="w">depend on</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعتمد على</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">depend on</div>
+  
+</div><div class="vw" data-w="result in">
+  <div class="vtop"><span class="w">result in</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يؤدي إلى</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">result in</div>
+  
+</div><div class="vw" data-w="suffer from">
+  <div class="vtop"><span class="w">suffer from</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعاني من</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">suffer from</div>
+  
 </div></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Key and Important Vocabulary in Context</span><span class="ins ar2 num">27 سؤال</span></div><article class="q" data-q="2.vocab.1" data-ans="nutritionist" data-al="a">
   <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
   <p class="stem">A ............. advises people about healthy food choices and balanced diets.</p>
@@ -1984,7 +2145,7 @@ button{font-family:inherit}
  <span class="pct" data-p>0%</span>
  <span class="bar"><i></i></span>
  <button class="sdone" id="sdone" data-id="vocab">خلصت القسم</button>
-</div></div><script id="pdata" type="application/json">{"qsec": {"1.2.1.1": "vocab", "1.2.1.2": "vocab", "1.2.1.3": "vocab", "1.2.1.4": "vocab", "1.2.1.5": "vocab", "1.2.1.6": "vocab", "1.2.1.7": "vocab", "1.2.1.8": "vocab", "1.2.1.9": "vocab", "1.2.1.10": "vocab", "1.2.1.11": "vocab", "1.2.1.12": "vocab", "1.2.1.13": "vocab", "1.2.1.14": "vocab", "1.2.1.15": "vocab", "1.2.1.16": "vocab", "1.2.1.17": "vocab", "1.2.1.18": "vocab", "1.2.1.19": "vocab", "1.2.1.20": "vocab", "1.2.1.21": "vocab", "1.2.1.22": "vocab", "1.2.1.23": "vocab", "1.2.1.24": "vocab", "1.2.1.25": "vocab", "1.2.1.26": "vocab", "1.2.1.27": "vocab", "1.2.2.1": "vocab", "1.2.2.2": "vocab", "1.2.2.3": "vocab", "1.2.2.4": "vocab", "1.2.2.5": "vocab", "1.2.2.6": "vocab", "1.2.2.7": "vocab", "1.2.3.1": "vocab", "1.2.3.2": "vocab", "1.2.3.3": "vocab", "1.2.3.4": "vocab", "1.2.3.5": "vocab", "1.2.4.1": "reading", "1.2.4.2": "reading", "1.2.4.3": "reading", "1.2.4.4": "reading", "1.2.4.5": "reading", "1.2.4.6": "reading", "1.2.5.1": "vocab", "1.2.5.2": "vocab", "1.2.5.3": "vocab", "1.2.5.4": "vocab", "1.2.6.1": "reading", "1.2.6.2": "reading", "1.2.6.3": "reading", "1.2.6.4": "reading", "1.2.6.5": "reading", "1.2.7.1": "vocab", "1.2.7.2": "vocab", "1.2.7.3": "vocab", "1.2.7.4": "vocab", "1.2.7.5": "vocab", "1.2.7.6": "vocab", "1.2.8.1": "vocab", "1.2.8.2": "vocab", "1.2.8.3": "vocab", "1.2.8.4": "vocab", "1.2.8.5": "vocab", "1.2.8.6": "vocab", "1.2.8.7": "vocab", "1.2.9.1": "grammar", "1.2.9.2": "grammar", "1.2.9.3": "grammar", "1.2.9.4": "grammar", "1.2.9.5": "grammar", "1.2.9.6": "grammar", "1.2.9.7": "grammar", "1.2.9.8": "grammar", "1.2.9.9": "grammar", "1.2.9.10": "grammar", "1.2.9.11": "grammar", "1.2.9.12": "grammar", "1.2.9.13": "grammar", "1.2.9.14": "grammar", "1.2.9.15": "grammar", "1.2.9.16": "grammar", "1.2.9.17": "grammar", "1.2.9.18": "grammar", "1.2.9.19": "grammar", "1.2.9.20": "grammar", "1.2.10.1": "grammar", "1.2.10.2": "grammar", "1.2.10.3": "grammar", "1.2.10.4": "grammar", "1.2.10.5": "grammar", "1.2.10.6": "grammar", "1.2.10.7": "grammar", "1.2.10.8": "grammar", "1.2.10.9": "grammar", "1.2.11.1": "grammar", "1.2.11.2": "grammar", "1.2.11.3": "grammar", "1.2.11.4": "grammar", "1.2.11.5": "grammar", "1.2.11.6": "grammar", "1.2.11.7": "grammar", "1.2.11.8": "grammar", "1.2.11.9": "grammar", "1.2.11.10": "grammar", "1.2.11.11": "grammar", "1.2.12.1": "grammar", "1.2.12.2": "grammar", "1.2.12.3": "grammar", "1.2.12.4": "grammar", "1.2.12.5": "grammar", "1.2.12.6": "grammar", "1.2.12.7": "grammar", "1.2.12.8": "grammar", "1.2.12.9": "grammar", "1.2.13.1": "grammar", "1.2.13.2": "grammar", "1.2.13.3": "grammar", "1.2.13.4": "grammar", "1.2.14.1": "grammar", "1.2.14.2": "grammar", "1.2.14.3": "grammar", "1.2.14.4": "grammar", "1.2.14.5": "grammar", "1.2.15.1": "grammar", "1.2.15.2": "grammar", "1.2.15.3": "grammar", "1.2.15.4": "grammar", "1.2.15.5": "grammar", "1.2.16.1": "grammar", "1.2.16.2": "grammar", "1.2.16.3": "grammar", "1.2.16.4": "grammar", "1.2.16.5": "grammar", "1.2.16.6": "grammar", "1.2.16.7": "grammar", "1.2.16.8": "grammar", "1.2.16.9": "grammar", "1.2.16.10": "grammar", "1.2.16.11": "grammar", "1.2.16.12": "grammar", "1.2.17.1": "grammar", "1.2.17.2": "grammar", "1.2.17.3": "grammar", "1.2.17.4": "grammar", "1.2.17.5": "grammar", "1.2.17.6": "grammar", "1.2.18.1": "grammar", "1.2.18.2": "grammar", "1.2.18.3": "grammar", "1.2.18.4": "grammar", "1.2.18.5": "grammar", "1.2.18.6": "grammar", "1.2.18.7": "grammar", "1.2.19.1": "grammar", "1.2.19.2": "grammar", "1.2.19.3": "grammar", "1.2.19.4": "grammar", "1.2.19.5": "grammar", "1.2.19.6": "grammar", "1.2.19.7": "grammar", "1.2.20.1": "listening", "1.2.20.2": "listening", "1.2.20.3": "listening", "1.2.20.4": "listening", "1.2.20.5": "listening", "1.2.20.6": "listening", "1.2.20.7": "listening", "1.2.20.8": "listening", "1.2.21.1": "reading", "1.2.21.2": "reading", "1.2.21.3": "reading", "1.2.22.1": "skills", "1.2.22.2": "skills", "1.2.22.3": "skills", "1.2.22.4": "skills", "1.2.22.5": "skills", "1.2.22.6": "skills", "1.2.22.7": "skills", "1.2.22.8": "skills", "1.2.22.9": "skills", "1.2.22.10": "skills", "1.2.23.1": "skills", "1.2.23.2": "skills", "1.2.23.3": "skills", "1.2.23.4": "skills", "1.2.23.5": "skills", "1.2.23.6": "skills"}, "tot": {"skills": 16, "grammar": 95, "vocab": 56, "reading": 14, "listening": 8}, "words": 191, "total": 189}</script><script>
+</div></div><script id="pdata" type="application/json">{"qsec": {"1.2.1.1": "vocab", "1.2.1.2": "vocab", "1.2.1.3": "vocab", "1.2.1.4": "vocab", "1.2.1.5": "vocab", "1.2.1.6": "vocab", "1.2.1.7": "vocab", "1.2.1.8": "vocab", "1.2.1.9": "vocab", "1.2.1.10": "vocab", "1.2.1.11": "vocab", "1.2.1.12": "vocab", "1.2.1.13": "vocab", "1.2.1.14": "vocab", "1.2.1.15": "vocab", "1.2.1.16": "vocab", "1.2.1.17": "vocab", "1.2.1.18": "vocab", "1.2.1.19": "vocab", "1.2.1.20": "vocab", "1.2.1.21": "vocab", "1.2.1.22": "vocab", "1.2.1.23": "vocab", "1.2.1.24": "vocab", "1.2.1.25": "vocab", "1.2.1.26": "vocab", "1.2.1.27": "vocab", "1.2.2.1": "vocab", "1.2.2.2": "vocab", "1.2.2.3": "vocab", "1.2.2.4": "vocab", "1.2.2.5": "vocab", "1.2.2.6": "vocab", "1.2.2.7": "vocab", "1.2.3.1": "vocab", "1.2.3.2": "vocab", "1.2.3.3": "vocab", "1.2.3.4": "vocab", "1.2.3.5": "vocab", "1.2.4.1": "reading", "1.2.4.2": "reading", "1.2.4.3": "reading", "1.2.4.4": "reading", "1.2.4.5": "reading", "1.2.4.6": "reading", "1.2.5.1": "vocab", "1.2.5.2": "vocab", "1.2.5.3": "vocab", "1.2.5.4": "vocab", "1.2.6.1": "reading", "1.2.6.2": "reading", "1.2.6.3": "reading", "1.2.6.4": "reading", "1.2.6.5": "reading", "1.2.7.1": "vocab", "1.2.7.2": "vocab", "1.2.7.3": "vocab", "1.2.7.4": "vocab", "1.2.7.5": "vocab", "1.2.7.6": "vocab", "1.2.8.1": "vocab", "1.2.8.2": "vocab", "1.2.8.3": "vocab", "1.2.8.4": "vocab", "1.2.8.5": "vocab", "1.2.8.6": "vocab", "1.2.8.7": "vocab", "1.2.9.1": "grammar", "1.2.9.2": "grammar", "1.2.9.3": "grammar", "1.2.9.4": "grammar", "1.2.9.5": "grammar", "1.2.9.6": "grammar", "1.2.9.7": "grammar", "1.2.9.8": "grammar", "1.2.9.9": "grammar", "1.2.9.10": "grammar", "1.2.9.11": "grammar", "1.2.9.12": "grammar", "1.2.9.13": "grammar", "1.2.9.14": "grammar", "1.2.9.15": "grammar", "1.2.9.16": "grammar", "1.2.9.17": "grammar", "1.2.9.18": "grammar", "1.2.9.19": "grammar", "1.2.9.20": "grammar", "1.2.10.1": "grammar", "1.2.10.2": "grammar", "1.2.10.3": "grammar", "1.2.10.4": "grammar", "1.2.10.5": "grammar", "1.2.10.6": "grammar", "1.2.10.7": "grammar", "1.2.10.8": "grammar", "1.2.10.9": "grammar", "1.2.11.1": "grammar", "1.2.11.2": "grammar", "1.2.11.3": "grammar", "1.2.11.4": "grammar", "1.2.11.5": "grammar", "1.2.11.6": "grammar", "1.2.11.7": "grammar", "1.2.11.8": "grammar", "1.2.11.9": "grammar", "1.2.11.10": "grammar", "1.2.11.11": "grammar", "1.2.12.1": "grammar", "1.2.12.2": "grammar", "1.2.12.3": "grammar", "1.2.12.4": "grammar", "1.2.12.5": "grammar", "1.2.12.6": "grammar", "1.2.12.7": "grammar", "1.2.12.8": "grammar", "1.2.12.9": "grammar", "1.2.13.1": "grammar", "1.2.13.2": "grammar", "1.2.13.3": "grammar", "1.2.13.4": "grammar", "1.2.14.1": "grammar", "1.2.14.2": "grammar", "1.2.14.3": "grammar", "1.2.14.4": "grammar", "1.2.14.5": "grammar", "1.2.15.1": "grammar", "1.2.15.2": "grammar", "1.2.15.3": "grammar", "1.2.15.4": "grammar", "1.2.15.5": "grammar", "1.2.16.1": "grammar", "1.2.16.2": "grammar", "1.2.16.3": "grammar", "1.2.16.4": "grammar", "1.2.16.5": "grammar", "1.2.16.6": "grammar", "1.2.16.7": "grammar", "1.2.16.8": "grammar", "1.2.16.9": "grammar", "1.2.16.10": "grammar", "1.2.16.11": "grammar", "1.2.16.12": "grammar", "1.2.17.1": "grammar", "1.2.17.2": "grammar", "1.2.17.3": "grammar", "1.2.17.4": "grammar", "1.2.17.5": "grammar", "1.2.17.6": "grammar", "1.2.18.1": "grammar", "1.2.18.2": "grammar", "1.2.18.3": "grammar", "1.2.18.4": "grammar", "1.2.18.5": "grammar", "1.2.18.6": "grammar", "1.2.18.7": "grammar", "1.2.19.1": "grammar", "1.2.19.2": "grammar", "1.2.19.3": "grammar", "1.2.19.4": "grammar", "1.2.19.5": "grammar", "1.2.19.6": "grammar", "1.2.19.7": "grammar", "1.2.20.1": "listening", "1.2.20.2": "listening", "1.2.20.3": "listening", "1.2.20.4": "listening", "1.2.20.5": "listening", "1.2.20.6": "listening", "1.2.20.7": "listening", "1.2.20.8": "listening", "1.2.21.1": "reading", "1.2.21.2": "reading", "1.2.21.3": "reading", "1.2.22.1": "skills", "1.2.22.2": "skills", "1.2.22.3": "skills", "1.2.22.4": "skills", "1.2.22.5": "skills", "1.2.22.6": "skills", "1.2.22.7": "skills", "1.2.22.8": "skills", "1.2.22.9": "skills", "1.2.22.10": "skills", "1.2.23.1": "skills", "1.2.23.2": "skills", "1.2.23.3": "skills", "1.2.23.4": "skills", "1.2.23.5": "skills", "1.2.23.6": "skills"}, "tot": {"skills": 16, "grammar": 95, "vocab": 56, "reading": 14, "listening": 8}, "words": 228, "total": 189}</script><script>
 (function(){
 var KEY='eng2.v2';
 var S=(function(){

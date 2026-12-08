@@ -181,8 +181,8 @@ button{font-family:inherit}
 .step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
 .lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
 
-.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 0;overflow-x:auto}
-.tbar a{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);padding:5px 10px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;flex:none}
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
 .tbar a .n{color:var(--muted);font-size:10px}
 .tb{scroll-margin-top:112px}
 .noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
@@ -305,6 +305,11 @@ button{font-family:inherit}
 .fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
 .figp img{height:210px}
 @media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 1 · الدرس 1<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow cur" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="listening" href="listening.html"><span class="idx">05</span><span class="nm">ليسننج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="./../unit1.html">الوحدة 1</a></div></div></div>
 <div class="wrap">
@@ -314,7 +319,7 @@ button{font-family:inherit}
    <div class="ssub">كلمات الدرس من الكتاب والترجمة بتاعتنا</div>
  </div>
  <div class="ins ar2" style="margin:2px 0 10px">دوس على الكلمة لما تحس إنك عرفتها، هتتشال من كلمات المراجعة</div>
- <div class="tbar" dir="ltr"><a href="#tA">A<span class="n">18</span></a><a href="#tB">B<span class="n">32</span></a><a href="#tC">C<span class="n">32</span></a><a href="#tD">D<span class="n">20</span></a><a href="#tE">E<span class="n">73</span></a></div><div class="tb" id="tA"><div class="block-h"><span class="ins">18 كلمة · كتاب الشرح · pp7-8</span><span class="ins" dir="ltr">A. Key vocabulary</span></div><div class="vlist"><div class="vw" data-w="absolute word">
+ <div class="tbar" dir="ltr"><a href="#tv0">A<span class="n">18</span></a><a href="#tv1">B<span class="n">32</span></a><a href="#tv2">C<span class="n">32</span></a><a href="#tv3">D<span class="n">20</span></a><a href="#tv4">E<span class="n">73</span></a><a href="#tv5" class="wide">Verbal collocations (verb + noun)<span class="n">24</span></a><a href="#tv6" class="wide">Expressions and idioms<span class="n">26</span></a><a href="#tv7" class="wide">Verb + preposition<span class="n">9</span></a></div><div class="tb" id="tv0"><div class="block-h"><span class="ins">18 كلمة · كتاب الشرح · pp7-8</span><span class="ins" dir="ltr">A · A. Key vocabulary</span></div><div class="vlist"><div class="vw" data-w="absolute word">
   <div class="vtop"><span class="w">absolute word</span><span class="pos">n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">كلمة مطلقة</span><span class="src">من الكتاب</span></div>
   <div class="ex">"Always" and "never" are absolute words.</div>
@@ -322,19 +327,19 @@ button{font-family:inherit}
   <div class="dfn">a word that states an idea with full confidence</div>
 </div><div class="vw" data-w="bias">
   <div class="vtop"><span class="w">bias</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">تحيّز</span><span class="src">من الكتاب</span></div>
   <div class="ex">The article showed bias against teenagers.</div>
   <div class="coll">bias against / towards / in favour of + noun</div>
   <div class="dfn">a strong opinion or preference that makes judgement unfair</div>
 </div><div class="vw" data-w="biased">
   <div class="vtop"><span class="w">biased</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">متحيّز</span><span class="src">من الكتاب</span></div>
   <div class="ex">The report was biased because it ignored the other side.</div>
   <div class="coll">biased against / towards / in favour of + noun</div>
   <div class="dfn">supporting one side unfairly</div>
 </div><div class="vw" data-w="biased language">
   <div class="vtop"><span class="w">biased language</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">لغة متحيّزة</span><span class="src">من الكتاب</span></div>
   <div class="ex">"Teenagers waste all their time" is biased language.</div>
   
   <div class="dfn">words that show a strong opinion and are not fair or neutral</div>
@@ -358,7 +363,7 @@ button{font-family:inherit}
   <div class="dfn">changing quickly</div>
 </div><div class="vw" data-w="hedging word">
   <div class="vtop"><span class="w">hedging word</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">كلمة تحوّط</span><span class="src">من الكتاب</span></div>
   <div class="ex">"May" and "might" are hedging words.</div>
   
   <div class="dfn">a word that shows uncertainty or caution</div>
@@ -394,7 +399,7 @@ button{font-family:inherit}
   <div class="dfn">to change the form or character of something</div>
 </div><div class="vw" data-w="rhetorical question">
   <div class="vtop"><span class="w">rhetorical question</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">سؤال بلاغي</span><span class="src">من الكتاب</span></div>
   <div class="ex">"Who wants to fail?" is a rhetorical question.</div>
   
   <div class="dfn">a question that needs no answer and makes the reader think</div>
@@ -422,7 +427,7 @@ button{font-family:inherit}
   <div class="ex">Social comparison can make teenagers feel unhappy.</div>
   <div class="coll">social comparison with + noun</div>
   <div class="dfn">evaluating yourself by comparing yourself to others</div>
-</div></div></div><div class="tb" id="tB"><div class="block-h"><span class="ins">32 كلمة · كتاب الشرح · pp8-9</span><span class="ins" dir="ltr">B. Important vocabulary</span></div><div class="vlist"><div class="vw" data-w="acquaintance">
+</div></div></div><div class="tb" id="tv1"><div class="block-h"><span class="ins">32 كلمة · كتاب الشرح · pp8-9</span><span class="ins" dir="ltr">B · B. Important vocabulary</span></div><div class="vlist"><div class="vw" data-w="acquaintance">
   <div class="vtop"><span class="w">acquaintance</span><span class="pos">n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">معرفة شخص تعرفه</span><span class="src">من الكتاب</span></div>
   <div class="ex">She invited a few acquaintances to the party.</div>
@@ -466,13 +471,13 @@ button{font-family:inherit}
   <div class="dfn">a feeling of not being pleased or happy with something</div>
 </div><div class="vw" data-w="expectation">
   <div class="vtop"><span class="w">expectation</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">توقّع</span><span class="src">من الكتاب</span></div>
   <div class="ex">Perfect posts create unrealistic expectations.</div>
   <div class="coll">expectation of + noun / that-clause; meet / exceed expectations</div>
   <div class="dfn">a belief that something will happen or be good</div>
 </div><div class="vw" data-w="filtered">
   <div class="vtop"><span class="w">filtered</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">مُعدَّل بفلتر</span><span class="src">من الكتاب</span></div>
   <div class="ex">The filtered photo made her skin look smooth.</div>
   <div class="coll">filtered + noun</div>
   <div class="dfn">changed by an app so that it looks better</div>
@@ -556,7 +561,7 @@ button{font-family:inherit}
   <div class="dfn">choosing only some things and leaving out others</div>
 </div><div class="vw" data-w="sensitive">
   <div class="vtop"><span class="w">sensitive</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">حسّاس</span><span class="src">من الكتاب</span></div>
   <div class="ex">Teenagers are sensitive about their photos.</div>
   <div class="coll">sensitive to + noun</div>
   <div class="dfn">easily hurt or affected</div>
@@ -574,7 +579,7 @@ button{font-family:inherit}
   <div class="dfn">a fact shown as a number</div>
 </div><div class="vw" data-w="symptom">
   <div class="vtop"><span class="w">symptom</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">عَرَض</span><span class="src">من الكتاب</span></div>
   <div class="ex">Headaches can be a symptom of stress.</div>
   <div class="coll">a symptom of + noun</div>
   <div class="dfn">a sign that shows an illness or problem</div>
@@ -586,13 +591,13 @@ button{font-family:inherit}
   <div class="dfn">a young person between 13 and 19 years old</div>
 </div><div class="vw" data-w="traditional media">
   <div class="vtop"><span class="w">traditional media</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">الإعلام التقليدي</span><span class="src">من الكتاب</span></div>
   <div class="ex">Grandpa trusts traditional media.</div>
   
   <div class="dfn">older forms of media such as TV and newspapers</div>
 </div><div class="vw" data-w="transform">
   <div class="vtop"><span class="w">transform</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">يحوّل / يُغيّر</span><span class="src">من الكتاب</span></div>
   <div class="ex">Apps transformed from simple tools into stages.</div>
   <div class="coll">transform A into B</div>
   <div class="dfn">to change completely</div>
@@ -614,7 +619,7 @@ button{font-family:inherit}
   <div class="ex">Viewers evaluate posts in their comments.</div>
   <div class="coll">viewer of + noun</div>
   <div class="dfn">a person who watches something</div>
-</div></div></div><div class="tb" id="tC"><div class="block-h"><span class="ins">32 كلمة · كتاب الشرح · pp9-10</span><span class="ins" dir="ltr">C. Core lesson vocabulary</span></div><div class="vlist"><div class="vw" data-w="highlight">
+</div></div></div><div class="tb" id="tv2"><div class="block-h"><span class="ins">32 كلمة · كتاب الشرح · pp9-10</span><span class="ins" dir="ltr">C · C. Core lesson vocabulary</span></div><div class="vlist"><div class="vw" data-w="highlight">
   <div class="vtop"><span class="w">highlight</span><span class="pos">v / n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">يسلط الضوء على أبرز</span><span class="src">من الكتاب</span></div>
   <div class="ex">The report highlights the risks of late-night scrolling.</div>
@@ -640,7 +645,7 @@ button{font-family:inherit}
   <div class="dfn">a group of people with a shared aim; a link between two things</div>
 </div><div class="vw" data-w="inspire">
   <div class="vtop"><span class="w">inspire</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">يُلهم</span><span class="src">من الكتاب</span></div>
   <div class="ex">Her story inspired many girls to start a blog.</div>
   <div class="coll">inspire A to + infinitive; inspire + noun</div>
   <div class="dfn">to make someone want to do something</div>
@@ -712,13 +717,13 @@ button{font-family:inherit}
   <div class="dfn">easy to see or understand</div>
 </div><div class="vw" data-w="social connection">
   <div class="vtop"><span class="w">social connection</span><span class="pos">n</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">علاقة اجتماعية</span><span class="src">من الكتاب</span></div>
   <div class="ex">Online groups can create real social connection.</div>
   <div class="coll">social connection with + noun</div>
   <div class="dfn">a link between people that makes them feel close</div>
 </div><div class="vw" data-w="specially">
   <div class="vtop"><span class="w">specially</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">خصيصًا</span><span class="src">من الكتاب</span></div>
   <div class="ex">The filter was specially designed for selfies.</div>
   <div class="coll">specially + past participle</div>
   <div class="dfn">for one particular purpose</div>
@@ -772,7 +777,7 @@ button{font-family:inherit}
   <div class="dfn">a habit of behaving in a certain way</div>
 </div><div class="vw" data-w="express">
   <div class="vtop"><span class="w">express</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">يعبّر عن</span><span class="src">من الكتاب</span></div>
   <div class="ex">Users express their opinions in comments.</div>
   <div class="coll">express + noun; express yourself</div>
   <div class="dfn">to show a feeling or idea in words or actions</div>
@@ -806,7 +811,7 @@ button{font-family:inherit}
   <div class="ex">Traditional media includes newspapers and TV.</div>
   <div class="coll">traditional + noun</div>
   <div class="dfn">following older customs or methods</div>
-</div></div></div><div class="tb" id="tD"><div class="block-h"><span class="ins">20 كلمة · كتاب الشرح · pp10-11</span><span class="ins" dir="ltr">D. Words from the lesson texts (reading and listening)</span></div><div class="vlist"><div class="vw" data-w="action">
+</div></div></div><div class="tb" id="tv3"><div class="block-h"><span class="ins">20 كلمة · كتاب الشرح · pp10-11</span><span class="ins" dir="ltr">D · D. Words from the lesson texts (reading and listening)</span></div><div class="vlist"><div class="vw" data-w="action">
   <div class="vtop"><span class="w">action</span><span class="pos">n</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">إجراء فعل</span><span class="src">من الكتاب</span></div>
   <div class="ex">Healthy actions include walking and sleeping well.</div>
@@ -832,7 +837,7 @@ button{font-family:inherit}
   <div class="dfn">to say what someone or something is like</div>
 </div><div class="vw" data-w="especially">
   <div class="vtop"><span class="w">especially</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">خاصّة</span><span class="src">من الكتاب</span></div>
   <div class="ex">Sleep is especially important for teenagers.</div>
   <div class="coll">especially + adjective / noun phrase</div>
   <div class="dfn">more than usual or more than others</div>
@@ -856,7 +861,7 @@ button{font-family:inherit}
   <div class="dfn">normal; not special</div>
 </div><div class="vw" data-w="particularly">
   <div class="vtop"><span class="w">particularly</span><span class="pos">adv</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">خاصّة</span><span class="src">من الكتاب</span></div>
   <div class="ex">Teenagers are particularly sensitive to comparison.</div>
   <div class="coll">particularly + adjective</div>
   <div class="dfn">especially</div>
@@ -898,7 +903,7 @@ button{font-family:inherit}
   <div class="dfn">to behave towards someone in a certain way</div>
 </div><div class="vw" data-w="unlike">
   <div class="vtop"><span class="w">unlike</span><span class="pos">prep</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">بخلاف</span><span class="src">من الكتاب</span></div>
   <div class="ex">Unlike traditional media, social media hides the gap.</div>
   <div class="coll">unlike + noun</div>
   <div class="dfn">different from</div>
@@ -926,7 +931,7 @@ button{font-family:inherit}
   <div class="ex">Social media shows a perfect version of life.</div>
   <div class="coll">perfect + noun</div>
   <div class="dfn">without any fault</div>
-</div></div></div><div class="tb" id="tE"><div class="block-h"><span class="ins">73 كلمة · كتاب الشرح · pp11-14</span><span class="ins" dir="ltr">E. More useful words</span></div><div class="vlist"><div class="vw" data-w="exaggerate">
+</div></div></div><div class="tb" id="tv4"><div class="block-h"><span class="ins">73 كلمة · كتاب الشرح · pp11-14</span><span class="ins" dir="ltr">E · E. More useful words</span></div><div class="vlist"><div class="vw" data-w="exaggerate">
   <div class="vtop"><span class="w">exaggerate</span><span class="pos">v</span><span class="known">عرفتها</span></div>
   <div class="armean"><span class="arv">يبالغ</span><span class="src">من الكتاب</span></div>
   <div class="ex">Some posts exaggerate how happy people really are.</div>
@@ -958,7 +963,7 @@ button{font-family:inherit}
   <div class="dfn">to check that something is true</div>
 </div><div class="vw" data-w="claim">
   <div class="vtop"><span class="w">claim</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">ادعاء / يدّعي</span><span class="src">من الكتاب</span></div>
   <div class="ex">The claim was not supported by evidence.</div>
   <div class="coll">claim + that-clause; claim to + infinitive</div>
   <div class="dfn">a statement that something is true, often without proof</div>
@@ -994,7 +999,7 @@ button{font-family:inherit}
   <div class="dfn">to make someone agree or do something</div>
 </div><div class="vw" data-w="manipulate">
   <div class="vtop"><span class="w">manipulate</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">يتلاعب بـ</span><span class="src">من الكتاب</span></div>
   <div class="ex">Some posts manipulate how we feel.</div>
   <div class="coll">manipulate + noun</div>
   <div class="dfn">to control someone or something in a clever way</div>
@@ -1144,7 +1149,7 @@ button{font-family:inherit}
   <div class="dfn">words that show a strong, unfair opinion</div>
 </div><div class="vw" data-w="update">
   <div class="vtop"><span class="w">update</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">تحديث / يحدّث</span><span class="src">من الكتاب</span></div>
   <div class="ex">She posts a daily update about her routine.</div>
   <div class="coll">update on + noun</div>
   <div class="dfn">a new version or recent piece of news</div>
@@ -1246,7 +1251,7 @@ button{font-family:inherit}
   <div class="dfn">a click that shows you enjoy a post</div>
 </div><div class="vw" data-w="comment">
   <div class="vtop"><span class="w">comment</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">تعليق / يعلّق</span><span class="src">من الكتاب</span></div>
   <div class="ex">She read the comments below the video.</div>
   <div class="coll">comment on / about + noun</div>
   <div class="dfn">an opinion written under a post</div>
@@ -1300,7 +1305,7 @@ button{font-family:inherit}
   <div class="dfn">ashamed in front of others</div>
 </div><div class="vw" data-w="ashamed">
   <div class="vtop"><span class="w">ashamed</span><span class="pos">adj</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">خجلان</span><span class="src">من الكتاب</span></div>
   <div class="ex">He was ashamed of his mistake.</div>
   <div class="coll">ashamed of + noun / V-ing</div>
   <div class="dfn">feeling guilty or embarrassed</div>
@@ -1348,13 +1353,13 @@ button{font-family:inherit}
   <div class="dfn">not real</div>
 </div><div class="vw" data-w="edit">
   <div class="vtop"><span class="w">edit</span><span class="pos">v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">يحرر / يعدّل</span><span class="src">من الكتاب</span></div>
   <div class="ex">She edited the photo before posting.</div>
   <div class="coll">edit + noun</div>
   <div class="dfn">to change a text or picture to improve it</div>
 </div><div class="vw" data-w="filter">
   <div class="vtop"><span class="w">filter</span><span class="pos">n / v</span><span class="known">عرفتها</span></div>
-  <div class="noar">الكتاب مش كاتب لها ترجمة</div>
+  <div class="armean"><span class="arv">فلتر / يصفّي</span><span class="src">من الكتاب</span></div>
   <div class="ex">The filter smoothed her skin.</div>
   <div class="coll">filter + noun</div>
   <div class="dfn">a tool that changes how a photo looks</div>
@@ -1364,6 +1369,288 @@ button{font-family:inherit}
   <div class="ex">Reality is less perfect than a photo.</div>
   <div class="coll">in reality; reality of + noun</div>
   <div class="dfn">the way things really are</div>
+</div></div></div><div class="tb" id="tv5"><div class="block-h"><span class="ins">24 صف · كتاب الشرح · pp15-16</span><span class="ins" dir="ltr">Verbal collocations (verb + noun)</span></div><div class="vlist"><div class="vw" data-w="create">
+  <div class="vtop"><span class="w">create</span><span class="coll2">unrealistic expectations</span></div>
+  
+</div><div class="vw" data-w="report">
+  <div class="vtop"><span class="w">report</span><span class="coll2">symptoms</span></div>
+  
+</div><div class="vw" data-w="draw ... into">
+  <div class="vtop"><span class="w">draw ... into</span><span class="coll2">the topic</span></div>
+  
+</div><div class="vw" data-w="reshape">
+  <div class="vtop"><span class="w">reshape</span><span class="coll2">self-image</span></div>
+  
+</div><div class="vw" data-w="inspire">
+  <div class="vtop"><span class="w">inspire</span><span class="coll2">healthy habits</span></div>
+  
+</div><div class="vw" data-w="shape">
+  <div class="vtop"><span class="w">shape</span><span class="coll2">how ... think / feel</span></div>
+  
+</div><div class="vw" data-w="play">
+  <div class="vtop"><span class="w">play</span><span class="coll2">a major role</span></div>
+  
+</div><div class="vw" data-w="treat ... as">
+  <div class="vtop"><span class="w">treat ... as</span><span class="coll2">a complete picture</span></div>
+  
+</div><div class="vw" data-w="post">
+  <div class="vtop"><span class="w">post</span><span class="coll2">a photo, a video, a comment, an update</span></div>
+  
+</div><div class="vw" data-w="share">
+  <div class="vtop"><span class="w">share</span><span class="coll2">a story, an opinion, your location, a link</span></div>
+  
+</div><div class="vw" data-w="follow">
+  <div class="vtop"><span class="w">follow</span><span class="coll2">an account, a trend, an influencer</span></div>
+  
+</div><div class="vw" data-w="face">
+  <div class="vtop"><span class="w">face</span><span class="coll2">pressure, criticism, a challenge, the truth</span></div>
+  
+</div><div class="vw" data-w="build">
+  <div class="vtop"><span class="w">build</span><span class="coll2">self-esteem, confidence, a following, trust</span></div>
+  
+</div><div class="vw" data-w="damage">
+  <div class="vtop"><span class="w">damage</span><span class="coll2">self-esteem, relationships, your reputation</span></div>
+  
+</div><div class="vw" data-w="compare ... with / to">
+  <div class="vtop"><span class="w">compare ... with / to</span><span class="coll2">others, yourself, two posts</span></div>
+  
+</div><div class="vw" data-w="spend">
+  <div class="vtop"><span class="w">spend</span><span class="coll2">time online, hours scrolling, money on ads</span></div>
+  
+</div><div class="vw" data-w="set">
+  <div class="vtop"><span class="w">set</span><span class="coll2">an example, a goal, a limit, a trend</span></div>
+  
+</div><div class="vw" data-w="feel">
+  <div class="vtop"><span class="w">feel</span><span class="coll2">pressure, insecure, left out, under stress</span></div>
+  
+</div><div class="vw" data-w="raise">
+  <div class="vtop"><span class="w">raise</span><span class="coll2">awareness, concerns, a question</span></div>
+  
+</div><div class="vw" data-w="take">
+  <div class="vtop"><span class="w">take</span><span class="coll2">a break, a photo, a risk, a closer look</span></div>
+  
+</div><div class="vw" data-w="give">
+  <div class="vtop"><span class="w">give</span><span class="coll2">an example, a reason, an opinion, advice</span></div>
+  
+</div><div class="vw" data-w="make">
+  <div class="vtop"><span class="w">make</span><span class="coll2">a comparison, a point, a claim, a decision</span></div>
+  
+</div><div class="vw" data-w="set a">
+  <div class="vtop"><span class="w">set a</span><span class="coll2">good / bad example for others</span></div>
+  
+</div><div class="vw" data-w="have">
+  <div class="vtop"><span class="w">have</span><span class="coll2">a positive / negative effect on self-image</span></div>
+  
+</div></div></div><div class="tb" id="tv6"><div class="block-h"><span class="ins">26 كلمة · كتاب الشرح · p16</span><span class="ins" dir="ltr">Expressions and idioms</span></div><div class="vlist"><div class="vw" data-w="a false image of reality">
+  <div class="vtop"><span class="w">a false image of reality</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">صورة زائفة عن الواقع</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="highly curated stages">
+  <div class="vtop"><span class="w">highly curated stages</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">منصات مُنتقاة بعناية</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="perfectly balanced diet">
+  <div class="vtop"><span class="w">perfectly balanced diet</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">نظام غذائي متوازن تمامًا</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="identity formation">
+  <div class="vtop"><span class="w">identity formation</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تكوين الهوية</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="image-based platforms">
+  <div class="vtop"><span class="w">image-based platforms</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">منصات قائمة على الصور</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="low self-esteem">
+  <div class="vtop"><span class="w">low self-esteem</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">انخفاض تقدير الذات</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="no excuses">
+  <div class="vtop"><span class="w">no excuses</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">لا أعذار</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="warrant guidelines for">
+  <div class="vtop"><span class="w">warrant guidelines for</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تستدعي وضع إرشادات لـ</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="keep up appearances">
+  <div class="vtop"><span class="w">keep up appearances</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الحفاظ على المظهر الجيد أمام الناس</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="keep up with the joneses">
+  <div class="vtop"><span class="w">keep up with the Joneses</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مجاراة الآخرين في أسلوب حياتهم</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a picture is worth a thousand words">
+  <div class="vtop"><span class="w">a picture is worth a thousand words</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الصورة تغني عن ألف كلمة</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="don't judge a book by its cover">
+  <div class="vtop"><span class="w">don't judge a book by its cover</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">لا تحكم من المظهر الخارجي</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="all that glitters is not gold">
+  <div class="vtop"><span class="w">all that glitters is not gold</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ليس كل ما يلمع ذهبًا</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="the grass is always greener on the other side">
+  <div class="vtop"><span class="w">the grass is always greener on the other side</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">العشب أخضر دائمًا عند الجار</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="put your best foot forward">
+  <div class="vtop"><span class="w">put your best foot forward</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">أظهر أفضل ما عندك</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="go viral">
+  <div class="vtop"><span class="w">go viral</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ينتشر بسرعة على الإنترنت</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="in the spotlight">
+  <div class="vtop"><span class="w">in the spotlight</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">تحت الأضواء</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="behind the scenes">
+  <div class="vtop"><span class="w">behind the scenes</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">وراء الكواليس</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="at face value">
+  <div class="vtop"><span class="w">at face value</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">على ظاهره</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="take with a pinch of salt">
+  <div class="vtop"><span class="w">take with a pinch of salt</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">خذه بتحفظ وليس على علاته</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="real life vs online life">
+  <div class="vtop"><span class="w">real life vs online life</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الحياة الحقيقية مقابل الحياة على الإنترنت</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="peer pressure">
+  <div class="vtop"><span class="w">peer pressure</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ضغط الأقران</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="fear of missing out">
+  <div class="vtop"><span class="w">fear of missing out</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">الخوف من فوات الأحداث</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="a double-edged sword">
+  <div class="vtop"><span class="w">a double-edged sword</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">سيف ذو حدين</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="food for thought">
+  <div class="vtop"><span class="w">food for thought</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">مادة للتفكير</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div><div class="vw" data-w="in the long run">
+  <div class="vtop"><span class="w">in the long run</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">على المدى البعيد</span><span class="src">من الكتاب</span></div>
+  
+  
+  
+</div></div></div><div class="tb" id="tv7"><div class="block-h"><span class="ins">9 كلمة · كتاب الشرح · p16</span><span class="ins" dir="ltr">Verb + preposition</span></div><div class="vlist"><div class="vw" data-w="be linked to">
+  <div class="vtop"><span class="w">be linked to</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">ارتبط بـ</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">be linked to</div>
+  
+</div><div class="vw" data-w="compare (...) to / with">
+  <div class="vtop"><span class="w">compare (...) to / with</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يقارن بـ</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">compare (...) to / with</div>
+  
+</div><div class="vw" data-w="draw (...) into">
+  <div class="vtop"><span class="w">draw (...) into</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يجذب إلى</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">draw (...) into</div>
+  
+</div><div class="vw" data-w="fail at">
+  <div class="vtop"><span class="w">fail at</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يفشل في</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">fail at</div>
+  
+</div><div class="vw" data-w="present ... as">
+  <div class="vtop"><span class="w">present ... as</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يقدّم ... على أنه</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">present ... as</div>
+  
+</div><div class="vw" data-w="reshape (...) into">
+  <div class="vtop"><span class="w">reshape (...) into</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعيد تشكيل...إلى</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">reshape (...) into</div>
+  
+</div><div class="vw" data-w="start with">
+  <div class="vtop"><span class="w">start with</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يبدأ بـ</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">start with</div>
+  
+</div><div class="vw" data-w="transform from ... into">
+  <div class="vtop"><span class="w">transform from ... into</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يتحول من...إلى</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">transform from ... into</div>
+  
+</div><div class="vw" data-w="treat ... as">
+  <div class="vtop"><span class="w">treat ... as</span><span class="known">عرفتها</span></div>
+  <div class="armean"><span class="arv">يعامل...على أنه</span><span class="src">من الكتاب</span></div>
+  
+  <div class="coll">treat ... as</div>
+  
 </div></div></div><div class="qgroup"><div class="qg-h"><span class="ins" dir="ltr">Key and Important Vocabulary in Context</span><span class="ins ar2 num">26 سؤال</span></div><article class="q" data-q="V1.1" data-ans="rhetorical" data-al="b">
   <div class="meta"><span class="ins" dir="ltr">Q01</span></div>
   <p class="stem">The lecturer said, "Who wants to live under pressure?" He asked a/an ............. question to make the students think, not to receive an answer.</p>
