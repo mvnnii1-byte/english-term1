@@ -1215,6 +1215,7 @@ if(mb&&mn){
   mb.addEventListener('click',function(){mn.classList.add('open');});
   var mx=document.getElementById('menux'); if(mx)mx.addEventListener('click',function(){mn.classList.remove('open');});
   mn.addEventListener('click',function(e){if(e.target===mn)mn.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&mn.classList.contains('open')){mn.classList.remove('open');if(mb)mb.focus();}});
 }
 
 var sd=document.getElementById('sdone');
