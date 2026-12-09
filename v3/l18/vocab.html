@@ -2507,7 +2507,7 @@ each('.vw',function(r){
   var w=r.getAttribute('data-w'), wd=r.querySelector('.w');
   if(S.v[w]==='recalled')r.classList.add('rec');
   (wd||r).addEventListener('click',function(){
-    if(S.v[w]==='recalled'){delete S.v[w];r.classList.remove('rec');}
+    if(S.v[w]==='recalled'){S.v[w]='';r.classList.remove('rec');}
     else{S.v[w]='recalled';r.classList.add('rec');}
     save();paint();
   });
