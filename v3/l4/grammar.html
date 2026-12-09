@@ -1392,6 +1392,7 @@ function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
 function nAll(){return Object.keys(S.q).length;}
 function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
 function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+window.__paint=function(){try{paint()}catch(e){}};
 
 function paint(){
   each('[data-sec]',function(el){
