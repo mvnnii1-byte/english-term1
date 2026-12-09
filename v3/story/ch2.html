@@ -723,10 +723,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec": {"S2.1.1": "story2", "S2.1.2": "story2", "S2.1.3": "story2", "S2.1.4": "story2", "S2.1.5": "story2", "S2.1.6": "story2", "S2.1.7": "story2", "S2.1.8": "story2", "S2.2.1": "story2", "S2.2.2": "story2", "S2.3.1": "story2", "S2.3.2": "story2", "S2.3.3": "story2", "S2.3.4": "story2", "S2.3.5": "story2", "S2.3.6": "story2", "S2.3.7": "story2", "S2.3.8": "story2", "S2.3.9": "story2", "S2.3.10": "story2", "S2.3.11": "story2", "S2.3.12": "story2", "S2.4.1": "story2", "S2.4.2": "story2", "S2.4.3": "story2", "S2.4.4": "story2", "S2.5.1": "story2", "S2.5.2": "story2", "S2.5.3": "story2", "S2.5.4": "story2", "S2.5.5": "story2", "S2.6.1": "story2", "S2.6.2": "story2"}, "tot": {"story2": 33}, "words": 10, "total": 33}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

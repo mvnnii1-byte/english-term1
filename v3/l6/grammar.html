@@ -459,10 +459,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"l6-g-1":"grammar","l6-g-3":"grammar","l6-g-4":"grammar","l6-g-5":"grammar","l6-g-6":"grammar","l6-g-7":"grammar","l6-g-8":"grammar","l6-g-9":"grammar","l6-g-10":"grammar","l6-g-11":"grammar","l6-g-12":"grammar","l6-g-13":"grammar","l6-g-14":"grammar","RW6.2":"grammar","RW6.15":"grammar"},"tot":{"grammar":15},"words":123,"total":15}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

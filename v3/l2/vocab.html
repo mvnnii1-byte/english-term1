@@ -2235,10 +2235,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"2.vocab.1":"vocab","2.vocab.2":"vocab","2.vocab.3":"vocab","2.vocab.4":"vocab","2.vocab.5":"vocab","2.vocab.6":"vocab","2.vocab.7":"vocab","2.vocab.8":"vocab","2.vocab.9":"vocab","2.vocab.10":"vocab","2.vocab.11":"vocab","2.vocab.12":"vocab","2.vocab.13":"vocab","2.vocab.14":"vocab","2.vocab.15":"vocab","2.vocab.16":"vocab","2.vocab.17":"vocab","2.vocab.18":"vocab","2.vocab.19":"vocab","2.vocab.20":"vocab","2.vocab.21":"vocab","2.vocab.22":"vocab","2.vocab.23":"vocab","2.vocab.24":"vocab","2.vocab.25":"vocab","2.vocab.26":"vocab","2.vocab.27":"vocab","2.vocab.28":"vocab","2.vocab.29":"vocab","2.vocab.30":"vocab","2.vocab.31":"vocab","2.vocab.32":"vocab","2.vocab.33":"vocab","2.vocab.34":"vocab","2.vocab.35":"vocab","2.vocab.36":"vocab","2.vocab.37":"vocab","2.vocab.38":"vocab","2.vocab.39":"vocab","2.vocab.40":"vocab","2.vocab.41":"vocab","2.vocab.42":"vocab","2.vocab.43":"vocab","2.vocab.44":"vocab","2.vocab.45":"vocab","2.vocab.46":"vocab","2.vocab.47":"vocab","2.vocab.48":"vocab","2.vocab.49":"vocab","2.vocab.50":"vocab","2.vocab.51":"vocab","2.vocab.52":"vocab","2.vocab.53":"vocab","2.vocab.54":"vocab","2.vocab.55":"vocab","2.vocab.56":"vocab"},"tot":{"vocab":56},"words":228,"total":56}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

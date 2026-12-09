@@ -737,10 +737,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"W.1":"skills","W.2":"skills","W.3":"skills","W.4":"skills","W.5":"skills","W.6":"skills","W.7":"skills","W.8":"skills","W.9":"skills","W.10":"skills","W.11":"skills","W.12":"skills","W.13":"skills","W.14":"skills","W.15":"skills","W.16":"skills","W.17":"skills","W.18":"skills","W.19":"skills","W.20":"skills","J.1":"skills","J.2":"skills","J.3":"skills","J.4":"skills","J.5":"skills","J.6":"skills","J.7":"skills","J.8":"skills"},"tot":{"skills":28},"words":234,"total":28}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

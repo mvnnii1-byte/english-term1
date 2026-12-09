@@ -1983,10 +1983,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"4.vocab.1":"vocab","4.vocab.2":"vocab","4.vocab.3":"vocab","4.vocab.4":"vocab","4.vocab.5":"vocab","4.vocab.6":"vocab","4.vocab.7":"vocab","4.vocab.8":"vocab","4.vocab.9":"vocab","4.vocab.10":"vocab","4.vocab.11":"vocab","4.vocab.12":"vocab","4.vocab.13":"vocab","4.vocab.14":"vocab","4.vocab.15":"vocab","4.vocab.16":"vocab","4.vocab.17":"vocab","4.vocab.18":"vocab","4.vocab.19":"vocab","4.vocab.20":"vocab","4.vocab.21":"vocab","4.vocab.22":"vocab","4.vocab.23":"vocab","4.vocab.24":"vocab","4.vocab.25":"vocab","4.vocab.26":"vocab","4.vocab.27":"vocab","4.vocab.28":"vocab","4.vocab.29":"vocab","4.vocab.30":"vocab","4.vocab.31":"vocab","4.vocab.32":"vocab","4.vocab.33":"vocab","4.vocab.34":"vocab","4.vocab.35":"vocab","4.vocab.36":"vocab","4.vocab.37":"vocab","4.vocab.38":"vocab","4.vocab.39":"vocab","4.vocab.40":"vocab","4.vocab.41":"vocab","4.vocab.42":"vocab","4.vocab.43":"vocab","4.vocab.44":"vocab","4.vocab.45":"vocab","4.vocab.46":"vocab","4.vocab.47":"vocab","4.vocab.48":"vocab","4.vocab.49":"vocab","4.vocab.50":"vocab","4.vocab.51":"vocab","4.vocab.52":"vocab","4.vocab.53":"vocab","4.vocab.54":"vocab","4.vocab.55":"vocab","4.vocab.56":"vocab","4.vocab.57":"vocab","4.vocab.58":"vocab","4.vocab.59":"vocab","4.vocab.60":"vocab"},"tot":{"vocab":60},"words":180,"total":60}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

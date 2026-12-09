@@ -501,10 +501,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"4.listening.1":"listening","4.listening.2":"listening","4.listening.3":"listening","4.listening.4":"listening","4.listening.5":"listening","4.listening.6":"listening","4.listening.7":"listening","4.listening.8":"listening"},"tot":{"listening":8},"words":180,"total":8}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

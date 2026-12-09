@@ -483,10 +483,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"10.reading.1":"reading","10.reading.2":"reading","10.reading.3":"reading","10.reading.4":"reading","10.reading.5":"reading","10.reading.6":"reading"},"tot":{"reading":6},"words":102,"total":6}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}

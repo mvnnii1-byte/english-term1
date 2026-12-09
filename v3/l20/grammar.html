@@ -449,10 +449,11 @@ table{width:100%}
 </div></div><script id="pdata" type="application/json">{"qsec":{"RW20.1":"grammar","RW20.2":"grammar","RW20.3":"grammar","RW20.4":"grammar","RW20.5":"grammar","RW20.6":"grammar","RW20.7":"grammar","RW20.8":"grammar","RW20.9":"grammar","RW20.10":"grammar"},"tot":{"grammar":10},"words":72,"total":10}</script><script>
 (function(){
 var KEY='eng2.v2';
+var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
