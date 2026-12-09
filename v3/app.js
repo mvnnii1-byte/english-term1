@@ -68,6 +68,9 @@ var mergeEng=null;
   function rawGet(){return localStorage.getItem(K);}
 })();
 var BASE=sc?sc.src.replace(/app\.js.*$/,''):'';
+function qt(h){var open=true;return String(h).split(/(<[^>]+>)/).map(function(x,i){if(i%2)return x;return x.replace(/&quot;|"/g,function(){var r=open?'\u201c':'\u201d';open=!open;return r})}).join('')}
+function cut(t,n){t=String(t).replace(/\s+/g,' ').trim();if(t.length<=n)return t;var c=t.slice(0,n),i=c.lastIndexOf(' ');return (i>n*0.6?c.slice(0,i):c).replace(/[\s,;:.\-]+$/,'')+'\u2026'}
+function optText(q,a){var o=(q.o||[]);for(var i=0;i<o.length;i++){if(o[i][0]===a)return o[i][1]}return a}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fill(sel,v){Array.prototype.forEach.call(document.querySelectorAll(sel),function(e){e.textContent=v})}
 
@@ -125,7 +128,7 @@ function lab(q){
 window.ENG={lab:lab,S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:addDays,fill:fill,iso:iso};
 
 function ocard(q){
-  return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+q.stem+'</p>'+
+  return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+qt(q.stem)+'</p>'+
     '<button class="btn-step rev" type="button">Show the book answer</button>'+
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span>'+esc(q.ans)+'</span><span class="verdict"></span></div>'+
     '<div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button>'+
@@ -135,9 +138,9 @@ function qcard(q,opts){
   if(q.k==='open')return ocard(q);
   opts=opts||{};
   var o=(q.o||[]).map(function(p){
-    return '<button class="opt" data-l="'+p[0]+'"><span class="ltr">'+p[0]+'</span><span>'+esc(p[1])+'</span></button>';
+    return '<button class="opt" data-l="'+p[0]+'"><span class="ltr">'+p[0]+'</span><span>'+qt(esc(p[1]))+'</span></button>';
   }).join('');
-  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'"><p class="stem">'+q.stem+'</p>'+
+  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'"><p class="stem">'+qt(q.stem)+'</p>'+
     '<div class="opts">'+o+'</div>'+
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>'+esc(q.ans)+'</b></span>'+
     '<span class="verdict"></span></div></div></article>';
@@ -290,11 +293,11 @@ if(page==='mistakes'){
     if(list){
       if(!rows.length){list.innerHTML='<div class="kcard"><div class="ka">No mistakes saved yet.</div></div>';}
       else{
-        list.innerHTML=rows.map(function(r){
+        list.innerHTML=rows.map(function(r,ri){
           var lb=lab(r.q);
-          return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+(r.q.l?r.q.l:(r.q.ug?'G':'S'))+'</span><div class="mid">'+
-            '<div class="t">'+r.q.stem.replace(/<[^>]+>/g,'').slice(0,90)+'<small>'+lb+'</small></div>'+
-            '<div class="brow"><span class="ins">'+(r.a==='self'?'You rated it wrong \u00b7 book answer: ':'Your answer: '+esc(r.a)+' \u00b7 Correct: ')+esc(r.q.ans)+'</span></div></div>'+
+          return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+(ri+1)+'</span><div class="mid">'+
+            '<div class="t">'+qt(esc(cut(r.q.stem.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),90)))+'<small>'+lb+'</small></div>'+
+            '<div class="brow"><span class="ins">'+(r.a==='self'?'You rated it wrong \u00b7 book answer: ':'Your answer: '+qt(esc(optText(r.q,r.a)))+' \u00b7 Correct: ')+qt(esc(r.q.ans))+'</span></div></div>'+
             '<span class="go">Open</span></a>';
         }).join('');
       }
