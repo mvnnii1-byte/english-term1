@@ -85,16 +85,31 @@ function mark(id,st,nosave){
   else{S.redo[id]={st:0,due:addDays(TODAY,1)};}
   if(!nosave)save();
 }
-/* quiz / question-of-the-day: record the answer in the same store, one writer */
+/* quiz / question-of-the-day: record the answer in the same store, one writer.
+   A question counts for the day once, ever (eng2.seen holds the ids already
+   counted), so re-answering a reloaded card never adds a second count. */
+var SEEN='eng2.seen';
+function countSeen(id){
+  var seen;
+  try{seen=JSON.parse(localStorage.getItem(SEEN)||'null')}catch(e){seen=null}
+  if(!seen){seen={};for(var cid in S.q)seen[cid]=1;}
+  if(seen[id])return false;
+  seen[id]=1;
+  try{_set.call(localStorage,SEEN,JSON.stringify(seen))}catch(e){}
+  return true;
+}
 function recQ(a,ok){
   var id=a&&a.getAttribute?a.getAttribute('data-id'):null;
   if(!id)return;
   var b=a.querySelector('.opt.wrong')||a.querySelector('.opt.correct');
   var c=load();c.q=c.q||{};
+  var first=!c.q[id]&&countSeen(id);
   c.q[id]={ok:ok?1:0,t:Date.now(),a:b?b.getAttribute('data-l'):''};
   c.redo=c.redo||{};
   if(ok)delete c.redo[id];else c.redo[id]={st:0,due:addDays(TODAY,1)};
-  if(!c.days)c.days=S.days||{};
+  c.days=c.days||S.days||{};
+  if(first)c.days[TODAY]=(c.days[TODAY]||0)+1;
+  S.days=c.days;
   busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false;
   S.q[id]=c.q[id];S.redo=c.redo;
 }
@@ -187,7 +202,6 @@ function wireOpen(box,cb){
         var ok=b.getAttribute('data-self')==='ok';
         var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
         Array.prototype.forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
-        S.days[TODAY]=(S.days[TODAY]||0)+1;save();
         if(cb)cb(a,ok);
       });
     });
@@ -208,13 +222,37 @@ function wire(box,cb){
           else if(x===b)x.classList.add('wrong');
         });
         var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
-        S.days[TODAY]=(S.days[TODAY]||0)+1;save();
         if(cb)cb(a,ok);
       });
     });
   });
 }
 
+
+/* a card whose question is already answered comes back answered, not blank:
+   mergeEng counts a question once (its own seen list), so a reloaded page that
+   let the same question be answered again used to add a second day count */
+function restore(box){
+  var n=0,ok=0;
+  Array.prototype.forEach.call(box.querySelectorAll('article.q[data-id]'),function(a){
+    var id=a.getAttribute('data-id'),st=S.q[id];if(!st)return;
+    n++;if(st.ok)ok++;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    var al=a.getAttribute('data-al');
+    if(a.getAttribute('data-kind')==='open'||!al){
+      Array.prototype.forEach.call(a.querySelectorAll('[data-self]'),function(x){
+        x.disabled=true;x.classList.toggle('on',(x.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    Array.prototype.forEach.call(a.querySelectorAll('.opt'),function(x){
+      x.disabled=true;
+      if(x.getAttribute('data-l')===al)x.classList.add('correct');
+      else if(st.a&&x.getAttribute('data-l')===st.a)x.classList.add('wrong');
+    });
+  });
+  return {n:n,ok:ok};
+}
 
 /* --- tap to hear: fixed audio files, one voice --- */
 (function(){
@@ -300,6 +338,7 @@ if(page==='today'){
         '<div id="qotdbox">'+qcard(q)+'</div>'+
         '<a class="btn ghost" href="'+q.p+'">Open the question in the lesson</a>';
       wire(box,function(a,ok){recQ(a,ok);});
+      restore(box);
     }
     var st=document.getElementById('streakcard');
     if(st)st.innerHTML='<div class="kh"><div class="kt">Study streak</div><div class="kp">'+(streak()?nh(streak(),'d'):'Not started yet')+'</div></div>'+
@@ -342,6 +381,7 @@ if(page==='mistakes'){
           '<div class="kp">'+nh(due.length,'q')+'</div></div>'+
           '<div class="ka">Get it right three times and the question leaves the list.</div></div>'+
           due.slice(0,10).map(qcard).join('');
+        restore(rb);
         wire(rb,function(a,ok){
           var id=a.getAttribute('data-id'),r=S.redo[id];
           if(!r)return;
@@ -375,9 +415,9 @@ if(page==='mistakes'){
 /* ---------------------------------------------------------------- quiz */
 if(page==='quiz'){
   bank(function(b){
-    var pool=[],answered=[];
-    for(var id in S.q){if(b.qs.length){var q=b.qs.filter(function(x){return x.id===id&&x.k!=='open'})[0];if(q)answered.push(q);}}
-    pool=answered.length>=10?answered:b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});
+    var all=b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});
+    var fresh=all.filter(function(x){return !S.q[x.id]});
+    var pool=fresh.length>=10?fresh:all;
     var pick=[],used={};
     while(pick.length<10&&pool.length&&Object.keys(used).length<pool.length){
       var i=Math.floor(Math.random()*pool.length);
@@ -387,9 +427,8 @@ if(page==='quiz'){
     if(!box)return;
     var right=0,answeredN=0;
     box.innerHTML=pick.map(qcard).join('');
-    wire(box,function(a,ok){
-      recQ(a,ok);
-      answeredN++;if(ok)right++;
+    var r0=restore(box);right=r0.ok;answeredN=r0.n;
+    function scoreline(){
       var sc=document.getElementById('score');
       if(sc)sc.innerHTML='<span class="num">'+right+'</span> right out of <span class="num">'+answeredN+'</span>'+
         (answeredN===pick.length?' \u00b7 Score <span class="num">'+Math.round(right*100/pick.length)+'%</span>':'');
@@ -400,6 +439,12 @@ if(page==='quiz'){
           '<div class="ka">'+right+' right out of '+pick.length+'</div>'+
           '<a class="btn" href="quiz.html">Take another quiz</a></div>';
       }
+    }
+    scoreline();
+    wire(box,function(a,ok){
+      recQ(a,ok);
+      answeredN++;if(ok)right++;
+      scoreline();
     });
   });
 }

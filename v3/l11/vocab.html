@@ -2506,7 +2506,8 @@ if(sd){
     var box=document.createElement('div');
     box.id='sdconfirm';
     box.setAttribute('style','margin-top:10px;border:1px solid var(--line2);padding:12px;text-align:center');
-    box.innerHTML='<div style="font-size:14px;margin-bottom:8px">'+left+' of '+tot+' questions are still unanswered. Finish this section?</div>'+
+    var wleft=(left===tot)?('All '+tot+' questions are still unanswered. Finish this section?'):(left+' of '+tot+' questions are still unanswered. Finish this section?');
+    box.innerHTML='<div style="font-size:14px;margin-bottom:8px">'+wleft+'</div>'+
       '<div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn" id="sdyes">Finish this section</button>'+
       '<button type="button" class="btn2" id="sdno">Back</button></div>';
     sd.parentNode.insertBefore(box,sd.nextSibling);
@@ -2593,7 +2594,7 @@ if(nb){
   var rl=document.querySelector('.lrem');
   if(rl){
     var ad=true;for(var id3 in TOT){if(!isDone(id3))ad=false;}
-    if(ad&&(T2-A2)>0)rl.textContent=(T2-A2)+' of '+T2+' questions unanswered in this lesson';
+    if(ad&&(T2-A2)>0)rl.textContent=((A2===0)?('All '+T2+' questions are unanswered in this lesson'):((T2-A2)+' of '+T2+' questions unanswered in this lesson'));
   }
 }
 paint();
