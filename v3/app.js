@@ -127,6 +127,27 @@ function lab(q){
 }
 window.ENG={lab:lab,S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:addDays,fill:fill,iso:iso};
 
+function blankNo(q){var m=/Blank\s*\((\d+)\)/.exec(String(q.stem).replace(/<[^>]+>/g,''));return m?m[1]:null}
+function ctxSent(q){
+  var n=blankNo(q);if(!n||!q.ctx)return null;
+  var ss=q.ctx.split(/(?<=[.!?])\s+/),k='('+n+')';
+  for(var i=0;i<ss.length;i++){if(ss[i].indexOf(k)>-1)return ss[i];}
+  return null;
+}
+function blankLine(q){
+  var n=blankNo(q),sen=ctxSent(q);if(!sen)return null;
+  var t=sen.replace(/\((\d+)\)\s*(?:\.{3,}|_+)/g,function(x,d){return d===n?'('+d+') \u2026\u2026':'\u2026\u2026'});
+  return cut('Blank ('+n+'): '+t,150);
+}
+function mark(sen,n){
+  return esc(sen).replace(/\((\d+)\)\s*(?:\.{3,}|_+)/g,function(x,d){return d===n?'<b>('+d+') ______</b>':'('+d+') ______'})
+    .replace(/\((\d+)\)/g,function(x,d){return d===n?'<b>('+d+')</b>':'('+d+')'});
+}
+function ctxBox(q){
+  var n=blankNo(q),sen=ctxSent(q);if(!sen)return '';
+  return '<div class="ctxbox"><div class="cx1">'+qt(mark(sen,n))+'</div>'+
+    '<details class="cx2"><summary>Full passage</summary><div>'+qt(mark(q.ctx,n))+'</div></details></div>';
+}
 function ocard(q){
   return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+qt(q.stem)+'</p>'+
     '<button class="btn-step rev" type="button">Show the book answer</button>'+
@@ -140,7 +161,7 @@ function qcard(q,opts){
   var o=(q.o||[]).map(function(p){
     return '<button class="opt" data-l="'+p[0]+'"><span class="ltr">'+p[0]+'</span><span>'+qt(esc(p[1]))+'</span></button>';
   }).join('');
-  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'"><p class="stem">'+qt(q.stem)+'</p>'+
+  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'">'+ctxBox(q)+'<p class="stem">'+qt(q.stem)+'</p>'+
     '<div class="opts">'+o+'</div>'+
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>'+esc(q.ans)+'</b></span>'+
     '<span class="verdict"></span></div></div></article>';
@@ -296,7 +317,7 @@ if(page==='mistakes'){
         list.innerHTML=rows.map(function(r,ri){
           var lb=lab(r.q);
           return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+(ri+1)+'</span><div class="mid">'+
-            '<div class="t">'+qt(esc(cut(r.q.stem.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),90)))+'<small>'+lb+'</small></div>'+
+            '<div class="t">'+qt(esc(blankLine(r.q)||cut(r.q.stem.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),90)))+'<small>'+lb+'</small></div>'+
             '<div class="brow"><span class="ins">'+(r.a==='self'?'You rated it wrong \u00b7 book answer: ':'Your answer: '+qt(esc(optText(r.q,r.a)))+' \u00b7 Correct: ')+qt(esc(r.q.ans))+'</span></div></div>'+
             '<span class="go">Open</span></a>';
         }).join('');
