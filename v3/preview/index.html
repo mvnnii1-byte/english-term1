@@ -93,7 +93,7 @@ fetch('../qbank.json').then(function(r){return r.json()}).then(function(b){
  var qs=b.qs,byId={},tot={},done={},lt={},ld2={};
  var st={tot:0,done:0};
  qs.forEach(function(q){byId[q.id]=q;
-  var k=q.s==='القصة'?'S':q.u;tot[k]=(tot[k]||0)+1;if(S.q[q.id])done[k]=(done[k]||0)+1;
+  if(q.ug)return;var k=q.s==='القصة'?'S':q.u;tot[k]=(tot[k]||0)+1;if(S.q[q.id])done[k]=(done[k]||0)+1;
   if(q.l){lt[q.l]=(lt[q.l]||0)+1;if(S.q[q.id])ld2[q.l]=(ld2[q.l]||0)+1}});
  function state(d,t){return d>=t&&t?'done':(d>0?'prog':'soon')}
  var lab={done:'خلص',prog:'جاري',soon:'جاي'};

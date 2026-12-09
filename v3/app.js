@@ -116,7 +116,13 @@ function bank(cb){
   fetch(BASE+'qbank.json').then(function(r){return r.json()}).then(function(b){bankP=b;cb(b)})
     .catch(function(){cb({qs:[],words:{}})});
 }
-window.ENG={S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:addDays,fill:fill,iso:iso};
+var SECEN={'سكيلز':'Skills','جرامر':'Grammar','فوكاب':'Vocabulary','ريدينج':'Reading','ليسننج':'Listening','القصة':'Story'};
+function lab(q){
+  if(q.s==='القصة')return 'Story \u00b7 Chapter '+q.c;
+  if(q.ug)return 'Unit '+q.u+' \u00b7 Grammar practice';
+  return 'Unit '+q.u+' \u00b7 Lesson '+(((q.l-1)%4)+1)+' \u00b7 '+(SECEN[q.s]||q.s);
+}
+window.ENG={lab:lab,S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:addDays,fill:fill,iso:iso};
 
 function ocard(q){
   return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+q.stem+'</p>'+
@@ -200,10 +206,10 @@ fill('[data-streak]',streak());
 if(page==='home'){
   bank(function(b){
     var byId={},tot={},words=0;
-    b.qs.forEach(function(q){byId[q.id]=q;tot[q.u]=(tot[q.u]||0)+1});
+    b.qs.forEach(function(q){byId[q.id]=q;if(!q.ug)tot[q.u]=(tot[q.u]||0)+1});
     for(var l in (b.words||{}))words+=(b.words[l]||[]).length;
     var cnt={},answered=0;
-    for(var id in S.q){var q=byId[id];if(!q)continue;cnt[q.u]=(cnt[q.u]||0)+1;answered++;}
+    for(var id in S.q){var q=byId[id];if(!q)continue;if(!q.ug)cnt[q.u]=(cnt[q.u]||0)+1;answered++;}
     Array.prototype.forEach.call(document.querySelectorAll('[data-unit]'),function(row){
       var u=+row.getAttribute('data-unit'),t=tot[u]||0,d=Math.min(cnt[u]||0,t),p=t?Math.round(d*100/t):0;
       var bar=row.querySelector('.bar i');if(bar)bar.style.width=p+'%';
@@ -221,8 +227,8 @@ if(page==='home'){
 if(page==='today'){
   bank(function(b){
     var byId={},byL={};
-    b.qs.forEach(function(q){byId[q.id]=q;(byL[q.l]=byL[q.l]||[]).push(q)});
-    var ans={};for(var id in S.q){var q=byId[id];if(q)ans[q.l]=(ans[q.l]||0)+1;}
+    b.qs.forEach(function(q){byId[q.id]=q;if(q.l)(byL[q.l]=byL[q.l]||[]).push(q)});
+    var ans={};for(var id in S.q){var q=byId[id];if(q&&q.l)ans[q.l]=(ans[q.l]||0)+1;}
     var ls=Object.keys(byL).map(Number).sort(function(x,y){return x-y});
     var sug=null;
     for(var i=0;i<ls.length;i++){var l=ls[i];if((ans[l]||0)<byL[l].length){sug=l;break;}}
@@ -255,7 +261,7 @@ if(page==='today'){
     var mc=b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});var q=mc.length?mc[h%mc.length]:null;
     var box=document.getElementById('qotd');
     if(box&&q){
-      box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">الدرس '+q.l+' · '+q.s+'</div></div>'+
+      box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">'+lab(q)+'</div></div>'+
         '<div id="qotdbox">'+qcard(q)+'</div>'+
         '<a class="btn ghost" href="'+q.p+'">افتح السؤال في الدرس</a>';
       wire(box,function(a,ok){recQ(a,ok);});
@@ -279,15 +285,15 @@ if(page==='mistakes'){
       var r=S.redo[rid],rq=byId[rid];
       if(rq&&r.due<=TODAY)due.push(rq);
     }
-    rows.sort(function(x,y){return x.q.l-y.q.l});
+    rows.sort(function(x,y){return (x.q.u||9)-(y.q.u||9)||(x.q.l||99)-(y.q.l||99)});
     var list=document.getElementById('list');
     if(list){
       if(!rows.length){list.innerHTML='<div class="kcard"><div class="ka">مفيش غلطات محفوظة لحد الآن.</div></div>';}
       else{
         list.innerHTML=rows.map(function(r){
-          var lab='الدرس '+r.q.l+' · '+r.q.s;
-          return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+r.q.l+'</span><div class="mid">'+
-            '<div class="t">'+r.q.stem.replace(/<[^>]+>/g,'').slice(0,90)+'<small>'+lab+'</small></div>'+
+          var lb=lab(r.q);
+          return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+(r.q.l?r.q.l:(r.q.ug?'G':'S'))+'</span><div class="mid">'+
+            '<div class="t">'+r.q.stem.replace(/<[^>]+>/g,'').slice(0,90)+'<small>'+lb+'</small></div>'+
             '<div class="brow"><span class="ins">'+(r.a==='self'?'قيّمتها غلط · إجابة الكتاب: ':'إجابتك: '+esc(r.a)+' · الصح: ')+esc(r.q.ans)+'</span></div></div>'+
             '<span class="go">افتح</span></a>';
         }).join('');

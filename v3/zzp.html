@@ -1,0 +1,8 @@
+<!doctype html><body><iframe id=f src="unit2-grammar.html" width=400 height=300></iframe><iframe id=g width=400 height=900></iframe><pre id=o></pre><script>
+var f=document.getElementById('f'),g=document.getElementById('g'),o=document.getElementById('o');
+f.onload=function(){setTimeout(function(){
+var qs=f.contentDocument.querySelectorAll('.opts');
+qs[0].querySelectorAll('.opt')[3].click();qs[1].querySelectorAll('.opt')[0].click();
+var s=JSON.parse(localStorage.getItem('eng2.v2'));o.textContent='Q '+JSON.stringify(s.q)+' redo='+Object.keys(s.redo||{});
+g.onload=function(){setTimeout(function(){var d=g.contentDocument;o.textContent+='\nMIST '+d.body.innerText.replace(/\s+/g,' ').slice(0,500)+'\nDONE'},1500)};g.src='mistakes.html'},1500)};
+</script>
