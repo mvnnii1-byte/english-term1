@@ -6,7 +6,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){
 var S=load();
 S.q=S.q||{};S.v=S.v||{};S.days=S.days||{};S.redo=S.redo||{};
 var _set=Storage.prototype.setItem,busy=false;
-function save(){var c=load();c.days=S.days;c.redo=S.redo;if(S.last)c.last=S.last;busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false}
+function save(){var c=load();var dd=c.days||{};for(var dk in S.days)dd[dk]=Math.max(dd[dk]||0,S.days[dk]);c.days=dd;c.redo=S.redo;if(S.last)c.last=S.last;busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false}
 /* Arabic counted nouns: 1 / 2 / 3-10 / 11+ */
 var NOUN={q:['سؤال واحد','سؤالين','أسئلة','سؤال'],d:['يوم واحد','يومين','أيام','يوم'],p:['صفحة واحدة','صفحتين','صفحات','صفحة'],w:['كلمة واحدة','كلمتين','كلمات','كلمة']};
 function cnt(n,k){var t=NOUN[k];if(n===1)return t[0];if(n===2)return t[1];return n+' '+(n>=3&&n<=10?t[2]:t[3]);}
@@ -19,6 +19,7 @@ var sc=document.currentScript||document.querySelector('script[src$="app.js"]');
 /* eng2.v2 merge: every inline script on a page writes the whole key from its own
    snapshot, so the last writer used to wipe the others' answers. One writer now
    merges into what is already stored (read-modify-write). */
+var mergeEng=null;
 (function(){
   var K='eng2.v2', rawSet=localStorage.setItem;
   function m(a,b){
@@ -42,14 +43,27 @@ var sc=document.currentScript||document.querySelector('script[src$="app.js"]');
     }
     return o;
   }
-  localStorage.setItem=function(k,v){
-    if(k===K){
-      try{
-        var cur=JSON.parse(rawGet()||'{}'), inc=JSON.parse(v);
-        v=JSON.stringify(m(cur,inc));
-      }catch(e){}
-    }
-    return rawSet.call(localStorage,k,v);
+  mergeEng=function(v){
+    try{
+      var cur=JSON.parse(rawGet()||'{}'), inc=JSON.parse(v);
+      var mg=m(cur,inc), iq=inc.q||{};
+      /* ids already counted for the day live in their own key, so a repeated write never counts twice */
+      var SK='eng2.seen', seen;
+      try{seen=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){seen=null}
+      if(!seen){seen={};for(var cid in (cur.q||{}))seen[cid]=1;}
+      mg.days=mg.days||{};mg.redo=mg.redo||{};
+      var added=false;
+      for(var nid in iq){
+        if(seen[nid])continue;
+        seen[nid]=1;added=true;
+        var td=iso(new Date());
+        mg.days[td]=(mg.days[td]||0)+1;
+        if(iq[nid]&&iq[nid].ok)delete mg.redo[nid];
+        else mg.redo[nid]={st:0,due:addDays(td,1)};
+      }
+      _set.call(localStorage,SK,JSON.stringify(seen));
+      return JSON.stringify(mg);
+    }catch(e){return v}
   };
   function rawGet(){return localStorage.getItem(K);}
 })();
@@ -59,14 +73,7 @@ function fill(sel,v){Array.prototype.forEach.call(document.querySelectorAll(sel)
 
 /* --- catch every answer the page scripts write (same storage key) --- */
 Storage.prototype.setItem=function(k,v){
-  if(k===KEY&&!busy){
-    try{
-      var o=JSON.parse(v),oq=load().q||{},nq=o.q||{};
-      for(var id in nq){if(!oq[id])mark(id,nq[id],true);}
-      o.days=S.days;o.redo=S.redo;if(S.last)o.last=S.last;
-      v=JSON.stringify(o);
-    }catch(e){}
-  }
+  if(k===KEY&&!busy&&mergeEng)v=mergeEng(v);
   return _set.call(this,k,v);
 };
 function mark(id,st,nosave){

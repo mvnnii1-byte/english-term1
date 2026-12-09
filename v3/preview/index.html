@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 .row .tx{flex:1;min-width:0;text-align:right}.row .tx b.en{text-align:right;direction:rtl}.row .tx b{display:block;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .tx small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .go{font-family:var(--mono);color:var(--muted);flex:none}
-.chip{font-size:11px;padding:3px 9px;border:1px solid var(--ink);flex:none;white-space:nowrap}
+.chip{font-family:var(--ar);letter-spacing:0;font-size:11px;padding:3px 9px;border:1px solid var(--ink);flex:none;white-space:nowrap}
 .chip.done{background:var(--ink);color:#0B0B0B}.chip.soon{border-style:dashed;border-color:var(--line2);color:var(--muted)}
 .cal .m{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:10px}
 .cal .g{direction:ltr;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -95,8 +95,8 @@ fetch('../qbank.json').then(function(r){return r.json()}).then(function(b){
  qs.forEach(function(q){byId[q.id]=q;
   var k=q.s==='القصة'?'S':q.u;tot[k]=(tot[k]||0)+1;if(S.q[q.id])done[k]=(done[k]||0)+1;
   if(q.l){lt[q.l]=(lt[q.l]||0)+1;if(S.q[q.id])ld2[q.l]=(ld2[q.l]||0)+1}});
- function state(d,t){return d>=t&&t?'done':(d>0?'go':'soon')}
- var lab={done:'خلص',go:'جاري',soon:'جاي'};
+ function state(d,t){return d>=t&&t?'done':(d>0?'prog':'soon')}
+ var lab={done:'خلص',prog:'جاري',soon:'جاي'};
  /* unit cards */
  var h='';
  for(var u=1;u<=5;u++){var t=tot[u]||0,d=Math.min(done[u]||0,t),p=t?Math.round(d*100/t):0;
