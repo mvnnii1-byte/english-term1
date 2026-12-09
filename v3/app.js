@@ -130,13 +130,19 @@ function streak(){
   setTimeout(function(){try{el.scrollIntoView({block:'center'})}catch(e){try{el.scrollIntoView()}catch(e2){}}},150);
 })();
 
-/* --- remember the last content page opened --- */
-var mm=/\/l(\d+)\/(\w+)\.html$/.exec(location.pathname);
-if(mm){
-  S.last={p:location.pathname.replace(/^.*\/(l\d+\/)/,'$1'),t:Date.now(),l:+mm[1],s:mm[2],
-          title:(document.title||'').split('—')[0].trim()};
-  save();
-}
+/* --- remember the last content page opened (lesson pages, story chapters and
+   the unit grammar exercises), with a title that names the lesson --- */
+var SECN={vocab:'Vocabulary',grammar:'Grammar',reading:'Reading',skills:'Skills',listening:'Listening'};
+(function(){
+  var pth=location.pathname,last=null;
+  var mm=/\/l(\d+)\/(\w+)\.html$/.exec(pth);
+  if(mm&&SECN[mm[2]])last={p:pth.replace(/^.*\/(l\d+\/)/,'$1'),l:+mm[1],s:mm[2],title:'Lesson '+mm[1]+' \u00b7 '+SECN[mm[2]]};
+  var ms=/\/story\/ch(\d+)\.html$/.exec(pth);
+  if(ms)last={p:pth.replace(/^.*\/(story\/)/,'$1'),c:+ms[1],title:'Story chapter '+ms[1]};
+  var mu=/\/unit(\d+)-grammar\.html$/.exec(pth);
+  if(mu)last={p:pth.replace(/^.*\/(unit\d+-grammar\.html)$/,'$1'),u:+mu[1],title:'Unit '+mu[1]+' \u00b7 Grammar practice'};
+  if(last){last.t=Date.now();S.last=last;save();}
+})();
 
 var bankP=null,HEADS=[];
 function bank(cb){
