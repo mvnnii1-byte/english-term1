@@ -17,7 +17,7 @@ html,body{margin:0;padding:0;background:var(--bg)}
 body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
 .lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
 .lab.big{font-size:12px;color:var(--ink)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
@@ -25,7 +25,7 @@ button{font-family:inherit}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
 .tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
 .tbtn:active{border-color:var(--ink)}
 .ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -55,8 +55,9 @@ button{font-family:inherit}
 .bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
 
 /* ---------- dashboard ---------- */
-.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
-@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:start}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
 .dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
 .dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
 .acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
@@ -118,7 +119,7 @@ button{font-family:inherit}
 .shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
 .shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
 .secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
-.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .sfin .bar{flex:1}
 .sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
 .sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
@@ -323,11 +324,11 @@ table.mtbl tr:last-child td{border-bottom:0}
 
 @media (min-width:900px){
  .wrap > .shead{text-align:left}
- .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
  .wrap.withfig > *{grid-column:2;min-width:0}
  .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
- .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
- .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:70vh;object-fit:cover}
  .wrap.withfig > .fig.figd img{object-fit:contain}
  .qg-h{flex-direction:row-reverse}
 }
@@ -352,6 +353,9 @@ table.mtbl tr:last-child td{border-bottom:0}
 .stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
 .stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 @media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="رجوع">→</a><div class="ttl">الوحدة 2 · الدرس 4<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="القائمة">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>أقسام الدرس</h3><button class="x" id="menux" aria-label="إغلاق">✕</button></div><a class="mrow" data-sec="skills" href="skills.html"><span class="idx">01</span><span class="nm">سكيلز<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="grammar" href="grammar.html"><span class="idx">02</span><span class="nm">جرامر<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="vocab" href="vocab.html"><span class="idx">03</span><span class="nm">فوكاب<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><a class="mrow" data-sec="reading" href="reading.html"><span class="idx">04</span><span class="nm">ريدينج<span class="ck" data-ck></span></span><span class="bar"><i></i></span><span class="pv" data-p>0%</span></a><div class="mfoot"><a href="./index.html">صفحة الدرس</a><a href="../unit2.html">الوحدة 2</a></div><div class="mfoot"><a href="../today.html">النهارده</a><a href="../mistakes.html">الغلطات</a><a href="../quiz.html">اختبرني</a></div></div></div>
 <div class="wrap narrow">

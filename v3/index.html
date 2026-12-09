@@ -17,7 +17,7 @@ html,body{margin:0;padding:0;background:var(--bg)}
 body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
 .lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
 .lab.big{font-size:12px;color:var(--ink)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
@@ -25,7 +25,7 @@ button{font-family:inherit}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:1000px;margin:0 auto;padding:0 14px}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
 .tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
 .tbtn:active{border-color:var(--ink)}
 .ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -55,8 +55,9 @@ button{font-family:inherit}
 .bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
 
 /* ---------- dashboard ---------- */
-.dwrap{max-width:760px;margin:0 auto;padding:24px 0 30px}
-@media (min-width:1080px){.dwrap{max-width:980px}.dhead h1{font-size:26px}.accnum{font-size:54px}}
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:start}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
 .dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
 .dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
 .acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
@@ -118,7 +119,7 @@ button{font-family:inherit}
 .shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
 .shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
 .secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
-.sfin{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .sfin .bar{flex:1}
 .sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
 .sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
@@ -323,11 +324,11 @@ table.mtbl tr:last-child td{border-bottom:0}
 
 @media (min-width:900px){
  .wrap > .shead{text-align:left}
- .wrap.withfig{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:38px;max-width:1180px;align-items:start}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
  .wrap.withfig > *{grid-column:2;min-width:0}
  .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
- .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start}
- .wrap.withfig > .fig img{width:100%;height:auto;max-height:40vh;object-fit:cover}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:70vh;object-fit:cover}
  .wrap.withfig > .fig.figd img{object-fit:contain}
  .qg-h{flex-direction:row-reverse}
 }
@@ -352,12 +353,15 @@ table.mtbl tr:last-child td{border-bottom:0}
 .stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
 .stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 @media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 </style></head><body data-page="home">
 <div class="wrap dwrap">
  <div class="dhead"><h1>الوحدات الخمس</h1>
  <div class="dsub">خمس وحدات · <span class="num">3650</span> سؤال · خمسة فصول في منهج الترم · <span class="num" data-story-term>165</span> سؤال</div>
  <div class="dnote">+ خمسة فصول إضافية في نفس الكتاب</div></div>
- <div class="kcard"><div class="kh"><div class="kt">أدوات المذاكرة</div><div class="kp"><span class="num" data-streak>0</span> يوم ستريك</div></div><div class="srow"><a class="btn" href="today.html">النهارده</a></div><div class="srow"><a class="btn ghost" href="mistakes.html">الغلطات</a></div><div class="srow"><a class="btn ghost" href="quiz.html">اختبرني</a></div></div><div class="kcard"><div class="kh"><div class="kt">إجمالي اللي حلّيته</div>
+ <div class="kcard ktot"><div class="kh"><div class="kt">إجمالي اللي حلّيته</div>
  <div class="kp"><span class="num" data-acc>0</span> من <span class="num" data-of>3650</span></div></div></div>
  <div class="kcard" data-unit="1" data-total="793"><div class="kh"><div class="kt" dir="ltr">Unit 1</div><div class="kp"><span class="num" data-done>0</span> / 793 سؤال</div></div><div class="ke" dir="ltr">Living Well in a Complex World</div><div class="ka">أربعة دروس</div><div class="srow"><span class="t">التقدم</span><span class="bar"><i></i></span><span class="p" data-p>0%</span><span class="ins" data-st>لسه ما بدأتش</span></div><a class="btn" href="unit1.html">افتح الوحدة</a></div><div class="kcard" data-unit="2" data-total="852"><div class="kh"><div class="kt" dir="ltr">Unit 2</div><div class="kp"><span class="num" data-done>0</span> / 852 سؤال</div></div><div class="ke" dir="ltr">Experiences: Leisure Time</div><div class="ka">أربعة دروس</div><div class="srow"><span class="t">التقدم</span><span class="bar"><i></i></span><span class="p" data-p>0%</span><span class="ins" data-st>لسه ما بدأتش</span></div><a class="btn" href="unit2.html">افتح الوحدة</a></div><div class="kcard" data-unit="3" data-total="748"><div class="kh"><div class="kt" dir="ltr">Unit 3</div><div class="kp"><span class="num" data-done>0</span> / 748 سؤال</div></div><div class="ke" dir="ltr">Echoes of the Past</div><div class="ka">أربعة دروس</div><div class="srow"><span class="t">التقدم</span><span class="bar"><i></i></span><span class="p" data-p>0%</span><span class="ins" data-st>لسه ما بدأتش</span></div><a class="btn" href="unit3.html">افتح الوحدة</a></div><div class="kcard" data-unit="4" data-total="619"><div class="kh"><div class="kt" dir="ltr">Unit 4</div><div class="kp"><span class="num" data-done>0</span> / 619 سؤال</div></div><div class="ke" dir="ltr">Consumption and Choice</div><div class="ka">أربعة دروس</div><div class="srow"><span class="t">التقدم</span><span class="bar"><i></i></span><span class="p" data-p>0%</span><span class="ins" data-st>لسه ما بدأتش</span></div><a class="btn" href="unit4.html">افتح الوحدة</a></div><div class="kcard" data-unit="5" data-total="638"><div class="kh"><div class="kt" dir="ltr">Unit 5</div><div class="kp"><span class="num" data-done>0</span> / 638 سؤال</div></div><div class="ke" dir="ltr">Sharing the Planet</div><div class="ka">أربعة دروس</div><div class="srow"><span class="t">التقدم</span><span class="bar"><i></i></span><span class="p" data-p>0%</span><span class="ins" data-st>لسه ما بدأتش</span></div><a class="btn" href="unit5.html">افتح الوحدة</a></div>
  <div class="kcard"><div class="kh"><div class="kt">القصة</div><div class="kp"><span class="num" data-story-done>0</span> / <span class="num" data-story-term>165</span> سؤال</div></div><div class="ke" dir="ltr">The Lost World</div><div class="ka">خمسة فصول في منهج الترم · وفي خمسة فصول إضافية <span style="white-space:nowrap">حلّيت <span class="num" data-story-extra>0</span> من <span class="num" data-story-extra-total>163</span></span></div><a class="btn" href="story/index.html">افتح القصة</a></div>
