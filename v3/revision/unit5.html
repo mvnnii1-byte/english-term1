@@ -1,0 +1,596 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 5 revision test · Sparkles English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+/* a card in a unit page keeps its own height instead of stretching to the picture beside it */
+@media (min-width:1200px){.dwrap.u{align-items:start}}
+.chgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (min-width:1400px){.chgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chgrid > .kcard{margin:0}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:stretch}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot,.dwrap > .dnote,.dwrap > .chgrid{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;max-width:72ch;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
+.fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{max-height:none}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* ---------- wide-screen refinements ---------- */
+.fig.figopen,.fig.figd,.fig.figp{display:block;width:100%;max-width:1200px;margin:0 0 22px}
+.fig.figopen img,.fig.figd img,.fig.figp img{width:100%;max-width:1200px;margin:0}
+.stli{max-width:820px;margin-inline:auto}
+@media (min-width:1200px){.bpart .stli{max-width:none;margin-inline:0}}
+@media (min-width:900px){.wrap.withfig > .fig{justify-content:flex-start}}
+@media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
+@media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
+.fig.figopen{width:100%;max-width:1200px}
+.fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
+.fig.figopen figcaption{max-width:1200px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
+}
+.ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
+.opt.wrong{color:#8A8A8A}
+.sfin .gr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin-inline-end:2px}
+.nextbar{max-width:min(96vw,1560px);margin:0 auto;padding:6px 16px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbar .bigbtn{display:inline-block;text-decoration:none}
+.lalt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.sumres{border:1px solid var(--line2);padding:18px;margin:22px 0 6px;display:none}
+.sumres.on{display:block}
+.sumres .srt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumres .score{font-size:30px;line-height:1.1;margin-bottom:4px}
+.sumres .pc{font-size:15px;color:var(--muted);margin-bottom:16px}
+.sumres table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.sumres td{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumres td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-inline-start:12px}
+.sumres .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sumres .acts .btn,.sumres .acts .btn2{flex:0 0 auto;width:auto;display:inline-block}
+.sfin{flex-wrap:wrap}
+#sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
+#sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 5 · Revision<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 5 · Revision</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 5 · Revision</div>
+   <h1>Revision test</h1>
+   <div class="ssub">From the Revision Book · every answer is the one the book prints</div>
+ </div>
+
+<style>.wans{width:100%;box-sizing:border-box;min-height:110px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}.vtab{margin:6px 0 18px}.vtab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.vtab td{border-top:1px solid #2A2A2A;padding:8px 10px;vertical-align:top}.vtab td.vt{font-weight:600;width:44%}#revfin{display:none;margin:14px 0 0}</style>
+<div class="ins ar2" style="margin:2px 0 10px">57 questions in this test</div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p1</span><span class="ins" dir="ltr">KEY VOCABULARY REVISION</span></div></div>
+<div class="vtab"><table><tr><td class="vt">achievable</td><td>able to be done or reached</td></tr><tr><td class="vt">acidification</td><td>the process of becoming more acid</td></tr><tr><td class="vt">action</td><td>something done to solve a problem</td></tr><tr><td class="vt">activism</td><td>taking action to cause social or political change</td></tr><tr><td class="vt">adaptation</td><td>changing to suit new conditions</td></tr><tr><td class="vt">adoption</td><td>starting to use something</td></tr><tr><td class="vt">advocacy</td><td>public support for a cause</td></tr><tr><td class="vt">advocate</td><td>to publicly support a plan; a supporter</td></tr><tr><td class="vt">affordable</td><td>not too expensive for people to buy</td></tr><tr><td class="vt">agriculture</td><td>farming</td></tr><tr><td class="vt">aim</td><td>to try to achieve; a goal</td></tr><tr><td class="vt">alarming</td><td>causing worry or fear</td></tr><tr><td class="vt">alarming rate</td><td>a speed that is frightening</td></tr><tr><td class="vt">annotate</td><td>to add notes to a text</td></tr><tr><td class="vt">annual</td><td>happening once a year</td></tr><tr><td class="vt">apply</td><td>to put into use; to ask formally</td></tr><tr><td class="vt">approximately</td><td>about; nearly</td></tr><tr><td class="vt">Arctic</td><td>the region around the North Pole</td></tr><tr><td class="vt">aspect</td><td>one part of a situation</td></tr><tr><td class="vt">atmosphere</td><td>the layer of gases around Earth</td></tr><tr><td class="vt">audience</td><td>people who watch or listen</td></tr><tr><td class="vt">auditor</td><td>a person who checks records</td></tr><tr><td class="vt">awareness</td><td>knowledge that something is important</td></tr><tr><td class="vt">barrier</td><td>something that stops progress</td></tr><tr><td class="vt">battery storage</td><td>keeping electricity in batteries for later</td></tr><tr><td class="vt">biodiversity</td><td>the variety of living things in an area</td></tr><tr><td class="vt">bleaching</td><td>loss of colour in coral because of heat</td></tr><tr><td class="vt">campaign</td><td>planned activities to reach a goal</td></tr><tr><td class="vt">carbon dioxide</td><td>a gas released by burning fuel (CO2)</td></tr><tr><td class="vt">challenge</td><td>something difficult</td></tr><tr><td class="vt">citizen</td><td>a person who lives in a country or city</td></tr><tr><td class="vt">clean transportation</td><td>transport that does not pollute</td></tr><tr><td class="vt">climate change</td><td>long-term change in weather patterns</td></tr><tr><td class="vt">climate crisis</td><td>a very serious problem of climate change</td></tr><tr><td class="vt">coastal</td><td>near the coast</td></tr><tr><td class="vt">cost drop</td><td>a fall in price</td></tr><tr><td class="vt">counter-evidence</td><td>facts that go against a claim</td></tr><tr><td class="vt">countless</td><td>too many to count</td></tr><tr><td class="vt">crop yields</td><td>the amount of crops grown</td></tr><tr><td class="vt">currently</td><td>at the present time</td></tr><tr><td class="vt">damage</td><td>to harm; harm</td></tr><tr><td class="vt">delegate</td><td>a person chosen to represent others</td></tr><tr><td class="vt">determination</td><td>a strong will to keep trying</td></tr><tr><td class="vt">determine</td><td>to decide or find out exactly</td></tr><tr><td class="vt">disaster</td><td>a sudden event causing great harm</td></tr><tr><td class="vt">disastrous</td><td>causing great harm</td></tr><tr><td class="vt">drought</td><td>a long period without rain</td></tr><tr><td class="vt">environmentally friendly</td><td>not harmful to nature</td></tr><tr><td class="vt">evaluate</td><td>to judge the value of something</td></tr><tr><td class="vt">extreme</td><td>very great or severe</td></tr><tr><td class="vt">fertile</td><td>able to grow plants well</td></tr><tr><td class="vt">flagship</td><td>the most important of its kind</td></tr><tr><td class="vt">footprint</td><td>the effect of a person or thing</td></tr><tr><td class="vt">fossil fuel</td><td>coal, oil or gas formed from ancient life</td></tr><tr><td class="vt">fraction</td><td>a small part of something</td></tr><tr><td class="vt">frequent</td><td>happening often</td></tr><tr><td class="vt">generate</td><td>to produce</td></tr><tr><td class="vt">generation</td><td>all people born around the same time</td></tr><tr><td class="vt">geothermal energy</td><td>heat from underground</td></tr><tr><td class="vt">commit</td><td>to promise to do something</td></tr><tr><td class="vt">commitment</td><td>dedication to a cause or a promise</td></tr><tr><td class="vt">community</td><td>people living in one place</td></tr><tr><td class="vt">conference</td><td>a large formal meeting</td></tr><tr><td class="vt">consensus</td><td>general agreement</td></tr><tr><td class="vt">consequence</td><td>a result of an action</td></tr><tr><td class="vt">considerable</td><td>large in amount or importance</td></tr><tr><td class="vt">consistent</td><td>not changing</td></tr><tr><td class="vt">contribute</td><td>to help cause something</td></tr><tr><td class="vt">convert</td><td>to change from one form to another</td></tr><tr><td class="vt">coordinator</td><td>a person who organises an event</td></tr><tr><td class="vt">economic</td><td>connected with money and trade</td></tr><tr><td class="vt">economic cost</td><td>money lost because of something</td></tr><tr><td class="vt">ecosystem</td><td>a community of living things and their environment</td></tr><tr><td class="vt">effectiveness</td><td>how well something works</td></tr><tr><td class="vt">efficiency</td><td>using little energy or time to get a result</td></tr><tr><td class="vt">effort</td><td>energy used to do something</td></tr><tr><td class="vt">electronic waste (e- waste)</td><td>old phones and computers thrown away</td></tr><tr><td class="vt">emission</td><td>a gas or other substance sent into the air</td></tr><tr><td class="vt">employment opportunity</td><td>a chance to get a job</td></tr><tr><td class="vt">energy transition</td><td>the move from fossil fuels to clean energy</td></tr><tr><td class="vt">environmental</td><td>connected with nature</td></tr><tr><td class="vt">environmental work</td><td>activities that protect nature</td></tr><tr><td class="vt">glacier</td><td>a large mass of ice moving slowly</td></tr><tr><td class="vt">global</td><td>affecting the whole world</td></tr><tr><td class="vt">green city</td><td>a city planned to protect nature</td></tr><tr><td class="vt">green hydrogen</td><td>hydrogen made with clean power</td></tr><tr><td class="vt">green project</td><td>a project that helps the environment</td></tr><tr><td class="vt">greenhouse effect</td><td>the warming caused by trapped gases</td></tr><tr><td class="vt">grid</td><td>the system that carries electricity</td></tr><tr><td class="vt">habitat</td><td>the natural home of an animal</td></tr><tr><td class="vt">harness</td><td>to control and use</td></tr><tr><td class="vt">hurricane</td><td>a violent storm with strong winds</td></tr><tr><td class="vt">hydroelectric</td><td>using water to make electricity</td></tr><tr><td class="vt">hydroelectric power</td><td>electricity made from moving water</td></tr><tr><td class="vt">immediate</td><td>happening at once</td></tr><tr><td class="vt">infrastructure</td><td>basic systems such as roads and grids</td></tr><tr><td class="vt">initiative</td><td>a new plan to solve a problem</td></tr><tr><td class="vt">innovation</td><td>a new idea, method or device</td></tr><tr><td class="vt">innovative</td><td>using new ideas</td></tr><tr><td class="vt">innovator</td><td>a person who creates new ideas</td></tr><tr><td class="vt">insecurity</td><td>lack of safety, e.g. food insecurity</td></tr><tr><td class="vt">install</td><td>to put equipment in place</td></tr><tr><td class="vt">intensity</td><td>strength or force</td></tr><tr><td class="vt">intermittency</td><td>stopping and starting; not constant</td></tr><tr><td class="vt">investment</td><td>money put into something to gain later</td></tr><tr><td class="vt">mass extinction</td><td>many species dying at once</td></tr><tr><td class="vt">material</td><td>a substance used to make something</td></tr><tr><td class="vt">media campaign</td><td>a series of media activities for a goal</td></tr><tr><td class="vt">melt</td><td>to change from ice to water</td></tr><tr><td class="vt">memorable</td><td>worth remembering because it is special</td></tr><tr><td class="vt">mitigate</td><td>to make something less serious</td></tr><tr><td class="vt">narrow</td><td>to become less wide</td></tr><tr><td class="vt">natural resource</td><td>something from nature that people use</td></tr><tr><td class="vt">network</td><td>a group of connected people or things</td></tr><tr><td class="vt">occur</td><td>to happen</td></tr><tr><td class="vt">offshore</td><td>located at sea</td></tr><tr><td class="vt">optimistic</td><td>hopeful about the future</td></tr><tr><td class="vt">radiation</td><td>energy sent out as waves</td></tr><tr><td class="vt">rainfall pattern</td><td>how rain falls over time</td></tr><tr><td class="vt">rapid</td><td>very fast</td></tr><tr><td class="vt">rapidly</td><td>very quickly</td></tr><tr><td class="vt">rate</td><td>speed or level of change</td></tr><tr><td class="vt">recycling</td><td>processing used materials to use again</td></tr><tr><td class="vt">regardless</td><td>without being affected by</td></tr><tr><td class="vt">release</td><td>to let something out</td></tr><tr><td class="vt">reliable</td><td>able to be trusted</td></tr><tr><td class="vt">reliance</td><td>depending on something</td></tr><tr><td class="vt">renewable</td><td>that can be replaced naturally</td></tr><tr><td class="vt">renewables</td><td>renewable energy sources</td></tr><tr><td class="vt">island nation</td><td>a country made of islands</td></tr><tr><td class="vt">journalist</td><td>a person who writes news</td></tr><tr><td class="vt">kinetic</td><td>connected with movement</td></tr><tr><td class="vt">law</td><td>a rule made by a government</td></tr><tr><td class="vt">leapfrog</td><td>to jump ahead of other stages</td></tr><tr><td class="vt">learner</td><td>a person who is learning</td></tr><tr><td class="vt">lifetime</td><td>how long something lasts</td></tr><tr><td class="vt">low-cost</td><td>cheap to make or buy</td></tr><tr><td class="vt">low-lying</td><td>close to sea level</td></tr><tr><td class="vt">manage</td><td>to control or organise</td></tr><tr><td class="vt">manufacturing</td><td>making goods in factories</td></tr><tr><td class="vt">ordinary</td><td>not special or unusual</td></tr><tr><td class="vt">organize</td><td>to plan and arrange</td></tr><tr><td class="vt">participant</td><td>a person who takes part in an event</td></tr><tr><td class="vt">photovoltaic panel</td><td>a panel that makes electricity from light</td></tr><tr><td class="vt">podcast</td><td>a digital audio programme</td></tr><tr><td class="vt">pollution</td><td>harmful substances in air, water or land</td></tr><tr><td class="vt">positioned</td><td>placed in a certain situation or place</td></tr><tr><td class="vt">potential</td><td>ability to develop</td></tr><tr><td class="vt">power</td><td>to supply with energy</td></tr><tr><td class="vt">preindustrial</td><td>before industry began</td></tr><tr><td class="vt">preparedness</td><td>being ready for a problem</td></tr><tr><td class="vt">previous</td><td>coming before</td></tr><tr><td class="vt">residential workshop</td><td>a workshop where participants stay overnight</td></tr><tr><td class="vt">rooftop</td><td>the outside top of a building</td></tr><tr><td class="vt">scientific</td><td>connected with science</td></tr><tr><td class="vt">sea level</td><td>the average height of the sea</td></tr><tr><td class="vt">severe</td><td>very bad</td></tr><tr><td class="vt">share</td><td>a part of a total</td></tr><tr><td class="vt">shift</td><td>to change position or form</td></tr><tr><td class="vt">solar</td><td>from the sun</td></tr><tr><td class="vt">solar farm</td><td>a large area of solar panels</td></tr><tr><td class="vt">solar panel</td><td>a device that turns sunlight into power</td></tr><tr><td class="vt">solar water heater</td><td>a device that heats water with sunlight</td></tr><tr><td class="vt">solution</td><td>an answer to a problem</td></tr></table></div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p40</span><span class="ins" dir="ltr">Vocabulary: Definitions</span></div></div>
+
+<article class="q" data-al="b" data-id="R5.1" id="qR5.1"><p class="stem">What does "threat" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a panel that makes electricity from light</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>something that may cause harm</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>ability to develop</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>long-term change in weather patterns</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. something that may cause harm</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.2" id="qR5.2"><p class="stem">What does "environmental work" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>the outside top of a building</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a long period without rain</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>activities that protect nature</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a thick layer of ice over land</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. activities that protect nature</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.3" id="qR5.3"><p class="stem">What does "economic" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>able to grow plants well</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>connected with money and trade</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>connected with science</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>very bad</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. connected with money and trade</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.4" id="qR5.4"><p class="stem">What does "environmentally friendly" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>able to be done or reached</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>in an especially good place or situation</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>not harmful to nature</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>that cannot be changed back</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. not harmful to nature</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.5" id="qR5.5"><p class="stem">What does "intermittency" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>stopping and starting; not constant</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>farming</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a strong will to keep trying</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>how rain falls over time</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. stopping and starting; not constant</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.6" id="qR5.6"><p class="stem">What does "ordinary" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>not too expensive for people to buy</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>using new ideas</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>not special or unusual</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>able to be done or reached</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. not special or unusual</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.7" id="qR5.7"><p class="stem">What does "approximately" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>about; nearly</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>without being affected by</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>in all parts of the world</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>at the present time</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. about; nearly</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.8" id="qR5.8"><p class="stem">What does "footprint" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a person who lives in a country or city</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>action by a group together</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>changing to suit new conditions</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the effect of a person or thing</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. the effect of a person or thing</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.9" id="qR5.9"><p class="stem">What does "previous" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>causing great harm</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>not too expensive for people to buy</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>coming before</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>using water to make electricity</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. coming before</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.10" id="qR5.10"><p class="stem">What does "battery storage" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>keeping electricity in batteries for later</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a person who writes news</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a gas released by burning fuel (CO2)</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the natural home of an animal</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. keeping electricity in batteries for later</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.11" id="qR5.11"><p class="stem">What does "effectiveness" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a thick layer of ice over land</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>hydrogen made with clean power</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>the natural home of an animal</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>how well something works</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. how well something works</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.12" id="qR5.12"><p class="stem">What does "innovation" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>people who watch or listen</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>stopping and starting; not constant</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a gas sent into the air</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a new idea, method or device</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. a new idea, method or device</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.13" id="qR5.13"><p class="stem">What does "alarming" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>needing quick action</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>known by many people</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>causing worry or fear</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>causing great harm</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. causing worry or fear</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.14" id="qR5.14"><p class="stem">What does "generate" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>to promise to do something</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>to try hard against difficulty</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>to add notes to a text</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>to produce</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. to produce</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.15" id="qR5.15"><p class="stem">What does "low-lying" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>before industry began</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>that can be replaced naturally</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>close to sea level</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>connected with technology</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. close to sea level</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.16" id="qR5.16"><p class="stem">What does "solar" mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>very bad</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>from the sun</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>able to be done or reached</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>in an especially good place or situation Medium Medium Medium Medium Medium Medium Medium Medium Medium Medium Vocabulary: Words in Context Choose the correct word to complete each sentence.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. from the sun</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.17" id="qR5.17"><p class="stem">The green city ............. began in 2020. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>economic cost</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>employment opportunity</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>ecosystem</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>initiative</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. initiative</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.18" id="qR5.18"><p class="stem">Forests ............. wildlife. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>commit</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>mitigate</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>leapfrog</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>sustain</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. sustain</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.19" id="qR5.19"><p class="stem">Some countries ............. fossil fuels. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>struggle</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>leapfrog</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>advocate</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>trap</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. leapfrog</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.20" id="qR5.20"><p class="stem">Egypt is specially ............. to lead. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>extreme</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>renewable</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>scientific</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>positioned</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. positioned</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.21" id="qR5.21"><p class="stem">............. of panels creates jobs. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>environmental work</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>investment</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>threat</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>manufacturing</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. manufacturing</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.22" id="qR5.22"><p class="stem">Cut your carbon .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>solar water heater</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>footprint</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>greenhouse effect</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>atmosphere</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. footprint</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.23" id="qR5.23"><p class="stem">It was a ............. moment. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>frequent</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>memorable</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>consistent</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>renewable</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. memorable</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.24" id="qR5.24"><p class="stem">The ice is melting at an ............. rate. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>sustainable</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>previous</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>alarming</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>solar</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. alarming</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.25" id="qR5.25"><p class="stem">Factories release .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>energy transition</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>habitat</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>barrier</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>carbon dioxide</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. carbon dioxide</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.26" id="qR5.26"><p class="stem">Scientists warn of a .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>baseload</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>sustainability</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>mass extinction</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>hydroelectric power</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. mass extinction</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.27" id="qR5.27"><p class="stem">Every ............. received a certificate. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>employment opportunity</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>photovoltaic panel</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>participant</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>emission</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. participant</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.28" id="qR5.28"><p class="stem">............. shows another view. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>counter-evidence</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>hurricane</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>bleaching</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>solar farm</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. counter-evidence</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.29" id="qR5.29"><p class="stem">Coral ............. has increased. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>citizen</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>youth movement</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>bleaching</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>participant</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. bleaching</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.30" id="qR5.30"><p class="stem">Glaciers are shrinking at an .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>residential workshop</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>glacier</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>reliance</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>alarming rate</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. alarming rate</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.31" id="qR5.31"><p class="stem">Omar designed a ............. heater. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>rapid</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>flagship</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>low-cost</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>consistent</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. low-cost</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.32" id="qR5.32"><p class="stem">Youth ............. is growing. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>innovator</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>community</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>disaster</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>activism</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. activism</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p42</span><span class="ins" dir="ltr">Synonyms</span></div></div>
+
+<article class="q" data-al="a" data-id="R5.33" id="qR5.33"><p class="stem">Choose the word closest in meaning to "ordinary". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>normal</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>catastrophic</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>special</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>possible</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. normal</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.34" id="qR5.34"><p class="stem">Choose the word closest in meaning to "mitigate". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>reduce</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>worsen</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>decide</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>use</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. reduce</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.35" id="qR5.35"><p class="stem">Choose the word closest in meaning to "annual". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>yearly</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>worrying</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>dependable</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>monthly</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. yearly</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.36" id="qR5.36"><p class="stem">Choose the word closest in meaning to "previous". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>earlier</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>unforgettable</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>next</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>following</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. earlier</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.37" id="qR5.37"><p class="stem">Choose the word closest in meaning to "memorable". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>unforgettable</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>enough</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>forgettable</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>yearly</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. unforgettable</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.38" id="qR5.38"><p class="stem">Choose the word closest in meaning to "approximately". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>about</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>quickly</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>exactly</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>anyway</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. about</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.39" id="qR5.39"><p class="stem">Choose the word closest in meaning to "determination". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>indecision</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>obstacle</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>result</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>resolve</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. resolve</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.40" id="qR5.40"><p class="stem">Choose the word closest in meaning to "adaptation". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>rigidity</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>adjustment</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>danger</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>coal</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. adjustment</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p43</span><span class="ins" dir="ltr">Antonyms</span></div></div>
+
+<article class="q" data-al="b" data-id="R5.41" id="qR5.41"><p class="stem">Choose the word opposite in meaning to "innovation". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>adjustment</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>tradition</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>invention</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>funding</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. tradition</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R5.42" id="qR5.42"><p class="stem">Choose the word opposite in meaning to "initiative". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>drive</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>attendee</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>inaction</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>plan</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. inaction</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.43" id="qR5.43"><p class="stem">Choose the word opposite in meaning to "extreme". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>severe</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>instant</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>large</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>mild</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. mild</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.44" id="qR5.44"><p class="stem">Choose the word opposite in meaning to "global". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>worldwide</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>possible</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>ecological</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>local</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. local</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R5.45" id="qR5.45"><p class="stem">Choose the word opposite in meaning to "affordable". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>worrying</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>expensive</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>cheap</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>possible</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. expensive</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.46" id="qR5.46"><p class="stem">Choose the word opposite in meaning to "action". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>funding</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>step</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>agreement</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>inaction</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. inaction</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R5.47" id="qR5.47"><p class="stem">Choose the word opposite in meaning to "countless". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>few</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>numerous</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>famous</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>serious</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. few</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R5.48" id="qR5.48"><p class="stem">Choose the word opposite in meaning to "barrier". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>energy</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>obstacle</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>success</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>help Error Correction and Practice Each sentence has a grammar mistake. Find it and write the correct sentence.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. help</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.49" id="qR5.49"><p class="stem">Because of temperatures rise, storms are stronger. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Because temperatures rise, storms are stronger.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.50" id="qR5.50"><p class="stem">Ice is melting, therefore sea levels rise. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Ice is melting. Therefore, sea levels rise.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.51" id="qR5.51"><p class="stem">Heat causes to crop failure. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Heat causes crop failure.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.52" id="qR5.52"><p class="stem">Ice is melting. As a result sea levels rise. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Ice is melting. As a result, sea levels rise.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.53" id="qR5.53"><p class="stem">You must not to park here. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>You must not park here.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.54" id="qR5.54"><p class="stem">He said me that he was busy. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>He told me that he was busy.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p44</span><span class="ins" dir="ltr">Essay Questions (JRE)</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="R5.55" id="qR5.55"><p class="stem">What is the primary cause of the climate crisis? Justify your answer. Hard</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Claim: Human activity is the primary cause of the climate crisis. Reason: This is because burning fossil fuels releases carbon dioxide that traps heat. Evidence: The text says that since the Industrial Revolution the burning of coal, oil and natural gas has released billions of tons of carbon dioxide into the atmosphere. Explanation: This suggests that human emissions raise global temperatures, so melting ice and extreme weather follow. Conclusion: Therefore, human activity is the main driver of the crisis.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.56" id="qR5.56"><p class="stem">Explain the chain of events that links fossil fuels to rising sea levels. Support your answer with Hard evidence.</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Claim: Burning fossil fuels leads to rising sea levels through a chain of events. Reason: This is because burning them releases carbon dioxide that traps heat. Evidence: The text says burning coal, oil and gas released billions of tons of CO2, creating the Greenhouse Effect that raises temperatures, ice sheets melt, and sea levels rise. Explanation: This suggests a clear chain: emissions, warming, melting ice, then higher seas. Conclusion: Therefore, fossil fuels are the starting point of rising sea levels.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R5.57" id="qR5.57"><p class="stem">To what extent are the poorest communities affected by climate change? Give a reason and Hard evidence from the text.</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Claim: The poorest communities are affected to a large extent. Reason: This is because they have fewer resources to protect themselves from disasters and hunger. Evidence: The text says rising seas threaten coastal communities and low- lying island nations, and that food production is being reduced in many regions. Explanation: This suggests that people with the least resources suffer the most from climate effects. Conclusion: Therefore, climate action must protect the most vulnerable.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="sfin"><span class="gr" id="revgr"></span><button class="sdone" id="revdone" type="button">Finish section</button><div id="revfin"><div class="ins">Your answers are saved on this device · the book’s answers are shown after you answer</div><a class="btn" href="../unit1.html">Back to unit 1</a></div></div>
+</div>
+<script>
+(function(){
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
+var box=document.getElementById('rev');
+var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
+function paint(){
+  var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id]||{};
+    if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return}
+    mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;}
+  });
+  var g=document.getElementById('revgr');
+  if(g){
+    var parts=[];
+    if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%');
+    if(open)parts.push(openDone+' / '+open+' answered');
+    g.textContent=parts.join(' \u00b7 ');
+  }
+  var sd=document.getElementById('revdone'),rated=0;
+  ids.forEach(function(a){
+    if(a.getAttribute('data-kind')!=='open')return;
+    var st=c[a.getAttribute('data-id')]||{};
+    if(st.ok===0||st.ok===1)rated++;
+  });
+  if(sd&&!sd.getAttribute('data-finished'))
+    sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
+}
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
+}
+var fin=document.getElementById('revdone');
+if(fin)fin.addEventListener('click',function(){
+  if(fin.getAttribute('data-finished'))return;
+  fin.setAttribute('data-finished','1');
+  fin.textContent='Section finished';
+  var n=document.getElementById('revfin');
+  if(n)n.style.display='block';
+});
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      save(c);paint();
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
+});
+restore();paint();
+})();
+</script>
+</body></html>

@@ -1,0 +1,596 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 revision test · Sparkles English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+/* a card in a unit page keeps its own height instead of stretching to the picture beside it */
+@media (min-width:1200px){.dwrap.u{align-items:start}}
+.chgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (min-width:1400px){.chgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chgrid > .kcard{margin:0}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:stretch}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot,.dwrap > .dnote,.dwrap > .chgrid{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;max-width:72ch;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
+.fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{max-height:none}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* ---------- wide-screen refinements ---------- */
+.fig.figopen,.fig.figd,.fig.figp{display:block;width:100%;max-width:1200px;margin:0 0 22px}
+.fig.figopen img,.fig.figd img,.fig.figp img{width:100%;max-width:1200px;margin:0}
+.stli{max-width:820px;margin-inline:auto}
+@media (min-width:1200px){.bpart .stli{max-width:none;margin-inline:0}}
+@media (min-width:900px){.wrap.withfig > .fig{justify-content:flex-start}}
+@media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
+@media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
+.fig.figopen{width:100%;max-width:1200px}
+.fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
+.fig.figopen figcaption{max-width:1200px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
+}
+.ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
+.opt.wrong{color:#8A8A8A}
+.sfin .gr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin-inline-end:2px}
+.nextbar{max-width:min(96vw,1560px);margin:0 auto;padding:6px 16px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbar .bigbtn{display:inline-block;text-decoration:none}
+.lalt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.sumres{border:1px solid var(--line2);padding:18px;margin:22px 0 6px;display:none}
+.sumres.on{display:block}
+.sumres .srt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumres .score{font-size:30px;line-height:1.1;margin-bottom:4px}
+.sumres .pc{font-size:15px;color:var(--muted);margin-bottom:16px}
+.sumres table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.sumres td{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumres td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-inline-start:12px}
+.sumres .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sumres .acts .btn,.sumres .acts .btn2{flex:0 0 auto;width:auto;display:inline-block}
+.sfin{flex-wrap:wrap}
+#sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
+#sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 3 · Revision<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 3 · Revision</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 3 · Revision</div>
+   <h1>Revision test</h1>
+   <div class="ssub">From the Revision Book · every answer is the one the book prints</div>
+ </div>
+
+<style>.wans{width:100%;box-sizing:border-box;min-height:110px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}.vtab{margin:6px 0 18px}.vtab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.vtab td{border-top:1px solid #2A2A2A;padding:8px 10px;vertical-align:top}.vtab td.vt{font-weight:600;width:44%}#revfin{display:none;margin:14px 0 0}</style>
+<div class="ins ar2" style="margin:2px 0 10px">57 questions in this test</div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p1</span><span class="ins" dir="ltr">KEY VOCABULARY REVISION</span></div></div>
+<div class="vtab"><table><tr><td class="vt">abroad</td><td>in or to another country</td></tr><tr><td class="vt">abstract</td><td>existing as an idea, not as a physical thing</td></tr><tr><td class="vt">academic</td><td>connected with study and research</td></tr><tr><td class="vt">accessible</td><td>easy for people to reach, use or understand</td></tr><tr><td class="vt">account</td><td>a user's profile on a platform</td></tr><tr><td class="vt">accumulate</td><td>to gather or build up over time</td></tr><tr><td class="vt">accumulated</td><td>built up or collected over time</td></tr><tr><td class="vt">accumulation</td><td>the process of building up</td></tr><tr><td class="vt">accuracy</td><td>being exactly correct</td></tr><tr><td class="vt">accurate</td><td>correct in every detail</td></tr><tr><td class="vt">achievements</td><td>things that someone has done successfully</td></tr><tr><td class="vt">algorithm</td><td>a set of rules a computer follows</td></tr><tr><td class="vt">ambition</td><td>a strong wish to succeed</td></tr><tr><td class="vt">analyze</td><td>to study something in detail</td></tr><tr><td class="vt">ancient</td><td>belonging to a very distant time</td></tr><tr><td class="vt">angle</td><td>the direction from which something is seen</td></tr><tr><td class="vt">announce</td><td>to tell the public officially</td></tr><tr><td class="vt">appreciate</td><td>to understand the value of something</td></tr><tr><td class="vt">archaeological</td><td>connected with the study of the past through objects</td></tr><tr><td class="vt">archaeologist</td><td>a person who studies the past through remains</td></tr><tr><td class="vt">archive</td><td>a collection of historical records</td></tr><tr><td class="vt">artefact</td><td>British spelling of artifact</td></tr><tr><td class="vt">artifact</td><td>an object made by humans in the past</td></tr><tr><td class="vt">aspect</td><td>one part of a situation or subject</td></tr><tr><td class="vt">background</td><td>information that helps readers understand</td></tr><tr><td class="vt">breathtaking</td><td>so beautiful or amazing that it surprises you</td></tr><tr><td class="vt">carry forward</td><td>to continue something into the future</td></tr><tr><td class="vt">carve</td><td>to cut a shape into stone or wood</td></tr><tr><td class="vt">carved</td><td>cut into a shape or pattern</td></tr><tr><td class="vt">chronological</td><td>arranged in the order that things happened</td></tr><tr><td class="vt">citizen</td><td>a person who belongs to a country</td></tr><tr><td class="vt">citizen journalism</td><td>news reported by ordinary people, not professional reporters</td></tr><tr><td class="vt">civilian</td><td>not military or official</td></tr><tr><td class="vt">civilisation</td><td>a society with its own culture and government</td></tr><tr><td class="vt">civilization</td><td>a society with its own culture and government</td></tr><tr><td class="vt">conservation</td><td>protecting valuable things from damage or loss</td></tr><tr><td class="vt">consider</td><td>to think about carefully</td></tr><tr><td class="vt">consistently</td><td>always in the same way; every time</td></tr><tr><td class="vt">construction</td><td>the process of building something</td></tr><tr><td class="vt">consult</td><td>to ask or look at for advice or information</td></tr><tr><td class="vt">continuity</td><td>an unbroken line of development</td></tr><tr><td class="vt">Coptic</td><td>connected with Egyptian Christians or their art</td></tr><tr><td class="vt">correction</td><td>a change that fixes an error</td></tr><tr><td class="vt">creator</td><td>a person who makes something</td></tr><tr><td class="vt">critical thinking</td><td>careful judging of ideas</td></tr><tr><td class="vt">curation</td><td>selecting and organising items for display</td></tr><tr><td class="vt">curator</td><td>a person who manages and organises a museum collection</td></tr><tr><td class="vt">documentation</td><td>recording and keeping details of something</td></tr><tr><td class="vt">documented</td><td>recorded in writing, photos or video</td></tr><tr><td class="vt">dynamic</td><td>always changing and active</td></tr><tr><td class="vt">dynasty</td><td>a line of rulers from the same family</td></tr><tr><td class="vt">emotional</td><td>connected with strong feelings</td></tr><tr><td class="vt">encode</td><td>to put information into a code</td></tr><tr><td class="vt">encoded</td><td>converted into signs or symbols that carry meaning</td></tr><tr><td class="vt">encouraged</td><td>given confidence or support</td></tr><tr><td class="vt">engagement</td><td>active interest or involvement</td></tr><tr><td class="vt">enigmatic</td><td>mysterious and hard to understand</td></tr><tr><td class="vt">enormous</td><td>very large</td></tr><tr><td class="vt">ensure</td><td>to make certain that something happens</td></tr><tr><td class="vt">coast</td><td>the land beside the sea</td></tr><tr><td class="vt">collection</td><td>a group of objects kept together</td></tr><tr><td class="vt">collective memory</td><td>memories shared by a group or nation</td></tr><tr><td class="vt">colorized</td><td>changed from black and white to colour</td></tr><tr><td class="vt">colossal</td><td>extremely large</td></tr><tr><td class="vt">column</td><td>a tall stone pillar that holds up a roof</td></tr><tr><td class="vt">community</td><td>a group of people</td></tr><tr><td class="vt">compare</td><td>to look at the differences and likenesses</td></tr><tr><td class="vt">complex</td><td>a group of buildings used together</td></tr><tr><td class="vt">consent</td><td>permission to do something</td></tr><tr><td class="vt">consequences</td><td>results, often negative, of an action</td></tr><tr><td class="vt">deliberate</td><td>done on purpose; slow and careful</td></tr><tr><td class="vt">depth</td><td>the distance down; the amount of detail</td></tr><tr><td class="vt">detailed</td><td>giving many details</td></tr><tr><td class="vt">develop</td><td>to grow or change over time</td></tr><tr><td class="vt">devote</td><td>to give your time or energy to something</td></tr><tr><td class="vt">devotion</td><td>strong love and care for someone or something</td></tr><tr><td class="vt">direction</td><td>the way something moves or faces</td></tr><tr><td class="vt">discovery</td><td>something found for the first time</td></tr><tr><td class="vt">display</td><td>to show something for people to see</td></tr><tr><td class="vt">distinguish</td><td>to see the difference between things</td></tr><tr><td class="vt">distort</td><td>to change something so that it is not true</td></tr><tr><td class="vt">document</td><td>to record details; an official paper</td></tr><tr><td class="vt">entrance</td><td>a place where you go in</td></tr><tr><td class="vt">era</td><td>a long period of history</td></tr><tr><td class="vt">establish</td><td>to start or create firmly</td></tr><tr><td class="vt">evidence</td><td>facts that show something is true</td></tr><tr><td class="vt">exaggerated</td><td>made to seem bigger than it is</td></tr><tr><td class="vt">excavation</td><td>the digging of the ground to find ancient remains</td></tr><tr><td class="vt">exhibit</td><td>an object shown in a museum</td></tr><tr><td class="vt">exhibition</td><td>a public show of objects</td></tr><tr><td class="vt">expert</td><td>a person with special knowledge</td></tr><tr><td class="vt">expire</td><td>to end or stop being valid</td></tr><tr><td class="vt">extraordinary</td><td>very unusual and amazing</td></tr><tr><td class="vt">extreme</td><td>very strong or far from normal</td></tr><tr><td class="vt">fake</td><td>not real</td></tr><tr><td class="vt">feature</td><td>to include something important; an important part</td></tr><tr><td class="vt">follower</td><td>a person who follows an account</td></tr><tr><td class="vt">fragile</td><td>easily broken or damaged</td></tr><tr><td class="vt">gatekeeper</td><td>a person who controls access to information</td></tr><tr><td class="vt">generation</td><td>all the people born at about the same time</td></tr><tr><td class="vt">government ministries</td><td>departments of government</td></tr><tr><td class="vt">guided tour</td><td>a visit led by a guide</td></tr><tr><td class="vt">hands-on</td><td>involving practical experience</td></tr><tr><td class="vt">hashtag</td><td>a word with # used to find posts on a topic</td></tr><tr><td class="vt">headline</td><td>the title of a news report</td></tr><tr><td class="vt">inscription</td><td>words carved into a surface</td></tr><tr><td class="vt">interactive</td><td>involving two-way action between people and a machine</td></tr><tr><td class="vt">interpret</td><td>to explain the meaning of something</td></tr><tr><td class="vt">journal</td><td>a serious magazine about a subject</td></tr><tr><td class="vt">label</td><td>a small sign that gives information</td></tr><tr><td class="vt">laboratory</td><td>a room for scientific work</td></tr><tr><td class="vt">landmark</td><td>a well-known building or place</td></tr><tr><td class="vt">landmarks</td><td>well-known buildings or places</td></tr><tr><td class="vt">landscape</td><td>a wide area of land you can see</td></tr><tr><td class="vt">latest</td><td>newest</td></tr><tr><td class="vt">layers</td><td>levels of something on top of each other</td></tr><tr><td class="vt">lead</td><td>the opening sentence of a news report</td></tr><tr><td class="vt">multilingual</td><td>using three or more languages</td></tr><tr><td class="vt">mummy</td><td>a dead body kept from decay</td></tr><tr><td class="vt">myth</td><td>a widely held false belief</td></tr><tr><td class="vt">narrative</td><td>a story or an account of events</td></tr><tr><td class="vt">news broadcast</td><td>a news programme on TV or radio</td></tr><tr><td class="vt">news outlets</td><td>organisations that publish news</td></tr><tr><td class="vt">nostalgia</td><td>a warm feeling about the past</td></tr><tr><td class="vt">observe</td><td>to watch carefully</td></tr><tr><td class="vt">occurrence</td><td>something that happens</td></tr><tr><td class="vt">official</td><td>connected with an authority</td></tr><tr><td class="vt">ordinary</td><td>not special</td></tr><tr><td class="vt">organisation</td><td>a group set up for a purpose</td></tr><tr><td class="vt">hieroglyphics</td><td>the ancient Egyptian system of picture writing</td></tr><tr><td class="vt">historian</td><td>an expert who studies history</td></tr><tr><td class="vt">historical</td><td>connected with history</td></tr><tr><td class="vt">housing</td><td>homes and where people live</td></tr><tr><td class="vt">identity</td><td>who a person or a nation is</td></tr><tr><td class="vt">impress</td><td>to make people admire you or something</td></tr><tr><td class="vt">impression</td><td>an idea or feeling about something</td></tr><tr><td class="vt">impressive</td><td>causing admiration</td></tr><tr><td class="vt">influence</td><td>to change how someone thinks or acts; the power to do this</td></tr><tr><td class="vt">inscribe</td><td>to write or cut words into a surface</td></tr><tr><td class="vt">inscribed</td><td>written or carved into a surface</td></tr><tr><td class="vt">manage</td><td>to control; to succeed in doing</td></tr><tr><td class="vt">manuscript</td><td>an old handwritten document</td></tr><tr><td class="vt">massive</td><td>extremely large and heavy</td></tr><tr><td class="vt">masterpiece</td><td>a work of the highest quality</td></tr><tr><td class="vt">measured</td><td>careful and not extreme</td></tr><tr><td class="vt">media literacy</td><td>the ability to understand and judge media critically</td></tr><tr><td class="vt">medieval</td><td>connected with the Middle Ages</td></tr><tr><td class="vt">memorable</td><td>worth remembering</td></tr><tr><td class="vt">misinformation</td><td>false information, shared without always meaning to deceive</td></tr><tr><td class="vt">misleading</td><td>giving a false idea</td></tr><tr><td class="vt">moderation</td><td>checking and removing harmful content; not being extreme</td></tr><tr><td class="vt">monuments</td><td>old buildings or statues of historical importance</td></tr><tr><td class="vt">papyrus</td><td>an ancient paper made from a plant</td></tr><tr><td class="vt">permanently</td><td>in a way that lasts forever</td></tr><tr><td class="vt">perspective</td><td>a particular way of seeing something</td></tr><tr><td class="vt">pharaoh</td><td>a ruler of ancient Egypt</td></tr><tr><td class="vt">plateau</td><td>a large area of high flat land</td></tr><tr><td class="vt">platform</td><td>a website or app for sharing content</td></tr><tr><td class="vt">post</td><td>to put something online</td></tr><tr><td class="vt">prehistory</td><td>the time before written records</td></tr><tr><td class="vt">preservation</td><td>keeping something safe from damage</td></tr><tr><td class="vt">preserve</td><td>to keep something safe and unchanged</td></tr><tr><td class="vt">pride</td><td>a feeling of pleasure in what you or your nation has done</td></tr><tr><td class="vt">prioritise</td><td>to treat something as most important</td></tr></table></div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p22</span><span class="ins" dir="ltr">Vocabulary: Definitions</span></div></div>
+
+<article class="q" data-al="b" data-id="R3.1" id="qR3.1"><p class="stem">What does "identity" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a person who belongs to a country</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>who a person or a nation is</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>results, often negative, of an action</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>machines and methods from science</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. who a person or a nation is</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.2" id="qR3.2"><p class="stem">What does "dynasty" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a line of rulers from the same family</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a dead body kept from decay</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a change that fixes an error</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a large area of high flat land</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. a line of rulers from the same family</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.3" id="qR3.3"><p class="stem">What does "era" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>an expert who studies a subject</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a particular way of seeing something</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a long period of history</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the direction from which something is seen</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. a long period of history</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.4" id="qR3.4"><p class="stem">What does "massive" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>converted into signs or symbols that carry meaning</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>easily broken or damaged</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>under the surface of water</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>extremely large and heavy</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. extremely large and heavy</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.5" id="qR3.5"><p class="stem">What does "significant" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>giving many details</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>important or large enough to notice</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>always changing and active</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>very large in area</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. important or large enough to notice</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.6" id="qR3.6"><p class="stem">What does "consent" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a wide road or path with trees or statues on both sides</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a place where you go in</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>permission to do something</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the size or extent of something</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. permission to do something</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.7" id="qR3.7"><p class="stem">What does "hashtag" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a soft rock made of sand</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>news reported by ordinary people, not professional reporters</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>being exactly correct</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a word with # used to find posts on a topic</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. a word with # used to find posts on a topic</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.8" id="qR3.8"><p class="stem">What does "inscription" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a change that fixes an error</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a visit led by a guide</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a set of stairs inside a building</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>words carved into a surface</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. words carved into a surface</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.9" id="qR3.9"><p class="stem">What does "silence" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>complete quiet</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>complete calm and lack of movement</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a story or an account of events</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>an ancient Egyptian statue with a lion's body and a ram's head</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. complete quiet</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.10" id="qR3.10"><p class="stem">What does "tourist" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>British spelling of artifact</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a large area of high flat land</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a person who travels for pleasure</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>keeping something safe from damage</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. a person who travels for pleasure</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.11" id="qR3.11"><p class="stem">What does "housing" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a building for worship</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a line of rulers from the same family</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>homes and where people live</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a long period of history</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. homes and where people live</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.12" id="qR3.12"><p class="stem">What does "expire" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>to put something online</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>to end or stop being valid</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>to find the origin of something</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>to encourage or support something</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. to end or stop being valid</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.13" id="qR3.13"><p class="stem">What does "program" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a set of rules a computer follows</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a group of people</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>an ancient paper made from a plant</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a planned set of activities</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. a planned set of activities</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.14" id="qR3.14"><p class="stem">What does "process" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a series of connected posts</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>the process of building something</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a series of actions or steps</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>beliefs about what is important</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. a series of actions or steps</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.15" id="qR3.15"><p class="stem">What does "official" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>worth remembering</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>connected with a king or queen</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>connected with an authority</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>careful and not extreme</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. connected with an authority</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.16" id="qR3.16"><p class="stem">What does "accurate" mean? Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>correct in every detail</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>cut into a shape or pattern</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>limited by conditions; having the right skills</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>extremely large Vocabulary: Words in Context Choose the correct word to complete each sentence.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. correct in every detail</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.17" id="qR3.17"><p class="stem">Experts will ............. more details. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>announce</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>unfold</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>remove</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>reveal</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. reveal</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.18" id="qR3.18"><p class="stem">............. makes old photos spread fast. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>representation</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>temple</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>achievements</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>nostalgia</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. nostalgia</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.19" id="qR3.19"><p class="stem">The pharaoh was the gods' ............. on earth. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>label</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>heritage</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>representative</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>community</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. representative</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.20" id="qR3.20"><p class="stem">Objects used by ............. people. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>encouraged</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>sealed</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>ordinary</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>official</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. ordinary</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.21" id="qR3.21"><p class="stem">It was a ............. discovery. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>significant</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>deliberate</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>submerged</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>remarkable</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. remarkable</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.22" id="qR3.22"><p class="stem">A claim needs .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>laboratory</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>archive</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>evidence</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>representation</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. evidence</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.23" id="qR3.23"><p class="stem">............. sources is a habit. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>occurrence</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>ambition</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>questioning</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>continuity</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. questioning</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.24" id="qR3.24"><p class="stem">These are not ............. questions. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>massive</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>abstract</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>exaggerated</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>significant</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. abstract</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.25" id="qR3.25"><p class="stem">Each pharaoh left ............. of devotion. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>consent</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>values</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>layers</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>pride</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. layers</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.26" id="qR3.26"><p class="stem">The museum is near the Giza .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>plateau</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>correction</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>accuracy</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>gatekeeper</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. plateau</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.27" id="qR3.27"><p class="stem">The scale and speed are .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>extraordinary</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>medieval</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>remarkable</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>significant</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. remarkable</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.28" id="qR3.28"><p class="stem">Pharaohs left layers of devotion and ............. in stone. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>workshop</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>ambition</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>myth</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>stillness</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. ambition</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.29" id="qR3.29"><p class="stem">The museum is ............. to visitors of all ages. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>accessible</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>fragile</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>submerged</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>ordinary</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. accessible</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.30" id="qR3.30"><p class="stem">Always check the .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>accuracy</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>source</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>questioning</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>monuments</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. source</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.31" id="qR3.31"><p class="stem">The avenue stretches in near-perfect .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>stillness</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>real time</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>headline</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>manuscript</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. stillness</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.32" id="qR3.32"><p class="stem">The GEM is a cultural .............. Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>sandstone</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>consent</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>landmark</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>closing</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. landmark</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p25</span><span class="ins" dir="ltr">Synonyms</span></div></div>
+
+<article class="q" data-al="c" data-id="R3.33" id="qR3.33"><p class="stem">Choose the word closest in meaning to "provoke". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>protect</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>extend</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>cause</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>calm</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. cause</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.34" id="qR3.34"><p class="stem">Choose the word closest in meaning to "preserve". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>protect</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>watch</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>destroy</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>twist</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. protect</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.35" id="qR3.35"><p class="stem">Choose the word closest in meaning to "ordinary". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>formal</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>old</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>extraordinary</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>common</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. common</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.36" id="qR3.36"><p class="stem">Choose the word closest in meaning to "massive". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>carved</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>kingly</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>tiny</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>enormous</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. enormous</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.37" id="qR3.37"><p class="stem">Choose the word closest in meaning to "era". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>persistence</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>age</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>moment</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>framework</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. age</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.38" id="qR3.38"><p class="stem">Choose the word closest in meaning to "memorable". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>forgettable</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>huge</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>theoretical</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>unforgettable</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. unforgettable</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.39" id="qR3.39"><p class="stem">Choose the word closest in meaning to "civilization". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>age</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>barbarism</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>culture</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>rule</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. culture</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.40" id="qR3.40"><p class="stem">Choose the word closest in meaning to "expert". Easy</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>permission</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>specialist</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>delegate</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>amateur</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. specialist</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p25</span><span class="ins" dir="ltr">Antonyms</span></div></div>
+
+<article class="q" data-al="a" data-id="R3.41" id="qR3.41"><p class="stem">Choose the word opposite in meaning to "latest". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>oldest</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>kingly</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>newest</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>severe</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. oldest</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.42" id="qR3.42"><p class="stem">Choose the word opposite in meaning to "exaggerated". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>understated</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>important</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>overstated</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>in time order</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. understated</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.43" id="qR3.43"><p class="stem">Choose the word opposite in meaning to "accuracy". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>inaccuracy</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>longing</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>dig</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>correctness</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. inaccuracy</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.44" id="qR3.44"><p class="stem">Choose the word opposite in meaning to "display". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>show</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>hide</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>endanger</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>affect</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. hide</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R3.45" id="qR3.45"><p class="stem">Choose the word opposite in meaning to "abstract". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>concrete</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>severe</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>theoretical</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>important</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. concrete</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R3.46" id="qR3.46"><p class="stem">Choose the word opposite in meaning to "distort". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>conserve</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>protect</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>twist</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>clarify</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. clarify</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R3.47" id="qR3.47"><p class="stem">Choose the word opposite in meaning to "era". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>permission</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>moment</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>rule</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>age</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. moment</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R3.48" id="qR3.48"><p class="stem">Choose the word opposite in meaning to "restore". Medium</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>delete</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>watch</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>damage</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>repair Error Correction and Practice Each sentence has a grammar mistake. Find it and write the correct sentence.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. damage</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.49" id="qR3.49"><p class="stem">We met in Friday morning. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>We met on Friday morning.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.50" id="qR3.50"><p class="stem">A tomb was found by someone in Luxor. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>A tomb was found in Luxor. (the agent is not important)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.51" id="qR3.51"><p class="stem">In spite of he was tired, he worked. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>In spite of being tired, he worked.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.52" id="qR3.52"><p class="stem">The post claim that it is true. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>The post claims that it is true.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.53" id="qR3.53"><p class="stem">It is said to has been built in 300 BC. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>It is said to have been built in 300 BC.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.54" id="qR3.54"><p class="stem">Although the theory was controversial, but many scholars accepted it. Medium</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Although the theory was controversial, many scholars accepted it.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Revision Book · p27</span><span class="ins" dir="ltr">Essay Questions (JRE)</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="R3.55" id="qR3.55"><p class="stem">To what extent is Karnak important to Egyptian national identity? Support your answer with ideas Hard from the passage.</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Claim: Karnak is very important to Egyptian national identity. Reason: This is because it holds the memory of a civilisation. Evidence: The text says that each pharaoh left layers of devotion and ambition encoded in stone. Explanation: This suggests that Egyptians today share a continuous story with the builders. Conclusion: Therefore, Karnak is a living part of who Egyptians are.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.56" id="qR3.56"><p class="stem">Does the writer value Karnak for its size or for its meaning? Justify your answer. Hard</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Claim: The writer values Karnak more for its meaning than for its size. Reason: This is because he says silence and memory affected him more than the size. Evidence: The text says he was not struck by its size, although it is truly enormous, but by its silence, and that Karnak is a landscape of accumulated memory. Explanation: This suggests that the value of a monument lies in the history it carries. Conclusion: Therefore, the writer values the meaning of Karnak most.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R3.57" id="qR3.57"><p class="stem">Why does the writer say that history is something we interpret and carry forward? Give a reason Hard and evidence.</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>Claim: History is something we interpret and carry forward because the past does not speak by itself. Reason: This is because each generation must decide how to understand and tell it. Evidence: The text says history is not only something we observe, but something we interpret and carry forward, and asks whose voices should shape the way it is told. Explanation: This suggests that people have a responsibility toward the past. Conclusion: Therefore, we must actively understand history, not only look at it.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="sfin"><span class="gr" id="revgr"></span><button class="sdone" id="revdone" type="button">Finish section</button><div id="revfin"><div class="ins">Your answers are saved on this device · the book’s answers are shown after you answer</div><a class="btn" href="../unit1.html">Back to unit 1</a></div></div>
+</div>
+<script>
+(function(){
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
+var box=document.getElementById('rev');
+var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
+function paint(){
+  var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id]||{};
+    if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return}
+    mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;}
+  });
+  var g=document.getElementById('revgr');
+  if(g){
+    var parts=[];
+    if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%');
+    if(open)parts.push(openDone+' / '+open+' answered');
+    g.textContent=parts.join(' \u00b7 ');
+  }
+  var sd=document.getElementById('revdone'),rated=0;
+  ids.forEach(function(a){
+    if(a.getAttribute('data-kind')!=='open')return;
+    var st=c[a.getAttribute('data-id')]||{};
+    if(st.ok===0||st.ok===1)rated++;
+  });
+  if(sd&&!sd.getAttribute('data-finished'))
+    sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
+}
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
+}
+var fin=document.getElementById('revdone');
+if(fin)fin.addEventListener('click',function(){
+  if(fin.getAttribute('data-finished'))return;
+  fin.setAttribute('data-finished','1');
+  fin.textContent='Section finished';
+  var n=document.getElementById('revfin');
+  if(n)n.style.display='block';
+});
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      save(c);paint();
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
+});
+restore();paint();
+})();
+</script>
+</body></html>
