@@ -3,5 +3,5 @@ var f=document.getElementById('f');f.onload=function(){setTimeout(function(){
 var d=f.contentDocument,qs=d.querySelectorAll('.opts');
 for(var i=0;i<5;i++){var os=qs[i].querySelectorAll('.opt'),ans=qs[i].parentNode.getAttribute('data-ans')||qs[i].getAttribute('data-ans');var idx=0;for(var k=0;k<os.length;k++){if(os[k].textContent.trim().indexOf(ans)==0||os[k].getAttribute('data-v')==ans)idx=k}
 var pick=i<3?idx:(idx+1)%os.length;os[pick].click();}
-setTimeout(function(){var s=JSON.parse(localStorage.getItem('eng2.v2')||'{}');document.getElementById('o').textContent='DONE q='+Object.keys(s.q||{}).length+' days='+JSON.stringify(s.days)+' redo='+Object.keys(s.redo||{}).length;},800)},1500)};
+setTimeout(function(){var s=JSON.parse(localStorage.getItem('eng2.v2')||'{}');document.getElementById('o').textContent='DONE q='+Object.keys(s.q||{}).length+' days='+JSON.stringify(s.days)+' q='+JSON.stringify(s.q)+' redo='+Object.keys(s.redo||{}).length;},800)},1500)};
 </script>
