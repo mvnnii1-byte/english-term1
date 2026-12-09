@@ -130,8 +130,9 @@ window.ENG={lab:lab,S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:ad
 function blankNo(q){var m=/Blank\s*\((\d+)\)/.exec(String(q.stem).replace(/<[^>]+>/g,''));return m?m[1]:null}
 function ctxSent(q){
   var n=blankNo(q);if(!n||!q.ctx)return null;
-  var ss=q.ctx.split(/(?<=[.!?])\s+/),k='('+n+')';
-  for(var i=0;i<ss.length;i++){if(ss[i].indexOf(k)>-1)return ss[i];}
+  var src=q.ctx.replace(/\((\d+)\)\s*(?:\.{3,}|_+)/g,'($1) \u0001');
+  var ss=src.split(/(?<=[.!?])\s+/),k='('+n+')';
+  for(var i=0;i<ss.length;i++){if(ss[i].indexOf(k)>-1)return ss[i].replace(/\u0001/g,'.............');}
   return null;
 }
 function blankLine(q){
