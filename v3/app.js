@@ -232,7 +232,7 @@ if(page==='today'){
       }
     }
     var h=0;for(var k=0;k<TODAY.length;k++)h=(h*31+TODAY.charCodeAt(k))>>>0;
-    var mc=b.qs.filter(function(x){return x.k!=='open'});var q=mc.length?mc[h%mc.length]:null;
+    var mc=b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});var q=mc.length?mc[h%mc.length]:null;
     var box=document.getElementById('qotd');
     if(box&&q){
       box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">الدرس '+q.l+' · '+q.s+'</div></div>'+
@@ -300,7 +300,7 @@ if(page==='quiz'){
   bank(function(b){
     var pool=[],answered=[];
     for(var id in S.q){if(b.qs.length){var q=b.qs.filter(function(x){return x.id===id&&x.k!=='open'})[0];if(q)answered.push(q);}}
-    pool=answered.length>=10?answered:b.qs.filter(function(x){return x.k!=='open'});
+    pool=answered.length>=10?answered:b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});
     var pick=[],used={};
     while(pick.length<10&&pool.length&&Object.keys(used).length<pool.length){
       var i=Math.floor(Math.random()*pool.length);
@@ -325,4 +325,23 @@ if(page==='quiz'){
     });
   });
 }
+})();
+
+/* story progress: the chapters' questions are in the bank with their own section */
+(function(){
+  var el=document.querySelector('[data-story-done]');
+  if(!el)return;
+  bank(function(b){
+    var q={};try{q=(JSON.parse(localStorage.getItem('eng2.v2')||'{}').q)||{}}catch(e){}
+    var t=0,ta=0,x=0,xa=0;
+    (b.qs||[]).forEach(function(i){
+      if(i.s!=='\u0627\u0644\u0642\u0635\u0629')return;
+      if(i.term){t++;if(q[i.id])ta++;}else{x++;if(q[i.id])xa++;}
+    });
+    el.textContent=ta;
+    var n;
+    if(n=document.querySelector('[data-story-term]'))n.textContent=t;
+    if(n=document.querySelector('[data-story-extra]'))n.textContent=xa;
+    if(n=document.querySelector('[data-story-extra-total]'))n.textContent=x;
+  });
 })();
