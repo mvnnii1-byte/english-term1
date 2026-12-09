@@ -291,10 +291,10 @@ fill('[data-streak]',streak());
 if(page==='home'){
   bank(function(b){
     var byId={},tot={},words=0;
-    b.qs.forEach(function(q){byId[q.id]=q;if(!q.ug)tot[q.u]=(tot[q.u]||0)+1});
+    b.qs.forEach(function(q){byId[q.id]=q;if(q.u&&q.s!=='\u0627\u0644\u0642\u0635\u0629')tot[q.u]=(tot[q.u]||0)+1});
     for(var l in (b.words||{}))words+=(b.words[l]||[]).length;
     var cnt={},answered=0;
-    for(var id in S.q){var q=byId[id];if(!q)continue;if(!q.ug)cnt[q.u]=(cnt[q.u]||0)+1;answered++;}
+    for(var id in S.q){var q=byId[id];if(!q)continue;if(q.u&&q.s!=='\u0627\u0644\u0642\u0635\u0629')cnt[q.u]=(cnt[q.u]||0)+1;answered++;}
     Array.prototype.forEach.call(document.querySelectorAll('[data-unit]'),function(row){
       var u=+row.getAttribute('data-unit'),t=tot[u]||0,d=Math.min(cnt[u]||0,t),p=t?Math.round(d*100/t):0;
       var bar=row.querySelector('.bar i');if(bar)bar.style.width=p+'%';
@@ -462,21 +462,42 @@ if(page==='quiz'){
 }
 })();
 
-/* story progress: the chapters' questions are in the bank with their own section */
+/* story progress: per chapter, per group, and the overall count, on the
+   chapter pages, the story index and the home card */
 (function(){
-  var el=document.querySelector('[data-story-done]');
-  if(!el)return;
+  if(!document.querySelector('[data-story-done],[data-story-all],[data-ch-done]'))return;
   window.ENG.bank(function(b){
     var q={};try{q=(JSON.parse(localStorage.getItem('eng2.v2')||'{}').q)||{}}catch(e){}
-    var t=0,ta=0,x=0,xa=0;
+    var t=0,ta=0,x=0,xa=0,ch={};
     (b.qs||[]).forEach(function(i){
       if(i.s!=='\u0627\u0644\u0642\u0635\u0629')return;
       if(i.term){t++;if(q[i.id])ta++;}else{x++;if(q[i.id])xa++;}
+      if(i.c){ch[i.c]=ch[i.c]||[0,0];ch[i.c][1]++;if(q[i.id])ch[i.c][0]++;}
     });
-    el.textContent=ta;
     var n;
+    if(n=document.querySelector('[data-story-done]'))n.textContent=ta;
     if(n=document.querySelector('[data-story-term]'))n.textContent=t;
     if(n=document.querySelector('[data-story-extra]'))n.textContent=xa;
     if(n=document.querySelector('[data-story-extra-total]'))n.textContent=x;
+    if(n=document.querySelector('[data-story-all]'))n.textContent=ta+xa;
+    if(n=document.querySelector('[data-story-all-total]'))n.textContent=t+x;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ch-done]'),function(e){
+      var c=+e.getAttribute('data-ch-done');
+      if(ch[c])e.textContent=ch[c][0];
+    });
+  });
+})();
+
+/* the unit grammar exercises: their own progress, on the unit page card */
+(function(){
+  var els=document.querySelectorAll('[data-ug-done]');
+  if(!els.length)return;
+  window.ENG.bank(function(b){
+    var q={};try{q=(JSON.parse(localStorage.getItem('eng2.v2')||'{}').q)||{}}catch(e){}
+    var n={};
+    (b.qs||[]).forEach(function(i){if(i.ug&&q[i.id])n[i.u]=(n[i.u]||0)+1;});
+    Array.prototype.forEach.call(els,function(e){
+      e.textContent=n[+e.getAttribute('data-ug-done')]||0;
+    });
   });
 })();
