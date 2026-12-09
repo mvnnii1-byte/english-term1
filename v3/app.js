@@ -138,10 +138,10 @@ if(mm){
   save();
 }
 
-var bankP=null;
+var bankP=null,HEADS=[];
 function bank(cb){
   if(bankP){cb(bankP);return;}
-  fetch(BASE+'qbank.json').then(function(r){return r.json()}).then(function(b){bankP=b;cb(b)})
+  fetch(BASE+'qbank.json').then(function(r){return r.json()}).then(function(b){bankP=b;HEADS=b.heads||[];cb(b)})
     .catch(function(){cb({qs:[],words:{}})});
 }
 var SECEN={'سكيلز':'Skills','جرامر':'Grammar','فوكاب':'Vocabulary','ريدينج':'Reading','ليسننج':'Listening','القصة':'Story'};
@@ -174,8 +174,14 @@ function ctxBox(q){
   return '<div class="ctxbox"><div class="cx1">'+qt(mark(sen,n))+'</div>'+
     '<details class="cx2"><summary>Full passage</summary><div>'+qt(mark(q.ctx,n))+'</div></details></div>';
 }
+/* two questions on one page can share a stem and differ only by their group
+   heading (Synonyms / Antonyms). The bank flags those, so the card shows the
+   heading the book prints above the question. */
+function qblk(q){
+  return (q.amb&&q.h!=null&&HEADS[q.h])?'<div class="ins" dir="ltr">'+esc(HEADS[q.h])+'</div>':'';
+}
 function ocard(q){
-  return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+qt(q.stem)+'</p>'+
+  return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open">'+qblk(q)+'<p class="stem">'+qt(q.stem)+'</p>'+
     '<button class="btn-step rev" type="button">Show the book answer</button>'+
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span>'+esc(q.ans)+'</span><span class="verdict"></span></div>'+
     '<div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button>'+
@@ -187,7 +193,7 @@ function qcard(q,opts){
   var o=(q.o||[]).map(function(p){
     return '<button class="opt" data-l="'+p[0]+'"><span class="ltr">'+p[0]+'</span><span>'+qt(esc(p[1]))+'</span></button>';
   }).join('');
-  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'">'+ctxBox(q)+'<p class="stem">'+qt(q.stem)+'</p>'+
+  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'">'+qblk(q)+ctxBox(q)+'<p class="stem">'+qt(q.stem)+'</p>'+
     '<div class="opts">'+o+'</div>'+
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>'+esc(q.ans)+'</b></span>'+
     '<span class="verdict"></span></div></div></article>';
@@ -367,7 +373,7 @@ if(page==='mistakes'){
         list.innerHTML=rows.map(function(r,ri){
           var lb=lab(r.q);
           return '<a class="lrow" href="'+r.q.p+'#q'+r.q.id+'"><span class="n">'+(ri+1)+'</span><div class="mid">'+
-            '<div class="t">'+qt(esc(blankLine(r.q)||cut(r.q.stem.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),90)))+'<small>'+lb+'</small></div>'+
+            '<div class="t">'+qt(esc(blankLine(r.q)||cut(r.q.stem.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),90)))+'<small>'+((r.q.amb&&r.q.h!=null&&HEADS[r.q.h])?esc(HEADS[r.q.h])+' \u00b7 ':'')+lb+'</small></div>'+
             '<div class="brow"><span class="ins">'+(r.a==='self'?'You rated it wrong \u00b7 book answer: ':'Your answer: '+qt(esc(optText(r.q,r.a)))+' \u00b7 Correct: ')+qt(esc(r.q.ans))+'</span></div></div>'+
             '<span class="go">Open</span></a>';
         }).join('');
