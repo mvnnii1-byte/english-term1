@@ -7,6 +7,10 @@ var S=load();
 S.q=S.q||{};S.v=S.v||{};S.days=S.days||{};S.redo=S.redo||{};
 var _set=Storage.prototype.setItem,busy=false;
 function save(){var c=load();c.days=S.days;c.redo=S.redo;if(S.last)c.last=S.last;busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false}
+/* Arabic counted nouns: 1 / 2 / 3-10 / 11+ */
+var NOUN={q:['سؤال واحد','سؤالين','أسئلة','سؤال'],d:['يوم واحد','يومين','أيام','يوم'],p:['صفحة واحدة','صفحتين','صفحات','صفحة'],w:['كلمة واحدة','كلمتين','كلمات','كلمة']};
+function cnt(n,k){var t=NOUN[k];if(n===1)return t[0];if(n===2)return t[1];return n+' '+(n>=3&&n<=10?t[2]:t[3]);}
+function nh(n,k){var t=NOUN[k];if(n===1)return t[0];if(n===2)return t[1];return '<span class="num">'+n+'</span> '+(n>=3&&n<=10?t[2]:t[3]);}
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function parseIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d)}
@@ -57,7 +61,15 @@ function bank(cb){
 }
 window.ENG={S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:addDays,fill:fill,iso:iso};
 
+function ocard(q){
+  return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+q.stem+'</p>'+
+    '<button class="btn-step rev" type="button">شوف إجابة الكتاب</button>'+
+    '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span>'+esc(q.ans)+'</span><span class="verdict"></span></div>'+
+    '<div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok">أجبتها صح</button>'+
+    '<button class="btn-step" type="button" data-self="no">أجبتها غلط</button></div></div></article>';
+}
 function qcard(q,opts){
+  if(q.k==='open')return ocard(q);
   opts=opts||{};
   var o=(q.o||[]).map(function(p){
     return '<button class="opt" data-l="'+p[0]+'"><span class="ltr">'+p[0]+'</span><span>'+esc(p[1])+'</span></button>';
@@ -67,7 +79,24 @@ function qcard(q,opts){
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>'+esc(q.ans)+'</b></span>'+
     '<span class="verdict"></span></div></div></article>';
 }
+function wireOpen(box,cb){
+  Array.prototype.forEach.call(box.querySelectorAll('article.qopen'),function(a){
+    var rev=a.querySelector('.rev'),pn=a.querySelector('[data-panel]'),done=false;
+    rev.addEventListener('click',function(){pn.style.display='block';});
+    Array.prototype.forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'إجابتك صح':'إجابتك غلط';
+        Array.prototype.forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        S.days[TODAY]=(S.days[TODAY]||0)+1;save();
+        if(cb)cb(a,ok);
+      });
+    });
+  });
+}
 function wire(box,cb){
+  wireOpen(box,cb);
   Array.prototype.forEach.call(box.querySelectorAll('article.q'),function(a){
     var al=a.getAttribute('data-al'),done=false;
     Array.prototype.forEach.call(a.querySelectorAll('.opt'),function(b){
@@ -126,7 +155,7 @@ if(page==='today'){
     var el=document.getElementById('lesson');
     if(el){
       el.innerHTML='<div class="kh"><div class="kt">درس النهارده</div><div class="kp">الوحدة '+u+'</div></div>'+
-        '<div class="ke">الدرس '+sug+'</div><div class="ka">فاضل <span class="num">'+lft+'</span> سؤال في الدرس ده</div>'+
+        '<div class="ke">الدرس '+sug+'</div><div class="ka">فاضل '+nh(lft,'q')+' في الدرس ده</div>'+
         '<a class="btn" href="l'+sug+'/index.html">افتح الدرس</a>';
     }
     var wl=(b.words||{})[sug]||[],left=wl.filter(function(w){return S.v[w]!=='recalled'});
@@ -147,7 +176,7 @@ if(page==='today'){
       }
     }
     var h=0;for(var k=0;k<TODAY.length;k++)h=(h*31+TODAY.charCodeAt(k))>>>0;
-    var q=b.qs.length?b.qs[h%b.qs.length]:null;
+    var mc=b.qs.filter(function(x){return x.k!=='open'});var q=mc.length?mc[h%mc.length]:null;
     var box=document.getElementById('qotd');
     if(box&&q){
       box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">الدرس '+q.l+' · '+q.s+'</div></div>'+
@@ -156,8 +185,8 @@ if(page==='today'){
       wire(box,function(){});
     }
     var st=document.getElementById('streakcard');
-    if(st)st.innerHTML='<div class="kh"><div class="kt">ستريك المذاكرة</div><div class="kp"><span class="num">'+streak()+'</span> يوم</div></div>'+
-      '<div class="ka">'+(streak()?'حلّت النهارده '+((S.days[TODAY]||0))+' سؤال · كمّل بكرة عشان السلسلة تكمل':'أول سؤال النهارده يبدأ السلسلة')+'</div>';
+    if(st)st.innerHTML='<div class="kh"><div class="kt">ستريك المذاكرة</div><div class="kp">'+nh(streak(),'d')+'</div></div>'+
+      '<div class="ka">'+(S.days[TODAY]?'حلّيت النهارده '+cnt(S.days[TODAY],'q')+' · كمّل بكرة عشان السلسلة تكمل':(streak()?'لسه ما حلّيتش النهارده · حُلّ سؤال عشان السلسلة ما تقطعش':'أول سؤال النهارده يبدأ السلسلة'))+'</div>';
   });
 }
 
@@ -183,7 +212,7 @@ if(page==='mistakes'){
           var lab='الدرس '+r.q.l+' · '+r.q.s;
           return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+r.q.l+'</span><div class="mid">'+
             '<div class="t">'+r.q.stem.replace(/<[^>]+>/g,'').slice(0,90)+'<small>'+lab+'</small></div>'+
-            '<div class="brow"><span class="ins">إجابتك: '+esc(r.a)+' · الصح: '+esc(r.q.ans)+'</span></div></div>'+
+            '<div class="brow"><span class="ins">'+(r.a==='self'?'قيّمتها غلط · إجابة الكتاب: ':'إجابتك: '+esc(r.a)+' · الصح: ')+esc(r.q.ans)+'</span></div></div>'+
             '<span class="go">افتح</span></a>';
         }).join('');
       }
@@ -193,7 +222,7 @@ if(page==='mistakes'){
       if(!due.length){rb.innerHTML='<div class="kcard"><div class="ka">مفيش أسئلة مستحقة للمراجعة النهارده.</div></div>';}
       else{
         rb.innerHTML='<div class="kcard"><div class="kh"><div class="kt">راجع اللي مستحق</div>'+
-          '<div class="kp"><span class="num">'+due.length+'</span> سؤال</div></div>'+
+          '<div class="kp">'+nh(due.length,'q')+'</div></div>'+
           '<div class="ka">لو صح تلات مرات السؤال يطلع من القايمة.</div></div>'+
           due.slice(0,10).map(qcard).join('');
         wire(rb,function(a,ok){
@@ -214,8 +243,8 @@ if(page==='mistakes'){
 if(page==='quiz'){
   bank(function(b){
     var pool=[],answered=[];
-    for(var id in S.q){if(b.qs.length){var q=b.qs.filter(function(x){return x.id===id})[0];if(q)answered.push(q);}}
-    pool=answered.length>=10?answered:b.qs.slice();
+    for(var id in S.q){if(b.qs.length){var q=b.qs.filter(function(x){return x.id===id&&x.k!=='open'})[0];if(q)answered.push(q);}}
+    pool=answered.length>=10?answered:b.qs.filter(function(x){return x.k!=='open'});
     var pick=[],used={};
     while(pick.length<10&&pool.length&&Object.keys(used).length<pool.length){
       var i=Math.floor(Math.random()*pool.length);
