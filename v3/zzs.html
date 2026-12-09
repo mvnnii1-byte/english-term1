@@ -1,6 +1,0 @@
-<!doctype html><body style="margin:0;background:#0b0b0b"><iframe id=a src="l2/vocab.html" style="position:absolute;width:300px;height:300px;left:-999px"></iframe><iframe id=b src="l1/skills.html" style="position:absolute;width:300px;height:300px;left:-999px"></iframe><iframe id=v style="border:0;width:100vw;height:100vh;display:block"></iframe><script>
-var t=(location.search.match(/t=([^&]+)/)||[0,'index.html'])[1];
-function clk(f){var qs=f.contentDocument.querySelectorAll('.opts');for(var i=0;i<6&&i<qs.length;i++){var os=qs[i].querySelectorAll('.opt');os[i%2].click();}}
-var n=0;function go(){if(++n<2)return;setTimeout(function(){document.getElementById('v').src=t},600)}
-['a','b'].forEach(function(id){var f=document.getElementById(id);f.onload=function(){setTimeout(function(){clk(f);go()},1200)}});
-</script>

@@ -1586,7 +1586,7 @@ var D=JSON.parse(document.getElementById('pdata').textContent);
 var QSEC=D.qsec,TOT=D.tot;
 function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
 function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
-function isDone(id){return pct(id)===100;}
+function isDone(id){return pct(id)===100||!!(S.sec&&S.sec[id]);}
 function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
 function nAll(){return Object.keys(S.q).length;}
 function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
@@ -1595,8 +1595,8 @@ function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel
 function paint(){
   each('[data-sec]',function(el){
     var id=el.getAttribute('data-sec'), p=pct(id), d=isDone(id);
-    var b=el.querySelector('.bar i'); if(b)b.style.width=p+'%';
-    var v=el.querySelector('[data-p]'); if(v)v.textContent=p+'%';
+    var b=el.querySelector('.bar i'); if(b)b.style.width=(d?100:p)+'%';
+    var v=el.querySelector('[data-p]'); if(v)v.textContent=(d&&p<100)?'Done':p+'%';
     var c=el.querySelector('[data-ck]'); if(c)c.textContent=d?'✓':'';
     if(d)el.classList.add('done');
     var g=el.querySelector('.go'); if(g&&g.hasAttribute('data-golabel'))g.textContent=d?'Review':(p?'Continue':'Start');

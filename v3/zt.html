@@ -1,0 +1,6 @@
+<!doctype html><body><iframe id=a src="l2/vocab.html" width=400 height=300></iframe><pre id=o></pre><script>
+var a=document.getElementById('a'),o=document.getElementById('o'),n=0;
+a.onload=function(){n++;
+ if(n==1)setTimeout(function(){a.contentDocument.getElementById('sdone').click()},1200);
+ else setTimeout(function(){o.textContent='DONE url='+a.contentWindow.location.pathname+' sec='+JSON.stringify((JSON.parse(localStorage.getItem('eng2.v2')||'{}')).sec)+' TXT='+a.contentDocument.body.innerText.replace(/\s+/g,' ').slice(0,400)},1500)};
+</script>
