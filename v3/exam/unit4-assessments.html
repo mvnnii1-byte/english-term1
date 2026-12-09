@@ -1,0 +1,603 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 4 assessments · Sparkles English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+/* a card in a unit page keeps its own height instead of stretching to the picture beside it */
+@media (min-width:1200px){.dwrap.u{align-items:start}}
+.chgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (min-width:1400px){.chgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chgrid > .kcard{margin:0}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:stretch}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot,.dwrap > .dnote,.dwrap > .chgrid{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;max-width:72ch;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
+.fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{max-height:none}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* ---------- wide-screen refinements ---------- */
+.fig.figopen,.fig.figd,.fig.figp{display:block;width:100%;max-width:1200px;margin:0 0 22px}
+.fig.figopen img,.fig.figd img,.fig.figp img{width:100%;max-width:1200px;margin:0}
+.stli{max-width:820px;margin-inline:auto}
+@media (min-width:1200px){.bpart .stli{max-width:none;margin-inline:0}}
+@media (min-width:900px){.wrap.withfig > .fig{justify-content:flex-start}}
+@media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
+@media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
+.fig.figopen{width:100%;max-width:1200px}
+.fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
+.fig.figopen figcaption{max-width:1200px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
+}
+.ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
+.opt.wrong{color:#8A8A8A}
+.sfin .gr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin-inline-end:2px}
+.nextbar{max-width:min(96vw,1560px);margin:0 auto;padding:6px 16px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbar .bigbtn{display:inline-block;text-decoration:none}
+.lalt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.sumres{border:1px solid var(--line2);padding:18px;margin:22px 0 6px;display:none}
+.sumres.on{display:block}
+.sumres .srt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumres .score{font-size:30px;line-height:1.1;margin-bottom:4px}
+.sumres .pc{font-size:15px;color:var(--muted);margin-bottom:16px}
+.sumres table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.sumres td{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumres td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-inline-start:12px}
+.sumres .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sumres .acts .btn,.sumres .acts .btn2{flex:0 0 auto;width:auto;display:inline-block}
+.sfin{flex-wrap:wrap}
+#sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
+#sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 4 · Assessments<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 4 · Assessments</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 4 · Assessments</div>
+   <h1>Assessments</h1>
+   <div class="ssub">From the Exam Questions Book · class performance, home and weekly assessment</div>
+ </div>
+
+<style>.wans{width:100%;box-sizing:border-box;min-height:96px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}</style>
+<div class="ins ar2" style="margin:2px 0 10px">57 tasks in this unit</div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p190</span><span class="ins" dir="ltr">Lesson 1: Food Waste · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A4-0-1" id="qA4-0-1"><div class="ins" dir="ltr">1</div><p class="stem">Food that remains after a meal and can still be eaten is called ........... .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>storage</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>leftover food</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>brand loyalty</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>digital data</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. leftover food</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A4-0-2" id="qA4-0-2"><div class="ins" dir="ltr">2</div><p class="stem">In the formal report, “significantly” most nearly means ............ .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>in an important or noticeable way</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>without any change</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>in a confusing way</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>only for a short time</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>a. in an important or noticeable way</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A4-0-3" id="qA4-0-3"><div class="ins" dir="ltr">3</div><p class="stem">Which sentence uses fronting correctly to emphasize a cause?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Bread goes bad quickly as a result of poor storage.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>As a result of poor storage, bread goes bad quickly.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>As a result poor storage, bread quickly goes bad.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Bread as a result of poor storage goes bad quickly.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. As a result of poor storage, bread goes bad quickly.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A4-0-4" id="qA4-0-4"><div class="ins" dir="ltr">4</div><p class="stem">“Ahmed’s generosity was clear when he gave up several free afternoons to help an elderly neighbor repair his home.” What does “generosity” mean in this context?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Being patient when a task takes a long time</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Being willing to follow another person’s advice</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Being kind and willing to give a lot to others</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Being confident when making difficult decisions</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>c. Being kind and willing to give a lot to others</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-0-2.1" id="qA4-0-2.1"><div class="ins" dir="ltr">1</div><p class="stem">confusion: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“uncertainty”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-0-2.2" id="qA4-0-2.2"><div class="ins" dir="ltr">2</div><p class="stem">leftover: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“remaining food”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-0-2.3" id="qA4-0-2.3"><div class="ins" dir="ltr">3</div><p class="stem">recommendation: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“useful suggestions”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-0-2.4" id="qA4-0-2.4"><div class="ins" dir="ltr">4</div><p class="stem">generosity: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“kindness”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-0-2.5" id="qA4-0-2.5"><div class="ins" dir="ltr">5</div><p class="stem">reduce: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“decrease”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-0-2.6" id="qA4-0-2.6"><div class="ins" dir="ltr">6</div><p class="stem">significantly: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“noticeably” Write a 150-180 - word formal report about food waste in your school, home, or community. • Identify two main causes. • Give two realistic recommendations. • End with a clear conclusion. • Use at least one example of fronting. Report on Food Waste in Our School This report identifies the main causes of food waste in the school canteen and offers realistic recommendations to reduce it. Two main causes have been identified. Firstly, students often buy more food than they can finish during a short break. Secondly, uncertainty about “best before” labels leads staff to discard food that is still perfectly safe to eat. As a result of these habits, a significant amount of edible food is wasted every day. It is recommended that the canteen introduce smaller portion options so students can buy only what they need. It is further recommended that staff receive brief training on reading date labels correctly, to avoid discarding safe leftovers unnecessarily. In conclusion, food waste in our school could be significantly reduced through simple, low-cost changes. With clearer labelling guidance and more flexible portion sizes, the school can save money and encourage more responsible habits among students. (≈150 words; fronting: “As a result of these habits, a significant amount of edible food is wasted every day.”)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p192</span><span class="ins" dir="ltr">Lesson 2: Beyond the Brand · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A4-1-1" id="qA4-1-1"><div class="ins" dir="ltr">1</div><p class="stem">A strong preference for repeatedly buying products from the same company is called brand ............ .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>storage</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>loyalty</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>urgency</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>consumption</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. loyalty</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A4-1-2" id="qA4-1-2"><div class="ins" dir="ltr">2</div><p class="stem">“A brand is more than a logo.” This means it ............ .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>guarantees that every product is high quality</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>connects products with feelings, identity, and belonging</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>always makes a product less expensive</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>prevents consumers from comparing products</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. connects products with feelings, identity, and belonging</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A4-1-3" id="qA4-1-3"><div class="ins" dir="ltr">3</div><p class="stem">Which sentence would work best as an introduction to an opinion article about daily fitness?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>First of all, regular workouts boost endurance.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Today, physical activity is a major public focus.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>However, keeping a workout routine is quite hard.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>In short, small habits lead to major results.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. Today, physical activity is a major public focus.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A4-1-4" id="qA4-1-4"><div class="ins" dir="ltr">4</div><p class="stem">Which sentence provides an example supporting the first main reason why balanced diets matter? a.Overall, nutritious eating enhances daily energy levels. b.Some critics argue that organic foods are too expensive. c.For instance, eating fresh vegetables strengthens the immune system.</p><div class="opts"><button class="opt" data-l="d"><span>Another factor is that proper hydration improves mental focus.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>c. For instance, eating fresh vegetables strengthens the immune system.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="A4-1-5" id="qA4-1-5"><div class="ins" dir="ltr">5</div><p class="stem">Which sentence is most suitable for beginning the second supporting Body Paragraph of an essay on fitness?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>To begin with, regular training builds physical strength.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>However, maintaining a steady gym routine can feel inconvenient.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>In conclusion, healthy choices yield lasting benefits.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Furthermore, getting enough hours of sleep enhances daily focus.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>d. Furthermore, getting enough hours of sleep enhances daily focus.</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-1-2.1" id="qA4-1-2.1"><div class="ins" dir="ltr">1</div><p class="stem">Many young people want to _______ (belonging) to a group through the clothes they wear.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>................ (belonging) to a group through the clothes they wear.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-1-2.2" id="qA4-1-2.2"><div class="ins" dir="ltr">2</div><p class="stem">Good service can make customers more _______ (loyalty) to a shop.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>................ (loyalty) to a shop.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-1-2.3" id="qA4-1-2.3"><div class="ins" dir="ltr">3</div><p class="stem">My brother _______ (preference) simple designs to clothes with large names on them.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A4-1-2.4" id="qA4-1-2.4"><div class="ins" dir="ltr">4</div><p class="stem">It was difficult to _______ (resistance) the offer because the price was very low.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>................ (resistance) the offer because the price was very low.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p194</span><span class="ins" dir="ltr">Lesson 3: Digital Consumption · Class Performance</span></div></div>
+<article class="q" data-al="c" data-id="A4-2-1" id="qA4-2-1"><div class="ins" dir="ltr">1</div><p class="stem">Which sentence best develops a positive point in a review?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The app has several sections.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>The app became popular last year.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>It helps users access information quickly.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The app loads slowly on many phones.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>c. It helps users access information quickly.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A4-2-2" id="qA4-2-2"><div class="ins" dir="ltr">2</div><p class="stem">Which conclusion is most suitable for a balanced review?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Although it’s useful, it needs no improvement for users.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Although it’s useful, it suits all users equally well.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Although it’s useful, it should be avoided by most users.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Although it’s useful, I recommend it only to regular users.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>d. Although it’s useful, recommend it only to regular users.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="A4-2-3" id="qA4-2-3"><div class="ins" dir="ltr">3</div><p class="stem">Don’t ............ for hours before sleeping. It may affect your rest.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>access</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>notify</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>concentrate</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>scroll</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>d. scroll</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A4-2-4" id="qA4-2-4"><div class="ins" dir="ltr">4</div><p class="stem">I use a fitness ............ to count my steps every day.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>notification</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>concentration</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>app</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>access</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>c. app</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p195</span><span class="ins" dir="ltr">Lesson 4: Black Friday and Sales Culture · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A4-3-1" id="qA4-3-1"><div class="ins" dir="ltr">1</div><p class="stem">aversion: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“attraction” (deep attraction to the coats — opposite of aversion/dislike)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-3-2" id="qA4-3-2"><div class="ins" dir="ltr">2</div><p class="stem">waste: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A4-3-3" id="qA4-3-3"><div class="ins" dir="ltr">3</div><p class="stem">purchase: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>“sold” (sold nothing old)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q" data-id="A4-3-2.1" id="qA4-3-2.1"><div class="ins" dir="ltr">1</div><p class="stem"></p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>He has write a report for the manager.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>He have written a report for the manager.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>He has written a report for the manager.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>He has writing a report for the manager.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b></b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A4-3-2.2" id="qA4-3-2.2"><div class="ins" dir="ltr">2</div><p class="stem"></p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The local library have received many new books this week.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>The local library has received many new books this week.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The local library has receive many new books this week.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The local library has been receive many new books this week.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b></b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A4-3-2.3" id="qA4-3-2.3"><div class="ins" dir="ltr">3</div><p class="stem"></p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The science project have been sign by the teacher.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>The science project has been sign by the teacher.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The science project have signed by the teacher.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The science project has been signed by the teacher.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b></b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p196</span><span class="ins" dir="ltr">Lesson 4: Black Friday and Sales Culture · Home Assessment</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A4-4-1" id="qA4-4-1"><div class="ins" dir="ltr">1</div><p class="stem">In the second paragraph, the author states that online shopping offers “24/7 availability.” What does this phrase mean in the context of e- commerce? a- Products are usually delivered to your door within 24 to 7 hours. b- Online stores are open and accessible at all times, day and night, without closing. c- Consumers should wait 24 hours before buying 7 different items. d- Online customer service is only available during specific days of the week.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A4-4-2" id="qA4-4-2"><div class="ins" dir="ltr">2</div><p class="stem">In the final paragraph, financial experts advise consumers to “curb” impulse buying. Which word is the best synonym for “curb” in this context? a- Encourage b- Control c- Ignore d- Celebrate B. Answer the following questions:</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A4-4-1" id="qA4-4-1"><div class="ins" dir="ltr">1</div><p class="stem">Explain how the social aspect of shopping in the past differs from the experience of modern online shopping.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>In the past, shopping was a social, physical activity where families visited markets and department stores, examined goods by hand, and interacted directly with merchants; modern online shopping, by contrast, is a highly convenient but largely solitary digital activity with little direct human interaction.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-4-2" id="qA4-4-2"><div class="ins" dir="ltr">2</div><p class="stem">Justify why financial experts recommend a “24-hour waiting period” for non- essential items, using evidence from the text about online retail strategies.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>essential items, using evidence from the text about online retail strategies. Financial experts recommend waiting 24 hours because online retailers deliberately use targeted algorithms, personalized ads, and a sense of false urgency to push buyers into quick, impulsive spending; pausing for 24 hours interrupts this pressure and allows a more rational, mindful purchasing decision.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-4-3" id="qA4-4-3"><div class="ins" dir="ltr">3</div><p class="stem">Give reasons why online retailers rely on “targeted algorithms and personalized advertisements.”</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Retailers use these tools to attract and retain consumers in a highly competitive digital marketplace, tailoring offers to individual preferences and creating a sense of urgency that increases the likelihood of quick purchases, ultimately maximizing sales. A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p199</span><span class="ins" dir="ltr">Story · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A4-5-1" id="qA4-5-1"><div class="ins" dir="ltr">1</div><p class="stem">Explain why the explorers leave the Esmeralda and continue by canoe and later on foot.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>The river becomes too shallow, narrow, or difficult for the larger steam launch to continue, forcing the explorers to switch first to smaller canoes and then to travel on foot as the terrain grows more remote and impassable for boats.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-5-2" id="qA4-5-2"><div class="ins" dir="ltr">2</div><p class="stem">Explain how the explorers use the tree on the rock tower to reach the plateau.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>They find a tall tree growing beside the rock tower and manage to fell it so that it falls across the gap, creating a natural bridge they can walk across to cross from the rock tower onto the plateau itself.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-5-3" id="qA4-5-3"><div class="ins" dir="ltr">3</div><p class="stem">Why does Gomez destroy the tree bridge after the explorers cross it?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Gomez destroys the bridge out of revenge, trapping the explorers on the plateau, because he blames Lord John for the earlier deaths of his relatives (Pedro Lopez’s JRE (Justify, Reasoning &amp; Evidence) Does Zambo deserve to be considered one of the heroes of the expedition? Justify: State your judgment. Yes, Zambo deserves to be considered a hero. Reasoning: Explain what makes his actions important after the betrayal. After Gomez’s betrayal leaves the explorers trapped, Zambo remains loyal and continues to support them from below, providing supplies and assistance despite the danger and difficulty of his position. Evidence: Support your answer with details from the chapter. Unlike Gomez, who abandons and endangers the group, Zambo stays behind to help the stranded explorers, showing consistent loyalty and courage at a critical, dangerous moment in the story.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p200</span><span class="ins" dir="ltr">Story · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A4-6-1" id="qA4-6-1"><div class="ins" dir="ltr">1</div><p class="stem">How are Zambo and Gomez presented as contrasting examples of loyalty and betrayal?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Zambo remains loyal, staying to help and support the explorers even after things go wrong, while Gomez betrays them by secretly destroying the tree bridge out of revenge, trapping the party on the plateau — the two men represent opposite responses to the same difficult situation.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-6-2" id="qA4-6-2"><div class="ins" dir="ltr">2</div><p class="stem">Analyze how the sighting of the strange flying creature develops the conflict between evidence and scepticism.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Challenger interprets the sighting as clear confirmation of a living pterodactyl, supporting his long-held claims, while Summerlee remains cautious and skeptical, unwilling to accept such an extraordinary conclusion from a single, brief sighting — this tension dramatizes the ongoing theme of evidence versus doubt.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-6-3" id="qA4-6-3"><div class="ins" dir="ltr">3</div><p class="stem">Evaluate the explorers’ decision to cross the tree bridge. Was the scientific goal worth the physical risk? Give reasons.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>The decision was risky but arguably worth it: crossing the bridge was the only way to reach the plateau and verify Challenger’s extraordinary claims, and major scientific discoveries often require real risk; however, the destruction of the bridge afterward shows how seriously that risk could have — and nearly did — backfire. JRE (Justify, Reasoning &amp; Evidence) Do Lord John’s past actions help explain Gomez’s betrayal? Justify: State your judgment. Yes, they help explain it, though they do not excuse it. Reasoning: Explain how Lord John’s actions against Pedro Lopez’s group may have influenced Gomez. Lord John’s earlier actions against Pedro Lopez’s group directly motivate Gomez’s desire for revenge, showing that the betrayal is rooted in a personal grievance rather than random malice. Evidence: Use evidence about Pedro Lopez, Gomez, and the trapped explorers. Gomez’s connection to Pedro Lopez, and his decision to destroy the bridge specifically to trap Lord John’s party, both indicate that his betrayal is a deliberate act of revenge tied to past events. A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p200</span><span class="ins" dir="ltr">Story · Weekly Assessment</span></div></div>
+<article class="q" data-al="a" data-id="A4-7-7.2" id="qA4-7-7.2"><div class="ins" dir="ltr">2</div><p class="stem">Selective framing can influence public understanding by showing some details while leaving out evidence that might change the interpretation. علــى الجمهــور بالتســاوي المعلومــات جميــع عــرض يســاعد أن يمكــن واحــد تفســير إلــى الوصــول أن يمكــن ، إظهــار خــال مــن وذلــك صحيــح .a . الجمهــور فهــم علــى انتقائــي بشــكل المعلومــات عــرض يؤثــر .b . بعــض يــؤدي أن يمكــن الموضــوع تفســير ّيــر تغ قــد أدلــة إغفــال مــع التفاصيــل األدلــة جميــع يرفــض الجمهــور جعــل إلــى الخاطئــة المعلومــات تكــرار المتاحــة المهمــة غيــر التفاصيــل حــذف يســاعد أن يمكــن الموضــوع حــول .c . أكثــر بصــورة للجمهــور المعلومــات تقديــم علــى .d . قــد وموضوعيــة دقــة الشــراء إلــى المســتهلكين بعــض التنازلــي والعــد النــدرة مؤشــرات تدفــع المنتــج يحتاجــون كانــوا إن أنفســهم يســألوا أو ١ً - األســعار يقارنــوا أن قبــل فعــا . before comparing prices or asking whether they actually need the product. Choose the correct answer from a, b, c, or d.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Scarcity indicators and countdown clocks may push some consumers to buy</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Scarcity indicators always help consumers compare prices more carefully.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Countdown clocks remove emotional pressure from purchasing decisions.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Consumers use countdown clocks mainly to store products safely.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>a. Scarcity indicators and countdown clocks may push some consumers to buy</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A4-7-7.1" id="qA4-7-7.1"><div class="ins" dir="ltr">1</div><p class="stem">A video shows only dramatic close-ups of an archaeological site and omits the wider context. This is an example of ............ REVIEW</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>chronological order</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>selective framing</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>conservation</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>brand loyalty</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. selective framing</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A4-7-7.2" id="qA4-7-7.2"><div class="ins" dir="ltr">2</div><p class="stem">Which action best demonstrates media literacy?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Sharing a claim because a friend posted it</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Checking the source, date, evidence, and other reliable accounts before reposting</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Trusting a video because it has dramatic music</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Rejecting every online source without examining it</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. Checking the source, date, evidence, and other reliable accounts before reposting</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A4-7-7.3" id="qA4-7-7.3"><div class="ins" dir="ltr">3</div><p class="stem">A customer repeatedly buys the same brand because its logo is connected with identity and belonging. This best illustrates ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>brand loyalty</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>excavation</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>documentation</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>conservation</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>a. brand loyalty</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A4-7-7.4" id="qA4-7-7.4"><div class="ins" dir="ltr">4</div><p class="stem">“Only two left — sale ends in three minutes!” mainly attempts to create ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>accuracy and patience</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>urgency and loss aversion</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>chronological order</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>conservation awareness</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>b. urgency and loss aversion</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A4-7-7.5" id="qA4-7-7.5"><div class="ins" dir="ltr">5</div><p class="stem">Which evidence would make a historical online claim most credible? Complete the sentences using the correct form of the word in brackets.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Millions of views</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>An anonymous caption</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Dates, expert comments, photographs, and links to a verifiable archive</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A dramatic soundtrack</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span><b>c. Dates, expert comments, photographs, and links to a verifiable archive</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.1" id="qA4-7-7.1"><div class="ins" dir="ltr">1</div><p class="stem">Historical reports should present evidence with _______ rather than exaggeration. (accurate)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>................ rather than exaggeration. (accurate) accuracy.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.2" id="qA4-7-7.2"><div class="ins" dir="ltr">2</div><p class="stem">Digital archives can support the long-term _______ of fragile objects and records. (conserve)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>......... of fragile objects and records. (conserve) conservation</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.3" id="qA4-7-7.3"><div class="ins" dir="ltr">3</div><p class="stem">Strong media _______ helps users question emotional or misleading claims. (literate)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.4" id="qA4-7-7.4"><div class="ins" dir="ltr">4</div><p class="stem">Retailers often use psychological pressure to influence consumer _______. (choose)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>................ (choose) choices</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.5" id="qA4-7-7.5"><div class="ins" dir="ltr">5</div><p class="stem">A careful shopper is less likely to make an _______ purchase under time pressure. (impulse) Read the information, then decide whether each statement is True (T) or False (F). Justify your answer with evidence.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>................ purchase under time pressure. (impulse) impulse</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.1" id="qA4-7-7.1"><div class="ins" dir="ltr">1</div><p class="stem">A museum report includes photographs, dates, expert comments, and links to a digital archive, while a viral video gives no source or date. Statement: The viral video and the museum report provide equally strong evidence because both discuss the same site. True: _______ False: _______ Justification: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>False Justification: The museum report includes verifiable evidence (photographs, dates, expert comments, archive links), while the viral video has no source or date at all, so they are not equally strong — the report is far more reliable.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.2" id="qA4-7-7.2"><div class="ins" dir="ltr">2</div><p class="stem">Loss aversion can make people feel that not buying a discounted item means losing a benefit, even when they did not need the item. Statement: Loss aversion can encourage unnecessary spending by changing how a shopper perceives the decision. True: _______ False: _______ Justification: _______ Story - The Lost World (Chapters 3 - 4) Answer in complete sentences. Use specific evidence from the story. Questions require explanation, analysis, or evaluation, as in the Story section of the book.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>False: Justification: This matches the passage directly: loss aversion makes people feel that not buying a discounted item means losing a benefit, even when they don’t actually need it, which drives unnecessary spending.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.1" id="qA4-7-7.1"><div class="ins" dir="ltr">1</div><p class="stem">Analyze why Summerlee joins the expedition even though he doubts Challenger. What does his decision reveal about scientific skepticism?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Summerlee joins precisely because he doubts Challenger — as a rigorous scientist, he believes claims should be tested firsthand rather than dismissed or accepted on faith. His decision reveals that genuine scientific skepticism is not about refusing to investigate, but about demanding direct evidence before reaching a conclusion.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.2" id="qA4-7-7.2"><div class="ins" dir="ltr">2</div><p class="stem">Explain how the public meeting changes Malone’s role from observer to participant. Why is his decision to volunteer both courageous and impulsive?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Malone begins as a journalist merely reporting on Challenger’s claims from the outside, but by publicly volunteering for the expedition, he becomes a direct participant risking his own safety in the search for truth. This is courageous because it commits him to real danger for the sake of discovery, but impulsive because he makes the life-changing decision suddenly, in the emotion of the moment, without full practical preparation.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.3" id="qA4-7-7.3"><div class="ins" dir="ltr">3</div><p class="stem">Analyze how the tree bridge turns scientific ambition into immediate physical danger. What does the episode reveal about the explorers’ priorities?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>The tree bridge is the explorers’ only means of reaching the plateau to verify Challenger’s claims, so crossing it converts an abstract scientific goal into a concrete, life-threatening physical challenge. The episode reveals that the explorers prioritize discovery and truth above personal safety, willingly accepting extreme risk in pursuit of scientific proof.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A4-7-7.4" id="qA4-7-7.4"><div class="ins" dir="ltr">4</div><p class="stem">Compare Zambo and Gomez as contrasting examples of loyalty and betrayal. How does each man’s action affect the expedition? JRE — Justify, Reasoning &amp; Evidence Was crossing the tree bridge worth the physical risk? State your judgment, explain your reasoning, and use evidence from Chapter 4. Your answer should acknowledge a reasonable opposing view before reaching a conclusion. REVIEW Writing - Write 150 - 180 words. Write a discursive essay: “People make better decisions when they slow down and verify information rather than respond to emotional pressure.” Discuss the statement using BOTH historical/media examples from Unit 3 and consumer examples from Unit 4. Give a balanced conclusion.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 4</div><div class="bar" dir="ltr"><span>Zambo remains faithfully loyal, supporting the explorers from below even after things go wrong, while Gomez betrays them out of personal revenge, destroying the bridge and trapping the party on the plateau. Zambo’s loyalty becomes a lifeline that helps the explorers survive their ordeal, while Gomez’s betrayal is what creates the story’s central crisis and danger. JRE — Justify, Reasoning &amp; Evidence Was crossing the tree bridge worth the physical risk? State your judgment, explain your reasoning, and use evidence from Chapter</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="sfin"><span class="gr" id="revgr"></span><button class="sdone" id="revdone" type="button">Finish section</button></div>
+</div>
+<script>
+(function(){
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
+var box=document.getElementById('rev');
+var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
+function paint(){
+  var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id]||{};
+    if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return}
+    mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;}
+  });
+  var g=document.getElementById('revgr');
+  if(g){
+    var parts=[];
+    if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%');
+    if(open)parts.push(openDone+' / '+open+' answered');
+    g.textContent=parts.join(' \u00b7 ');
+  }
+  var sd=document.getElementById('revdone'),rated=0;
+  ids.forEach(function(a){
+    if(a.getAttribute('data-kind')!=='open')return;
+    var st=c[a.getAttribute('data-id')]||{};
+    if(st.ok===0||st.ok===1)rated++;
+  });
+  if(sd&&!sd.getAttribute('data-finished'))
+    sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
+}
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
+}
+var fin=document.getElementById('revdone');
+if(fin)fin.addEventListener('click',function(){
+  if(fin.getAttribute('data-finished'))return;
+  fin.setAttribute('data-finished','1');
+  fin.textContent='Section finished';
+  var n=document.getElementById('revfin');
+  if(n)n.style.display='block';
+});
+document.addEventListener('input',function(ev){
+  var ta=ev.target;
+  if(!ta||!ta.classList||!ta.classList.contains('wans'))return;
+  var art=ta.closest?ta.closest('article[data-id]'):null;
+  if(!art)return;
+  var id=art.getAttribute('data-id');
+  var c=load();c.q=c.q||{};
+  var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();c.q[id]=st;
+  save(c);paint();
+});
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      save(c);paint();
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
+});
+restore();paint();
+})();
+</script>
+</body></html>

@@ -1,0 +1,587 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 3 assessments · Sparkles English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+/* a card in a unit page keeps its own height instead of stretching to the picture beside it */
+@media (min-width:1200px){.dwrap.u{align-items:start}}
+.chgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (min-width:1400px){.chgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chgrid > .kcard{margin:0}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:stretch}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot,.dwrap > .dnote,.dwrap > .chgrid{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;max-width:72ch;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
+.fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{max-height:none}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* ---------- wide-screen refinements ---------- */
+.fig.figopen,.fig.figd,.fig.figp{display:block;width:100%;max-width:1200px;margin:0 0 22px}
+.fig.figopen img,.fig.figd img,.fig.figp img{width:100%;max-width:1200px;margin:0}
+.stli{max-width:820px;margin-inline:auto}
+@media (min-width:1200px){.bpart .stli{max-width:none;margin-inline:0}}
+@media (min-width:900px){.wrap.withfig > .fig{justify-content:flex-start}}
+@media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
+@media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
+.fig.figopen{width:100%;max-width:1200px}
+.fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
+.fig.figopen figcaption{max-width:1200px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
+}
+.ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
+.opt.wrong{color:#8A8A8A}
+.sfin .gr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin-inline-end:2px}
+.nextbar{max-width:min(96vw,1560px);margin:0 auto;padding:6px 16px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbar .bigbtn{display:inline-block;text-decoration:none}
+.lalt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.sumres{border:1px solid var(--line2);padding:18px;margin:22px 0 6px;display:none}
+.sumres.on{display:block}
+.sumres .srt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumres .score{font-size:30px;line-height:1.1;margin-bottom:4px}
+.sumres .pc{font-size:15px;color:var(--muted);margin-bottom:16px}
+.sumres table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.sumres td{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumres td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-inline-start:12px}
+.sumres .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sumres .acts .btn,.sumres .acts .btn2{flex:0 0 auto;width:auto;display:inline-block}
+.sfin{flex-wrap:wrap}
+#sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
+#sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 3 · Assessments<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 3 · Assessments</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 3 · Assessments</div>
+   <h1>Assessments</h1>
+   <div class="ssub">From the Exam Questions Book · class performance, home and weekly assessment</div>
+ </div>
+
+<style>.wans{width:100%;box-sizing:border-box;min-height:96px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}</style>
+<div class="ins ar2" style="margin:2px 0 10px">41 tasks in this unit</div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p140</span><span class="ins" dir="ltr">Lesson 1: Sites of Memory · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A3-0-1" id="qA3-0-1"><div class="ins" dir="ltr">1</div><p class="stem">A historical place that preserves shared experiences and collective identity can be described as a ............ .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>digital archive</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>site of memory</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>viral claim</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>news report</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. site of memory</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A3-0-2" id="qA3-0-2"><div class="ins" dir="ltr">2</div><p class="stem">The columns in the Hypostyle Hall are massive. What is the antonym of “massive”?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>enormous</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>tiny</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>impressive</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>ancient</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b></b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A3-0-3" id="qA3-0-3"><div class="ins" dir="ltr">3</div><p class="stem">The scientist encoded the research data before sending it to the team. Which situation best reflects the meaning of “encoded”?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A student copies notes from the board into a notebook.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A computer changes information into a special form that can be stored or read electronically.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A teacher arranges books on a shelf by subject.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A photographer prints several pictures for an exhibition</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. A computer changes information into a special form that can be stored or read electronically.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A3-0-4" id="qA3-0-4"><div class="ins" dir="ltr">4</div><p class="stem">Which sentence uses a prepositional phrase of time correctly?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Karnak Temple changed at the reigns of several pharaohs.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Karnak Temple changed on the reigns of several pharaohs.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Karnak Temple changed during the reigns of several pharaohs.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Karnak Temple changed along the reigns of several pharaohs.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>c. Karnak Temple changed during the reigns of several pharaohs.</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-0-2.1" id="qA3-0-2.1"><div class="ins" dir="ltr">1</div><p class="stem">Over the years, the continuous .............. (accumulate) of sand completely covered the ancient ruins.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>.. (accumulate) of sand completely covered the ancient ruins. accumulation</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-0-2.2" id="qA3-0-2.2"><div class="ins" dir="ltr">2</div><p class="stem">The pharaoh’s grand tomb was covered with detailed ............. (inscribe) telling the story of his reign.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>... (inscribe) telling the story of his reign. inscriptions</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-0-2.3" id="qA3-0-2.3"><div class="ins" dir="ltr">3</div><p class="stem">Showing absolute .............. (devoted) to his family, Saad works day and night to provide them with everything they need.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>.. (devoted) to his family, Saad works day and night to provide them with everything they need. devotion</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-0-2.4" id="qA3-0-2.4"><div class="ins" dir="ltr">4</div><p class="stem">The large stone statues are a powerful…………...... (represent) of the wealth and strength of the ancient kingdom.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>................ (represent) of the wealth and strength of the ancient kingdom. representation Write a 150–180-word analytical paragraph. Choose an Egyptian historical site. Describe where it is, explain its historical significance and the memory it preserves, and explain why it still matters today. Use at least THREE prepositional phrases of place and time. The Karnak Temple Complex, located on the eastern bank of the Nile near modern-day Luxor, stands as one of Egypt’s most significant sites of memory. Built and expanded during the reigns of several pharaohs, over centuries, its massive Hypostyle Hall of towering columns preserves the collective religious and political identity of ancient Thebes. Inside the temple, detailed inscriptions record royal achievements, allowing archaeologists and visitors today to trace how devotion to the god Amun shaped Egyptian civilization for generations. Karnak still matters today because it connects modern Egyptians and visitors from around the world to a shared historical identity that stretches back thousands of years. Beyond the temple walls, the site continues to attract researchers studying ancient architecture and religion, while within the local community, it remains a powerful symbol of national heritage. As a lasting representation of Egypt’s ancient strength and spirituality, Karnak preserves not just stone and inscriptions, but a living memory of an entire civilization. (≈165 words, contains prepositional phrases of place/time: “on the eastern bank,” “near modern-day Luxor,” “during the reigns,” “for generations,” “within the local community”)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p141</span><span class="ins" dir="ltr">Lesson 2: The Museum as a Storyteller · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A3-1-1" id="qA3-1-1"><div class="ins" dir="ltr">1</div><p class="stem">A person who selects, organizes, and explains objects in a museum is a ............ .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>representative</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>curator</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>journalist</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>visitor</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. curator</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A3-1-3.4" id="qA3-1-3.4"><div class="ins" dir="ltr">4</div><p class="stem">Which expression is most suitable for introducing an opposite perspective in a discursive paragraph?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>In my opinion,</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>On the other hand,</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>In conclusion,</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>For example,</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. On the other hand,</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p141</span><span class="ins" dir="ltr">Lesson 2: The Museum as a Storyteller · Home Assessment</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A3-2-1" id="qA3-2-1"><div class="ins" dir="ltr">1</div><p class="stem">artifact: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“ancient relics and treasures”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-2-2" id="qA3-2-2"><div class="ins" dir="ltr">2</div><p class="stem">curator: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“The keeper of the collection”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-2-3" id="qA3-2-3"><div class="ins" dir="ltr">3</div><p class="stem">dynasty: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“successive ruling families”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-2-4" id="qA3-2-4"><div class="ins" dir="ltr">4</div><p class="stem">conservation: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“careful safeguarding”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-2-5" id="qA3-2-5"><div class="ins" dir="ltr">5</div><p class="stem">accessible: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“welcoming and easy to use for everyone”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-2-6" id="qA3-2-6"><div class="ins" dir="ltr">6</div><p class="stem">chronological: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“Time-ordered (displays)” A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p143</span><span class="ins" dir="ltr">Lesson 3 : The Viral Past · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A3-3-1" id="qA3-3-1"><div class="ins" dir="ltr">1</div><p class="stem">Rahma, don’t trust some viral posts; they may contain false claims even if they are widely liked and shared by thousands. Which meaning best matches “claims” as used here?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Statements that ask people to accept or support something</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>statements that something is true, even without proof</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>verified and scientifically proven research facts</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>formal job applications submitted to a company</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. statements that something is true, even without proof</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A3-3-2" id="qA3-3-2"><div class="ins" dir="ltr">2</div><p class="stem">The new exhibition was a significant addition to the museum. What does “significant” mean in this context?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>small and unimportant</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>secret and hidden from view</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>great or important enough to be noticed</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>temporary and lasting for only a moment</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>c. great or important enough to be noticed</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A3-3-3" id="qA3-3-3"><div class="ins" dir="ltr">3</div><p class="stem">The word “trivial” in this context “The dispute was a trivial matter that didn’t affect our friendship.” means ............ .</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>the dispute was crucial</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>the dispute was serious</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>the dispute was not serious or significant</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the dispute was influential</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>c. the dispute was not serious or significant</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A3-3-4" id="qA3-3-4"><div class="ins" dir="ltr">4</div><p class="stem">“The post made a claim that the match will be replayed. Fans waited for an official announcement but in vain.” Based on the sentence above, what does “claim” mean?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A statement that something is true.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A request for someone to take action.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A warning about a possible problem.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A detailed account of an event.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>a. A statement that something is true.</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-3-2.1" id="qA3-3-2.1"><div class="ins" dir="ltr">1</div><p class="stem">claims: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“historical statements”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-3-2.2" id="qA3-3-2.2"><div class="ins" dir="ltr">2</div><p class="stem">prioritize: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“give importance to”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-3-2.3" id="qA3-3-2.3"><div class="ins" dir="ltr">3</div><p class="stem">literacy: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“media awareness”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-3-2.4" id="qA3-3-2.4"><div class="ins" dir="ltr">4</div><p class="stem">verify: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“confirm details”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-3-2.5" id="qA3-3-2.5"><div class="ins" dir="ltr">5</div><p class="stem">significant: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>“particularly important”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p143</span><span class="ins" dir="ltr">Lesson 3 : The Viral Past · Home Assessment</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A3-4-1" id="qA3-4-1"><div class="ins" dir="ltr">1</div><p class="stem">Before sharing historical content, students should _______ (verificate) the source and date.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>................ (verificate) the source and date. verify</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-4-2" id="qA3-4-2"><div class="ins" dir="ltr">2</div><p class="stem">Strong _______ (literate) helps users recognize emotional or misleading posts.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A3-4-3" id="qA3-4-3"><div class="ins" dir="ltr">3</div><p class="stem">Reliable researchers work _______ (consistency) when checking historical evidence.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>................ (consistency) when checking historical evidence. consistently</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-4-4" id="qA3-4-4"><div class="ins" dir="ltr">4</div><p class="stem">False historical _______ (claimed) may spread quickly when they provoke emotion.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p144</span><span class="ins" dir="ltr">Lesson 4 : Social Media and Historical Events · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A3-5-1" id="qA3-5-1"><div class="ins" dir="ltr">1</div><p class="stem">The old glass bottle was so ............ that staff carried it carefully.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>remarkable</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>fragile</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>submerged</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>accurate</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. fragile</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A3-5-2" id="qA3-5-2"><div class="ins" dir="ltr">2</div><p class="stem">Photographs, maps, and notes provide ............ of discoveries.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>accuracy</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>documentation</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>excavation</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>tradition</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>b. documentation</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="A3-5-3" id="qA3-5-3"><div class="ins" dir="ltr">3</div><p class="stem">Workers started a/an ............ after buried stones were found near the temple.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>documentation</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>accuracy</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>tradition</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>excavation</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>d. excavation</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A3-5-4" id="qA3-5-4"><div class="ins" dir="ltr">4</div><p class="stem">“Heavy rainfall caused the local river to burst its banks, leaving several parked cars submerged up to their windows.” In the sentence above, “submerged” most nearly means:</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>covered or hidden under water</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>parked safely on high ground</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>washed and polished until shiny</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>towed away by local authorities</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span><b>a. covered or hidden under water</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p146</span><span class="ins" dir="ltr">Story · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A3-6-1" id="qA3-6-1"><div class="ins" dir="ltr">1</div><p class="stem">Explain why Professor Summerlee agrees to test Challenger’s claims in person.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>As a rigorous scientist, Summerlee is deeply skeptical of Challenger’s extraordinary claims and believes the only way to properly evaluate them is through firsthand, verifiable investigation, so he agrees to join an expedition to test the truth himself rather than accept or reject the claims on reputation alone.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-6-2" id="qA3-6-2"><div class="ins" dir="ltr">2</div><p class="stem">How do Malone and Lord John Roxton become members of the expedition?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>Malone volunteers publicly as a journalist eager for adventure and to prove himself to Gladys, while Lord John Roxton, an experienced adventurer and hunter, joins because of his enthusiasm for exploration and his skills, which make him a valuable and willing addition to the team.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-6-3" id="qA3-6-3"><div class="ins" dir="ltr">3</div><p class="stem">Explain why Challenger sends a blank sheet of paper and then appears in Manaos himself.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>Challenger sends a blank sheet to protect the secret location of the plateau from being written down and possibly discovered by rivals; he then appears in person in Manaos so he can guide the expedition directly without ever revealing the exact route on paper.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-6-4" id="qA3-6-4"><div class="ins" dir="ltr">4</div><p class="stem">Analyze the contrast between Challenger and Summerlee. How might their different personalities affect the expedition?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>Challenger is confident, aggressive, and certain of his claims, while Summerlee is cautious, skeptical, and demands proof — this contrast could create productive tension, with Summerlee’s doubt forcing rigorous verification of every discovery, but it could also cause conflict and slow decision-making during the journey. JRE (Justify, Reasoning &amp; Evidence) Was forming a team with such different personalities a wise decision? Justify: State your judgment. Yes, it was a wise decision overall. Reasoning: Explain how their differences could help or harm the expedition. A team combining Challenger’s boldness and expertise with Summerlee’s skepticism balances enthusiasm with caution, making the expedition both ambitious and scientifically credible, even though their clashing personalities could create tension. Evidence: Refer to details about at least two team members. Challenger’s confidence and firsthand knowledge of the plateau’s location make the journey possible, while Summerlee’s demand to test the claims in person ensures the expedition’s findings will be taken seriously by the wider scientific community.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p147</span><span class="ins" dir="ltr">Story · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A3-7-1" id="qA3-7-1"><div class="ins" dir="ltr">1</div><p class="stem">How do the four main members of the expedition bring different strengths to the team?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>Challenger provides the scientific claim and knowledge of the plateau’s location; Summerlee brings rigorous, skeptical scientific verification; Lord John Roxton contributes practical adventuring and survival skills; and Malone offers energy, courage, and the ability to document and report the expedition’s discoveries to the wider world.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-7-2" id="qA3-7-2"><div class="ins" dir="ltr">2</div><p class="stem">Analyze how Malone’s final conversation with Gladys before leaving England shows a change in his motivation.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>Whereas Malone initially sought adventure mainly to impress Gladys and prove his courage to her, his final conversation reveals a shift toward genuine personal purpose and commitment to the expedition itself, suggesting his motivation is maturing from seeking approval to pursuing real discovery.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-7-3" id="qA3-7-3"><div class="ins" dir="ltr">3</div><p class="stem">Evaluate Malone’s decision to volunteer publicly for the journey. Was it courageous, impulsive, or both? Explain.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>It was both. Volunteering publicly took real courage, since it committed him irrevocably to a dangerous, unknown journey in front of witnesses; but it also shows impulsiveness, since he makes the decision quickly, driven by emotion and desire for adventure rather than careful practical planning.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A3-7-4" id="qA3-7-4"><div class="ins" dir="ltr">4</div><p class="stem">Evaluate Challenger’s decision to hide his plan to join the expedition. Was his secrecy sensible or unnecessary? Give reasons.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 3</div><div class="bar" dir="ltr"><span>His secrecy was largely sensible, since revealing his participation early could have let rivals or skeptics interfere with or sabotage the expedition before it began; however, it also shows his continuing pattern of excessive secrecy, which has already damaged his credibility once before. JRE (Justify, Reasoning &amp; Evidence) Is Summerlee’s skepticism valuable to the expedition? Justify: State your judgment. Yes, it is valuable. Reasoning: Explain why questioning Challenger may help or hinder the search for truth. Healthy scientific skepticism forces claims to be tested rigorously rather than accepted on trust, which strengthens the credibility of whatever the expedition eventually discovers. Evidence: Use evidence from the meeting or the preparations for the journey. Summerlee’s insistence on testing Challenger’s claims in person, rather than accepting his word, is precisely what gives the eventual expedition scientific legitimacy in the eyes of the wider world. A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="sfin"><span class="gr" id="revgr"></span><button class="sdone" id="revdone" type="button">Finish section</button></div>
+</div>
+<script>
+(function(){
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
+var box=document.getElementById('rev');
+var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
+function paint(){
+  var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id]||{};
+    if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return}
+    mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;}
+  });
+  var g=document.getElementById('revgr');
+  if(g){
+    var parts=[];
+    if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%');
+    if(open)parts.push(openDone+' / '+open+' answered');
+    g.textContent=parts.join(' \u00b7 ');
+  }
+  var sd=document.getElementById('revdone'),rated=0;
+  ids.forEach(function(a){
+    if(a.getAttribute('data-kind')!=='open')return;
+    var st=c[a.getAttribute('data-id')]||{};
+    if(st.ok===0||st.ok===1)rated++;
+  });
+  if(sd&&!sd.getAttribute('data-finished'))
+    sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
+}
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
+}
+var fin=document.getElementById('revdone');
+if(fin)fin.addEventListener('click',function(){
+  if(fin.getAttribute('data-finished'))return;
+  fin.setAttribute('data-finished','1');
+  fin.textContent='Section finished';
+  var n=document.getElementById('revfin');
+  if(n)n.style.display='block';
+});
+document.addEventListener('input',function(ev){
+  var ta=ev.target;
+  if(!ta||!ta.classList||!ta.classList.contains('wans'))return;
+  var art=ta.closest?ta.closest('article[data-id]'):null;
+  if(!art)return;
+  var id=art.getAttribute('data-id');
+  var c=load();c.q=c.q||{};
+  var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();c.q[id]=st;
+  save(c);paint();
+});
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      save(c);paint();
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
+});
+restore();paint();
+})();
+</script>
+</body></html>
