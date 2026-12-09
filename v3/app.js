@@ -549,8 +549,10 @@ if(page==='quiz'){
   function rows(){
     var S=load(), q=S.q||{}, out=[], tot=0, right=0, firstWrong=null;
     Array.prototype.forEach.call(document.querySelectorAll('.qgroup'),function(g){
-      var t=text(g.querySelector('.qg-h')), ids=[], a=0, r=0;
-      Array.prototype.forEach.call(g.querySelectorAll('[data-q]'),function(qq){
+      if(g.parentNode&&g.parentNode.closest&&g.parentNode.closest('.qgroup'))return;
+      var hd=g.querySelector('.qg-h');
+      var t=text((hd&&hd.querySelector('.ins[dir="ltr"]'))||hd), ids=[], a=0, r=0;
+      Array.prototype.forEach.call(g.querySelectorAll('article[data-q]'),function(qq){
         var id=qq.getAttribute('data-q'); ids.push(id);
         if(q[id]){a++; if(q[id].ok)r++; else if(!firstWrong)firstWrong=id;}
       });
