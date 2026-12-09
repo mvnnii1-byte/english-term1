@@ -345,7 +345,7 @@ if(page==='quiz'){
 (function(){
   var el=document.querySelector('[data-story-done]');
   if(!el)return;
-  bank(function(b){
+  window.ENG.bank(function(b){
     var q={};try{q=(JSON.parse(localStorage.getItem('eng2.v2')||'{}').q)||{}}catch(e){}
     var t=0,ta=0,x=0,xa=0;
     (b.qs||[]).forEach(function(i){
