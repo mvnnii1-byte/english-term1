@@ -1,0 +1,616 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 assessments · Sparkles English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+/* a card in a unit page keeps its own height instead of stretching to the picture beside it */
+@media (min-width:1200px){.dwrap.u{align-items:start}}
+.chgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (min-width:1400px){.chgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chgrid > .kcard{margin:0}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:stretch}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot,.dwrap > .dnote,.dwrap > .chgrid{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;max-width:72ch;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
+.fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{max-height:none}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* ---------- wide-screen refinements ---------- */
+.fig.figopen,.fig.figd,.fig.figp{display:block;width:100%;max-width:1200px;margin:0 0 22px}
+.fig.figopen img,.fig.figd img,.fig.figp img{width:100%;max-width:1200px;margin:0}
+.stli{max-width:820px;margin-inline:auto}
+@media (min-width:1200px){.bpart .stli{max-width:none;margin-inline:0}}
+@media (min-width:900px){.wrap.withfig > .fig{justify-content:flex-start}}
+@media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
+@media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
+.fig.figopen{width:100%;max-width:1200px}
+.fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
+.fig.figopen figcaption{max-width:1200px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
+}
+.ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
+.opt.wrong{color:#8A8A8A}
+.sfin .gr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin-inline-end:2px}
+.nextbar{max-width:min(96vw,1560px);margin:0 auto;padding:6px 16px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbar .bigbtn{display:inline-block;text-decoration:none}
+.lalt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.sumres{border:1px solid var(--line2);padding:18px;margin:22px 0 6px;display:none}
+.sumres.on{display:block}
+.sumres .srt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumres .score{font-size:30px;line-height:1.1;margin-bottom:4px}
+.sumres .pc{font-size:15px;color:var(--muted);margin-bottom:16px}
+.sumres table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.sumres td{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumres td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-inline-start:12px}
+.sumres .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sumres .acts .btn,.sumres .acts .btn2{flex:0 0 auto;width:auto;display:inline-block}
+.sfin{flex-wrap:wrap}
+#sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
+#sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 2 · Assessments<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 2 · Assessments</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 2 · Assessments</div>
+   <h1>Assessments</h1>
+   <div class="ssub">From the Exam Questions Book · class performance, home and weekly assessment</div>
+ </div>
+
+<style>.wans{width:100%;box-sizing:border-box;min-height:96px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}</style>
+<div class="ins ar2" style="margin:2px 0 10px">68 tasks in this unit</div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p87</span><span class="ins" dir="ltr">Lesson 1: Leisure Time · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A2-0-1" id="qA2-0-1"><div class="ins" dir="ltr">1</div><p class="stem">Leila has decided not to use a phone during meals or before bed. These rules are screen-time ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>rehearsals</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>boundaries</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>comparisons</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>achievements</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. boundaries</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-0-2" id="qA2-0-2"><div class="ins" dir="ltr">2</div><p class="stem">A game that creates a very strong need to continue playing may be described as ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>addictive</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>mindful</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>fulfilling</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>authentic</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. addictive</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A2-0-3" id="qA2-0-3"><div class="ins" dir="ltr">3</div><p class="stem">Which sentence is the most neutral?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Screens always destroy teenagers’ social lives.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Every young person must completely avoid gaming for good.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A teenager may benefit from setting regular screen breaks.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Only irresponsible students spend time online chatting carelessly.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>c. A teenager may benefit from setting regular screen breaks.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A2-0-4" id="qA2-0-4"><div class="ins" dir="ltr">4</div><p class="stem">Which persuasive technique is used in “Do we really want screens to replace every face-to-face experience?”</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>An intensifier</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A rhetorical question</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A hedging word</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A word family</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. A rhetorical question</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="A2-0-5" id="qA2-0-5"><div class="ins" dir="ltr">5</div><p class="stem">“A mindful student thinks before sharing photos online.” The word “mindful” has an antonymous meaning to ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>attentive</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>aware</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>thoughtful</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>careless</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>d. careless</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-0-2.1" id="qA2-0-2.1"><div class="ins" dir="ltr">1</div><p class="stem">fulfilling: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“gives people a real sense of achievement”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-0-2.2" id="qA2-0-2.2"><div class="ins" dir="ltr">2</div><p class="stem">mindful: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“being fully aware of this effect”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-0-2.3" id="qA2-0-2.3"><div class="ins" dir="ltr">3</div><p class="stem">withdraw: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“take a break from it for a while”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-0-2.4" id="qA2-0-2.4"><div class="ins" dir="ltr">4</div><p class="stem">addictive: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“hard to stop using”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-0-2.5" id="qA2-0-2.5"><div class="ins" dir="ltr">5</div><p class="stem">boundary: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“a clear limit”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p89</span><span class="ins" dir="ltr">Lesson 2: Creative Arts as Leisure · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A2-1-1" id="qA2-1-1"><div class="ins" dir="ltr">1</div><p class="stem">Ali has become completely absorbed in chess. This means Ali ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>is ignoring chess to focus on tennis</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>is giving all his attention to chess</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>is forced to play chess</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>rarely plays chess</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. is giving all his attention to chess</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-1-2" id="qA2-1-2"><div class="ins" dir="ltr">2</div><p class="stem">A practice session held before a public performance is called a ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>rehearsal</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>boundary</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>pedal stroke</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>comparison</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. rehearsal</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-1-3" id="qA2-1-3"><div class="ins" dir="ltr">3</div><p class="stem">The restaurant is known for its authentic Egyptian dishes, prepared from recipes that have been used by the same family for generations. Which meaning best matches “authentic” as used here?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>genuine and true to its original character or source</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>modern and changed to suit current popular tastes</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>unusual and difficult for most people to recognize</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>valuable mainly because it is expensive or difficult to find</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. genuine and true to its original character or source</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-1-4" id="qA2-1-4"><div class="ins" dir="ltr">4</div><p class="stem">The ability to adjust ideas and try different solutions is called ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>cognitive flexibility</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>social comparison</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>withdrawal</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>screen dependence</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. cognitive flexibility</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A2-1-1" id="qA2-1-1"><div class="ins" dir="ltr">1</div><p class="stem">a. Students enjoy to create art in their free time.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Students enjoy to create art in their free time.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Students enjoy creating art in their free time.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Students enjoy create art in their free time.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Students enjoying art in their free time.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. Students enjoy creating art in their free time.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A2-1-2" id="qA2-1-2"><div class="ins" dir="ltr">2</div><p class="stem">a. Nour decided joining the school orchestra.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Nour decided joining the school orchestra.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Nour decided to join the school orchestra.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Nour decided join the school orchestra.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Nour decided to joining the school orchestra.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. Nour decided to join the school orchestra.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A2-1-3" id="qA2-1-3"><div class="ins" dir="ltr">3</div><p class="stem">a. Lina remembered bringing her violin to the rehearsal. Read the post, then answer the questions. Maya sketches for an hour or two on several evenings each week and completely absorbed in both activities. She also enjoys writing short stories,</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Lina remembered bringing her violin to the rehearsal.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Lina remembered to bring her violin to the rehearsal.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Lina remembered bring her violin to the rehearsal.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Lina remembered to bringing her violin to the rehearsal.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. Lina remembered to bring her violin to the rehearsal.</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p89</span><span class="ins" dir="ltr">Lesson 2: Creative Arts as Leisure · Home Assessment</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A2-2-1" id="qA2-2-1"><div class="ins" dir="ltr">1</div><p class="stem">Identify two habits that support Maya’s creative development and explain how each one may help her.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Two habits that support Maya’s creative development: (1) sketching for an hour or two several evenings a week, which builds regular practice and technical skill; (2) attending weekly drama rehearsals, which develops performance confidence and teamwork through consistent, structured practice.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-2-2" id="qA2-2-2"><div class="ins" dir="ltr">2</div><p class="stem">Which of Maya’s habits is most likely to help her enter a state of flow? Explain using one detail.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Sketching (or drama rehearsal) is most likely to help her enter a state of flow, because she “often becomes completely absorbed” in it — this deep, effortless concentration is the defining feature of flow. A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p90</span><span class="ins" dir="ltr">Lesson 2: Creative Arts as Leisure · Weekly Assessment</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A2-3-4.1" id="qA2-3-4.1"><div class="ins" dir="ltr">1</div><p class="stem">Identify two habits that support Maya’s creative development and explain how each one may help her. Group C A. Choose the correct answer</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>(same passage as above) Two supporting habits: sketching regularly (builds steady technical skill) and attending weekly drama rehearsal (builds structured, absorbing practice) — both give Maya regular, focused creative engagement that develops her abilities over time. A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p91</span><span class="ins" dir="ltr">Lesson 3: Sport and Physical Activity as · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A2-4-1" id="qA2-4-1"><div class="ins" dir="ltr">1</div><p class="stem">access: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“the right to enter safe places to walk and do affordable activities”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-4-2" id="qA2-4-2"><div class="ins" dir="ltr">2</div><p class="stem">enjoyment: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“pleasure”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-4-3" id="qA2-4-3"><div class="ins" dir="ltr">3</div><p class="stem">inactive: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“a sedentary routine”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-4-4" id="qA2-4-4"><div class="ins" dir="ltr">4</div><p class="stem">life skills: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“planning, cooperating, and solving small problems”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-4-5" id="qA2-4-5"><div class="ins" dir="ltr">5</div><p class="stem">psychological benefits: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“mental-health benefits”</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p91</span><span class="ins" dir="ltr">Lesson 3: Sport and Physical Activity as · Home Assessment</span></div></div>
+<article class="q" data-al="a" data-id="A2-5-1" id="qA2-5-1"><div class="ins" dir="ltr">1</div><p class="stem">A teenager who spends most of the day sitting and does very little exercise is described as ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>inactive</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>flexible</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>fulfilling</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>competitive</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. inactive</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-5-2" id="qA2-5-2"><div class="ins" dir="ltr">2</div><p class="stem">“Many people now have access to computers and the internet.” What does “access” mean in this context?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>the opportunity or right to use something</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>the responsibility for taking care of something</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>the ability to repair or improve something</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the ownership or possession of something</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. the opportunity or right to use something</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A2-5-3" id="qA2-5-3"><div class="ins" dir="ltr">3</div><p class="stem">Which situation is an access barrier to sport?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A student prefers swimming to basketball.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A student prefers exercising at a different time.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A student cannot afford the club fee and has no safe transport to the sports centre.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A family encourages regular movement.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>c. A student cannot afford the club fee and has no safe transport to the sports centre.</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-5-1" id="qA2-5-1"><div class="ins" dir="ltr">1</div><p class="stem">Regular exercise has a ..................... (significance) effect on teenagers’ mental health.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>(significance) effect on teenagers’ mental health. significant</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-5-2" id="qA2-5-2"><div class="ins" dir="ltr">2</div><p class="stem">Schools should encourage every student to . ... .. (participation) in physical activity.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>............... (participation) in physical activity. participate</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-5-3" id="qA2-5-3"><div class="ins" dir="ltr">3</div><p class="stem">The final match was highly .. .................. (compete) until the final whistle.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>.............. (compete) until the final whistle. competitive</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p93</span><span class="ins" dir="ltr">Lesson 4: Not Exactly a Relaxing Day · Class Performance</span></div></div>
+<article class="q" data-al="b" data-id="A2-6-1" id="qA2-6-1"><div class="ins" dir="ltr">1</div><p class="stem">In the phrase “as the morning wore on”, the words “wore on” mean ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>became more enjoyable</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>passed gradually</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>ended suddenly</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>shone brightly</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. passed gradually</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A2-6-2" id="qA2-6-2"><div class="ins" dir="ltr">2</div><p class="stem">At sunset, the river shimmered as the breeze moved across the water. Which situation best illustrates the same effect? towards the window.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A glass bowl stayed completely clear under the kitchen light.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Silver threads in a curtain seemed to brighten and fade as the fabric moved in the breeze.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A torch sent one steady beam across the wall throughout the night.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A painted plate looked exactly the same when it was turned</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. Silver threads in a curtain seemed to brighten and fade as the fabric moved in the breeze.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="A2-6-3" id="qA2-6-3"><div class="ins" dir="ltr">3</div><p class="stem">“With each pedal stroke, Hady pushed the bicycle farther up the steep road.” What does “pedal stroke” mean in this context?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a sudden turn of the bicycle handlebars</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a quick use of the bicycle brake</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a complete journey made on a bicycle</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a single push of a bicycle pedal</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>d. a single push of a bicycle pedal</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A2-6-4" id="qA2-6-4"><div class="ins" dir="ltr">4</div><p class="stem">Which feature is most appropriate in a diary entry about a difficult leisure experience? Complete the text with the correct form of the verbs in brackets. Last Saturday, Mariam went on a long cycling trip. By the time she (1) _______ (reach) the river, the sun (2) _______ (rise). While she (3) _______ (cycle) beside the Nile, the heat grew stronger and she began to feel exhausted. She almost stopped, but her friend (4) _______ (encourage) her to continue. After she (5) _______ (finish) the trip, she felt a powerful sense of achievement.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A personal reflection on what the writer learned</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A list of sources and references</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Instructions written in the passive voice</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Only factual information with no feelings</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b></b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p96</span><span class="ins" dir="ltr">Story · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A2-7-1" id="qA2-7-1"><div class="ins" dir="ltr">1</div><p class="stem">Why does Challenger invite Malone back into the house after their fight?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Challenger is impressed by Malone’s courage and refusal to run away or report him to the police after the physical fight, and this earns Challenger’s respect, making him willing to show Malone his evidence.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-7-2" id="qA2-7-2"><div class="ins" dir="ltr">2</div><p class="stem">Explain how Maple White’s sketchbook, the damaged photograph, and the wing fragment support Challenger’s claim.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Each piece of evidence independently suggests the existence of prehistoric creatures on the plateau (a sketch of a strange animal, a blurred photo, and a physical wing sample); together they corroborate one another, making it far harder to dismiss the claim as a single fake or mistake.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-7-3" id="qA2-7-3"><div class="ins" dir="ltr">3</div><p class="stem">Explain Challenger’s theory about how prehistoric animals could survive on the isolated plateau.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Challenger theorizes that the plateau’s extreme isolation — cut off by steep, inaccessible cliffs — protected it from outside change for millions of years, allowing ancient species to survive there undisturbed while they died out everywhere else in the world.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-7-4" id="qA2-7-4"><div class="ins" dir="ltr">4</div><p class="stem">Analyze how Challenger’s difficult personality may make people doubt a story that may actually be true.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Because Challenger is rude, aggressive, and defensive, people naturally distrust him personally, and this personal dislike leads them to dismiss his claims without fairly evaluating the evidence itself — his manner overshadows the substance of his findings. JRE (Justify, Reasoning &amp; Evidence) Is Malone justified in believing Challenger by the end of the chapter? Justify: State your judgment. Yes, Malone becomes reasonably justified in believing him. Reasoning: Explain why the evidence changes, or fails to change, Malone’s view. Although his first impression of Challenger was negative, the accumulation of specific, tangible evidence gradually outweighs his initial skepticism. Evidence: Use specific evidence Challenger shows Malone. Challenger shows Malone Maple White’s sketchbook, a damaged photograph, and a physical wing fragment — three independent forms of evidence that together are far more convincing than Challenger’s word alone.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p97</span><span class="ins" dir="ltr">Story: Chapter 2, Professor Challenger’s Secret (Part 2) · Class Performance</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A2-8-1" id="qA2-8-1"><div class="ins" dir="ltr">1</div><p class="stem">Analyze how Malone’s attitude changes from skepticism to growing belief during the chapter.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Malone begins doubting Challenger as an eccentric, possibly dishonest man, but as Challenger methodically presents each piece of physical evidence, Malone’s doubt gradually gives way to genuine curiosity and belief, showing that solid evidence can overcome a poor first impression.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-8-2" id="qA2-8-2"><div class="ins" dir="ltr">2</div><p class="stem">Why are the different pieces of evidence more convincing together than any one piece would be alone?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>A single piece of evidence, such as one sketch, could be dismissed as a mistake or a fake; but when a sketchbook, a photograph, and a physical wing fragment all point to the same conclusion independently, it becomes far more difficult to explain them all away as coincidence.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-8-3" id="qA2-8-3"><div class="ins" dir="ltr">3</div><p class="stem">Evaluate Challenger’s decision to keep the exact location of the plateau secret. Was he justified? Give reasons.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>His decision is understandable, since revealing the location could let rivals steal credit for the discovery or let unprepared people endanger themselves; however, it is not fully justified because the secrecy also prevents proper scientific verification, which is part of why people doubt him.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-8-4" id="qA2-8-4"><div class="ins" dir="ltr">4</div><p class="stem">Evaluate the effect of Challenger’s violent behavior on his scientific credibility. Does it weaken his case? Explain.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Yes, it weakens his case in the eyes of the public and scientific community, because people tend to judge a scientist’s credibility partly on his conduct; however, it should not logically weaken the objective evidence itself, since personality and evidence are two separate things. JRE (Justify, Reasoning &amp; Evidence) Can Challenger be considered a trustworthy scientist despite his rude and aggressive behavior? Justify: State your judgment. Yes, his scientific credibility can be considered separately from his personal conduct. Reasoning: Separate his personality from the quality of his evidence. A scientist’s evidence should be judged on its own merit, not on his manners; Challenger’s aggressive personality is a character flaw, but it does not logically disprove his findings. Evidence: Support your answer with at least two details from the chapter. A scientist’s evidence should be judged on its own merit, not on his manners; Challenger’s aggressive personality is a character flaw, but it does not logically disprove his findings. A.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p97</span><span class="ins" dir="ltr">Story: Chapter 2, Professor Challenger’s Secret (Part 2) · Weekly Assessment</span></div></div>
+<article class="q qopen" data-kind="open" data-id="A2-9-13.2" id="qA2-9-13.2"><div class="ins" dir="ltr">2</div><p class="stem">A structural barrier may limit a young person’s choices even when that person is highly motivated to live healthily. . الصحية المشكالت جميع على بسهولة التغلب على الشباب القوي الحافز يساعد قد واالجتماعية .a يحــد قــد ، نمــط التبــاع قــوي دافــع لديهــم يكــون عندمــا حتــى الشــباب اختيــارات مــن هيكلــي عائــق .b . الدافع قلة تمنع قد . صحــي حيــاة المهني بمستقبلهم تتعلق قرارات أي اتخاذ من الشباب .c . العوائق تمنح قد صحة أكثر حياة أسلوب التباع الخيارات من دا مزيً الشباب االجتماعية .d</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q" data-al="b" data-id="A2-9-14.1" id="qA2-9-14.1"><div class="ins" dir="ltr">1</div><p class="stem">A school places free water stations beside entrances while keeping other drinks available. This is best described as ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a structural barrier</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a nudge</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>social comparison</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>withdrawal</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. a nudge</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="A2-9-14.2" id="qA2-9-14.2"><div class="ins" dir="ltr">2</div><p class="stem">Which statement is the most defensible analytical claim?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Exercise solves every mental-health problem.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>No teenager can manage screen time independently.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Regular physical activity can support well-being, although access and personal circumstances also matter.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Creative hobbies are always better than digital leisure.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>c. Regular physical activity can support well-being, although access and personal circumstances also matter.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="A2-9-14.3" id="qA2-9-14.3"><div class="ins" dir="ltr">3</div><p class="stem">A student wants to join a sports club, but membership is expensive and there is no safe route from home. The strongest interpretation is that ............ REVIEW</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>the student lacks resilience</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>the student faces structural barriers to participation</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>the student should simply become more competitive</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>the student is experiencing the highlight-reel effect</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>b. the student faces structural barriers to participation</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-9-14.4" id="qA2-9-14.4"><div class="ins" dir="ltr">4</div><p class="stem">Which evidence would most weaken the claim “all teenagers benefit equally from one fixed morning routine”?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A large survey showing different sleep needs and family schedules</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>One influencer repeating the routine online</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A photograph of a tidy desk</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A slogan describing discipline as important</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. A large survey showing different sleep needs and family schedules</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-9-14.5" id="qA2-9-14.5"><div class="ins" dir="ltr">5</div><p class="stem">A teenager loses track of time while painting, feels challenged but capable, and finishes feeling satisfied. This most clearly illustrates ............</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>flow</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>withdrawal</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>bias</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>sedentary behavior</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. flow</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-15.1" id="qA2-9-15.1"><div class="ins" dir="ltr">1</div><p class="stem">belief in one’s ability to succeed:</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“the confidence to change a habit” (self-efficacy)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-15.2" id="qA2-9-15.2"><div class="ins" dir="ltr">2</div><p class="stem">ability to choose and act independently:</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“the power to make independent decisions” (agency)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-15.3" id="qA2-9-15.3"><div class="ins" dir="ltr">3</div><p class="stem">barriers created by surrounding conditions:</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“obstacles created by cost, distance, or unsafe facilities” (structural barriers)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-15.4" id="qA2-9-15.4"><div class="ins" dir="ltr">4</div><p class="stem">a gentle change that encourages a choice:</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“small changes in the environment can gently encourage healthier choices” (a nudge)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-15.5" id="qA2-9-15.5"><div class="ins" dir="ltr">5</div><p class="stem">completely absorbing and rewarding:</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>“an activity that is deeply rewarding can hold a person’s full attention” (flow)</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-16.1" id="qA2-9-16.1"><div class="ins" dir="ltr">1</div><p class="stem">Support from family and friends can strengthen a teenager’s _______ after setbacks. (resilient)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>................ after setbacks. (resilient) resilience.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-16.2" id="qA2-9-16.2"><div class="ins" dir="ltr">2</div><p class="stem">Affordable facilities improve the _______ of physical activity for young people. (accessible)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>................ of physical activity for young people. (accessible) accessibility</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-16.3" id="qA2-9-16.3"><div class="ins" dir="ltr">3</div><p class="stem">A school art club can be highly _______ when students develop skills and confidence. (fulfil)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>................ when students develop skills and confidence. (fulfil) fulfilling</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-16.4" id="qA2-9-16.4"><div class="ins" dir="ltr">4</div><p class="stem">Clear information can _______ students to make more independent health choices. (power)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>................ students to make more independent health choices. (power) empower</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.1" id="qA2-9-17.1"><div class="ins" dir="ltr">1</div><p class="stem">Social-media posts often show selected moments rather than a complete picture. Repeated exposure may encourage viewers to compare ordinary life with idealized images. Statement: A curated account can affect self-image even if every individual post is factually true. True: _______ False: _______ Justification: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>False: Justification: Even factually true posts show only selected, idealized moments rather than a complete picture, and repeated exposure to such curated content can still encourage unhealthy comparison and affect self-image.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.2" id="qA2-9-17.2"><div class="ins" dir="ltr">2</div><p class="stem">Enjoyment is described as an important predictor of long-term participation in physical activity. Access, cost, and safe facilities can also influence whether teenagers remain active. Statement: If a teenager stops attending an expensive sports club, the only reasonable explanation is lack of motivation. True: _______ False: _______ Justification: _______</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>False Justification: Cost and access to safe facilities can also affect participation, so lack of motivation is not the only possible explanation — a structural barrier such as expense could equally be the cause.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.6" id="qA2-9-17.6"><div class="ins" dir="ltr">6</div><p class="stem">Only one sentence in each group is grammatically correct. Choose the correct answer.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q" data-al="a" data-id="A2-9-17.1" id="qA2-9-17.1"><div class="ins" dir="ltr">1</div><p class="stem">REVIEW effectively. more effectively.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Students who set realistic boundaries often manage screen time more</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Students which set realistic boundaries often manages screen time more effectively.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Setting realistic boundaries, screen time is managed the students more effectively.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Students set realistic boundaries often managing screen time</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. Students who set realistic boundaries often manage screen time more</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="A2-9-17.2" id="qA2-9-17.2"><div class="ins" dir="ltr">2</div><p class="stem">a. Choosing a fulfilling activity, teenagers may develop confidence and resilience. (dangling</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Choosing a fulfilling activity, teenagers may develop confidence and resilience.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Chosen a fulfilling activity, teenagers may develop confidence and resilience.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Teenagers choosing a fulfilling activity, they may develops confidence.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Choosing a fulfilling activity, confidence may develop teenagers.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b>a. Choosing a fulfilling activity, teenagers may develop confidence and resilience.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-id="A2-9-17.3" id="qA2-9-17.3"><div class="ins" dir="ltr">3</div><p class="stem">participated.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>If schools provided more affordable clubs, more students would be able to participate.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>If schools would provide more affordable clubs, more students participate.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>If schools provided more affordable clubs, more students will able to participate.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>If schools provide more affordable clubs, more students would</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span><b></b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.7" id="qA2-9-17.7"><div class="ins" dir="ltr">7</div><p class="stem">Story — The Lost World (Chapters 1–2) Answer in complete sentences. Use specific evidence from the story. Questions require explanation, analysis, or evaluation.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.1" id="qA2-9-17.1"><div class="ins" dir="ltr">1</div><p class="stem">Analyze how Gladys’s definition of courage influences Malone’s decision to seek danger. Does her influence encourage genuine growth, reckless behavior, or both?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>Gladys’s idea that true courage comes from character rather than a wish to impress others pushes Malone to abandon his safe routine and seek real risk; this influence is both — it encourages genuine personal growth by motivating him toward meaningful action, but it also encourages reckless behavior since Malone pursues danger somewhat blindly, without full regard for the consequences.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.2" id="qA2-9-17.2"><div class="ins" dir="ltr">2</div><p class="stem">Why is Malone’s deception in his letter to Challenger more than a simple lie? Explain how it reveals both resourcefulness and risk-taking.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>It is more than a simple lie because Malone carefully constructs a false identity as a science student specifically to overcome Challenger’s known hostility toward journalists — this shows resourcefulness in solving a real problem, but also serious risk-taking, since deceiving a man known for violent reactions could easily backfire, as it nearly does.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="A2-9-17.3" id="qA2-9-17.3"><div class="ins" dir="ltr">3</div><p class="stem">Challenger’s personality is aggressive, but his evidence becomes increasingly persuasive. Explain why a reader should separate the scientist’s behavior from the quality of his evidence. JRE - Justify, Reasoning &amp; Evidence By the end of Chapter 2, is Malone justified in believing Challenger? State your judgment, explain your reasoning, and support it with at least TWO specific pieces of evidence from the story. 8 . Write a 150–180-word analytical essay answering the following question”: “To what extent should schools and families help teenagers build healthy digital and leisure habits?” Discuss personal responsibility as well as structural support. Use relevant ideas from Units 1 and 2 and include a clear judgment. REVIEW</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Answers · Assessments Unit 2</div><div class="bar" dir="ltr"><span>A person’s manners and their factual claims are logically independent — being rude does not make someone’s evidence false, just as being polite does not make evidence true. Readers should evaluate the sketchbook, photograph, and wing fragment on their own merits rather than dismissing them simply because Challenger is unpleasant, or they risk making an unfair, illogical judgment. JRE - Justify, Reasoning &amp; Evidence By the end of Chapter 2, is Malone justified in believing Challenger? State your judgment, explain your reasoning, and support it with at least TWO specific pieces of evidence from the story. Justify: Yes, Malone is justified in believing him. Reasoning: Malone starts from a position of professional skepticism, but changes his mind only after being shown multiple, independent, physical pieces of evidence — a reasonable and logical basis for belief, not blind trust. Evidence: (1) Maple White’s sketchbook contains detailed drawings of an unfamiliar prehistoric-looking creature; (2) the damaged photograph and physical wing fragment provide separate, tangible confirmation that corroborates the sketchbook rather than merely repeating the same claim. 8 . Write a 150–180-word analytical essay answering the following question”: “To what extent should schools and families help teenagers build healthy digital and leisure habits?” Discuss personal responsibility as well as structural support. Use relevant ideas from Units 1 and 2 and include a clear judgment. Schools and families should play a significant, though not exclusive, role in helping teenagers build healthy digital and leisure habits. Teenagers do have personal responsibility: setting their own screen-time boundaries, choosing fulfilling hobbies such as art or sport, and practicing mindful, deliberate use of technology all depend on individual decisions and self- efficacy. However, personal responsibility alone is not enough, because structural conditions often limit what teenagers can realistically choose. Families can support healthy habits through simple boundaries, such as removing phones at bedtime, while schools can offer structural support like affordable clubs, safe leisure spaces, and guidance on mindful media use — nudges that make the healthy choice the easy choice. Without this support, teenagers facing barriers such as expensive facilities or constant digital pressure may struggle no matter how motivated they are. In conclusion, healthy habits are best built through a partnership: teenagers must exercise personal agency, while schools and families provide the structural support and gentle nudges that make sustainable, balanced choices genuinely achievable for everyone. (≈175 words) Exam Questions Book · Unit 3 Echoes of the Past. For each lesson: the passage or listening script, then the exam questions in their printed order. Answers are collected at the end of the unit.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="sfin"><span class="gr" id="revgr"></span><button class="sdone" id="revdone" type="button">Finish section</button></div>
+</div>
+<script>
+(function(){
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
+var box=document.getElementById('rev');
+var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
+function paint(){
+  var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id]||{};
+    if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return}
+    mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;}
+  });
+  var g=document.getElementById('revgr');
+  if(g){
+    var parts=[];
+    if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%');
+    if(open)parts.push(openDone+' / '+open+' answered');
+    g.textContent=parts.join(' \u00b7 ');
+  }
+  var sd=document.getElementById('revdone'),rated=0;
+  ids.forEach(function(a){
+    if(a.getAttribute('data-kind')!=='open')return;
+    var st=c[a.getAttribute('data-id')]||{};
+    if(st.ok===0||st.ok===1)rated++;
+  });
+  if(sd&&!sd.getAttribute('data-finished'))
+    sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
+}
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
+}
+var fin=document.getElementById('revdone');
+if(fin)fin.addEventListener('click',function(){
+  if(fin.getAttribute('data-finished'))return;
+  fin.setAttribute('data-finished','1');
+  fin.textContent='Section finished';
+  var n=document.getElementById('revfin');
+  if(n)n.style.display='block';
+});
+document.addEventListener('input',function(ev){
+  var ta=ev.target;
+  if(!ta||!ta.classList||!ta.classList.contains('wans'))return;
+  var art=ta.closest?ta.closest('article[data-id]'):null;
+  if(!art)return;
+  var id=art.getAttribute('data-id');
+  var c=load();c.q=c.q||{};
+  var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();c.q[id]=st;
+  save(c);paint();
+});
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      save(c);paint();
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
+});
+restore();paint();
+})();
+</script>
+</body></html>
