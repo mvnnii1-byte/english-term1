@@ -1,0 +1,12 @@
+<!doctype html><body style="margin:0"><pre id=o></pre><script>
+var q={};["G4.1", "G4.2", "G4.3", "G4.4", "G4.5", "G4.6", "G4.7", "G4.8", "G4.9", "G4.10"].forEach(function(i){q[i]={a:'a',ok:false,t:Date.now()}});
+localStorage.setItem('eng2.v2',JSON.stringify({q:q,v:{},days:{},redo:{}}));
+var P=['quiz.html','mistakes.html','today.html','l1/grammar.html','index.html','l2/index.html','unit1.html'],out=[],i=0;
+function next(){if(i>=P.length){document.getElementById('o').textContent='SCANDONE\n'+out.join('\n');return}
+ var p=P[i++],f=document.createElement('iframe');f.style.cssText='width:360px;height:600px;border:0';
+ f.onload=function(){setTimeout(function(){var d=f.contentDocument,e=d.documentElement;
+  out.push(p+' scrollW='+Math.max(e.scrollWidth,d.body.scrollWidth)+' clientW='+e.clientWidth);
+  f.remove();next()},900)};
+ f.src=p;document.body.appendChild(f)}
+next();
+</script>
