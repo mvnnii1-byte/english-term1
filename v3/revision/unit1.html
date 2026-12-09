@@ -1,0 +1,574 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 1 revision test · Sparkles English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--disp);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--foot-h) + 22px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:min(96vw,1560px);margin:0 auto;padding:0 18px}
+.lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
+.lab.big{font-size:12px;color:var(--ink)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
+.tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
+.tbtn:active{border-color:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
+.menu.open{display:block}
+.sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
+.sheet .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h3{font-family:var(--ar);font-size:15px;font-weight:600;margin:0}
+.mrow{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.mrow .idx{font-family:var(--mono);font-size:10px;color:var(--dim);width:18px}
+.mrow .nm{font-family:var(--ar);font-size:14.5px;flex:1}
+.mrow .pv{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mrow .ck,.srow .ck{font-family:var(--mono);font-size:11px;color:var(--ink);margin-inline-start:6px}
+.mrow .bar{width:52px;flex:none}
+.mrow.cur .nm{font-weight:600}
+.mrow.cur .nm::before{content:"";display:inline-block;width:5px;height:5px;background:var(--ink);margin-inline-end:8px;vertical-align:middle}
+.mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
+.mfoot a:active{color:var(--ink)}
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
+.dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
+/* a card in a unit page keeps its own height instead of stretching to the picture beside it */
+@media (min-width:1200px){.dwrap.u{align-items:start}}
+.chgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+@media (min-width:1400px){.chgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chgrid > .kcard{margin:0}
+@media (min-width:1080px){.dhead h1{font-size:26px}.accnum{font-size:54px}}
+@media (min-width:1200px){.dwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;align-items:stretch}.dwrap > .lab,.dwrap > .dhead,.dwrap > .acc,.dwrap > .ktot,.dwrap > .dnote,.dwrap > .chgrid{grid-column:1/-1}.dwrap > .kcard{margin:10px 0}}
+.dhead h1{font-family:var(--ar);font-size:22px;font-weight:600;margin:10px 0 4px;line-height:1.4}
+.dsub{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.acc{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.accnum{font-family:var(--mono);font-size:46px;line-height:.88;font-weight:500;letter-spacing:-.02em}
+.accnum.zero{color:var(--muted);font-weight:400}
+.acc2{margin-inline-start:16px;font-family:var(--ar);font-size:11.5px;color:var(--muted);padding-bottom:5px;text-align:left;line-height:1.5}
+.acc2 b{display:block;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);text-align:left}
+.acclab{font-family:var(--ar);font-size:12px;color:var(--muted);padding-bottom:5px;line-height:1.6}
+.kcard{border:1px solid var(--line);background:var(--card);padding:16px 14px 14px;margin:18px 0 12px}
+.kcard.off{border-style:dashed;background:transparent}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kt{font-family:var(--ar);font-size:15px;font-weight:600}
+.kp{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.ke{font-size:13.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px;line-height:1.4}
+.ka{font-family:var(--ar);font-size:13px;color:var(--muted);margin-top:4px}
+.kbar{margin:12px 0 4px}
+.srow{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
+.srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .bar{width:56px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
+.kmeta>div{display:flex;gap:6px;align-items:baseline}
+.kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.kmeta .v{font-family:var(--mono);font-size:12.5px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
+.lhead{padding:26px 0 8px}
+.narrow{max-width:760px}
+.lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
+.lhead .le{direction:ltr;text-align:left;font-size:15px;color:var(--muted);margin-bottom:2px}
+.lhead .la{font-family:var(--ar);font-size:12px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:16px;flex:none;align-self:flex-start;padding-top:3px}
+.lrow .mid{flex:1;min-width:0}
+.lrow .t{font-family:var(--ar);font-size:15px;margin-bottom:9px}
+.lrow .t small{font-family:var(--ar);font-size:10.5px;color:var(--muted);margin-inline-start:7px}
+.lrow .brow{display:flex;align-items:center;gap:9px}
+.lrow .brow .bar{flex:1}
+.lrow .p{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:34px;text-align:end}
+.lrow .go{font-family:var(--ar);font-size:12.5px;border:1px solid var(--line2);padding:9px 13px;flex:none;color:var(--ink);min-width:58px;text-align:center}
+.lrow.done .go{border-color:var(--line);color:var(--muted)}
+.lrow.done .t small::after{content:" ✓";font-family:var(--mono);font-size:11px;color:var(--ink)}
+.donebar{margin:22px 0 0;border:1px solid var(--line2);padding:16px 14px;text-align:center}
+.lfoot{margin-top:26px}
+.bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
+.lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
+.shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
+.shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
+.secfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line)}
+.sfin{max-width:min(96vw,1560px);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.sfin .bar{flex:1}
+.sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
+.bpart{margin:18px 0 26px}
+.block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
+.block-h .ins:not([dir="ltr"]){flex:none;white-space:nowrap}
+.block-h .ins[dir="ltr"]{white-space:nowrap}
+.ins[dir="ltr"]{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase}
+.ins.ar2{font-family:var(--ar);font-size:12.5px;line-height:1.8}
+.bp{font-size:15.5px;line-height:1.85;margin:0 0 11px;max-width:72ch;color:#E0E0E0;unicode-bidi:plaintext;text-align:start}
+.bp.bul{padding-inline-start:14px}
+.bp.callout{border-inline-start:2px solid var(--line2);padding-inline-start:12px;color:var(--ink)}
+.bp.xbad{color:#D2D2D2}
+.bp.xgood{color:#E6E6E6}
+.bh4{unicode-bidi:plaintext;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.tblwrap{overflow-x:auto;margin:8px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
+.gtbl th,.gtbl td{min-width:92px}
+.gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
+.gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
+.vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
+.vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
+.vw:last-child{border-bottom:0}
+.vw .vtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.vw .w{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vw .pos{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vw .src{font-family:var(--ar);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;flex:none}
+.vw .ipa{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;direction:ltr;text-align:left}
+.vw .armean{display:flex;align-items:baseline;gap:8px;margin-top:7px}
+.vw .arv{font-family:var(--ar);font-size:18px;font-weight:600;line-height:1.6;color:var(--ink);direction:rtl;text-align:right}
+.vw .ex{font-size:14px;line-height:1.55;color:#E2E2E2;direction:ltr;text-align:left;margin-top:9px}
+.vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.vw.rec .w{opacity:.5}
+.vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
+.qopen .ans{display:none;margin-top:12px}
+.qopen.revealed .ans{display:block}
+.self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
+.step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+.step:last-child{border-bottom:0}
+.step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
+.step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
+.tbar a .n{color:var(--muted);font-size:10px}
+.tb{scroll-margin-top:112px}
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
+.qgroup{margin:22px 0 6px}
+.qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
+.qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
+.q{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
+.q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
+.opt.chosen{border:1px solid var(--line2);padding-right:38px}
+.opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
+.opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
+.opt.correct .ltr{color:#0B0B0B}
+.opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong .ltr{text-decoration:none}
+.opt[disabled]{cursor:default}
+.ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
+.ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.ans .bar b{font-weight:700}
+.ans .bar .verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.ans .meaning{font-family:var(--ar);font-size:15px;line-height:1.8;direction:rtl;text-align:right;margin-top:12px}
+.ans .rule1{font-family:var(--ar);font-size:14px;line-height:1.85;margin:12px 0 8px;color:var(--ink);direction:rtl;text-align:right}
+.ans .rule1 .rl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);display:inline-block;margin-inline-end:8px;vertical-align:1px}
+.ans .why{font-family:var(--ar);font-size:15px;line-height:1.9;direction:rtl;text-align:right;color:#E2E2E2}
+.ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
+.ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
+.ans.open .more{display:block}
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
+.pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
+.pspeeds{display:flex;gap:4px}
+.pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
+.pspeeds button.on{border-color:var(--ink);color:var(--ink)}
+.pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
+.passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+.fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
+.fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
+.fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
+.fnr:last-child{border-bottom:0}
+.fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
+.fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.klabel+.bp{margin-top:0}
+.fnnone{font-size:11.5px;color:#6E6E6E}
+.hide{display:none!important}
+.tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+.bp.arp{direction:rtl;text-align:right}
+.blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
+.blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
+.blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
+.blist li.arp{direction:rtl;text-align:right}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
+.fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
+.fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
+.figp img{max-height:none}
+.figd img{height:auto;object-fit:contain;background:var(--card)}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
+table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
+table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
+table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
+table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
+}
+.fig.figd img{height:auto;max-height:none;object-fit:contain}
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
+.stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.stli:first-child{border-top:0;padding-top:0}
+.stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.stli .stx{min-width:0;flex:1 1 auto;direction:ltr;text-align:left}
+.stli .stx b{display:block;font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:4px;color:var(--ink);text-align:left}
+.stli .stx p{margin:0;font-size:14.5px;line-height:1.62;color:#D2D2D2;max-width:72ch}
+.figopen{margin:0 0 18px}
+.figopen img{width:100%;height:auto;max-height:54vh;object-fit:contain;display:block;border:1px solid var(--line);background:var(--panel)}
+.figb{margin:14px 0}
+.figb img{width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--line);background:var(--panel)}
+.figopen figcaption,.figb figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stli .stx b .war{font-family:var(--ar);font-weight:400;font-size:13.5px;color:#C9C9C9;margin-inline-start:8px}
+.stli .stx p.wex{color:#A6A6A6;font-style:italic}
+.stli .stx .wder{font-size:12.5px;color:#9A9A9A;margin-top:5px}
+.stli .stx .wder .wl{font-family:var(--ar);color:var(--muted);margin-inline-end:6px}
+.stli .stx .anch{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:760px){.stli .stx p{font-size:14px}}
+/* ---------- wide screens: use the width ---------- */
+table{width:100%}
+@media (max-width:767px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* ---------- wide-screen refinements ---------- */
+.fig.figopen,.fig.figd,.fig.figp{display:block;width:100%;max-width:1200px;margin:0 0 22px}
+.fig.figopen img,.fig.figd img,.fig.figp img{width:100%;max-width:1200px;margin:0}
+.stli{max-width:820px;margin-inline:auto}
+@media (min-width:1200px){.bpart .stli{max-width:none;margin-inline:0}}
+@media (min-width:900px){.wrap.withfig > .fig{justify-content:flex-start}}
+@media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
+@media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
+.fig.figopen{width:100%;max-width:1200px}
+.fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
+.fig.figopen figcaption{max-width:1200px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
+}
+.ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
+.opt.wrong{color:#8A8A8A}
+.sfin .gr{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;margin-inline-end:2px}
+.nextbar{max-width:min(96vw,1560px);margin:0 auto;padding:6px 16px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbar .bigbtn{display:inline-block;text-decoration:none}
+.lalt{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+.sumres{border:1px solid var(--line2);padding:18px;margin:22px 0 6px;display:none}
+.sumres.on{display:block}
+.sumres .srt{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sumres .score{font-size:30px;line-height:1.1;margin-bottom:4px}
+.sumres .pc{font-size:15px;color:var(--muted);margin-bottom:16px}
+.sumres table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.sumres td{font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumres td.n{font-family:var(--mono);text-align:right;white-space:nowrap;padding-inline-start:12px}
+.sumres .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sumres .acts .btn,.sumres .acts .btn2{flex:0 0 auto;width:auto;display:inline-block}
+.sfin{flex-wrap:wrap}
+#sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
+#sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+}
+</style></head><body>
+<div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 1 · Revision<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 1 · Revision</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 1 · Revision</div>
+   <h1>Revision test</h1>
+   <div class="ssub">From the Revision Book · every answer is the one the book prints</div>
+ </div>
+
+<div class="ins ar2" style="margin:2px 0 10px">65 questions in this test</div>
+
+<article class="q" data-al="c" data-id="R1.1" id="qR1.1"><p class="stem">You see only influencers' holidays, celebrations and achievements online and begin to believe that their lives are always perfect. You are experiencing the highlight-reel effect. Which definition describes the meaning of "highlight-reel effect"? a. The habit of comparing prices before buying something b. The practice of sharing every detail of daily life online c. The tendency to show only the best moments and create an unrealistic picture of life d. The habit of judging online information by checking several sources S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 1</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The habit of comparing prices before buying something</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>The practice of sharing every detail of daily life online</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The tendency to show only the best moments and create an unrealistic picture of life</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The habit of judging online information by checking several sources</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. The tendency to show only the best moments</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.2" id="qR1.2"><p class="stem">Even though Omar wanted to open a small shop, the high registration fees acted as a Structural barrier that most young people in his village could not overcome. What does "structural barrier" mean in this context? a. an obstacle built into a system that limits people's real choices b. a personal fear that stops someone from trying something new c. a temporary shortage of products in local markets d. a person's limited experience in running a business</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>an obstacle built into a system that limits people's real choices</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a personal fear that stops someone from trying something new</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a temporary shortage of products in local markets</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a person's limited experience in running a business</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. an obstacle built into a system that limits</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.3" id="qR1.3"><p class="stem">The amount of water the garden needs is a variable: it is higher in hot weather and lower after rain. Which meaning best matches "variable" in this context? a. a quantity that changes when conditions differ b. a fixed quantity used in every situation c. a typical quantity calculated from several figures d. a quantity predicted before any facts are checked</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a quantity that changes when conditions differ</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a fixed quantity used in every situation</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a typical quantity calculated from several figures</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a quantity predicted before any facts are checked</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. a quantity that changes when conditions differ and cities</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.4" id="qR1.4"><p class="stem">I had been feeling tired, so a nutritionist looked carefully at what I usually ate and suggested adding more vegetables, drinking more water, and reducing sugary snacks. Based on the sentence above, what does "nutritionist" mean? a. A health specialist who advises people about suitable food and eating habits b. A health specialist who treats injuries to muscles, bones, and joints c. A fitness specialist who plans exercise routines to improve physical strength d. A mental-health specialist who helps people deal with emotional difficulties</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A health specialist who advises people about suitable food and eating habits</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A health specialist who treats injuries to muscles, bones, and joints</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A fitness specialist who plans exercise routines to improve physical strength</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A mental-health specialist who helps people deal with emotional difficulties</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. A health specialist who advises people about</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.5" id="qR1.5"><p class="stem">Because she had baked several difficult cakes expertly before, Mariam began preparing the elaborate wedding cake with strong self-efficacy, confident she could manage each tricky step. Based on the sentence above, what does "self-efficacy" mean? a. a fear of failing at new or difficult tasks b. a belief in one's own ability to complete a task successfully c. a natural talent that requires no effort or practice d. a habit of asking for help before attempting something alone</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>a fear of failing at new or difficult tasks</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>a belief in one's own ability to complete a task successfully</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>a natural talent that requires no effort or practice</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a habit of asking for help before attempting something alone</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. a belief in one's own ability to complete a task</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.6" id="qR1.6"><p class="stem">Before going to bed, Karim practises mindfulness by focusing quietly on his breathing instead of worrying about tomorrow. Which definition describes the meaning of "mindfulness"? a. Planning carefully for future events b. Paying careful attention to the present moment c. Remembering past experiences in detail d. Concentrating on several activities at once</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Planning carefully for future events</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Paying careful attention to the present moment</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Remembering past experiences in detail</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Concentrating on several activities at once</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. Paying careful attention to the present</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.7" id="qR1.7"><p class="stem">Regular exercise, enough sleep, and supportive relationships can all contribute to a person's well- being. Based on the sentence above, what does "well-being" mean? a. The ability to succeed in difficult tasks b. A state of being healthy, comfortable, and happy c. The habit of following a strict daily routine d. A feeling of excitement caused by achievement</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The ability to succeed in difficult tasks</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A state of being healthy, comfortable, and happy</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The habit of following a strict daily routine</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A feeling of excitement caused by achievement</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. A state of being healthy, comfortable, and</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.8" id="qR1.8"><p class="stem">The news article used neutral language to describe what both teams did without praising or attacking either one. Based on the sentence above, what does "neutral language" mean? a. Strongly emotional language used to influence readers b. Balanced, objective language that is free from bias c. Cautious language used to show uncertainty d. Descriptive language used to make an idea stronger</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Strongly emotional language used to influence readers</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Balanced, objective language that is free from bias</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Cautious language used to show uncertainty</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Descriptive language used to make an idea stronger</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. Balanced, objective language that is free from bias</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.9" id="qR1.9"><p class="stem">During a talk about wasting water, Rokaya asked the rhetorical question, "Do we really want a future without enough clean water?" What does "rhetorical question" mean in this context? a. A question used for effect or reflection rather than to obtain an answer b. A question asked to obtain specific factual information from someone c. A question asked to compare two possible choices directly d. A question asked to check whether a previous statement is accurate S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 2</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>A question used for effect or reflection rather than to obtain an answer</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>A question asked to obtain specific factual information from someone</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>A question asked to compare two possible choices directly</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>A question asked to check whether a previous statement is accurate</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. A question used for effect or reflection rather</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.10" id="qR1.10"><p class="stem">Sara recorded her walking distance each week, so the improvement in her fitness was measurable. Based on the sentence above, what does "measurable" mean? a. Able to be tracked or counted b. Difficult to notice or compare c. Likely to change without warning d. Impossible to judge with evidence</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Able to be tracked or counted</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Difficult to notice or compare</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Likely to change without warning</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Impossible to judge with evidence</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. Able to be tracked or counted</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.11" id="qR1.11"><p class="stem">After weeks of anxiety, she began counseling and gradually learned to discuss her feelings calmly. Which definition describes the meaning of "counseling"? a. professional support for personal or emotional difficulties b. medical treatment for a physical health problem c. practical instruction for improving a sporting skill d. friendly conversation intended mainly for entertainment</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>professional support for personal or emotional difficulties</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>medical treatment for a physical health problem</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>practical instruction for improving a sporting skill</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>friendly conversation intended mainly for entertainment</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. professional support for personal or emotional difficulties</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.12" id="qR1.12"><p class="stem">When the cousins planned a day out, individualistic Hassan ignored their joint schedule and arranged his day without them. Which meaning best matches "individualistic" in this sentence? a. depending on others to choose what should happen b. preferring personal choices to arrangements made by a group c. copying decisions made by friends and relatives d. putting collective needs before personal preferences</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>depending on others to choose what should happen</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>preferring personal choices to arrangements made by a group</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>copying decisions made by friends and relatives</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>putting collective needs before personal preferences</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. preferring personal choices to arrangements and create an unrealistic picture of life made by a group</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.13" id="qR1.13"><p class="stem">Nour's urban neighborhood has crowded roads, tall buildings, and public transport running late into the evening. What does "urban" mean in this sentence? a. connected with isolated areas far from public services b. connected with developed towns and cities c. connected with places visited mainly by tourists d. connected with farming communities in the countryside</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>connected with isolated areas far from public services</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>connected with developed towns and cities</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>connected with places visited mainly by tourists</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>connected with farming communities in the countryside</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. connected with developed towns and cities people's real choices</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.14" id="qR1.14"><p class="stem">The bus entered a rural area where fields stretched between widely separated homes and traffic almost disappeared. Which definition describes "rural" as used here? a. connected with coastal communities and fishing activities b. connected with the countryside beyond towns and cities c. connected with factories and industrial activities d. connected with densely populated city neighbourhoods</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>connected with coastal communities and fishing activities</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>connected with the countryside beyond towns and cities</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>connected with factories and industrial activities</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>connected with densely populated city neighbourhoods</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. connected with the countryside beyond towns</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.15" id="qR1.15"><p class="stem">We began eating less processed food, replacing packaged snacks and ready-made meals with fresher choices. Which meaning best matches "processed food" as used here? a. Food grown without using any machines b. Food prepared and eaten immediately at home c. Food chosen mainly for its nutritional value d. Food changed from its natural state before being sold</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Food grown without using any machines</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Food prepared and eaten immediately at home</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Food chosen mainly for its nutritional value</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Food changed from its natural state before being sold</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. Food changed from its natural state before suitable food and eating habits being sold</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.16" id="qR1.16"><p class="stem">The online programming course was targeted at complete beginners. Its first lessons introduced basics. What does "targeted" mean in this context? a. created without considering the intended users b. changed after an earlier version caused complaints c. presented to every possible user in the same form d. designed for people with a particular level of experience Synonyms Choose the word closest in meaning.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>created without considering the intended users</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>changed after an earlier version caused complaints</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>presented to every possible user in the same form</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>designed for people with a particular level of experience</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. designed for people with a particular level of successfully experience</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.17" id="qR1.17"><p class="stem">"The phrase "completely wrong" contains an intensifier." The underlined word is closest in meaning to.............. a. softener b. emphasis word c. weakener d. downtoner</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>softener b. emphasis word c. weakener d. downtoner</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. emphasis word moment</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.18" id="qR1.18"><p class="stem">"Mindfulness' is to "............. ' as 'sedentary' is to "inactive'." a. distraction b. awareness c. pressure d. fatigue S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 3</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>distraction b. awareness c. pressure d. fatigue</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. awareness</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.19" id="qR1.19"><p class="stem">"The goalkeeper's final save was decisive, as it prevented an equalizing goal in the last seconds." The adjective "decisive" can be replaced by............. a. insignificant b. inconsequential c. unimportant d. crucial</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>insignificant b. inconsequential c. unimportant d. crucial</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. crucial happy</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.20" id="qR1.20"><p class="stem">"Teenagers need resilience when they face difficulties." In this utterance, the underlined noun 'resilience' is near in meaning to............. a. adaptability b. weakness c. fragili d. vulnerability</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>adaptability b. weakness c. fragili d. vulnerability</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. adaptability</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.21" id="qR1.21"><p class="stem">"Constant blame can be disempowering for young people." The underlined adjective "'disempowering' here can be replaced by............. a. empowering b. encouraging c. discouraging d. enabling</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>empowering b. encouraging c. discouraging d. enabling</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. discouraging</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.22" id="qR1.22"><p class="stem">"Ranked" is to "ordered" as "targeted" is to "............. it a. general b. random c. unfocused d. focused</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>general b. random c. unfocused d. focused</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. focused than to obtain an answer</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.23" id="qR1.23"><p class="stem">"'Self-efficacy' is to '............. ' as 'resilience' is to 'adaptability'." a. insecurity b. confidence c. self-doubt d. low confidence</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>insecurity b. confidence c. self-doubt d. low confidence</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. confidence</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.24" id="qR1.24"><p class="stem">"The family moved to a rural village several kilometers from the nearest town." In this sentence, "rural" is near in meaning to.............. a. urban b. metropolitan c. non-urban d. city-based Antonyms Choose the word opposite in meaning.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>urban b. metropolitan c. non-urban d. city-based</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. non-urban</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.25" id="qR1.25"><p class="stem">"The speaker used an intensifier before the adjective." The antonym of the underlined a. amplifier b. strengthening word c. emphasis word d. softener</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>amplifier b. strengthening word c. emphasis word d. softener</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. softener</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.26" id="qR1.26"><p class="stem">"Many teenagers have sedentary habits." The antonym of "sedentary" is............. a. inactive b. active c. sitting-based d. is still</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>inactive b. active c. sitting-based d. is still</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. active</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.27" id="qR1.27"><p class="stem">"The post created a highlight-reel effect." The antonym of the underlined phrase is............. a. complete picture b. curated reality c. selective presentation d. idealized snapshot effect</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>complete picture</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>curated reality</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>selective presentation</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>idealized snapshot effect</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. complete picture</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.28" id="qR1.28"><p class="stem">"Sleep is underestimated." The antonym of "underestimated" is.............. a. undervalued b. ignored c. appreciated d. forgotten</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>undervalued b. ignored c. appreciated d. forgotten</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. appreciated</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.29" id="qR1.29"><p class="stem">"Students need agency to make real choices." The underlined noun 'agency' here is opposite in meaning to............. a. power b. control c. helplessness d. capacity</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>power b. control c. helplessness d. capacity</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. helplessness classmates can help them.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.30" id="qR1.30"><p class="stem">"The results were measurable." The antonym of "measurable" is............. a. immeasurable b. observable c. counted d. trackable</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>immeasurable b. observable c. counted d. trackable</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. immeasurable</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.31" id="qR1.31"><p class="stem">"'Rural' is to 'urban' as 'variable' is to "............. a. factor b. condition c. constant d. quantity</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>factor b. condition c. constant d. quantity</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. constant</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.32" id="qR1.32"><p class="stem">"The neighbors took a collectivist approach and worked together to clean the park." The adjective "'collectivist" is opposite in meaning to.............. a. communal b. group-oriented c. individualistic d. cooperative Grammar Choose the correct answer from a, b, c or d.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>communal b. group-oriented c. individualistic d. cooperative</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. individualistic</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.33" id="qR1.33"><p class="stem">I would buy that mobile if I ............. enough money. a. have b. had c. had had d. will have S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 4</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>have b. had c. had had d. will have</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. had</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.34" id="qR1.34"><p class="stem">Only one sentence is grammatically correct. a. The new sports centre opened last month, that attracted hundreds of visitors. b. The new sports centre opened last month, which attracted hundreds of visitors. c. The new sports centre opened last month, what attracted hundreds of visitors. d. The new sports centre opened last month, which it attracted hundreds of visitors.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The new sports centre opened last month, that attracted hundreds of visitors.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>The new sports centre opened last month, which attracted hundreds of visitors.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The new sports centre opened last month, what attracted hundreds of visitors.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The new sports centre opened last month, which it attracted hundreds of visitors.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. The new sports centre opened last month, which attracted hundreds of visitors.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.35" id="qR1.35"><p class="stem">............. well, I didn't go to the cinema. a. To feel b. Not to feel c. Feeling d. Not feeling</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>To feel b. Not to feel c. Feeling d. Not feeling</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. Not feeling</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.36" id="qR1.36"><p class="stem">Which sentence uses the first conditional to express a realistic future plan that depends on the weather? a. If the rain stopped this afternoon, we would walk to the market. b. If the rain had stopped by noon, we would have walked to the market. c. If the rain stops, we usually walk to the market. d. If the rain stops this afternoon, we will walk to the market.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>If the rain stopped this afternoon, we would walk to the market.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>If the rain had stopped by noon, we would have walked to the market.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>If the rain stops, we usually walk to the market.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>If the rain stops this afternoon, we will walk to the market.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. If the rain stops this afternoon, we will walk to</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.37" id="qR1.37"><p class="stem">............. hard on the wall, the workers drove the people crazy. a. Knocking b. To knock c. Knocked d. Have knocked</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Knocking b. To knock c. Knocked d. Have knocked</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. Knocking</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.38" id="qR1.38"><p class="stem">Abdulrahman succeeds because he is intelligent. This means............. a. if he is intelligent, he succeeds b. if he weren't intelligent, he wouldn't succeed c. if he were intelligent, he would fail d. if he hadn't been intelligent, he would have succeeded</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>if he is intelligent, he succeeds</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>if he weren't intelligent, he wouldn't succeed</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>if he were intelligent, he would fail</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>if he hadn't been intelligent, he would have succeeded</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. if he weren't intelligent, he wouldn't succeed</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.39" id="qR1.39"><p class="stem">When you leave iron in the open air, it ............. . a. will rust b. rust c. rusts d. would rust</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>will rust b. rust c. rusts d. would rust</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. rusts</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.40" id="qR1.40"><p class="stem">Only one sentence is grammatically correct. a. Should students need support, their classmates can help them. b. In case helping others, students feel more connected. c. Unless students share kind words, the class would feel happier. d. Had students help each other, the school community would improve.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Should students need support, their classmates can help them.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>In case helping others, students feel more connected.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Unless students share kind words, the class would feel happier.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Had students help each other, the school community would improve.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. Should students need support, their</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.41" id="qR1.41"><p class="stem">............. he a car, he would give me a lift. a. Were b. Had c. Should d. If</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Were b. Had c. Should d. If</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. Were</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.42" id="qR1.42"><p class="stem">Assiut is the governorate............. I visit every year. a. where b. which c. that d. b&amp;c</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>where b. which c. that d. b&amp;c</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. b&amp;c</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.43" id="qR1.43"><p class="stem">If ice gets hot, it ............. . a. melts b. won't melt c. would melt d. would have melted</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>melts b. won't melt c. would melt d. would have melted</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. melts</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.44" id="qR1.44"><p class="stem">Friday and Saturday are the days............. I go to the countryside. a. when b. which c. that d. b&amp;c</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>when b. which c. that d. b&amp;c</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. when</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.45" id="qR1.45"><p class="stem">How much ............. this flat worth? a. is b. has c. does d. did</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>is b. has c. does d. did</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. is</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.46" id="qR1.46"><p class="stem">Friday is the day ............. most families visit relatives. a. where b. when c. which is d. who</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>where b. when c. which is d. who</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. when</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.47" id="qR1.47"><p class="stem">If he read the newspaper, he ............. the latest news. a. would know b. will know c. knows d. would have known</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>would know b. will know c. knows d. would have known</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. would know</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.48" id="qR1.48"><p class="stem">Friday is the day ............. many students wait for every week. a. which b. where c. when d. why</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>which b. where c. when d. why</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. which the market.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.49" id="qR1.49"><p class="stem">............. about his family, the man called his wife from the airport. a. To worry b. Worries c. Worried d. Worry S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 5</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>To worry b. Worries c. Worried d. Worry</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. Worried</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.50" id="qR1.50"><p class="stem">Which sentence uses "as long as" to introduce a condition that must be met? a. The coach journey lasted as long as three hours because of the traffic. b. You can join the overnight trip as long as you bring written permission from a parent. c. The queue for the trip was as long as the station platform. d. The guide continued speaking for as long as the journey lasted.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The coach journey lasted as long as three hours because of the traffic.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>You can join the overnight trip as long as you bring written permission from a parent.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The queue for the trip was as long as the station platform.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The guide continued speaking for as long as the journey lasted.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. You can join the overnight trip as long as you bring written permission from a parent.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.51" id="qR1.51"><p class="stem">The ............. candle was extremely bright in the darkness. a. burn b. burns c. burned d. burning</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>burn b. burns c. burned d. burning</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. burning let it cool down.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.52" id="qR1.52"><p class="stem">I heard my mother ............. on the phone. a. talking b. talked c. to talk d. talks</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>talking b. talked c. to talk d. talks</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. talking</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.53" id="qR1.53"><p class="stem">The handbag ............. at the bus stop belongs to Rodayna. a. found b. finding c. having found d. being found</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>found b. finding c. having found d. being found</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. found Siwa last winter.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.54" id="qR1.54"><p class="stem">............. our goalkeeper, we would have lost the match. a. In case of b. If it weren't for c. Unless d. If it hadn't been for</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>In case of b. If it weren't for c. Unless d. If it hadn't been for</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. If it hadn't been for</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.55" id="qR1.55"><p class="stem">Only one sentence is grammatically correct. a. Repairing by the mechanic, the car ran smoothly b. Repaired by the mechanic, the car ran smoothly c. Repaired by the mechanic, we drove the car smoothly d. Been repaired by the mechanic, the car ran smoothly</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Repairing by the mechanic, the car ran smoothly</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Repaired by the mechanic, the car ran smoothly</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Repaired by the mechanic, we drove the car smoothly</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Been repaired by the mechanic, the car ran smoothly</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. Repaired by the mechanic, the car ran marks. smoothly</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.56" id="qR1.56"><p class="stem">Ahmed asked me a difficult question,............. I replied, "I don't know". a. Which b. to which c. at which d. for which</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Which b. to which c. at which d. for which</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. to which S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 8</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="d" data-id="R1.57" id="qR1.57"><p class="stem">Only one sentence is grammatically correct. a. If the students thanked the janitors yesterday, they would have felt happier. b. If the students had thanked the janitors yesterday, they will have felt happier. c. If the students had thanked the janitors yesterday, they would feel happier. d. If the students had thanked the janitors yesterday, they would have felt happier.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>If the students thanked the janitors yesterday, they would have felt happier.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>If the students had thanked the janitors yesterday, they will have felt happier.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>If the students had thanked the janitors yesterday, they would feel happier.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>If the students had thanked the janitors yesterday, they would have felt happier.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>d. If the students had thanked the janitors yesterday, they would have felt happier.</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.58" id="qR1.58"><p class="stem">Which sentence uses the second conditional to give advice about a present problem? a. If I were you, I would switch off the phone and let it cool down. b. If you switch off the phone now, it will cool down. c. If you had switched off the phone, it would have cooled down. d. If the phone becomes too hot, switch it off immediately.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>If I were you, I would switch off the phone and let it cool down.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>If you switch off the phone now, it will cool down.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>If you had switched off the phone, it would have cooled down.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>If the phone becomes too hot, switch it off immediately.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. If I were you, I would switch off the phone and</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.59" id="qR1.59"><p class="stem">In “I will never forget the week which I spent in Aswan,” we use which because “the week” is ............. a. the time when something happened b. the object of the verb spent c. the reason for the action d. a person</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>the time when something happened</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>the object of the verb spent</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>the reason for the action</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>a person</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. the object of the verb spent</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="c" data-id="R1.60" id="qR1.60"><p class="stem">Only one sentence is grammatically correct. a. I will never forget the week when we spent in Siwa last winter. b. I will never forget the week where we spent in Siwa last winter. c. I will never forget the week which we spent in Siwa last winter. d. I will never forget the week which we spent it in Siwa last winter.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>I will never forget the week when we spent in Siwa last winter.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>I will never forget the week where we spent in Siwa last winter.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>I will never forget the week which we spent in Siwa last winter.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>I will never forget the week which we spent it in Siwa last winter.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>c. I will never forget the week which we spent in</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="b" data-id="R1.61" id="qR1.61"><p class="stem">Choose the correct reduced form of: The students who study hard usually get high marks. a. The students studied hard usually get high marks. b. The students studying hard usually get high marks. c. The students are studying hard usually get high marks. d. The students study hard usually getting high marks.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>The students studied hard usually get high marks.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>The students studying hard usually get high marks.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>The students are studying hard usually get high marks.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>The students study hard usually getting high marks.</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>b. The students studying hard usually get high</b></span><span class="verdict"></span></div></div></article>
+<article class="q" data-al="a" data-id="R1.62" id="qR1.62"><p class="stem">She hurried to her car ............. at the back of the garage. a. parked b. parking c. having parked d. park S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 6 Essay Questions (JRE) Answer with Justify, Reasoning and Evidence.</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>parked b. parking c. having parked d. park</span></button></div><div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>a. parked</b></span><span class="verdict"></span></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R1.63" id="qR1.63"><p class="stem">"Social media always gives teenagers a false picture of other people's lives." To what extent do you agree? Use the JRE strategy (Justify, Reasoning, Evidence/Example).</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>No answer is printed in the book</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R1.64" id="qR1.64"><p class="stem">Do you think teenagers should limit the time they spend on image-based platforms? Justify your opinion with a reason and an example.</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>No answer is printed in the book</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<article class="q qopen" data-kind="open" data-id="R1.65" id="qR1.65"><p class="stem">Is it fair to judge a person's happiness by their online posts? Give reasons and evidence. S PA R K L E S Revision Book · Unit 1 Second Year Baccalaureate · English · Term 1 7 UNIT 1 ·</p><textarea class="wans" rows="5" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Revision Answers</div><div class="bar" dir="ltr"><span>No answer is printed in the book</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="sfin"><span class="gr" id="revgr"></span><button class="sdone" id="revdone" type="button">Finish section</button></div>
+</div>
+<script>
+(function(){
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
+var box=document.getElementById('rev');
+var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
+function paint(){
+  var c=load().q||{},right=0,graded=0,ans=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];
+    if(a.getAttribute('data-kind')==='open'){if(st)ans++;return}
+    graded++; if(st&&st.ok)right++;
+  });
+  var g=document.getElementById('revgr');
+  if(g)g.textContent=right+' / '+graded+' · '+(graded?Math.round(right*100/graded):0)+'%';
+  var sd=document.getElementById('revdone');
+  if(sd)sd.textContent=ans>=ids.length?'Section done':'Finish section';
+}
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
+}
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      if(!st.w)c.q[id]=st;else c.q[id]=st;
+      save(c);
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
+});
+restore();paint();
+})();
+</script>
+</body></html>
