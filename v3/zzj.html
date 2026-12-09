@@ -1,0 +1,16 @@
+<!doctype html><body style="margin:0;background:#111"><pre id=o style="color:#0f0;font:12px monospace;margin:0;padding:6px;white-space:pre-wrap"></pre><iframe id=v style="border:0;width:390px;height:900px"></iframe><script>
+var mode=(location.search.match(/m=(\w+)/)||[0,'zero'])[1];
+var q={};
+if(mode!=='zero'){['1.skills.1','1.skills.2','1.vocab.1','1.vocab.2','1.grammar.1','1.grammar.2'].forEach(function(i){q[i]={a:'a',ok:false,t:Date.now()}});}
+localStorage.setItem('eng2.v2',JSON.stringify({q:q,v:{},days:{},redo:{}}));
+var v=document.getElementById('v'),o=document.getElementById('o'),n=0,res={};
+v.onload=function(){n++;setTimeout(function(){var d=v.contentDocument;
+ if(n===1){var r=d.querySelector('[data-rem]');res.lesson=r?r.textContent:'?';
+   v.src='today.html';}
+ else{var t=d.getElementById('lesson');res.today=t?t.textContent.replace(/\s+/g,' '):'?';
+   var st=d.getElementById('streakcard');res.streak=st?st.textContent.replace(/\s+/g,' ').slice(0,60):'?';
+   var last=d.getElementById('last');res.last=last?last.textContent.replace(/\s+/g,' ').slice(0,60):'?';
+   o.textContent='MODE='+mode+' LESSON_LEFT='+res.lesson+'\nTODAY='+res.today+'\nSTREAK='+res.streak+'\nLAST='+res.last+'\nMEASDONE';}
+},1400)};
+v.src='l1/index.html';
+</script>
