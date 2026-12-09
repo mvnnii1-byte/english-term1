@@ -170,6 +170,7 @@ button{font-family:inherit}
 
 .vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
 .qopen .rev{margin-top:2px}
+.q.qhl{outline:2px solid var(--ink);outline-offset:4px}
 .qopen .ans{display:none;margin-top:12px}
 .qopen.revealed .ans{display:block}
 .self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -435,9 +436,19 @@ if(sd){
   var sid=sd.getAttribute('data-id');
   if(isDone(sid)){sd.classList.add('off');sd.textContent='Section done';}
   else{sd.addEventListener('click',function(){
-    var left=(TOT[sid]||0)-nAns(sid);
-    sd.textContent=left?(left+' '+(left===1?'question':'questions')+' still open in this section'):'Section done';
-    sd.classList.add('off');
+    var left=(TOT[sid]||0)-nAns(sid), tot=TOT[sid]||0;
+    if(!left){S.sec[sid]={t:Date.now()};save();location.href='./index.html';return;}
+    var c=document.getElementById('sdconfirm');
+    if(c){c.parentNode.removeChild(c);return;}
+    var box=document.createElement('div');
+    box.id='sdconfirm';
+    box.setAttribute('style','margin-top:10px;border:1px solid var(--line2);padding:12px;text-align:center');
+    box.innerHTML='<div style="font-size:14px;margin-bottom:8px">'+left+' of '+tot+' questions are still unanswered. Finish this section?</div>'+
+      '<div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn" id="sdyes">Finish this section</button>'+
+      '<button type="button" class="btn2" id="sdno">Back</button></div>';
+    sd.parentNode.insertBefore(box,sd.nextSibling);
+    document.getElementById('sdyes').addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});
+    document.getElementById('sdno').addEventListener('click',function(){box.parentNode.removeChild(box);});
   });}
 }
 
@@ -516,6 +527,11 @@ if(nb){
   if(first){nb.setAttribute('href',first+'.html');nb.textContent='Start from the first unfinished section';}
   else{nb.setAttribute('href','skills.html');nb.textContent='Review the lesson from the start';}
   each('[data-rem]',function(e){e.textContent=(T2-A2);});
+  var rl=document.querySelector('.lrem');
+  if(rl){
+    var ad=true;for(var id3 in TOT){if(!isDone(id3))ad=false;}
+    if(ad&&(T2-A2)>0)rl.textContent=(T2-A2)+' of '+T2+' questions unanswered in this lesson';
+  }
 }
 paint();
 })();

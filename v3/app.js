@@ -105,6 +105,16 @@ function streak(){
   return n;
 }
 
+/* --- a link that names one question scrolls to it and marks it --- */
+(function(){
+  var m=/^#q(.+)$/.exec(location.hash||'');
+  if(!m)return;
+  var el=document.getElementById('q'+m[1]);
+  if(!el)return;
+  el.classList.add('qhl');
+  setTimeout(function(){try{el.scrollIntoView({block:'center'})}catch(e){try{el.scrollIntoView()}catch(e2){}}},150);
+})();
+
 /* --- remember the last content page opened --- */
 var mm=/\/l(\d+)\/(\w+)\.html$/.exec(location.pathname);
 if(mm){
@@ -317,7 +327,7 @@ if(page==='mistakes'){
       else{
         list.innerHTML=rows.map(function(r,ri){
           var lb=lab(r.q);
-          return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+(ri+1)+'</span><div class="mid">'+
+          return '<a class="lrow" href="'+r.q.p+'#q'+r.q.id+'"><span class="n">'+(ri+1)+'</span><div class="mid">'+
             '<div class="t">'+qt(esc(blankLine(r.q)||cut(r.q.stem.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' '),90)))+'<small>'+lb+'</small></div>'+
             '<div class="brow"><span class="ins">'+(r.a==='self'?'You rated it wrong \u00b7 book answer: ':'Your answer: '+qt(esc(optText(r.q,r.a)))+' \u00b7 Correct: ')+qt(esc(r.q.ans))+'</span></div></div>'+
             '<span class="go">Open</span></a>';
@@ -335,7 +345,13 @@ if(page==='mistakes'){
         wire(rb,function(a,ok){
           var id=a.getAttribute('data-id'),r=S.redo[id];
           if(!r)return;
-          if(ok){r.st=(r.st||0)+1;if(r.st>=3){delete S.redo[id];}else{r.due=addDays(TODAY,r.st===1?3:7);}}
+          if(ok){
+            r.st=(r.st||0)+1;
+            if(r.st>=3){delete S.redo[id];}else{r.due=addDays(TODAY,r.st===1?3:7);}
+            /* answered right: the question stops being a mistake everywhere (list, home count, lesson page) */
+            var co=a.querySelector('.opt.correct');
+            S.q[id]={a:(co?co.getAttribute('data-l'):'')||a.getAttribute('data-al')||'',ok:1,t:Date.now()};
+          }
           else{r.st=0;r.due=addDays(TODAY,1);}
           save();
           var t=document.getElementById('redomsg');
