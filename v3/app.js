@@ -353,7 +353,17 @@ if(page==='mistakes'){
             S.q[id]={a:(co?co.getAttribute('data-l'):'')||a.getAttribute('data-al')||'',ok:1,t:Date.now()};
           }
           else{r.st=0;r.due=addDays(TODAY,1);}
-          save();
+          /* save() only carries days/redo, so write the answer itself too */
+          if(ok){
+            var c2=load();c2.q=c2.q||{};c2.q[id]=S.q[id];c2.redo=S.redo;
+            try{localStorage.setItem(KEY,JSON.stringify(c2))}catch(e){}
+          } else { save(); }
+          if(ok){
+            var lrs=document.querySelectorAll('#list .lrow');
+            for(var li=0;li<lrs.length;li++){
+              if((lrs[li].getAttribute('href')||'').indexOf('#q'+id)>-1){lrs[li].parentNode.removeChild(lrs[li]);break;}
+            }
+          }
           var t=document.getElementById('redomsg');
           if(t)t.textContent=ok?'Done \u00b7 postponed to next time':'Needs review again tomorrow';
         });
