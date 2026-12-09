@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><body><pre id="r">x</pre>
+<script>
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+function load(src){return new Promise(r=>{var f=document.createElement('iframe');f.width=400;f.height=700;f.src=src;f.onload=function(){setTimeout(function(){r(f)},1200)};document.body.appendChild(f)})}
+function st(){try{return JSON.parse(localStorage.getItem('eng2.v2')||'{}')}catch(e){return{}}}
+function ids(){return Object.keys(st().q||{})}
+var R=[];function rec(t,a){R.push([t,a])}
+async function run(){
+ try{
+  localStorage.clear();
+  var f=await load('l1/grammar.html');var d=f.contentDocument;
+  var o=d.querySelector('.opt[data-q]');var idA=o?o.getAttribute('data-q'):null;
+  if(o){o.click();await wait(300)}
+  rec('A1 choice',{n:ids().length,has:ids().indexOf(idA)>-1});
+  var s=d.querySelector('[data-self="ok"]');if(s){s.click();await wait(300)}
+  rec('A2 then rating',{n:ids().length,has:ids().indexOf(idA)>-1});
+  localStorage.clear();
+  f=await load('l1/grammar.html');d=f.contentDocument;
+  var s2=d.querySelector('[data-self="no"]');if(s2){s2.click();await wait(300)}
+  var o2=d.querySelector('.opt[data-q]');var idB=o2?o2.getAttribute('data-q'):null;
+  if(o2){o2.click();await wait(300)}
+  rec('B rating then choice',{n:ids().length,has:ids().indexOf(idB)>-1});
+  var keep=ids().slice();
+  var f2=await load('l2/grammar.html');var o3=f2.contentDocument.querySelector('.opt[data-q]');
+  var idC=o3?o3.getAttribute('data-q'):null;if(o3){o3.click();await wait(400)}
+  var all=ids();
+  rec('C 2nd lesson page',{n:all.length,keptAll:keep.every(function(i){return all.indexOf(i)>-1}),new:all.indexOf(idC)>-1});
+  var pages=['today.html','quiz.html','mistakes.html','index.html','l1/index.html'];
+  for(var i=0;i<pages.length;i++){var b=ids().slice();await load(pages[i]);var a=ids();
+    rec('D '+pages[i],{before:b.length,after:a.length,kept:b.every(function(x){return a.indexOf(x)>-1})})}
+  rec('FINAL',{n:ids().length,ids:ids()});
+ }catch(e){rec('ERR',String(e))}
+ document.getElementById('r').textContent='DONE '+JSON.stringify(R);
+}
+run();
+</script>
