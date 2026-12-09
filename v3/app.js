@@ -586,7 +586,7 @@ if(page==='quiz'){
   bar.innerHTML='<button class="bigbtn" type="button" id="sumshow">Show my result</button>';
   box.parentNode.insertBefore(bar,box);
   document.getElementById('sumshow').addEventListener('click',function(){render(true);box.scrollIntoView({block:'start'});});
-  document.addEventListener('click',function(){setTimeout(function(){render(false);},80);},true);
+  document.addEventListener('click',function(){setTimeout(function(){render(box.classList.contains('on'));},80);},true);
   window.addEventListener('storage',function(){render(false);});
   render(false);
 })();
