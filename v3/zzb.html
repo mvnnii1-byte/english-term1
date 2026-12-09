@@ -1,8 +1,23 @@
-<!doctype html><body style="margin:0;background:#0b0b0b"><iframe id=v style="border:0;width:100vw;height:100vh;display:block"></iframe><script>
-var ids=["G4.1", "G4.2", "G4.3", "G4.4", "G4.5", "G4.6", "G4.7", "G4.8", "G4.9", "G4.10", "G4.11", "G4.12"];
-var q={};ids.forEach(function(i,k){q[i]={a:'a',ok:false,t:Date.now()}});
-localStorage.setItem('eng2.v2',JSON.stringify({q:q,v:{},days:{},redo:{}}));
-var v=document.getElementById('v');
-var t=(location.search.match(/t=([^&]+)/)||[0,'quiz.html'])[1];
-v.src=t;
+<!doctype html><body style="margin:0;background:#0b0b0b"><pre id=o style="color:#fff;font:11px monospace;white-space:pre-wrap;margin:0;padding:6px"></pre><iframe id=v style="border:0;width:100vw;height:1400px;display:block"></iframe><script>
+localStorage.removeItem('eng2.v2');
+var v=document.getElementById('v'),o=document.getElementById('o'),n=0;
+v.onload=function(){n++;
+ if(n===1){setTimeout(function(){var d=v.contentDocument;
+   var arts=d.querySelectorAll('article.q');
+   var done=0;
+   for(var i=0;i<arts.length&&done<5;i++){
+     if(arts[i].getAttribute('data-q').indexOf('G4.')===0){
+       arts[i].querySelectorAll('.opt')[0].click();done++;
+     }
+   }
+   var S=JSON.parse(localStorage.getItem('eng2.v2'));
+   o.textContent='answered='+Object.keys(S.q).length+' redo='+Object.keys(S.redo||{}).length;
+   setTimeout(function(){v.src='mistakes.html'},800);
+ },1500);}
+ else if(n===2){setTimeout(function(){var d=v.contentDocument;
+   var rows=d.querySelectorAll('.lrow');
+   o.textContent='rows='+rows.length+' | '+(rows[0]?rows[0].textContent.slice(0,240):'none');
+ },1500);}
+};
+v.src='l1/grammar.html';
 </script>
