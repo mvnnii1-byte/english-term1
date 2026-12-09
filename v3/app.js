@@ -514,3 +514,77 @@ if(page==='quiz'){
     });
   });
 })();
+
+/* review 4: the section grade (right / total · %) and the section-done label, kept live */
+(function(){
+  var KEY='eng2.v2';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  var pd=document.getElementById('pdata'), D=null;
+  if(pd){try{D=JSON.parse(pd.textContent)}catch(e){}}
+  if(!D||!D.qsec)return;
+  var fin=document.querySelector('.sfin[data-sec]'); if(!fin)return;
+  var sid=fin.getAttribute('data-sec'), tot=(D.tot&&D.tot[sid])||0;
+  function paint(){
+    var S=load(), q=S.q||{}, right=0, ans=0, k;
+    for(k in D.qsec){ if(D.qsec[k]!==sid) continue; if(q[k]){ans++; if(q[k].ok)right++;} }
+    var p=tot?Math.round(right*100/tot):0;
+    var g=fin.querySelector('[data-gr]');
+    if(g) g.textContent=right+' / '+tot+' \u00b7 '+p+'%';
+    var b=fin.querySelector('.sdone');
+    if(b&&tot&&ans>=tot){ b.textContent='Section done'; b.classList.add('off'); }
+  }
+  paint();
+  document.addEventListener('click',function(){setTimeout(paint,60);},true);
+  window.addEventListener('storage',paint);
+  window.addEventListener('focus',paint);
+})();
+
+/* review 4: the summative result screen - score, percentage, per-section breakdown,
+   and a way back to the questions that went wrong */
+(function(){
+  var box=document.getElementById('sumresult'); if(!box)return;
+  var KEY='eng2.v2';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function text(el){return (el?el.textContent:'').replace(/\s+/g,' ').trim();}
+  function rows(){
+    var S=load(), q=S.q||{}, out=[], tot=0, right=0, firstWrong=null;
+    Array.prototype.forEach.call(document.querySelectorAll('.qgroup'),function(g){
+      var t=text(g.querySelector('.qg-h')), ids=[], a=0, r=0;
+      Array.prototype.forEach.call(g.querySelectorAll('[data-q]'),function(qq){
+        var id=qq.getAttribute('data-q'); ids.push(id);
+        if(q[id]){a++; if(q[id].ok)r++; else if(!firstWrong)firstWrong=id;}
+      });
+      if(!ids.length)return;
+      out.push({t:t,n:ids.length,a:a,r:r});
+      tot+=ids.length; right+=r;
+    });
+    return {secs:out,tot:tot,right:right,wrong:tot-right,firstWrong:firstWrong};
+  }
+  function render(force){
+    var d=rows(), answered=0;
+    d.secs.forEach(function(s){answered+=s.a;});
+    if(!force && answered<d.tot){box.classList.remove('on');return;}
+    var pct=d.tot?Math.round(d.right*100/d.tot):0;
+    var h='<div class="srt">Your result</div>';
+    h+='<div class="score"><span class="num">'+d.right+'</span> / '+d.tot+'</div>';
+    h+='<div class="pc">'+pct+'% correct \u00b7 '+d.wrong+' wrong</div><table><tbody>';
+    d.secs.forEach(function(s){
+      var p=s.n?Math.round(s.r*100/s.n):0;
+      h+='<tr><td>'+s.t+'</td><td class="n">'+s.r+' / '+s.n+' \u00b7 '+p+'%</td></tr>';
+    });
+    h+='</tbody></table><div class="acts">';
+    if(d.firstWrong) h+='<a class="btn" href="#q'+d.firstWrong+'">Review my mistakes</a>';
+    h+='<button class="btn2" type="button" id="sumagain">Show the result again</button></div>';
+    box.innerHTML=h; box.classList.add('on');
+    var again=document.getElementById('sumagain');
+    if(again)again.addEventListener('click',function(){render(true);box.scrollIntoView({block:'start'});});
+  }
+  var bar=document.createElement('div');
+  bar.className='nextbar';
+  bar.innerHTML='<button class="bigbtn" type="button" id="sumshow">Show my result</button>';
+  box.parentNode.insertBefore(bar,box);
+  document.getElementById('sumshow').addEventListener('click',function(){render(true);box.scrollIntoView({block:'start'});});
+  document.addEventListener('click',function(){setTimeout(function(){render(false);},80);},true);
+  window.addEventListener('storage',function(){render(false);});
+  render(false);
+})();
