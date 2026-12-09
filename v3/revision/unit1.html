@@ -562,6 +562,16 @@ if(fin)fin.addEventListener('click',function(){
   var n=document.getElementById('revfin');
   if(n)n.style.display='block';
 });
+document.addEventListener('input',function(ev){
+  var ta=ev.target;
+  if(!ta||!ta.classList||!ta.classList.contains('wans'))return;
+  var art=ta.closest?ta.closest('article[data-id]'):null;
+  if(!art)return;
+  var id=art.getAttribute('data-id');
+  var c=load();c.q=c.q||{};
+  var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();c.q[id]=st;
+  save(c);paint();
+});
 ids.forEach(function(a){
   var id=a.getAttribute('data-id'),done=false;
   if(a.getAttribute('data-kind')==='open'){
