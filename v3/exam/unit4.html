@@ -4,7 +4,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141; --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A; --foot-h:58px; --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif; --ar:'IBM Plex Sans Arabic',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+:root{
+ --bg:#0B0B0B; --panel:#141414; --card:#0F0F0F; --line:#2B2B2B; --line2:#414141;
+ --ink:#EDEDED; --muted:#9A9A9A; --dim:#7A7A7A;
+ --foot-h:58px;
+ --disp:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+ --ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg)}
@@ -15,13 +21,17 @@ button{font-family:inherit}
 .lab{font-family:var(--ar);font-size:11.5px;color:var(--muted)}
 .lab.big{font-size:12px;color:var(--ink)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-.ar{font-family:var(--ar);direction:rtl;text-align:right} /* ---------- top bar ---------- */
+.ar{font-family:var(--ar);direction:rtl;text-align:right}
+
+/* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
 .tbin{display:flex;align-items:center;gap:10px;height:54px;max-width:min(96vw,1560px);margin:0 auto;padding:0 14px}
 .tbtn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none;font-family:var(--mono);font-size:14px;line-height:1}
 .tbtn:active{border-color:var(--ink)}
 .ttl{flex:1;min-width:0;text-align:center;font-family:var(--ar);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px} /* ---------- section menu ---------- */
+.ttl small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* ---------- section menu ---------- */
 .menu{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none}
 .menu.open{display:block}
 .sheet{background:var(--bg);border-bottom:1px solid var(--line2);padding:16px 18px 12px;min-height:100vh;max-width:640px;margin-inline:auto;overflow:auto;box-sizing:border-box}
@@ -38,9 +48,13 @@ button{font-family:inherit}
 .mfoot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
 .mfoot a{font-family:var(--ar);font-size:13px;color:var(--muted)}
 .mfoot a:active{color:var(--ink)}
-.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px} /* ---------- progress ---------- */
+.sheet .x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:12px}
+
+/* ---------- progress ---------- */
 .bar{height:2px;background:var(--line);position:relative;overflow:hidden;display:block}
-.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0} /* ---------- dashboard ---------- */
+.bar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:var(--ink);display:block;width:0}
+
+/* ---------- dashboard ---------- */
 .dwrap{max-width:min(96vw,1560px);margin:0 auto;padding:24px 0 30px}
 /* a card in a unit page keeps its own height instead of stretching to the picture beside it */
 @media (min-width:1200px){.dwrap.u{align-items:start}}
@@ -69,7 +83,9 @@ button{font-family:inherit}
 .srow .n{font-family:var(--mono);font-size:10px;color:var(--dim);width:16px;flex:none}
 .srow .t{font-family:var(--ar);font-size:13.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow .bar{width:56px;flex:none}
-.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none} .srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
+.srow .p{font-family:var(--mono);font-size:11px;color:var(--muted);width:34px;text-align:end;flex:none}
+
+.srow .go{font-family:var(--ar);font-size:12px;color:var(--ink);border:1px solid var(--line2);padding:5px 10px;flex:none}
 .kmeta{display:flex;gap:18px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px;flex-wrap:wrap}
 .kmeta>div{display:flex;gap:6px;align-items:baseline}
 .kmeta .k{font-family:var(--ar);font-size:11px;color:var(--muted)}
@@ -77,7 +93,9 @@ button{font-family:inherit}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:#0B0B0B;border:0;padding:14px;font-family:var(--ar);font-size:14.5px;font-weight:600;margin-top:14px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
 .btn.sm{padding:10px;font-size:13px;margin-top:10px}
-.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px} /* ---------- lesson page ---------- */
+.dnote{font-family:var(--ar);font-size:11.5px;color:var(--dim);line-height:1.9;margin-top:18px}
+
+/* ---------- lesson page ---------- */
 .lhead{padding:26px 0 8px}
 .narrow{max-width:760px}
 .lhead h1{font-family:var(--disp);font-size:22px;font-weight:600;margin:10px 0 4px;direction:ltr;text-align:right;letter-spacing:-.01em}
@@ -99,7 +117,9 @@ button{font-family:inherit}
 .bigbtn{display:block;text-align:center;background:var(--ink);color:#0B0B0B;font-family:var(--ar);font-size:14.5px;font-weight:600;padding:15px 12px}
 .lrem{font-family:var(--ar);font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
 .donebar .dl{font-family:var(--ar);font-size:15px;font-weight:600;margin-bottom:4px}
-.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)} /* ---------- section page ---------- */
+.donebar .ds{font-family:var(--ar);font-size:12px;color:var(--muted)}
+
+/* ---------- section page ---------- */
 .shead{padding:22px 0 6px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .shead h1{font-family:var(--ar);font-size:21px;font-weight:600;margin:8px 0 4px}
 .shead .ssub{font-family:var(--ar);font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:14px}
@@ -108,7 +128,9 @@ button{font-family:inherit}
 .sfin .bar{flex:1}
 .sfin .pct{font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
 .sdone{background:var(--ink);color:#0B0B0B;border:0;padding:11px 16px;font-family:var(--ar);font-size:13.5px;font-weight:600;cursor:pointer;flex:none}
-.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default} /* ---------- book text ---------- */
+.sdone.off{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+
+/* ---------- book text ---------- */
 .bpart{margin:18px 0 26px}
 .block-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
 .ins{font-family:var(--ar);font-size:11.5px;line-height:1.7;color:var(--muted)}
@@ -125,12 +147,16 @@ button{font-family:inherit}
 .tblwrap{overflow-x:auto;margin:8px 0 18px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
 .tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:start}
-.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start} .gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;unicode-bidi:plaintext;text-align:start}
+
+.gtblwrap{overflow-x:auto;border:1px solid var(--line);margin:12px 0 18px}
 .gtbl{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;min-width:0}
 .gtbl th,.gtbl td{min-width:92px}
 .gtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;font-weight:400}
 .gtbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;color:#E0E0E0;direction:ltr;text-align:left}
-.gtbl tr:last-child td{border-bottom:0} /* ---------- vocabulary ---------- */
+.gtbl tr:last-child td{border-bottom:0}
+
+/* ---------- vocabulary ---------- */
 .vlist{margin-top:6px;border:1px solid var(--line);padding:2px 16px}
 .vw{position:relative;border-bottom:1px solid var(--line);padding:16px 0;margin:0;direction:ltr;text-align:left}
 .vw:last-child{border-bottom:0}
@@ -145,22 +171,30 @@ button{font-family:inherit}
 .vw .coll{margin-top:9px;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--muted)}
 .vw.rec .w{opacity:.5}
 .vw .known{display:none;font-family:var(--ar);font-size:10.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);padding:0 7px;margin-inline-start:auto;align-self:center;flex:none}
-.vw.rec .known{display:inline-block} .vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
+.vw.rec .known{display:inline-block}
+
+.vw .dfn{font-size:13px;line-height:1.55;color:var(--muted);margin-top:6px;direction:ltr;text-align:left}
 .qopen .rev{margin-top:2px}
 .q.qhl{outline:2px solid var(--ink);outline-offset:4px}
 .qopen .ans{display:none;margin-top:12px}
 .qopen.revealed .ans{display:block}
 .self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600} .steps{margin:6px 0 0}
+.btn-step.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+
+.steps{margin:6px 0 0}
 .step{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
 .step:last-child{border-bottom:0}
 .step .sn{flex:none;width:152px;font-family:var(--mono);font-size:10.5px;line-height:1.9;color:var(--muted);letter-spacing:.03em}
 .step .st{font-size:15px;line-height:1.7;color:#E0E0E0}
-.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left} .tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.lbls{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-top:8px;direction:ltr;text-align:left}
+
+.tbar{position:sticky;top:54px;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
 .tbar a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:4px 8px;color:var(--ink);display:inline-flex;gap:6px;align-items:center;flex:none}
 .tbar a .n{color:var(--muted);font-size:10px}
 .tb{scroll-margin-top:112px}
-.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left} /* ---------- questions ---------- */
+.noar{font-family:var(--ar);font-size:11px;color:var(--dim);margin-top:6px;direction:rtl;text-align:left}
+
+/* ---------- questions ---------- */
 .qgroup{margin:22px 0 6px}
 .qg-intro{font-size:13px;line-height:1.55;color:#A6A6A6;margin:2px 0 10px;max-width:72ch}
 .qg-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:4px}
@@ -169,7 +203,9 @@ button{font-family:inherit}
 .q .meta{display:flex;gap:10px;align-items:baseline;margin-bottom:10px;flex-wrap:wrap}
 .q .stem{font-size:17.5px;line-height:1.5;font-weight:400;direction:ltr;text-align:left;margin:0 0 14px;color:var(--ink)}
 .opts{display:grid;gap:8px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr; background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px; font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;direction:ltr;
+ background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;
+ font-family:var(--disp);font-size:15.5px;color:var(--ink);cursor:pointer;position:relative;min-height:46px}
 .opt .ltr{width:16px;font-family:var(--mono);font-size:12px;color:var(--muted);flex:none}
 .opt.chosen{border:1px solid var(--line2);padding-right:38px}
 .opt.chosen::before{content:"×";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:15px;line-height:1;color:var(--muted)}
@@ -190,7 +226,9 @@ button{font-family:inherit}
 .ans .where{font-family:var(--ar);font-size:11.5px;color:var(--muted);margin-top:8px;unicode-bidi:plaintext;text-align:start}
 .ans .more{display:none;margin-top:12px;border-inline-start:2px solid var(--line2);padding-inline-start:12px}
 .ans.open .more{display:block}
-.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer} /* ---------- listening ---------- */
+.btn-step{margin-top:10px;background:none;border:1px solid var(--line2);color:var(--ink);padding:7px 12px;font-family:var(--ar);font-size:12.5px;cursor:pointer}
+
+/* ---------- listening ---------- */
 .player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 14px}
 .pbtn{font-family:var(--ar);font-size:13px;letter-spacing:0;background:var(--ink);color:#0B0B0B;border:0;padding:10px 15px;cursor:pointer;font-weight:600}
 .pspeeds{display:flex;gap:4px}
@@ -199,45 +237,112 @@ button{font-family:inherit}
 .pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
 .passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
 .passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
-.passage p:last-child{margin-bottom:0} @media (max-width:720px){ .wrap{padding:0 16px} .dhead h1{font-size:20px} .accnum{font-size:40px} .lhead h1{font-size:20px} .shead h1{font-size:19px} .q .stem{font-size:16.5px} .vw .w{font-size:22px} .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px} .block-h .ins[dir="ltr"]{white-space:normal;text-align:right} .vw .arv{font-size:17px} .vlist{padding:2px 12px} .passage{padding:14px} .passage p{font-size:15.5px} .tblwrap{overflow-x:visible} .tbl{font-size:15px} .tbl thead{display:none} .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto} .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)} .tbl tr:first-child{padding-top:2px} .tbl tr:last-child{border-bottom:0;padding-bottom:0} .tbl td{border:0;padding:0;line-height:1.55} .tbl td+td{margin-top:7px} .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.passage p:last-child{margin-bottom:0}
+
+@media (max-width:720px){
+ .wrap{padding:0 16px}
+ .dhead h1{font-size:20px}
+ .accnum{font-size:40px}
+ .lhead h1{font-size:20px}
+ .shead h1{font-size:19px}
+ .q .stem{font-size:16.5px}
+ .vw .w{font-size:22px}
+ .block-h{flex-direction:column-reverse;align-items:flex-end;gap:3px}
+ .block-h .ins[dir="ltr"]{white-space:normal;text-align:right}
+ .vw .arv{font-size:17px}
+ .vlist{padding:2px 12px}
+ .passage{padding:14px}
+ .passage p{font-size:15.5px}
+ .tblwrap{overflow-x:visible}
+ .tbl{font-size:15px}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl tr:first-child{padding-top:2px}
+ .tbl tr:last-child{border-bottom:0;padding-bottom:0}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 }
-@media print{.topbar,.secfoot,.menu{display:none}} .fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
+@media print{.topbar,.secfoot,.menu{display:none}}
+
+.fnlist{margin:18px 0 4px;border:1px solid #262626;background:#101010}
 .fnh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #262626;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:#9A9A9A}
 .fnh-ar{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;font-size:11px}
 .fnr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #1B1B1B}
 .fnr:last-child{border-bottom:0}
 .fnn{font:500 10px/1.6 "JetBrains Mono",monospace;color:#7C7C7C}
 .fnt{font:400 14px/1.55 "Space Grotesk",sans-serif;color:#EDEDED}
-.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right} .klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
+.fng{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;line-height:1.7;color:#B4B4B4;text-align:right}
+
+.klabel{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:16px 0 6px}
 .klabel+.bp{margin-top:0}
 .fnnone{font-size:11.5px;color:#6E6E6E}
 .hide{display:none!important}
 .tgl{display:block;width:100%;text-align:center;margin:0 0 12px}
-@media (max-width:767px){ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px} .gtbl{display:block;font-size:14px} .gtbl thead{display:none} .gtbl tbody,.gtbl tr{display:block} .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px} .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55} .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)} .gtbl td:last-child{border-bottom:0;padding-bottom:12px} .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px} .tblwrap{overflow-x:visible} .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto} .tbl thead{display:none} .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)} .tbl td{border:0;padding:0;line-height:1.55} .tbl td+td{margin-top:7px} .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-} .ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
+@media (max-width:767px){
+ .gtblwrap{overflow-x:visible;border:0;margin:12px 0 18px}
+ .gtbl{display:block;font-size:14px}
+ .gtbl thead{display:none}
+ .gtbl tbody,.gtbl tr{display:block}
+ .gtbl tr{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+ .gtbl td{display:block;min-width:0;padding:9px 13px;border:0;border-bottom:1px solid #1B1B1B;line-height:1.55}
+ .gtbl td:first-child{padding-top:12px;color:#EDEDED;font-weight:500;border-bottom:1px solid var(--line2)}
+ .gtbl td:last-child{border-bottom:0;padding-bottom:12px}
+ .gtbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+ .tblwrap{overflow-x:visible}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+ .tbl thead{display:none}
+ .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ .tbl td{border:0;padding:0;line-height:1.55}
+ .tbl td+td{margin-top:7px}
+ .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+.ar{unicode-bidi:isolate;direction:rtl;font-family:var(--ar);font-size:1.02em;line-height:1.95}
 .bp.arp{direction:rtl;text-align:right}
 .blist{list-style:none;margin:10px 0 16px;padding:0;direction:ltr}
 .blist li{position:relative;padding-inline-start:18px;margin:0 0 10px;font-size:16px;line-height:1.7;color:#E4E4E4;unicode-bidi:plaintext;text-align:start}
 .blist li::before{content:"\2022";position:absolute;inset-inline-start:0;color:var(--muted)}
 .blist li.arp{direction:rtl;text-align:right}
-@media (max-width:767px){.blist li{font-size:15.5px}} .fig{display:table;margin:0 0 20px;max-width:100%}
+@media (max-width:767px){.blist li{font-size:15.5px}}
+
+.fig{display:table;margin:0 0 20px;max-width:100%}
 .fig img{width:auto;max-width:100%;height:auto;max-height:72vh;object-fit:contain;margin-inline:auto;display:block;border:1px solid var(--line);filter:grayscale(1) contrast(1.04)}
 .fig figcaption{font-size:9.5px;line-height:1.4;color:#6E6E6E;margin-top:5px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .fig figcaption a{color:#9A9A9A;text-decoration:none;border-bottom:1px solid #2A2A2A}
 .figp img{max-height:none}
 .figd img{height:auto;object-fit:contain;background:var(--card)}
-@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}} .tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
-.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px} .tb{scroll-margin-top:132px} .mtblwrap{margin:14px 0 18px;overflow-x:auto}
+@media (max-width:767px){.fig img{height:150px}.figp img{height:180px}}
+
+.tbar a.wide{font-family:var(--en);font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 9px}
+.coll2{font-family:var(--en);font-size:13px;color:#B4B4B4;margin-inline-start:8px}
+
+.tb{scroll-margin-top:132px}
+
+.mtblwrap{margin:14px 0 18px;overflow-x:auto}
 table.mtbl{width:100%;border-collapse:collapse;font-size:15px}
 table.mtbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;text-align:left;padding:0 8px 7px 0;border-bottom:1px solid var(--line2)}
 table.mtbl td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 table.mtbl td.mn{width:2.4em;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 table.mtbl td.mw{font-family:var(--disp);color:var(--ink)}
 table.mtbl td.mg{width:44%;text-align:right;font-family:var(--ar);color:var(--ink)}
-table.mtbl tr:last-child td{border-bottom:0} @media (min-width:900px){ .wrap > .shead{text-align:left} .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start} .wrap.withfig > *{grid-column:2;min-width:0} .wrap.withfig > .shead{grid-column:1/-1;text-align:left} .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start} .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain} .wrap.withfig > .fig.figd img{object-fit:contain} .qg-h{flex-direction:row-reverse}
+table.mtbl tr:last-child td{border-bottom:0}
+
+@media (min-width:900px){
+ .wrap > .shead{text-align:left}
+ .wrap.withfig{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:38px;max-width:min(96vw,1560px);align-items:start}
+ .wrap.withfig > *{grid-column:2;min-width:0}
+ .wrap.withfig > .shead{grid-column:1/-1;text-align:left}
+ .wrap.withfig > .fig{grid-column:1;grid-row:2 / span 60;position:sticky;top:74px;margin:0;align-self:start;display:flex;flex-direction:column;justify-content:flex-start}
+ .wrap.withfig > .fig img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+ .wrap.withfig > .fig.figd img{object-fit:contain}
+ .qg-h{flex-direction:row-reverse}
 }
 .fig.figd img{height:auto;max-height:none;object-fit:contain}
-@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}} /* ---------- story page ---------- */
+@media (max-width:767px){.fig.figd img{height:auto;max-height:none;object-fit:contain}}
+
+/* ---------- story page ---------- */
 .stli{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
 .stli:first-child{border-top:0;padding-top:0}
 .stli .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);width:18px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
@@ -269,7 +374,14 @@ table{width:100%}
 .fig.figopen{width:100%;max-width:1200px}
 .fig.figopen img{width:100%;max-width:1200px;height:auto;max-height:none;object-fit:fill;margin:0}
 .fig.figopen figcaption{max-width:1200px}
-@media (min-width:1440px){ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch} .stli .stx p,.sup,.blist li{font-size:16.5px} .stli .stx b{font-size:16px} table{font-size:14.5px} .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px} .lrow .t{font-size:16px}.srow .t{font-size:14.5px} .btn{font-size:15.5px}
+@media (min-width:1440px){
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
+ .stli .stx b{font-size:16px}
+ table{font-size:14.5px}
+ .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
+ .lrow .t{font-size:16px}.srow .t{font-size:14.5px}
+ .btn{font-size:15.5px}
 }
 .ans .bar+.why{margin-top:12px}/*ansgap*/</style><style id="enfy">.arv,.war,.mg,.ar,.meaning,.why,.bp.arp,.fng{unicode-bidi:isolate;font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif);letter-spacing:0}.arv,.war,.mg,.meaning,.why,.fng{direction:rtl}body,button,.btn,.btn-step,.kt,.kp,.ka,.nm,.lab,.dnote,.lrem,.shead h1,.shead .ssub,.ins,.ins.ar2,.vw .src,.vw .known,.ans .rule1,.noar,.lrow .t,.lrow .mid,.brow,.ke,.sh-h h3,.mfoot a,.lh,.lhead h1{font-family:var(--disp,"Space Grotesk",system-ui,sans-serif)}.ins[dir="ltr"]{font-family:var(--mono,"JetBrains Mono",monospace)}.arv,.war,.mg,.ar,.meaning,.why,.fng{font-family:var(--ar,"IBM Plex Sans Arabic",system-ui,sans-serif)}.ke,.lhead h1,.block-h .ins[dir="ltr"],.htitle,.htitle .en,.hsub{text-align:left}.ans .rule1,.noar{direction:ltr;text-align:left}.block-h{align-items:flex-start}.jrebox{border:1px solid var(--line);padding:10px 12px;margin:14px 0;max-width:72ch}.jrebox .jrel{font-family:var(--mono,"JetBrains Mono",monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.jrebox p.bp{margin:0}.ctxbox{border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--muted);text-align:left;direction:ltr;max-width:72ch}.ctxbox b{color:var(--ink);font-weight:600}.ctxbox .cx2{margin-top:8px}.ctxbox summary{cursor:pointer;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.ctxbox .cx2 div{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.lrow .t small{display:block;margin:5px 0 0}.lrow .t{line-height:1.45;max-width:72ch}.lrow .brow .ins{white-space:normal;line-height:1.5}@media (min-width:1024px){body[data-page="mistakes"] #list{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}body[data-page="mistakes"] #redo,body[data-page="mistakes"] #redomsg{grid-column:1/-1}body[data-page="mistakes"] #redo .q{max-width:none}body[data-page="mistakes"] #redo .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-page="today"] #qotdbox .opts,body[data-page="quiz"] .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}body[data-page="today"] .dwrap{align-items:start}body[data-page="today"] #qotdbox{max-width:none;margin:0}</style><style id="r4css">
 .opt.wrong{color:#8A8A8A}
@@ -290,18 +402,36 @@ table{width:100%}
 .sfin{flex-wrap:wrap}
 #sdconfirm{flex:1 0 100%;width:auto;max-width:none;margin:10px 0 0;box-sizing:border-box}
 #sdconfirm .btn,#sdconfirm .btn2{white-space:nowrap}
-@media (max-width:767px){ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px} .opt .ltr{font-size:13px} .tbl th,.gtbl th,table.mtbl th{font-size:12px} .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
+@media (max-width:767px){
+ .ins[dir="ltr"],.bh4,.klabel,.qg-h .ins{font-size:12px}
+ .opt .ltr{font-size:13px}
+ .tbl th,.gtbl th,table.mtbl th{font-size:12px}
+ .fig figcaption,.figopen figcaption,.figb figcaption{font-size:12px}
 }
-@media (min-width:1200px){ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
+@media (min-width:1200px){
+ .passage p,.bp,.qg-intro,.stem,.stli .stx p{max-width:68ch}
 }
 </style></head><body>
 <div class="topbar"><div class="tbin"><a class="tbtn" href="./index.html" aria-label="Back">←</a><div class="ttl">Unit 4 · Exam practice<small>Sparkles English · Term 1</small></div><button class="tbtn" id="morebtn" aria-label="Menu">⋯</button></div></div><div class="menu" id="menu"><div class="sheet"><div class="sh-h"><h3>Unit 4 · Exam practice</h3><button class="x" id="menux" aria-label="Close">✕</button></div><div class="mfoot"><a href="../today.html">Today</a><a href="../mistakes.html">Mistakes</a><a href="../quiz.html">Quiz me</a></div></div></div>
-<div id="rev"><div class="wrap"> <div class="shead"> <div class="lab">Unit 4 · Exam practice</div> <h1>Exam practice</h1> <div class="ssub">From the Exam Questions Book · every model answer is the one the book prints</div> </div> <style>.wans{width:100%;box-sizing:border-box;min-height:96px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}.vtab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.vtab td{border-top:1px solid #2A2A2A;padding:8px 10px;vertical-align:top}.vtab td.vt{font-weight:600;width:32%}.sa-row{border-top:1px solid #2A2A2A;padding:10px 0}.sa-t{font-size:15px;line-height:1.5;margin-bottom:8px}.sa-b{display:flex;gap:8px;flex-wrap:wrap}#revfin{display:none;margin:14px 0 0}</style>
-<div class="ins ar2" style="margin:2px 0 10px">137 tasks in this unit</div> <div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p163</span><span class="ins" dir="ltr">Section A: The Cost of Throwing Food Away</span></div></div> <article class="q qopen" data-kind="open" data-id="4.1.1" id="q4.1.1"><div class="ins" dir="ltr">4.1.1</div><p class="stem">Explain What happens at each stage in the consumption cycle (we want more, we buy, we use, we waste or forget)?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>We see or scroll and want more, we choose and buy, we use the product, and then we waste, throw away or forget it, which starts the cycle again.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div id="rev"><div class="wrap">
+ <div class="shead">
+   <div class="lab">Unit 4 · Exam practice</div>
+   <h1>Exam practice</h1>
+   <div class="ssub">From the Exam Questions Book · every model answer is the one the book prints</div>
+ </div>
+
+<style>.wans{width:100%;box-sizing:border-box;min-height:96px;background:#0F0F0F;color:#EDEDED;border:1px solid #414141;padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;margin:10px 0}.vtab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.vtab td{border-top:1px solid #2A2A2A;padding:8px 10px;vertical-align:top}.vtab td.vt{font-weight:600;width:32%}.sa-row{border-top:1px solid #2A2A2A;padding:10px 0}.sa-t{font-size:15px;line-height:1.5;margin-bottom:8px}.sa-b{display:flex;gap:8px;flex-wrap:wrap}#revfin{display:none;margin:14px 0 0}</style>
+<div class="ins ar2" style="margin:2px 0 10px">137 tasks in this unit</div>
+
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p163</span><span class="ins" dir="ltr">Section A: The Cost of Throwing Food Away</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.1.1" id="q4.1.1"><div class="ins" dir="ltr">4.1.1</div><p class="stem">Explain What happens at each stage in the consumption cycle (we want more, we buy, we use, we waste or forget)?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>We see or scroll and want more, we choose and buy, we use the product, and then we waste, throw away or forget it, which starts the cycle again.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.2" id="q4.1.2"><div class="ins" dir="ltr">4.1.2</div><p class="stem">Analyze How can the consumption cycle shape our personal identity?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>What we buy and show others becomes part of how we see ourselves and how others see us, for example brands and clothes.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.3" id="q4.1.3"><div class="ins" dir="ltr">4.1.3</div><p class="stem">Evaluate Which stage exerts the greatest influence on our choice today? Why?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. Example: wanting more, because social media and ads create wants.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.4" id="q4.1.4"><div class="ins" dir="ltr">4.1.4</div><p class="stem">Which part of this cycle happens the most in your life? Why? Where can you make a different choice? How?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p163</span><span class="ins" dir="ltr">Section A: Food Awareness. Discussion in groups of four</span></div></div> <article class="q qopen" data-kind="open" data-id="4.1.5" id="q4.1.5"><div class="ins" dir="ltr">4.1.5</div><p class="stem">Where do you think most food waste happens: at home, at shops or on farms? What is the biggest reason for food waste in Egypt?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. The report names buying too much, poor storage and confusion about dates.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p163</span><span class="ins" dir="ltr">Section A: Food Awareness. Discussion in groups of four</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.1.5" id="q4.1.5"><div class="ins" dir="ltr">4.1.5</div><p class="stem">Where do you think most food waste happens: at home, at shops or on farms? What is the biggest reason for food waste in Egypt?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. The report names buying too much, poor storage and confusion about dates.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.6" id="q4.1.6"><div class="ins" dir="ltr">4.1.6</div><p class="stem">Explain How does our perception of food safety influence the amount of food we discard?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>If people think food is unsafe too early, for example after a best before date, they throw away food that is still good.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.7" id="q4.1.7"><div class="ins" dir="ltr">4.1.7</div><p class="stem">Analyze To what extent does the modern supply chain, from supermarkets to homes, contribute to global food waste?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>To a large extent: long chains, strict appearance rules, and overbuying at supermarkets and homes create waste at each step.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.8" id="q4.1.8"><div class="ins" dir="ltr">4.1.8</div><p class="stem">Evaluate How can you, your family and your school reduce waste? Reading: The Causes of Food Waste in Egyptian Homes (formal report)</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Plan shopping, store food well, read labels, use leftovers, and teach students about food shopping and storage.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
@@ -332,7 +462,9 @@ table{width:100%}
 <article class="q qopen" data-kind="open" data-id="4.1.33" id="q4.1.33"><div class="ins" dir="ltr">4.1.33</div><p class="stem">Rank the causes from most serious to least serious: overbuying, poor storage, festivals, misunderstanding labels. Compare with another group.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. Example ranking: overbuying, poor storage, misunderstanding labels, festivals.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.34" id="q4.1.34"><div class="ins" dir="ltr">4.1.34</div><p class="stem">Role play: Student A is a supermarket manager, Student B is an environmental activist. Debate: Should shops be required to donate unsold food?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. For: reduces waste and feeds families. Against: legal risk and cost for shops. Lesson</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.1.35" id="q4.1.35"><div class="ins" dir="ltr">4.1.35</div><p class="stem">Four corners: Brands influence teenagers more than parents do. Choose a position and justify.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p167</span><span class="ins" dir="ltr">Section A: More Than a Logo</span></div></div> <article class="q qopen" data-kind="open" data-id="4.2.1" id="q4.2.1"><div class="ins" dir="ltr">4.2.1</div><p class="stem">What is the difference between a product and a brand?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>A product is the actual item that you use. A brand is the name, logo, feelings and ideas people connect with the company.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p167</span><span class="ins" dir="ltr">Section A: More Than a Logo</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.2.1" id="q4.2.1"><div class="ins" dir="ltr">4.2.1</div><p class="stem">What is the difference between a product and a brand?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>A product is the actual item that you use. A brand is the name, logo, feelings and ideas people connect with the company.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.2.2" id="q4.2.2"><div class="ins" dir="ltr">4.2.2</div><p class="stem">Explain Which brands do you or your classmates like most? Why? Do you ever buy something because of the brand name?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.2.3" id="q4.2.3"><div class="ins" dir="ltr">4.2.3</div><p class="stem">Analyze Why might two similar products have very different prices just because of the label?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Because the brand adds value through status and feelings, and people are willing to pay more for the feeling.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.2.4" id="q4.2.4"><div class="ins" dir="ltr">4.2.4</div><p class="stem">Evaluate Do you think choosing a brand is more about your feelings or about the quality of the product? Reading: More Than a Logo: How Brands Shape What We Buy</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. The article says it is often about feelings, even when the quality difference is small.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
@@ -364,29 +496,39 @@ table{width:100%}
 <article class="q qopen" data-kind="open" data-id="4.2.30" id="q4.2.30"><div class="ins" dir="ltr">4.2.30</div><p class="stem">Real-world connection: What patterns do you notice in your brand choices (shoes, phone, clothing, food)? Are you choosing for quality or feelings? How would you know if you were making free choices or being manipulated?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.2.31" id="q4.2.31"><div class="ins" dir="ltr">4.2.31</div><p class="stem">Discuss: A brand is not just a logo. To what extent do you agree? Should schools have uniforms to reduce the effect of brand culture? Is it possible to avoid brand culture completely? Writing guide: opinion article Structure: headline (short, catchy, shows your opinion); introduction (topic and main opinion); body paragraph 1 (reason and example); body paragraph 2 (reason and example); concession (one point from the other side); conclusion (restate your opinion with a strong final sentence).</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. Uniforms: for, they reduce pressure and comparison; against, they limit self-expression. Avoiding brands completely is very hard because brands are everywhere.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.2.32" id="q4.2.32"><div class="ins" dir="ltr">4.2.32</div><p class="stem">Write an opinion article (150 to 180 words) for your school magazine: Brand culture has more negative effects than positive effects on young people today.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Model: Are We Wearing Logos or Living Lives? Brand culture has more negative effects than positive effects on young people today. Firstly, it makes teenagers judge each other by labels. For example, some students feel embarrassed without a famous tick on their shoes. Secondly, it makes families spend more than they can afford, because a branded product is almost always more expensive than a similar unbranded one. Admittedly, brands can give a feeling of belonging and sometimes better quality. However, the quality difference is often small. In conclusion, brand culture does more harm than good, so we should buy what we need and think before we follow the logo. Lesson</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p171</span><span class="ins" dir="ltr">Section B: Online Consumption. Inquiry and discussion in pairs</span></div></div> <article class="q qopen" data-kind="open" data-id="4.3.1" id="q4.3.1"><div class="ins" dir="ltr">4.3.1</div><p class="stem">How much time do you spend on your phone each day? What do you use it for most?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p171</span><span class="ins" dir="ltr">Section B: Online Consumption. Inquiry and discussion in pairs</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.3.1" id="q4.3.1"><div class="ins" dir="ltr">4.3.1</div><p class="stem">How much time do you spend on your phone each day? What do you use it for most?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.2" id="q4.3.2"><div class="ins" dir="ltr">4.3.2</div><p class="stem">Explain What apps do you spend the most time on? Do you think all that time is well spent?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.3" id="q4.3.3"><div class="ins" dir="ltr">4.3.3</div><p class="stem">Analyze How do social media apps encourage people to spend more time online?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>With infinite scroll, autoplay and notifications that make it hard to stop.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.4" id="q4.3.4"><div class="ins" dir="ltr">4.3.4</div><p class="stem">Evaluate Is using a phone or an app similar to buying a product? Do you agree or disagree?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. Similar: you pay with time, attention and data instead of money.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.5" id="q4.3.5"><div class="ins" dir="ltr">4.3.5</div><p class="stem">JRE (Justify, Reason, Evidence) Do you think you control your phone or your phone controls you? Give reasons. Listening: The Tricks Behind Digital Consumption</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Claim: often the phone controls us. Reason: apps are designed to keep us online. Evidence: features like infinite scroll and autoplay were not created by accident; they were built by designers to make us stay.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p171</span><span class="ins" dir="ltr">A. Choose the correct answer</span></div></div> <article class="q" data-id="4.3.6" id="q4.3.6" data-al="b"><div class="ins" dir="ltr">4.3.6</div><p class="stem">According to the recording, what happens to the data apps collect about you?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>It is deleted after 24 hours.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>It is sold to advertising companies.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>It is shared with other users.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>It is kept private.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span><b>b</b></span><span class="verdict"></span></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p171</span><span class="ins" dir="ltr">A. Choose the correct answer</span></div></div>
+
+<article class="q" data-id="4.3.6" id="q4.3.6" data-al="b"><div class="ins" dir="ltr">4.3.6</div><p class="stem">According to the recording, what happens to the data apps collect about you?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>It is deleted after 24 hours.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>It is sold to advertising companies.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>It is shared with other users.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>It is kept private.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span><b>b</b></span><span class="verdict"></span></div></div></article>
 <article class="q" data-id="4.3.7" id="q4.3.7" data-al="b"><div class="ins" dir="ltr">4.3.7</div><p class="stem">What two features does the speaker mention as being designed to keep users online?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>Notifications and alerts</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>Infinite scroll and autoplay</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>Videos and images</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>Messages and comments</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span><b>b</b></span><span class="verdict"></span></div></div></article>
 <article class="q" data-id="4.3.8" id="q4.3.8" data-al="c"><div class="ins" dir="ltr">4.3.8</div><p class="stem">What does research say about the effect of notifications?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>They help students focus better.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>They only affect concentration if you read them.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>They make it harder to concentrate even if not opened.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>They have no effect on concentration.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span><b>c</b></span><span class="verdict"></span></div></div></article>
 <article class="q" data-id="4.3.9" id="q4.3.9" data-al="c"><div class="ins" dir="ltr">4.3.9</div><p class="stem">What is the speaker's main message about apps and social media?</p><div class="opts"><button class="opt" data-l="a"><span class="ltr">a</span><span>They should be banned for teenagers.</span></button><button class="opt" data-l="b"><span class="ltr">b</span><span>They are completely harmful and should be avoided.</span></button><button class="opt" data-l="c"><span class="ltr">c</span><span>They have benefits but users should understand how they work.</span></button><button class="opt" data-l="d"><span class="ltr">d</span><span>They are the most important part of modern life.</span></button></div><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span><b>c</b></span><span class="verdict"></span></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.10" id="q4.3.10"><div class="ins" dir="ltr">4.3.10</div><p class="stem">JRE (Justify, Reason, Evidence) Is scrolling on social media a waste of time or a useful activity? State your view and give evidence.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Claim: it can be both. Reason: it connects and informs us but also takes our time. Evidence: apps help people stay connected, access information and be creative, but by 17 the average teenager has spent more time on social media than in school.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.11" id="q4.3.11"><div class="ins" dir="ltr">4.3.11</div><p class="stem">JRE (Justify, Reason, Evidence) To what extent are app designers responsible for the amount of time teenagers spend online? Use evidence from the text.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Claim: to a large extent. Reason: they design features to keep users. Evidence: infinite scroll and autoplay were built by teams of designers whose job was to make you stay on the app.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p172</span><span class="ins" dir="ltr">B. Listen again and complete the sentences</span></div></div> <article class="q qopen" data-kind="open" data-id="4.3.12" id="q4.3.12"><div class="ins" dir="ltr">4.3.12</div><p class="stem">Every minute you spend ......... , the app is collecting data about you.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>scrolling</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p172</span><span class="ins" dir="ltr">B. Listen again and complete the sentences</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.3.12" id="q4.3.12"><div class="ins" dir="ltr">4.3.12</div><p class="stem">Every minute you spend ......... , the app is collecting data about you.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>scrolling</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.13" id="q4.3.13"><div class="ins" dir="ltr">4.3.13</div><p class="stem">Features like infinite scroll and ......... were not created by accident.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>autoplay</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.14" id="q4.3.14"><div class="ins" dir="ltr">4.3.14</div><p class="stem">By the age of ......... , the average teenager has spent more time on social media than in school.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>17</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.15" id="q4.3.15"><div class="ins" dir="ltr">4.3.15</div><p class="stem">Simply receiving a ......... , even if you do not open it, can make it harder to focus.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>notification</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.16" id="q4.3.16"><div class="ins" dir="ltr">4.3.16</div><p class="stem">Students who keep their phones ......... while studying perform less well.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>nearby</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.17" id="q4.3.17"><div class="ins" dir="ltr">4.3.17</div><p class="stem">The first step to being in control of your digital habits is knowing that your ......... has value.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>attention</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p172</span><span class="ins" dir="ltr">C. Listen again and answer</span></div></div> <article class="q qopen" data-kind="open" data-id="4.3.18" id="q4.3.18"><div class="ins" dir="ltr">4.3.18</div><p class="stem">Explain If you are not paying for the product, you are the product. What does this mean?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>When an app is free, you pay with your time, attention and data, which are sold to advertisers, so you become what is being sold.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p172</span><span class="ins" dir="ltr">C. Listen again and answer</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.3.18" id="q4.3.18"><div class="ins" dir="ltr">4.3.18</div><p class="stem">Explain If you are not paying for the product, you are the product. What does this mean?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>When an app is free, you pay with your time, attention and data, which are sold to advertisers, so you become what is being sold.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.19" id="q4.3.19"><div class="ins" dir="ltr">4.3.19</div><p class="stem">Explain What two features does the article say apps use to keep users engaged?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Infinite scroll and autoplay.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.20" id="q4.3.20"><div class="ins" dir="ltr">4.3.20</div><p class="stem">Explain What does research show about the effect of notifications?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Even an unopened notification makes it harder to focus, because the brain waits for the reward of checking.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.21" id="q4.3.21"><div class="ins" dir="ltr">4.3.21</div><p class="stem">Evaluate Do you think understanding how social media platforms work is enough to help people control their digital habits? Why or why not?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. It is the first step, but it also needs self-discipline and habits such as keeping phones away while studying.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.22" id="q4.3.22"><div class="ins" dir="ltr">4.3.22</div><p class="stem">Evaluate The speaker says that your attention has a value. Do you agree that users should take more responsibility for protecting their attention online? Justify using ideas from the audio.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. Agree: companies profit from our attention, so we must set limits.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p172</span><span class="ins" dir="ltr">D. True (T), False (F) or Not Given (NG). Justify your answer</span></div></div> <article class="q qopen" data-kind="open" data-id="4.3.23" id="q4.3.23"><div class="ins" dir="ltr">4.3.23</div><p class="stem">Social media apps sell user data to advertising companies. T F NG</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>T. The data is sold to companies who want to show advertisements.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p172</span><span class="ins" dir="ltr">D. True (T), False (F) or Not Given (NG). Justify your answer</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.3.23" id="q4.3.23"><div class="ins" dir="ltr">4.3.23</div><p class="stem">Social media apps sell user data to advertising companies. T F NG</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>T. The data is sold to companies who want to show advertisements.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.24" id="q4.3.24"><div class="ins" dir="ltr">4.3.24</div><p class="stem">Infinite scroll was created by mistake by app designers. T F NG</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>F. It was not created by accident; it was built to keep users online.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.25" id="q4.3.25"><div class="ins" dir="ltr">4.3.25</div><p class="stem">By age 17, the average teenager has spent more time on social media than in school. T F NG</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>T. Stated in paragraph 2.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.26" id="q4.3.26"><div class="ins" dir="ltr">4.3.26</div><p class="stem">Notifications only affect concentration if you open and read them. T F NG</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>F. Even if you do not open it, a notification can make it harder to focus.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
@@ -396,7 +538,9 @@ table{width:100%}
 <article class="q qopen" data-kind="open" data-id="4.3.30" id="q4.3.30"><div class="ins" dir="ltr">4.3.30</div><p class="stem">What unique challenges does Egypt face regarding digital consumption?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Heavy use of free apps, limited digital education, and strong peer pressure to stay online.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.31" id="q4.3.31"><div class="ins" dir="ltr">4.3.31</div><p class="stem">Debate motion: Social media platforms do more harm than good for teenagers. Prepare two points for your team. Oral review presentation and structure of a review Prepare a 2-minute spoken review of a digital platform or app. Choose a topic you know well, think about your audience, use the four-part structure, use up to five brief notes and practise without reading a full script. Structure: paragraph 1 introduction (name the subject, background, overall impression in one sentence); paragraph 2 positives (strengths with examples); paragraph 3 negatives (fair, balanced and professional); paragraph 4 conclusion (overall judgement, who you recommend it to and why, a memorable final sentence). Useful phrases: One of its greatest strengths is ...; What makes it particularly impressive is ...; It is worth noting that ...; However, it is not without its flaws; A significant drawback is that ...</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>For: infinite scroll traps users; notifications damage concentration. Against: social media connects people globally, gives access to information and supports creativity.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.3.32" id="q4.3.32"><div class="ins" dir="ltr">4.3.32</div><p class="stem">Write a review (150 to 180 words) of a social media app or digital platform of your choice, with benefits, drawbacks and a clear recommendation.</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Model: YouTube is a video platform designed for sharing and learning, and my overall impression is positive. One of its greatest strengths is the variety of free lessons, from science to languages. What makes it particularly impressive is that anyone can learn at any time. However, it is not without its flaws. A significant drawback is that autoplay can keep users watching for hours, and some videos are not accurate. In conclusion, YouTube is excellent for students who set a time limit. I would recommend it to teenagers who want to learn new skills, but they should switch autoplay off. Lesson</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
-<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p175</span><span class="ins" dir="ltr">Section C: Black Friday and Sales. Inquiry and discussion</span></div></div> <article class="q qopen" data-kind="open" data-id="4.4.1" id="q4.4.1"><div class="ins" dir="ltr">4.4.1</div><p class="stem">In the Egyptian market we see both Black Friday and White Friday. Why do you think some brands choose one over the other? How does the name influence your decision?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. White Friday is used in some Arab markets for cultural reasons and to sound local; names change how familiar or trustworthy a sale feels.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
+<div class="bpart"><div class="block-h"><span class="ins">Exam Questions Book · p175</span><span class="ins" dir="ltr">Section C: Black Friday and Sales. Inquiry and discussion</span></div></div>
+
+<article class="q qopen" data-kind="open" data-id="4.4.1" id="q4.4.1"><div class="ins" dir="ltr">4.4.1</div><p class="stem">In the Egyptian market we see both Black Friday and White Friday. Why do you think some brands choose one over the other? How does the name influence your decision?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. White Friday is used in some Arab markets for cultural reasons and to sound local; names change how familiar or trustworthy a sale feels.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.4.2" id="q4.4.2"><div class="ins" dir="ltr">4.4.2</div><p class="stem">Explain Have you or your family ever bought something you did not need because it was on sale? What made you do it?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.4.3" id="q4.4.3"><div class="ins" dir="ltr">4.4.3</div><p class="stem">Evaluate Do you think prices are really lower during sale events, or can shops be misleading? Why?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Open answer. Shops can raise the old price first, so the discount looks bigger than it is.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
 <article class="q qopen" data-kind="open" data-id="4.4.4" id="q4.4.4"><div class="ins" dir="ltr">4.4.4</div><p class="stem">Analyze What problems can big sale events like Black Friday cause for people and the environment?</p><textarea class="wans" rows="4" placeholder="Write your answer here"></textarea><button class="btn-step rev" type="button">Show the book answer</button><div class="ans" data-panel style="display:none"><div class="ins">From the book · Exam Questions Book answers</div><div class="bar" dir="ltr"><span>Overspending and debt, impulse buying, small shops losing sales, and more waste from unnecessary purchases and packaging.</span><span class="verdict"></span></div><div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button><button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>
@@ -444,16 +588,104 @@ function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function put(id,v){var c=load();c.q=c.q||{};c.q[id]=v;save(c);}
 var box=document.getElementById('rev');
 var ids=[].slice.call(box.querySelectorAll('article[data-id]'));
-function paint(){ var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0; ids.forEach(function(a){ var id=a.getAttribute('data-id'),st=c[id]||{}; if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return} mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;} }); var g=document.getElementById('revgr'); if(g){ var parts=[]; if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%'); if(open)parts.push(openDone+' / '+open+' answered'); g.textContent=parts.join(' \u00b7 '); } var sd=document.getElementById('revdone'),rated=0; ids.forEach(function(a){ if(a.getAttribute('data-kind')!=='open')return; var st=c[a.getAttribute('data-id')]||{}; if(st.ok===0||st.ok===1)rated++; }); if(sd&&!sd.getAttribute('data-finished')) sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
+function paint(){
+  var c=load().q||{},right=0,mcq=0,mcqDone=0,open=0,openDone=0;
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id]||{};
+    if(a.getAttribute('data-kind')==='open'){open++;if(st.ok===0||st.ok===1||(st.w&&st.w.trim()))openDone++;return}
+    mcq++;if(st.ok===0||st.ok===1){mcqDone++;if(st.ok)right++;}
+  });
+  var g=document.getElementById('revgr');
+  if(g){
+    var parts=[];
+    if(mcq)parts.push(right+' / '+mcq+' \u00b7 '+(mcqDone?Math.round(right*100/mcq):0)+'%');
+    if(open)parts.push(openDone+' / '+open+' answered');
+    g.textContent=parts.join(' \u00b7 ');
+  }
+  var sd=document.getElementById('revdone'),rated=0;
+  ids.forEach(function(a){
+    if(a.getAttribute('data-kind')!=='open')return;
+    var st=c[a.getAttribute('data-id')]||{};
+    if(st.ok===0||st.ok===1)rated++;
+  });
+  if(sd&&!sd.getAttribute('data-finished'))
+    sd.textContent=(mcqDone===mcq&&rated===open)?'Section done':'Finish section';
 }
-function restore(){ var c=load().q||{}; ids.forEach(function(a){ var id=a.getAttribute('data-id'),st=c[id];if(!st)return; var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block'; var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong'; if(a.getAttribute('data-kind')==='open'){ var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w; [].forEach.call(a.querySelectorAll('[data-self]'),function(b){ b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);}); return; } var al=a.getAttribute('data-al'); [].forEach.call(a.querySelectorAll('.opt'),function(b){ b.disabled=true; if(b.getAttribute('data-l')===al)b.classList.add('correct'); else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong'); }); });
+function restore(){
+  var c=load().q||{};
+  ids.forEach(function(a){
+    var id=a.getAttribute('data-id'),st=c[id];if(!st)return;
+    var pn=a.querySelector('[data-panel]');if(pn)pn.style.display='block';
+    var v=a.querySelector('.verdict');if(v)v.textContent=st.ok?'Your answer is right':'Your answer is wrong';
+    if(a.getAttribute('data-kind')==='open'){
+      var ta=a.querySelector('.wans');if(ta&&st.w)ta.value=st.w;
+      [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+        b.disabled=true;b.classList.toggle('on',(b.getAttribute('data-self')==='ok')===!!st.ok);});
+      return;
+    }
+    var al=a.getAttribute('data-al');
+    [].forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.disabled=true;
+      if(b.getAttribute('data-l')===al)b.classList.add('correct');
+      else if(st.a&&b.getAttribute('data-l')===st.a)b.classList.add('wrong');
+    });
+  });
 }
 var fin=document.getElementById('revdone');
-if(fin)fin.addEventListener('click',function(){ if(fin.getAttribute('data-finished'))return; fin.setAttribute('data-finished','1'); fin.textContent='Section finished'; var n=document.getElementById('revfin'); if(n)n.style.display='block';
+if(fin)fin.addEventListener('click',function(){
+  if(fin.getAttribute('data-finished'))return;
+  fin.setAttribute('data-finished','1');
+  fin.textContent='Section finished';
+  var n=document.getElementById('revfin');
+  if(n)n.style.display='block';
 });
-document.addEventListener('input',function(ev){ var ta=ev.target; if(!ta||!ta.classList||!ta.classList.contains('wans'))return; var art=ta.closest?ta.closest('article[data-id]'):null; if(!art)return; var id=art.getAttribute('data-id'); var c=load();c.q=c.q||{}; var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();c.q[id]=st; save(c);paint();
+document.addEventListener('input',function(ev){
+  var ta=ev.target;
+  if(!ta||!ta.classList||!ta.classList.contains('wans'))return;
+  var art=ta.closest?ta.closest('article[data-id]'):null;
+  if(!art)return;
+  var id=art.getAttribute('data-id');
+  var c=load();c.q=c.q||{};
+  var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();c.q[id]=st;
+  save(c);paint();
 });
-ids.forEach(function(a){ var id=a.getAttribute('data-id'),done=false; if(a.getAttribute('data-kind')==='open'){ var ta=a.querySelector('.wans'); if(ta)ta.addEventListener('input',function(){ var c=load();c.q=c.q||{}; var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now(); save(c);paint(); }); a.querySelector('.rev').addEventListener('click',function(){ a.querySelector('[data-panel]').style.display='block';}); [].forEach.call(a.querySelectorAll('[data-self]'),function(b){ b.addEventListener('click',function(){ if(done)return;done=true; var ok=b.getAttribute('data-self')==='ok'; var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong'; [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)}); var c=load();c.q=c.q||{};var st=c.q[id]||{}; st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint(); }); }); return; } [].forEach.call(a.querySelectorAll('.opt'),function(b){ b.addEventListener('click',function(){ if(done)return;done=true; var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al; a.querySelector('[data-panel]').style.display='block'; [].forEach.call(a.querySelectorAll('.opt'),function(x){ x.disabled=true; if(x.getAttribute('data-l')===al)x.classList.add('correct'); else if(x===b)x.classList.add('wrong'); }); var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong'; put(id,{ok:ok?1:0,t:Date.now(),a:l});paint(); }); });
+ids.forEach(function(a){
+  var id=a.getAttribute('data-id'),done=false;
+  if(a.getAttribute('data-kind')==='open'){
+    var ta=a.querySelector('.wans');
+    if(ta)ta.addEventListener('input',function(){
+      var c=load();c.q=c.q||{};
+      var st=c.q[id]||{};st.w=ta.value;st.t=st.t||Date.now();
+      save(c);paint();
+    });
+    a.querySelector('.rev').addEventListener('click',function(){
+      a.querySelector('[data-panel]').style.display='block';});
+    [].forEach.call(a.querySelectorAll('[data-self]'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var ok=b.getAttribute('data-self')==='ok';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+        [].forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
+        var c=load();c.q=c.q||{};var st=c.q[id]||{};
+        st.ok=ok?1:0;st.t=Date.now();c.q[id]=st;save(c);paint();
+      });
+    });
+    return;
+  }
+  [].forEach.call(a.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      if(done)return;done=true;
+      var l=b.getAttribute('data-l'),al=a.getAttribute('data-al'),ok=l===al;
+      a.querySelector('[data-panel]').style.display='block';
+      [].forEach.call(a.querySelectorAll('.opt'),function(x){
+        x.disabled=true;
+        if(x.getAttribute('data-l')===al)x.classList.add('correct');
+        else if(x===b)x.classList.add('wrong');
+      });
+      var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
+      put(id,{ok:ok?1:0,t:Date.now(),a:l});paint();
+    });
+  });
 });
 restore();paint();
 })();
@@ -464,7 +696,16 @@ var KEY='eng2.v2';
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 var c=load().sa||{};
-[].forEach.call(document.querySelectorAll('[data-sa]'),function(b){ var i=b.getAttribute('data-sa'),v=b.getAttribute('data-v'); if(c[i]===v)b.classList.add('on'); b.addEventListener('click',function(){ var d=load();d.sa=d.sa||{}; if(d.sa[i]===v){delete d.sa[i];b.classList.remove('on');save(d);return;} d.sa[i]=v;save(d); [].forEach.call(document.querySelectorAll('[data-sa="'+i+'"]'),function(x){x.classList.remove('on')}); b.classList.add('on'); });
+[].forEach.call(document.querySelectorAll('[data-sa]'),function(b){
+  var i=b.getAttribute('data-sa'),v=b.getAttribute('data-v');
+  if(c[i]===v)b.classList.add('on');
+  b.addEventListener('click',function(){
+    var d=load();d.sa=d.sa||{};
+    if(d.sa[i]===v){delete d.sa[i];b.classList.remove('on');save(d);return;}
+    d.sa[i]=v;save(d);
+    [].forEach.call(document.querySelectorAll('[data-sa="'+i+'"]'),function(x){x.classList.remove('on')});
+    b.classList.add('on');
+  });
 });
 })();
 </script>
