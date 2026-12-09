@@ -234,7 +234,7 @@ button{font-family:inherit}
 .pspeeds button{font-family:var(--mono);font-size:11px;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 9px;cursor:pointer}
 .pspeeds button.on{border-color:var(--ink);color:var(--ink)}
 .pnote{font-family:var(--ar);font-size:11px;color:var(--muted)}
-.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px}
+.passage{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:14px;width:fit-content;max-width:100%}
 .passage p{font-size:16px;line-height:1.72;margin:0 0 12px;max-width:72ch;color:#E4E4E4}
 .passage p:last-child{margin-bottom:0}
 
@@ -371,7 +371,8 @@ table{width:100%}
 @media (min-width:1200px){.wrap.withfig{display:block}.wrap.withfig > .fig{position:static;grid-row:auto;display:block;width:100%;max-width:1200px;margin:0 0 24px;align-self:auto}.wrap.withfig > .fig img{max-height:none;width:100%;max-width:1200px;margin:0}}
 @media (min-width:1200px){body[data-page="today"] .dwrap{align-items:stretch}body[data-page="today"] .dwrap > #qotd,body[data-page="today"] .dwrap > .dnote{grid-column:1/-1}body[data-page="today"] #qotdbox{max-width:860px;margin-inline:auto}}
 @media (min-width:1440px){
- .bp,.passage p,.stli .stx p,.sup,.blist li{font-size:16.5px}
+ .bp,.passage p{font-size:19px;line-height:1.8;max-width:82ch}
+ .stli .stx p,.sup,.blist li{font-size:16.5px}
  .stli .stx b{font-size:16px}
  table{font-size:14.5px}
  .kt{font-size:16px}.ka{font-size:14.5px}.ke{font-size:14.5px}
