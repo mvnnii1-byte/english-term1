@@ -505,7 +505,7 @@ function paint(){
     graded++; if(st&&st.ok)right++;
   });
   var g=document.getElementById('revgr');
-  if(g)g.textContent=right+' / '+graded+' · '+(graded?Math.round(right*100/graded):0)+'%';
+  if(g)g.textContent=graded?(right+' / '+graded+' · '+Math.round(right*100/graded)+'%'):(ans+' / '+ids.length+' answered');
   var sd=document.getElementById('revdone');
   if(sd)sd.textContent=ans>=ids.length?'Section done':'Finish section';
 }
