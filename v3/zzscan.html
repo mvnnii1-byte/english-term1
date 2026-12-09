@@ -1,0 +1,18 @@
+<!doctype html><body style="margin:0"><pre id=o></pre><script>
+var P=['index.html', 'l1/grammar.html', 'l1/index.html', 'l1/listening.html', 'l1/reading.html', 'l1/skills.html', 'l1/vocab.html', 'l10/grammar.html', 'l10/index.html', 'l10/reading.html', 'l10/skills.html', 'l10/vocab.html', 'l11/grammar.html', 'l11/index.html', 'l11/reading.html', 'l11/skills.html', 'l11/vocab.html', 'l12/grammar.html', 'l12/index.html', 'l12/reading.html', 'l12/skills.html', 'l12/vocab.html', 'l13/grammar.html', 'l13/index.html', 'l13/reading.html', 'l13/skills.html', 'l13/vocab.html', 'l14/grammar.html', 'l14/index.html', 'l14/reading.html', 'l14/skills.html', 'l14/vocab.html', 'l15/grammar.html', 'l15/index.html', 'l15/reading.html', 'l15/skills.html', 'l15/vocab.html', 'l16/grammar.html', 'l16/index.html', 'l16/reading.html', 'l16/skills.html', 'l16/vocab.html', 'l17/grammar.html', 'l17/index.html', 'l17/reading.html', 'l17/skills.html', 'l17/vocab.html', 'l18/grammar.html', 'l18/index.html', 'l18/reading.html', 'l18/skills.html', 'l18/vocab.html', 'l19/grammar.html', 'l19/index.html', 'l19/reading.html', 'l19/skills.html', 'l19/vocab.html', 'l2/grammar.html', 'l2/index.html', 'l2/listening.html', 'l2/reading.html', 'l2/skills.html', 'l2/vocab.html', 'l20/grammar.html', 'l20/index.html', 'l20/reading.html', 'l20/skills.html', 'l20/vocab.html', 'l3/index.html', 'l3/listening.html', 'l3/reading.html', 'l3/skills.html', 'l3/vocab.html', 'l4/grammar.html', 'l4/index.html', 'l4/listening.html', 'l4/reading.html', 'l4/skills.html', 'l4/vocab.html', 'l5/index.html', 'l5/reading.html', 'l5/skills.html', 'l5/vocab.html', 'l6/grammar.html', 'l6/index.html', 'l6/reading.html', 'l6/skills.html', 'l6/vocab.html', 'l7/grammar.html', 'l7/index.html', 'l7/reading.html', 'l7/skills.html', 'l7/vocab.html', 'l8/grammar.html', 'l8/index.html', 'l8/reading.html', 'l8/skills.html', 'l8/vocab.html', 'l9/grammar.html', 'l9/index.html', 'l9/reading.html', 'l9/skills.html', 'l9/vocab.html', 'lesson1.html', 'mistakes.html', 'quiz.html', 'story/ch1.html', 'story/ch10.html', 'story/ch2.html', 'story/ch3.html', 'story/ch4.html', 'story/ch5.html', 'story/ch6.html', 'story/ch7.html', 'story/ch8.html', 'story/ch9.html', 'story/index.html', 'today.html', 'unit1.html', 'unit2-grammar.html', 'unit2.html', 'unit3-grammar.html', 'unit3.html', 'unit4-grammar.html', 'unit4.html', 'unit5-grammar.html', 'unit5.html'],out=[],ARB=/[\u0600-\u06FF]/;
+var prot='.arv,.war,.mg,.ar,.meaning,.why,.fng,.bp,script,style';
+var i=0;
+function next(){
+ if(i>=P.length){document.getElementById('o').textContent='SCANDONE\n'+out.join('\n');return}
+ var p=P[i++],f=document.createElement('iframe');f.style.cssText='width:360px;height:700px;border:0';
+ f.onload=function(){setTimeout(function(){
+  try{var d=f.contentDocument,e=d.documentElement,w=Math.max(e.scrollWidth,d.body.scrollWidth);
+   var c=d.body.cloneNode(true);var r=c.querySelectorAll(prot);for(var k=0;k<r.length;k++)r[k].remove();
+   var t=c.textContent,hits=[];var m=t.match(/[^\n]{0,20}[\u0600-\u06FF]+[^\n]{0,20}/g)||[];
+   var n=m.length;
+   if(w>361||n)out.push(p+' w='+w+' ar='+n+(n?' ex='+JSON.stringify(m.slice(0,3)):''));
+  }catch(x){out.push(p+' ERR '+x)}
+  f.remove();next()},700)};
+ f.src=p;document.body.appendChild(f)}
+next();
+</script>

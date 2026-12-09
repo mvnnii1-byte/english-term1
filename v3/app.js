@@ -7,10 +7,10 @@ var S=load();
 S.q=S.q||{};S.v=S.v||{};S.days=S.days||{};S.redo=S.redo||{};
 var _set=Storage.prototype.setItem,busy=false;
 function save(){var c=load();var dd=c.days||{};for(var dk in S.days)dd[dk]=Math.max(dd[dk]||0,S.days[dk]);c.days=dd;c.redo=S.redo;if(S.last)c.last=S.last;busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false}
-/* Arabic counted nouns: 1 / 2 / 3-10 / 11+ */
-var NOUN={q:['سؤال واحد','سؤالين','أسئلة','سؤال'],d:['يوم واحد','يومين','أيام','يوم'],p:['صفحة واحدة','صفحتين','صفحات','صفحة'],w:['كلمة واحدة','كلمتين','كلمات','كلمة']};
-function cnt(n,k){var t=NOUN[k];if(n===1)return t[0];if(n===2)return t[1];return n+' '+(n>=3&&n<=10?t[2]:t[3]);}
-function nh(n,k){var t=NOUN[k];if(n===1)return t[0];if(n===2)return t[1];return '<span class="num">'+n+'</span> '+(n>=3&&n<=10?t[2]:t[3]);}
+/* English counted nouns */
+var NOUN={q:['question','questions'],d:['day','days'],p:['page','pages'],w:['word','words']};
+function cnt(n,k){var t=NOUN[k];return n+' '+(n===1?t[0]:t[1]);}
+function nh(n,k){var t=NOUN[k];return '<span class="num">'+n+'</span> '+(n===1?t[0]:t[1]);}
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function parseIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d)}
@@ -126,10 +126,10 @@ window.ENG={lab:lab,S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:ad
 
 function ocard(q){
   return '<article class="q qopen" data-id="'+esc(q.id)+'" data-kind="open"><p class="stem">'+q.stem+'</p>'+
-    '<button class="btn-step rev" type="button">شوف إجابة الكتاب</button>'+
+    '<button class="btn-step rev" type="button">Show the book answer</button>'+
     '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span>'+esc(q.ans)+'</span><span class="verdict"></span></div>'+
-    '<div class="self"><span class="ins">قيّم نفسك</span><button class="btn-step" type="button" data-self="ok">أجبتها صح</button>'+
-    '<button class="btn-step" type="button" data-self="no">أجبتها غلط</button></div></div></article>';
+    '<div class="self"><span class="ins">Rate yourself</span><button class="btn-step" type="button" data-self="ok">I got it right</button>'+
+    '<button class="btn-step" type="button" data-self="no">I got it wrong</button></div></div></article>';
 }
 function qcard(q,opts){
   if(q.k==='open')return ocard(q);
@@ -150,7 +150,7 @@ function wireOpen(box,cb){
       b.addEventListener('click',function(){
         if(done)return;done=true;
         var ok=b.getAttribute('data-self')==='ok';
-        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'إجابتك صح':'إجابتك غلط';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
         Array.prototype.forEach.call(a.querySelectorAll('[data-self]'),function(x){x.disabled=true;x.classList.toggle('on',x===b)});
         S.days[TODAY]=(S.days[TODAY]||0)+1;save();
         if(cb)cb(a,ok);
@@ -172,7 +172,7 @@ function wire(box,cb){
           if(x.getAttribute('data-l')===al)x.classList.add('correct');
           else if(x===b)x.classList.add('wrong');
         });
-        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'إجابتك صح':'إجابتك غلط';
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'Your answer is right':'Your answer is wrong';
         S.days[TODAY]=(S.days[TODAY]||0)+1;save();
         if(cb)cb(a,ok);
       });
@@ -215,7 +215,7 @@ if(page==='home'){
       var bar=row.querySelector('.bar i');if(bar)bar.style.width=p+'%';
       var pe=row.querySelector('[data-p]');if(pe)pe.textContent=p+'%';
       var dn=row.querySelector('[data-done]');if(dn)dn.textContent=d;
-      var st=row.querySelector('[data-st]');if(st)st.textContent=p>=100?'خلصتها':(p>0?'شغالة':'لسه ما بدأتش');
+      var st=row.querySelector('[data-st]');if(st)st.textContent=p>=100?'Done':(p>0?'In progress':'Upcoming');
     });
     fill('[data-acc]',answered);fill('[data-of]',b.qs.length);
     var rec=0;for(var w in S.v){if(S.v[w]==='recalled')rec++;}
@@ -236,39 +236,39 @@ if(page==='today'){
     var u=Math.ceil(sug/4),lft=(byL[sug]||[]).length-(ans[sug]||0);
     var el=document.getElementById('lesson');
     if(el){
-      el.innerHTML='<div class="kh"><div class="kt">درس النهارده</div><div class="kp">الوحدة '+u+'</div></div>'+
-        '<div class="ke">الدرس '+sug+'</div><div class="ka">فاضل '+nh(lft,'q')+' في الدرس ده</div>'+
-        '<a class="btn" href="l'+sug+'/index.html">افتح الدرس</a>';
+      el.innerHTML='<div class="kh"><div class="kt">Today\u2019s lesson</div><div class="kp">Unit '+u+'</div></div>'+
+        '<div class="ke">Unit '+u+' \u00b7 Lesson '+(((sug-1)%4)+1)+'</div><div class="ka">'+nh(lft,'q')+' left in this lesson</div>'+
+        '<a class="btn" href="l'+sug+'/index.html">Open lesson</a>';
     }
     var wl=(b.words||{})[sug]||[],left=wl.filter(function(w){return S.v[w]!=='recalled'});
     var wEl=document.getElementById('words');
     if(wEl){
-      wEl.innerHTML='<div class="kh"><div class="kt">كلمات للمراجعة</div><div class="kp"><span class="num">'+left.length+'</span> من <span class="num">'+wl.length+'</span></div></div>'+
-        '<div class="ka">'+((left.slice(0,6).join(' · '))||'كل كلمات الدرس اتراجعت')+'</div>'+
-        '<a class="btn" href="l'+sug+'/vocab.html">راجع الكلمات</a>';
+      wEl.innerHTML='<div class="kh"><div class="kt">Words to review</div><div class="kp"><span class="num">'+left.length+'</span> of <span class="num">'+wl.length+'</span></div></div>'+
+        '<div class="ka">'+((left.slice(0,6).join(' · '))||'All the lesson words are reviewed')+'</div>'+
+        '<a class="btn" href="l'+sug+'/vocab.html">Review the words</a>';
     }
     var last=document.getElementById('last');
     if(last){
       if(S.last&&S.last.p){
-        var t=(S.last.title||'آخر صفحة'),d=new Date(S.last.t||0);
-        last.innerHTML='<div class="kh"><div class="kt">كمّل من حيث ما وقفت</div><div class="kp">'+d.toLocaleDateString('ar-EG')+'</div></div>'+
-          '<div class="ke" dir="ltr">'+esc(t)+'</div><a class="btn" href="'+S.last.p+'">ارجع لنفس الصفحة</a>';
+        var t=(S.last.title||'Last page'),d=new Date(S.last.t||0);
+        last.innerHTML='<div class="kh"><div class="kt">Continue where you stopped</div><div class="kp">'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</div></div>'+
+          '<div class="ke" dir="ltr">'+esc(t)+'</div><a class="btn" href="'+S.last.p+'">Back to the same page</a>';
       }else{
-        last.innerHTML='<div class="kh"><div class="kt">كمّل من حيث ما وقفت</div></div><div class="ka">لسه ما فتحتش أي صفحة</div>';
+        last.innerHTML='<div class="kh"><div class="kt">Continue where you stopped</div></div><div class="ka">You have not opened any page yet</div>';
       }
     }
     var h=0;for(var k=0;k<TODAY.length;k++)h=(h*31+TODAY.charCodeAt(k))>>>0;
     var mc=b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});var q=mc.length?mc[h%mc.length]:null;
     var box=document.getElementById('qotd');
     if(box&&q){
-      box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">'+lab(q)+'</div></div>'+
+      box.innerHTML='<div class="kh"><div class="kt">Question of the day</div><div class="kp">'+lab(q)+'</div></div>'+
         '<div id="qotdbox">'+qcard(q)+'</div>'+
-        '<a class="btn ghost" href="'+q.p+'">افتح السؤال في الدرس</a>';
+        '<a class="btn ghost" href="'+q.p+'">Open the question in the lesson</a>';
       wire(box,function(a,ok){recQ(a,ok);});
     }
     var st=document.getElementById('streakcard');
-    if(st)st.innerHTML='<div class="kh"><div class="kt">ستريك المذاكرة</div><div class="kp">'+nh(streak(),'d')+'</div></div>'+
-      '<div class="ka">'+(S.days[TODAY]?'حلّيت النهارده '+cnt(S.days[TODAY],'q')+' · كمّل بكرة عشان السلسلة تكمل':(streak()?'لسه ما حلّيتش النهارده · حُلّ سؤال عشان السلسلة ما تقطعش':'أول سؤال النهارده يبدأ السلسلة'))+'</div>';
+    if(st)st.innerHTML='<div class="kh"><div class="kt">Study streak</div><div class="kp">'+(streak()?nh(streak(),'d'):'Not started yet')+'</div></div>'+
+      '<div class="ka">'+(S.days[TODAY]?'You answered '+cnt(S.days[TODAY],'q')+' today \u00b7 come back tomorrow to keep the streak going':(streak()?'You have not answered today \u00b7 answer a question to keep the streak alive':'Your first question today starts the streak'))+'</div>';
   });
 }
 
@@ -288,24 +288,24 @@ if(page==='mistakes'){
     rows.sort(function(x,y){return (x.q.u||9)-(y.q.u||9)||(x.q.l||99)-(y.q.l||99)});
     var list=document.getElementById('list');
     if(list){
-      if(!rows.length){list.innerHTML='<div class="kcard"><div class="ka">مفيش غلطات محفوظة لحد الآن.</div></div>';}
+      if(!rows.length){list.innerHTML='<div class="kcard"><div class="ka">No mistakes saved yet.</div></div>';}
       else{
         list.innerHTML=rows.map(function(r){
           var lb=lab(r.q);
           return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+(r.q.l?r.q.l:(r.q.ug?'G':'S'))+'</span><div class="mid">'+
             '<div class="t">'+r.q.stem.replace(/<[^>]+>/g,'').slice(0,90)+'<small>'+lb+'</small></div>'+
-            '<div class="brow"><span class="ins">'+(r.a==='self'?'قيّمتها غلط · إجابة الكتاب: ':'إجابتك: '+esc(r.a)+' · الصح: ')+esc(r.q.ans)+'</span></div></div>'+
-            '<span class="go">افتح</span></a>';
+            '<div class="brow"><span class="ins">'+(r.a==='self'?'You rated it wrong \u00b7 book answer: ':'Your answer: '+esc(r.a)+' \u00b7 Correct: ')+esc(r.q.ans)+'</span></div></div>'+
+            '<span class="go">Open</span></a>';
         }).join('');
       }
     }
     var rb=document.getElementById('redo');
     if(rb){
-      if(!due.length){rb.innerHTML='<div class="kcard"><div class="ka">مفيش أسئلة مستحقة للمراجعة النهارده.</div></div>';}
+      if(!due.length){rb.innerHTML='<div class="kcard"><div class="ka">No questions are due for review today.</div></div>';}
       else{
-        rb.innerHTML='<div class="kcard"><div class="kh"><div class="kt">راجع اللي مستحق</div>'+
+        rb.innerHTML='<div class="kcard"><div class="kh"><div class="kt">Review what is due</div>'+
           '<div class="kp">'+nh(due.length,'q')+'</div></div>'+
-          '<div class="ka">لو صح تلات مرات السؤال يطلع من القايمة.</div></div>'+
+          '<div class="ka">Get it right three times and the question leaves the list.</div></div>'+
           due.slice(0,10).map(qcard).join('');
         wire(rb,function(a,ok){
           var id=a.getAttribute('data-id'),r=S.redo[id];
@@ -314,7 +314,7 @@ if(page==='mistakes'){
           else{r.st=0;r.due=addDays(TODAY,1);}
           save();
           var t=document.getElementById('redomsg');
-          if(t)t.textContent=ok?'تمام — اتأجل للمرة الجاية':'لسه محتاج مراجعة بكرة';
+          if(t)t.textContent=ok?'Done \u00b7 postponed to next time':'Needs review again tomorrow';
         });
       }
     }
@@ -340,14 +340,14 @@ if(page==='quiz'){
       recQ(a,ok);
       answeredN++;if(ok)right++;
       var sc=document.getElementById('score');
-      if(sc)sc.innerHTML='<span class="num">'+right+'</span> صح من <span class="num">'+answeredN+'</span>'+
-        (answeredN===pick.length?' · النتيجة <span class="num">'+Math.round(right*100/pick.length)+'%</span>':'');
+      if(sc)sc.innerHTML='<span class="num">'+right+'</span> right out of <span class="num">'+answeredN+'</span>'+
+        (answeredN===pick.length?' \u00b7 Score <span class="num">'+Math.round(right*100/pick.length)+'%</span>':'');
       if(answeredN===pick.length){
         var fin=document.getElementById('finishbox');
-        if(fin)fin.innerHTML='<div class="kcard"><div class="kh"><div class="kt">خلصت الاختبار</div>'+
+        if(fin)fin.innerHTML='<div class="kcard"><div class="kh"><div class="kt">Quiz finished</div>'+
           '<div class="kp"><span class="num">'+Math.round(right*100/pick.length)+'%</span></div></div>'+
-          '<div class="ka">'+right+' صح من '+pick.length+'</div>'+
-          '<a class="btn" href="quiz.html">اختبار تاني</a></div>';
+          '<div class="ka">'+right+' right out of '+pick.length+'</div>'+
+          '<a class="btn" href="quiz.html">Take another quiz</a></div>';
       }
     });
   });
