@@ -121,11 +121,13 @@ function wire(box,cb){
 /* --- tap to hear: fixed audio files, one voice --- */
 (function(){
   var st=document.createElement('style');
-  st.textContent='.spk{font:inherit;font-size:10px;line-height:1;width:26px;height:26px;margin-inline-start:8px;vertical-align:middle;background:transparent;color:#EDEDED;border:1px solid #414141;border-radius:50%;cursor:pointer;padding:0}.spk.on{background:#EDEDED;color:#0A0A0A}.spk:active{background:#EDEDED;color:#0A0A0A}';
+  st.textContent='.spk{font:inherit;font-size:10px;line-height:1;width:26px;height:26px;margin-inline-start:8px;vertical-align:middle;background:transparent;color:#EDEDED;border:1px solid #414141;border-radius:50%;cursor:pointer;padding:0}.spk.on{background:#EDEDED;color:#0A0A0A}.spk:active{background:#EDEDED;color:#0A0A0A}'+
+    '.sn{cursor:pointer;text-decoration:underline dotted #414141;text-underline-offset:3px}'+
+    '.sn.on{background:#EDEDED;color:#0A0A0A;text-decoration:none}';
   document.head.appendChild(st);
   var cur=null,btn=null;
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.spk[data-au]');if(!b)return;
+    var b=e.target.closest&&e.target.closest('.spk[data-au],.sn[data-au]');if(!b)return;
     e.stopPropagation();
     if(cur){cur.pause();if(btn)btn.classList.remove('on');var same=btn===b;cur=null;btn=null;if(same)return;}
     var a=new Audio(BASE+'audio/'+b.getAttribute('data-au')+'.mp3');cur=a;btn=b;b.classList.add('on');
