@@ -1,0 +1,243 @@
+/* Sparkles English — progress layer: today, continue, streak, mistakes, redo, quiz, question of the day */
+(function(){
+'use strict';
+var KEY='eng2.v2';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+var S=load();
+S.q=S.q||{};S.v=S.v||{};S.days=S.days||{};S.redo=S.redo||{};
+var _set=Storage.prototype.setItem,busy=false;
+function save(){var c=load();c.days=S.days;c.redo=S.redo;if(S.last)c.last=S.last;busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function parseIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d)}
+var TODAY=iso(new Date());
+var sc=document.currentScript||document.querySelector('script[src$="app.js"]');
+var BASE=sc?sc.src.replace(/app\.js.*$/,''):'';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fill(sel,v){Array.prototype.forEach.call(document.querySelectorAll(sel),function(e){e.textContent=v})}
+
+/* --- catch every answer the page scripts write (same storage key) --- */
+Storage.prototype.setItem=function(k,v){
+  if(k===KEY&&!busy){
+    try{
+      var o=JSON.parse(v),oq=load().q||{},nq=o.q||{};
+      for(var id in nq){if(!oq[id])mark(id,nq[id],true);}
+      o.days=S.days;o.redo=S.redo;if(S.last)o.last=S.last;
+      v=JSON.stringify(o);
+    }catch(e){}
+  }
+  return _set.call(this,k,v);
+};
+function mark(id,st,nosave){
+  S.days[TODAY]=(S.days[TODAY]||0)+1;
+  if(st&&st.ok){delete S.redo[id];}
+  else{S.redo[id]={st:0,due:addDays(TODAY,1)};}
+  if(!nosave)save();
+}
+function streak(){
+  var n=0,d=new Date();
+  if(!S.days[iso(d)])d.setDate(d.getDate()-1);
+  while(S.days[iso(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+
+/* --- remember the last content page opened --- */
+var mm=/\/l(\d+)\/(\w+)\.html$/.exec(location.pathname);
+if(mm){
+  S.last={p:location.pathname.replace(/^.*\/(l\d+\/)/,'$1'),t:Date.now(),l:+mm[1],s:mm[2],
+          title:(document.title||'').split('—')[0].trim()};
+  save();
+}
+
+var bankP=null;
+function bank(cb){
+  if(bankP){cb(bankP);return;}
+  fetch(BASE+'qbank.json').then(function(r){return r.json()}).then(function(b){bankP=b;cb(b)})
+    .catch(function(){cb({qs:[],words:{}})});
+}
+window.ENG={S:S,save:save,bank:bank,streak:streak,today:TODAY,addDays:addDays,fill:fill,iso:iso};
+
+function qcard(q,opts){
+  opts=opts||{};
+  var o=(q.o||[]).map(function(p){
+    return '<button class="opt" data-l="'+p[0]+'"><span class="ltr">'+p[0]+'</span><span>'+esc(p[1])+'</span></button>';
+  }).join('');
+  return '<article class="q" data-al="'+q.al+'" data-id="'+esc(q.id)+'"><p class="stem">'+q.stem+'</p>'+
+    '<div class="opts">'+o+'</div>'+
+    '<div class="ans" data-panel style="display:none"><div class="bar" dir="ltr"><span><b>'+esc(q.ans)+'</b></span>'+
+    '<span class="verdict"></span></div></div></article>';
+}
+function wire(box,cb){
+  Array.prototype.forEach.call(box.querySelectorAll('article.q'),function(a){
+    var al=a.getAttribute('data-al'),done=false;
+    Array.prototype.forEach.call(a.querySelectorAll('.opt'),function(b){
+      b.addEventListener('click',function(){
+        if(done)return;done=true;
+        var l=b.getAttribute('data-l'),ok=l===al;
+        a.querySelector('[data-panel]').style.display='block';
+        Array.prototype.forEach.call(a.querySelectorAll('.opt'),function(x){
+          x.disabled=true;
+          if(x.getAttribute('data-l')===al)x.classList.add('correct');
+          else if(x===b)x.classList.add('wrong');
+        });
+        var v=a.querySelector('.verdict');if(v)v.textContent=ok?'إجابتك صح':'إجابتك غلط';
+        S.days[TODAY]=(S.days[TODAY]||0)+1;save();
+        if(cb)cb(a,ok);
+      });
+    });
+  });
+}
+
+var page=document.body.getAttribute('data-page')||'';
+fill('[data-streak]',streak());
+
+/* ---------------------------------------------------------------- home */
+if(page==='home'){
+  bank(function(b){
+    var byId={},tot={},words=0;
+    b.qs.forEach(function(q){byId[q.id]=q;tot[q.u]=(tot[q.u]||0)+1});
+    for(var l in (b.words||{}))words+=(b.words[l]||[]).length;
+    var cnt={},answered=0;
+    for(var id in S.q){var q=byId[id];if(!q)continue;cnt[q.u]=(cnt[q.u]||0)+1;answered++;}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-unit]'),function(row){
+      var u=+row.getAttribute('data-unit'),t=tot[u]||0,d=Math.min(cnt[u]||0,t),p=t?Math.round(d*100/t):0;
+      var bar=row.querySelector('.bar i');if(bar)bar.style.width=p+'%';
+      var pe=row.querySelector('[data-p]');if(pe)pe.textContent=p+'%';
+      var dn=row.querySelector('[data-done]');if(dn)dn.textContent=d;
+      var st=row.querySelector('[data-st]');if(st)st.textContent=p>=100?'خلصتها':(p>0?'شغالة':'لسه ما بدأتش');
+    });
+    fill('[data-acc]',answered);fill('[data-of]',b.qs.length);
+    var rec=0;for(var w in S.v){if(S.v[w]==='recalled')rec++;}
+    fill('[data-words-left]',words-rec);fill('[data-words-all]',words);
+  });
+}
+
+/* --------------------------------------------------------------- today */
+if(page==='today'){
+  bank(function(b){
+    var byId={},byL={};
+    b.qs.forEach(function(q){byId[q.id]=q;(byL[q.l]=byL[q.l]||[]).push(q)});
+    var ans={};for(var id in S.q){var q=byId[id];if(q)ans[q.l]=(ans[q.l]||0)+1;}
+    var ls=Object.keys(byL).map(Number).sort(function(x,y){return x-y});
+    var sug=null;
+    for(var i=0;i<ls.length;i++){var l=ls[i];if((ans[l]||0)<byL[l].length){sug=l;break;}}
+    if(!sug)sug=ls[0];
+    var u=Math.ceil(sug/4),lft=(byL[sug]||[]).length-(ans[sug]||0);
+    var el=document.getElementById('lesson');
+    if(el){
+      el.innerHTML='<div class="kh"><div class="kt">درس النهارده</div><div class="kp">الوحدة '+u+'</div></div>'+
+        '<div class="ke">الدرس '+sug+'</div><div class="ka">فاضل <span class="num">'+lft+'</span> سؤال في الدرس ده</div>'+
+        '<a class="btn" href="l'+sug+'/index.html">افتح الدرس</a>';
+    }
+    var wl=(b.words||{})[sug]||[],left=wl.filter(function(w){return S.v[w]!=='recalled'});
+    var wEl=document.getElementById('words');
+    if(wEl){
+      wEl.innerHTML='<div class="kh"><div class="kt">كلمات للمراجعة</div><div class="kp"><span class="num">'+left.length+'</span> من <span class="num">'+wl.length+'</span></div></div>'+
+        '<div class="ka">'+((left.slice(0,6).join(' · '))||'كل كلمات الدرس اتراجعت')+'</div>'+
+        '<a class="btn" href="l'+sug+'/vocab.html">راجع الكلمات</a>';
+    }
+    var last=document.getElementById('last');
+    if(last){
+      if(S.last&&S.last.p){
+        var t=(S.last.title||'آخر صفحة'),d=new Date(S.last.t||0);
+        last.innerHTML='<div class="kh"><div class="kt">كمّل من حيث ما وقفت</div><div class="kp">'+d.toLocaleDateString('ar-EG')+'</div></div>'+
+          '<div class="ke" dir="ltr">'+esc(t)+'</div><a class="btn" href="'+S.last.p+'">ارجع لنفس الصفحة</a>';
+      }else{
+        last.innerHTML='<div class="kh"><div class="kt">كمّل من حيث ما وقفت</div></div><div class="ka">لسه ما فتحتش أي صفحة</div>';
+      }
+    }
+    var h=0;for(var k=0;k<TODAY.length;k++)h=(h*31+TODAY.charCodeAt(k))>>>0;
+    var q=b.qs.length?b.qs[h%b.qs.length]:null;
+    var box=document.getElementById('qotd');
+    if(box&&q){
+      box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">الدرس '+q.l+' · '+q.s+'</div></div>'+
+        '<div id="qotdbox">'+qcard(q)+'</div>'+
+        '<a class="btn ghost" href="'+q.p+'">افتح السؤال في الدرس</a>';
+      wire(box,function(){});
+    }
+    var st=document.getElementById('streakcard');
+    if(st)st.innerHTML='<div class="kh"><div class="kt">ستريك المذاكرة</div><div class="kp"><span class="num">'+streak()+'</span> يوم</div></div>'+
+      '<div class="ka">'+(streak()?'حلّت النهارده '+((S.days[TODAY]||0))+' سؤال · كمّل بكرة عشان السلسلة تكمل':'أول سؤال النهارده يبدأ السلسلة')+'</div>';
+  });
+}
+
+/* ------------------------------------------------------------ mistakes */
+if(page==='mistakes'){
+  bank(function(b){
+    var byId={};b.qs.forEach(function(q){byId[q.id]=q});
+    var rows=[],due=[];
+    for(var id in S.q){
+      var q=byId[id];if(!q)continue;
+      if(!S.q[id].ok)rows.push({q:q,a:S.q[id].a});
+    }
+    for(var rid in S.redo){
+      var r=S.redo[rid],rq=byId[rid];
+      if(rq&&r.due<=TODAY)due.push(rq);
+    }
+    rows.sort(function(x,y){return x.q.l-y.q.l});
+    var list=document.getElementById('list');
+    if(list){
+      if(!rows.length){list.innerHTML='<div class="kcard"><div class="ka">مفيش غلطات محفوظة لحد الآن.</div></div>';}
+      else{
+        list.innerHTML=rows.map(function(r){
+          var lab='الدرس '+r.q.l+' · '+r.q.s;
+          return '<a class="lrow" href="'+r.q.p+'"><span class="n">'+r.q.l+'</span><div class="mid">'+
+            '<div class="t">'+r.q.stem.replace(/<[^>]+>/g,'').slice(0,90)+'<small>'+lab+'</small></div>'+
+            '<div class="brow"><span class="ins">إجابتك: '+esc(r.a)+' · الصح: '+esc(r.q.ans)+'</span></div></div>'+
+            '<span class="go">افتح</span></a>';
+        }).join('');
+      }
+    }
+    var rb=document.getElementById('redo');
+    if(rb){
+      if(!due.length){rb.innerHTML='<div class="kcard"><div class="ka">مفيش أسئلة مستحقة للمراجعة النهارده.</div></div>';}
+      else{
+        rb.innerHTML='<div class="kcard"><div class="kh"><div class="kt">راجع اللي مستحق</div>'+
+          '<div class="kp"><span class="num">'+due.length+'</span> سؤال</div></div>'+
+          '<div class="ka">لو صح تلات مرات السؤال يطلع من القايمة.</div></div>'+
+          due.slice(0,10).map(qcard).join('');
+        wire(rb,function(a,ok){
+          var id=a.getAttribute('data-id'),r=S.redo[id];
+          if(!r)return;
+          if(ok){r.st=(r.st||0)+1;if(r.st>=3){delete S.redo[id];}else{r.due=addDays(TODAY,r.st===1?3:7);}}
+          else{r.st=0;r.due=addDays(TODAY,1);}
+          save();
+          var t=document.getElementById('redomsg');
+          if(t)t.textContent=ok?'تمام — اتأجل للمرة الجاية':'لسه محتاج مراجعة بكرة';
+        });
+      }
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- quiz */
+if(page==='quiz'){
+  bank(function(b){
+    var pool=[],answered=[];
+    for(var id in S.q){if(b.qs.length){var q=b.qs.filter(function(x){return x.id===id})[0];if(q)answered.push(q);}}
+    pool=answered.length>=10?answered:b.qs.slice();
+    var pick=[],used={};
+    while(pick.length<10&&pool.length&&Object.keys(used).length<pool.length){
+      var i=Math.floor(Math.random()*pool.length);
+      if(used[i])continue;used[i]=1;pick.push(pool[i]);
+    }
+    var box=document.getElementById('quiz');
+    if(!box)return;
+    var right=0,answeredN=0;
+    box.innerHTML=pick.map(qcard).join('');
+    wire(box,function(a,ok){
+      answeredN++;if(ok)right++;
+      var sc=document.getElementById('score');
+      if(sc)sc.innerHTML='<span class="num">'+right+'</span> صح من <span class="num">'+answeredN+'</span>'+
+        (answeredN===pick.length?' · النتيجة <span class="num">'+Math.round(right*100/pick.length)+'%</span>':'');
+      if(answeredN===pick.length){
+        var fin=document.getElementById('finishbox');
+        if(fin)fin.innerHTML='<div class="kcard"><div class="kh"><div class="kt">خلصت الاختبار</div>'+
+          '<div class="kp"><span class="num">'+Math.round(right*100/pick.length)+'%</span></div></div>'+
+          '<div class="ka">'+right+' صح من '+pick.length+'</div>'+
+          '<a class="btn" href="quiz.html">اختبار تاني</a></div>';
+      }
+    });
+  });
+}
+})();
