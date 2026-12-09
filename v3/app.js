@@ -16,6 +16,43 @@ function parseIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function addDays(s,n){var d=parseIso(s);d.setDate(d.getDate()+n);return iso(d)}
 var TODAY=iso(new Date());
 var sc=document.currentScript||document.querySelector('script[src$="app.js"]');
+/* eng2.v2 merge: every inline script on a page writes the whole key from its own
+   snapshot, so the last writer used to wipe the others' answers. One writer now
+   merges into what is already stored (read-modify-write). */
+(function(){
+  var K='eng2.v2', rawSet=localStorage.setItem;
+  function m(a,b){
+    var o={},k,i;
+    for(k in a) o[k]=a[k];
+    for(k in b){
+      if(k==='q'||k==='redo'||k==='v'){
+        o[k]=o[k]||{};
+        for(i in b[k]){var x=o[k][i],y=b[k][i];
+          if(x===undefined){o[k][i]=y;continue;}
+          var tx=(x&&x.t)||0, ty=(y&&y.t)||0;
+          if(ty>=tx) o[k][i]=y;
+        }
+      } else if(k==='days'){
+        o[k]=o[k]||{};
+        for(i in b[k]) o[k][i]=Math.max(o[k][i]||0,b[k][i]);
+      } else if(k==='last'){
+        var la=o[k]||{}, lb=b[k]||{};
+        o[k]=((lb.t||0)>=(la.t||0))?lb:la;
+      } else o[k]=b[k];
+    }
+    return o;
+  }
+  localStorage.setItem=function(k,v){
+    if(k===K){
+      try{
+        var cur=JSON.parse(rawGet()||'{}'), inc=JSON.parse(v);
+        v=JSON.stringify(m(cur,inc));
+      }catch(e){}
+    }
+    return rawSet.call(localStorage,k,v);
+  };
+  function rawGet(){return localStorage.getItem(K);}
+})();
 var BASE=sc?sc.src.replace(/app\.js.*$/,''):'';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function fill(sel,v){Array.prototype.forEach.call(document.querySelectorAll(sel),function(e){e.textContent=v})}
