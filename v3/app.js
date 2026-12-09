@@ -576,8 +576,9 @@ if(page==='quiz'){
       (d.open?' \u00b7 '+d.open+' written answers not scored':'')+'</div><table><tbody>';
     d.secs.forEach(function(s){
       var p=s.n?Math.round(s.r*100/s.n):0;
-      h+='<tr><td>'+s.t+'</td><td class="n">'+s.r+' / '+s.n+' \u00b7 '+p+'%'+
-        (s.open?' \u00b7 '+s.open+' open':'')+'</td></tr>';
+      var cell=s.n?(s.r+' / '+s.n+' \u00b7 '+p+'%'+(s.open?' \u00b7 '+s.open+' open':''))
+                    :('all written \u00b7 '+s.open+' open');
+      h+='<tr><td>'+s.t+'</td><td class="n">'+cell+'</td></tr>';
     });
     h+='</tbody></table><div class="acts">';
     if(d.firstWrong) h+='<a class="btn" href="#q'+d.firstWrong+'">Review my mistakes</a>';
@@ -604,18 +605,29 @@ if(page==='quiz'){
   function cut(t,n){t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n).replace(/[\s,;:.\-]+$/,'')+'\u2026':t}
   var BASE=(function(){var e=document.currentScript||document.querySelector('script[src*="app.js"]');return e?e.src.replace(/app\.js.*$/,''):'';})();
 
-  var sheet=document.querySelector('#menu .sheet');
-  if(sheet){
+  function mkRow(){
     var row=document.createElement('div');
     row.className='mfoot';
-    row.innerHTML='<button type="button" id="startover">Start over</button>';
-    sheet.appendChild(row);
+    row.innerHTML='<button type="button" class="startover">Start over</button>';
+    return row;
+  }
+  var sheet=document.querySelector('#menu .sheet');
+  if(!sheet){
+    var host=document.querySelector('.wrap')||document.body;
+    var solo=mkRow();
+    solo.setAttribute('style','margin:26px 0 34px;text-align:center');
+    host.appendChild(solo);
+    sheet=solo;
+  }
+  if(sheet){
+    var row=sheet.classList.contains('mfoot')?sheet:mkRow();
+    if(!row.parentNode)sheet.appendChild(row);
     var st=document.createElement('style');
-    st.textContent='#startover{font:inherit;font-size:13px;background:transparent;border:0;color:#8A8A8A;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}'+
+    st.textContent='.startover{font:inherit;font-size:13px;background:transparent;border:0;color:#8A8A8A;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}'+
       '#soask{margin:10px 0 0;padding:12px;border:1px solid #414141;font-size:13px;line-height:1.5}'+
       '#soask .sorow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}';
     document.head.appendChild(st);
-    document.getElementById('startover').addEventListener('click',function(){
+    row.querySelector('.startover').addEventListener('click',function(){
       if(document.getElementById('soask'))return;
       var ask=document.createElement('div');
       ask.id='soask';
