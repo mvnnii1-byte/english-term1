@@ -58,7 +58,7 @@ var mergeEng=null;
         seen[nid]=1;added=true;
         var td=iso(new Date());
         mg.days[td]=(mg.days[td]||0)+1;
-        if(iq[nid]&&iq[nid].ok)delete mg.redo[nid];
+        if(iq[nid]&&iq[nid].ok)mg.redo[nid]={st:3,done:1,due:'9999-12-31'};
         else mg.redo[nid]={st:0,due:addDays(td,1)};
       }
       _set.call(localStorage,SK,JSON.stringify(seen));
@@ -81,7 +81,7 @@ Storage.prototype.setItem=function(k,v){
 };
 function mark(id,st,nosave){
   S.days[TODAY]=(S.days[TODAY]||0)+1;
-  if(st&&st.ok){delete S.redo[id];}
+  if(st&&st.ok){S.redo[id]={st:3,done:1,due:'9999-12-31'};}
   else{S.redo[id]={st:0,due:addDays(TODAY,1)};}
   if(!nosave)save();
 }
@@ -106,7 +106,7 @@ function recQ(a,ok){
   var first=!c.q[id]&&countSeen(id);
   c.q[id]={ok:ok?1:0,t:Date.now(),a:b?b.getAttribute('data-l'):''};
   c.redo=c.redo||{};
-  if(ok)delete c.redo[id];else c.redo[id]={st:0,due:addDays(TODAY,1)};
+  if(ok)c.redo[id]={st:3,done:1,due:'9999-12-31'};else c.redo[id]={st:0,due:addDays(TODAY,1)};
   c.days=c.days||S.days||{};
   if(first)c.days[TODAY]=(c.days[TODAY]||0)+1;
   S.days=c.days;
@@ -369,7 +369,7 @@ if(page==='mistakes'){
     }
     for(var rid in S.redo){
       var r=S.redo[rid],rq=byId[rid];
-      if(rq&&r.due<=TODAY)due.push(rq);
+      if(rq&&!r.done&&r.due<=TODAY)due.push(rq);
     }
     rows.sort(function(x,y){return (x.q.u||9)-(y.q.u||9)||(x.q.l||99)-(y.q.l||99)});
     var list=document.getElementById('list');
@@ -393,13 +393,13 @@ if(page==='mistakes'){
           '<div class="kp">'+nh(due.length,'q')+'</div></div>'+
           '<div class="ka">Get it right three times and the question leaves the list.</div></div>'+
           due.slice(0,10).map(qcard).join('');
-        restore(rb);
+        /* the redo card starts open: a stored answer from before is not this attempt */
         wire(rb,function(a,ok){
           var id=a.getAttribute('data-id'),r=S.redo[id];
           if(!r)return;
           if(ok){
             r.st=(r.st||0)+1;
-            if(r.st>=3){delete S.redo[id];}else{r.due=addDays(TODAY,r.st===1?3:7);}
+            if(r.st>=3){S.redo[id]={st:3,done:1,due:'9999-12-31'};}else{r.due=addDays(TODAY,r.st===1?3:7);}
             /* answered right: the question stops being a mistake everywhere (list, home count, lesson page) */
             var co=a.querySelector('.opt.correct');
             S.q[id]={a:(co?co.getAttribute('data-l'):'')||a.getAttribute('data-al')||'',ok:1,t:Date.now()};
