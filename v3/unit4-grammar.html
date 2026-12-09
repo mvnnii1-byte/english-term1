@@ -1169,7 +1169,7 @@ var KEY='eng2.v2';
 var S=(function(){
   var s=null;
   try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};
+  s=s||{};s.q=s.q||{};s.v=s.v||{};s.sec=s.sec||{};var PG=(function(){var m=/\/l(\d+)\//.exec(location.pathname);return m?'l'+m[1]+':':'';})();
   return s;
 })();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -1177,7 +1177,7 @@ var D=JSON.parse(document.getElementById('pdata').textContent);
 var QSEC=D.qsec,TOT=D.tot;
 function nAns(id){var n=0;for(var q in QSEC){if(QSEC[q]===id&&S.q[q])n++;}return n;}
 function pct(id){return TOT[id]?Math.round(nAns(id)*100/TOT[id]):0;}
-function isDone(id){return pct(id)===100||!!(S.sec&&S.sec[id]);}
+function isDone(id){return pct(id)===100||!!(S.sec&&S.sec[PG+id]);}
 function nRight(){var n=0;for(var q in S.q){if(S.q[q].ok)n++;}return n;}
 function nAll(){return Object.keys(S.q).length;}
 function nRec(){var n=0;for(var w in S.v){if(S.v[w]==='recalled')n++;}return n;}
@@ -1225,7 +1225,7 @@ if(sd){
   if(isDone(sid)){sd.classList.add('off');sd.textContent='Section done';}
   else{sd.addEventListener('click',function(){
     var left=(TOT[sid]||0)-nAns(sid), tot=TOT[sid]||0;
-    if(!left){S.sec[sid]={t:Date.now()};save();location.href='./index.html';return;}
+    if(!left){S.sec[PG+sid]={t:Date.now()};save();location.href='./index.html';return;}
     var c=document.getElementById('sdconfirm');
     if(c){c.parentNode.removeChild(c);return;}
     var box=document.createElement('div');
@@ -1236,7 +1236,7 @@ if(sd){
       '<div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn" id="sdyes">Finish this section</button>'+
       '<button type="button" class="btn2" id="sdno">Back</button></div>';
     sd.parentNode.insertBefore(box,sd.nextSibling);
-    document.getElementById('sdyes').addEventListener('click',function(){S.sec[sid]={t:Date.now()};save();location.href='./index.html';});
+    document.getElementById('sdyes').addEventListener('click',function(){S.sec[PG+sid]={t:Date.now()};save();location.href='./index.html';});
     document.getElementById('sdno').addEventListener('click',function(){box.parentNode.removeChild(box);});
   });}
 }
@@ -1345,4 +1345,4 @@ Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
   });
 });
 })();
-</script><script src="app.js?v=fcb4957166"></script></body></html>
+</script><script src="app.js?v=9cfc0b2bf0"></script></body></html>

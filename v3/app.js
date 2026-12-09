@@ -546,21 +546,24 @@ if(page==='quiz'){
   var KEY='eng2.v2';
   function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
   function text(el){return (el?el.textContent:'').replace(/\s+/g,' ').trim();}
+  /* a written answer (Essay / JRE / drawing) is not a choice the learner can get wrong,
+     so it is left out of the score: the percentage is over the questions that are marked */
   function rows(){
-    var S=load(), q=S.q||{}, out=[], tot=0, right=0, firstWrong=null;
+    var S=load(), q=S.q||{}, out=[], tot=0, right=0, openAll=0, firstWrong=null;
     Array.prototype.forEach.call(document.querySelectorAll('.qgroup'),function(g){
       if(g.parentNode&&g.parentNode.closest&&g.parentNode.closest('.qgroup'))return;
       var hd=g.querySelector('.qg-h');
-      var t=text((hd&&hd.querySelector('.ins[dir="ltr"]'))||hd), ids=[], a=0, r=0;
+      var t=text((hd&&hd.querySelector('.ins[dir="ltr"]'))||hd), ids=[], a=0, r=0, op=0;
       Array.prototype.forEach.call(g.querySelectorAll('article[data-q]'),function(qq){
         var id=qq.getAttribute('data-q'); ids.push(id);
+        if(qq.getAttribute('data-kind')==='open'||!qq.querySelector('.opt')){op++;return;}
         if(q[id]){a++; if(q[id].ok)r++; else if(!firstWrong)firstWrong=id;}
       });
       if(!ids.length)return;
-      out.push({t:t,n:ids.length,a:a,r:r});
-      tot+=ids.length; right+=r;
+      out.push({t:t,n:ids.length-op,open:op,a:a,r:r});
+      tot+=ids.length-op; right+=r; openAll+=op;
     });
-    return {secs:out,tot:tot,right:right,wrong:tot-right,firstWrong:firstWrong};
+    return {secs:out,tot:tot,right:right,open:openAll,wrong:tot-right,firstWrong:firstWrong};
   }
   function render(force){
     var d=rows(), answered=0;
@@ -569,10 +572,12 @@ if(page==='quiz'){
     var pct=d.tot?Math.round(d.right*100/d.tot):0;
     var h='<div class="srt">Your result</div>';
     h+='<div class="score"><span class="num">'+d.right+'</span> / '+d.tot+'</div>';
-    h+='<div class="pc">'+pct+'% correct \u00b7 '+d.wrong+' wrong</div><table><tbody>';
+    h+='<div class="pc">'+pct+'% correct \u00b7 '+d.wrong+' wrong'+
+      (d.open?' \u00b7 '+d.open+' written answers not scored':'')+'</div><table><tbody>';
     d.secs.forEach(function(s){
       var p=s.n?Math.round(s.r*100/s.n):0;
-      h+='<tr><td>'+s.t+'</td><td class="n">'+s.r+' / '+s.n+' \u00b7 '+p+'%</td></tr>';
+      h+='<tr><td>'+s.t+'</td><td class="n">'+s.r+' / '+s.n+' \u00b7 '+p+'%'+
+        (s.open?' \u00b7 '+s.open+' open':'')+'</td></tr>';
     });
     h+='</tbody></table><div class="acts">';
     if(d.firstWrong) h+='<a class="btn" href="#q'+d.firstWrong+'">Review my mistakes</a>';
@@ -589,4 +594,69 @@ if(page==='quiz'){
   document.addEventListener('click',function(){setTimeout(function(){render(box.classList.contains('on'));},80);},true);
   window.addEventListener('storage',function(){render(false);});
   render(false);
+})();
+
+/* review 4 (ز): "Start over" in the ... menu, and the mistakes made today on the Mistakes page */
+(function(){
+  var KEY='eng2.v2';
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function cut(t,n){t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n).replace(/[\s,;:.\-]+$/,'')+'\u2026':t}
+  var BASE=(function(){var e=document.currentScript||document.querySelector('script[src*="app.js"]');return e?e.src.replace(/app\.js.*$/,''):'';})();
+
+  var sheet=document.querySelector('#menu .sheet');
+  if(sheet){
+    var row=document.createElement('div');
+    row.className='mfoot';
+    row.innerHTML='<button type="button" id="startover">Start over</button>';
+    sheet.appendChild(row);
+    var st=document.createElement('style');
+    st.textContent='#startover{font:inherit;font-size:13px;background:transparent;border:0;color:#8A8A8A;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}'+
+      '#soask{margin:10px 0 0;padding:12px;border:1px solid #414141;font-size:13px;line-height:1.5}'+
+      '#soask .sorow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}';
+    document.head.appendChild(st);
+    document.getElementById('startover').addEventListener('click',function(){
+      if(document.getElementById('soask'))return;
+      var ask=document.createElement('div');
+      ask.id='soask';
+      ask.innerHTML='<div>Start over deletes every answer and all your progress on this device. It cannot be undone.</div>'+
+        '<div class="sorow"><button type="button" class="btn" id="soyes">Delete my progress</button>'+
+        '<button type="button" class="btn2" id="sono">Cancel</button></div>';
+      row.parentNode.insertBefore(ask,row.nextSibling);
+      document.getElementById('sono').addEventListener('click',function(){ask.parentNode.removeChild(ask);});
+      document.getElementById('soyes').addEventListener('click',function(){
+        var kill=[],i,k;
+        for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('eng2.')===0)kill.push(k);}
+        for(i=0;i<kill.length;i++){try{localStorage.removeItem(kill[i])}catch(e){}}
+        location.href=BASE+'index.html';
+      });
+    });
+  }
+
+  var list=document.getElementById('list');
+  if(!list||(document.body.getAttribute('data-page')||'')!=='mistakes')return;
+  var today=iso(new Date());
+  var box=document.createElement('div');
+  box.id='todaym';
+  list.parentNode.insertBefore(box,list);
+  function draw(){
+    var S=load(), q=S.q||{}, ids=[], id;
+    for(id in q){ if(!q[id].ok && iso(new Date(q[id].t||0))===today) ids.push(id); }
+    if(!ids.length){ box.innerHTML=''; return; }
+    ids.sort(function(a,b){return (q[b].t||0)-(q[a].t||0)});
+    window.ENG.bank(function(b){
+      var by={}; (b.qs||[]).forEach(function(x){by[x.id]=x});
+      var rows=ids.map(function(id,i){
+        var x=by[id]||{};
+        return '<a class="lrow" href="'+(x.p||'#')+'#q'+id+'"><span class="n">'+(i+1)+'</span><div class="mid">'+
+          '<div class="t">'+(x.p?window.ENG.lab(x):'Question')+'<small>'+cut((x.stem||'').replace(/<[^>]+>/g,''),90)+'</small></div></div>'+
+          '<span class="go">Review</span></a>';
+      }).join('');
+      box.innerHTML='<div class="kcard"><div class="kh"><div class="kt">Mistakes from today</div>'+
+        '<div class="kp"><span class="num">'+ids.length+'</span></div></div>'+
+        '<div class="ka">Everything you answered wrong today. Open one to try it again.</div>'+rows+'</div>';
+    });
+  }
+  draw();
+  document.addEventListener('click',function(){setTimeout(draw,150);},true);
 })();
