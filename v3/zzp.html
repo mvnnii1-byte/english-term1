@@ -19,21 +19,24 @@ async function one(l,sec,unit){
   var js=fu.contentWindow.__e||null;
   R.push({l:l,sec:sec,id:id,secBefore:before,secAfter:after,lessonIndexPcts:rows,unitPct:up});
 }
+function sp(d,sel){var e=d.querySelector(sel);return e?e.textContent.trim():null}
+async function one(l,sec,unit){
+  var f=await load('l'+l+'/'+sec+'.html');var d=f.contentDocument;
+  var a=d.querySelector('article.q[data-al] .opt');var id=a.getAttribute('data-q');
+  a.click();await wait(600);
+  var secPct=sp(d,'.sfin [data-p]');
+  var fi=await load('l'+l+'/index.html');var di=fi.contentDocument;
+  var row=di.querySelector('[data-sec="'+sec+'"] [data-p]');
+  var lp=sp(di,'[data-lp]');
+  var fu=await load('unit'+unit+'.html');var du=fu.contentDocument;
+  var urow=du.querySelector('[data-sec="l'+l+':'+sec+'"] [data-p]');
+  R.push({l:l,sec:sec,id:id,pageFooter:secPct,lessonIndexRow:row&&row.textContent.trim(),lessonPct:lp,unitRow:urow&&urow.textContent.trim(),unitPct:sp(du,'[data-unitp]')});
+}
 async function run(){
-  try{
-    localStorage.clear();
-    await one(1,'grammar',1);
-    await one(13,'grammar',4);
-    await one(19,'vocab',5);
-    var f=await load('index.html');var d=f.contentDocument;
-    R.push({home:{acc:txt(d,'[data-acc]'),of:txt(d,'[data-of]')}});
-    var s=await load('story/ch1.html');var ds=s.contentDocument;
-    var o=ds.querySelector('article.q[data-al] .opt');var sid=o?o.getAttribute('data-q'):null;
-    if(o){o.click();await wait(500)}
-    var h=await load('index.html');var dh=h.contentDocument;
-    R.push({storyClick:sid,storyCard:txt(dh,'[data-story-done]'),extra:txt(dh,'[data-story-extra]')});
-  }catch(e){R.push('ERR '+e)}
-  R.push({jsErrors:errs});
+  localStorage.clear();
+  try{await one(1,'grammar',1);await one(13,'grammar',4);await one(19,'vocab',5);
+  var f=await load('index.html');var d=f.contentDocument;
+  R.push({home:sp(d,'[data-acc]')+' / '+sp(d,'[data-of]')});}catch(e){R.push('ERR '+e)}
   document.getElementById('r').textContent='DONE '+JSON.stringify(R);
 }
 run();
