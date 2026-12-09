@@ -75,6 +75,19 @@ function mark(id,st,nosave){
   else{S.redo[id]={st:0,due:addDays(TODAY,1)};}
   if(!nosave)save();
 }
+/* quiz / question-of-the-day: record the answer in the same store, one writer */
+function recQ(a,ok){
+  var id=a&&a.getAttribute?a.getAttribute('data-id'):null;
+  if(!id)return;
+  var b=a.querySelector('.opt.wrong')||a.querySelector('.opt.correct');
+  var c=load();c.q=c.q||{};
+  c.q[id]={ok:ok?1:0,t:Date.now(),a:b?b.getAttribute('data-l'):''};
+  c.redo=c.redo||{};
+  if(ok)delete c.redo[id];else c.redo[id]={st:0,due:addDays(TODAY,1)};
+  if(!c.days)c.days=S.days||{};
+  busy=true;try{_set.call(localStorage,KEY,JSON.stringify(c))}catch(e){}busy=false;
+  S.q[id]=c.q[id];S.redo=c.redo;
+}
 function streak(){
   var n=0,d=new Date();
   if(!S.days[iso(d)])d.setDate(d.getDate()-1);
@@ -238,7 +251,7 @@ if(page==='today'){
       box.innerHTML='<div class="kh"><div class="kt">سؤال اليوم</div><div class="kp">الدرس '+q.l+' · '+q.s+'</div></div>'+
         '<div id="qotdbox">'+qcard(q)+'</div>'+
         '<a class="btn ghost" href="'+q.p+'">افتح السؤال في الدرس</a>';
-      wire(box,function(){});
+      wire(box,function(a,ok){recQ(a,ok);});
     }
     var st=document.getElementById('streakcard');
     if(st)st.innerHTML='<div class="kh"><div class="kt">ستريك المذاكرة</div><div class="kp">'+nh(streak(),'d')+'</div></div>'+
@@ -311,6 +324,7 @@ if(page==='quiz'){
     var right=0,answeredN=0;
     box.innerHTML=pick.map(qcard).join('');
     wire(box,function(a,ok){
+      recQ(a,ok);
       answeredN++;if(ok)right++;
       var sc=document.getElementById('score');
       if(sc)sc.innerHTML='<span class="num">'+right+'</span> صح من <span class="num">'+answeredN+'</span>'+
