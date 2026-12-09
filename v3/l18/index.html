@@ -531,7 +531,7 @@ if(fin){
   if(all){
     var NS=0,R=0,A=0;
     for(var id2 in TOT){NS++;for(var q2 in QSEC){if(QSEC[q2]===id2&&S.q[q2]){A++;if(S.q[q2].ok)R++;}}}
-    fin.innerHTML='<div class="donebar"><div class="dl">Lesson done ✓</div>'+
+    fin.innerHTML='<div class="donebar"><div class="dl">All 5 sections finished</div>'+
       '<div class="ds">'+NS+(NS===1?' section done':' sections done')+' · lesson accuracy <span class="num">'+(A?Math.round(R*100/A)+'%':'—')+'</span></div>'+
       '<a class="btn" href="../unit5.html">Back to the unit</a></div>';
   }

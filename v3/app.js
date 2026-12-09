@@ -429,7 +429,16 @@ if(page==='quiz'){
   bank(function(b){
     var all=b.qs.filter(function(x){return x.k!=='open'&&x.s!=='القصة'});
     var fresh=all.filter(function(x){return !S.q[x.id]});
-    var pool=fresh.length>=10?fresh:all;
+    var box0=document.getElementById('quiz');
+    if(fresh.length<10){
+      if(box0)box0.innerHTML='<div class="kcard"><div class="kh"><div class="kt">Not enough new questions yet</div>'+
+        '<div class="kp"><span class="num">'+fresh.length+'</span> left</div></div>'+
+        '<div class="ka">A quiz needs 10 questions you have not answered yet. Answer more in your lessons and come back.</div>'+
+        '<a class="btn" href="../unit1.html">Open a lesson</a></div>';
+      var sc0=document.getElementById('score');if(sc0)sc0.innerHTML='';
+      return;
+    }
+    var pool=fresh;
     var pick=[],used={};
     while(pick.length<10&&pool.length&&Object.keys(used).length<pool.length){
       var i=Math.floor(Math.random()*pool.length);
