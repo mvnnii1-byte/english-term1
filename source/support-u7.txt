@@ -1,0 +1,26 @@
+G1.12 | التقرير، ........ نُشر العام الماضي، يشرح لماذا يشعر المراهقون بالتوتر. | A non-defining clause about a thing uses “which”, set off by commas.
+G1.13 | قرأت مقالاً عن النوم، ........ فاجأني. | “Which” refers to the whole preceding idea, not just one noun.
+G1.14 | الهاتف ........ نفدت بطاريته على مكتبي. | “Whose” shows possession: the battery belongs to the phone.
+G1.15 | أي جملة صحيحة؟ | Only one option uses a correct relative pronoun for a thing and keeps the clause complete.
+G1.16 | الدواء ........ وصفه الطبيب ساعده على النوم. | After “medicine”, “that” introduces a defining clause about a thing.
+G1.17 | القاهرة، ........ هي عاصمة مصر، أكبر مدينة في أفريقيا. | A non-defining clause about a city uses “which” as its subject.
+G1.18 | اشترت كتاباً ........ يشرح كيفية التعامل مع توتر الامتحانات. | The book is the subject of “explains”, so “which” fits.
+G1.19 | ناقشنا الفكرة، ........ لم يذكرها أحد من قبل. | “Which” refers back to the whole idea in the first clause.
+G1.20 | الموقع ........ يقدم نصائح دراسية مجانية له آلاف الزوار. | The website is the subject, so “that” introduces the defining clause.
+G1.28 | المدرسة ........ لها ملعب كبير قريبة من بيتي. | The school is a thing and the subject of “has”, so “which” fits.
+G1.29 | الطالب ........ يجلس بجواري مفيد جداً. | For a person as the subject, “that” (or “who”) is correct.
+G1.30 | المقهى ........ نجلس ونتحدث عادة هادئ. | The clause describes a place, so “where” fits.
+G1.31 | الشهر ........ يؤدي فيه كثير من الطلاب الامتحانات النهائية هو يونيو. | The clause describes a time, so “when” fits.
+G1.32 | أفهم ........ تعنيه. | “What” means “the thing that” and is the object of “mean”.
+G1.34 | القرية ........ زرناها الصيف الماضي كانت هادئة. | The village is the object of “visited”, so “which” fits.
+G1.35 | الرجل ........ ساعدنا في إيجاد المحطة كان لطيفاً. | The man performs the action, so “who” is the subject pronoun.
+G1.36 | السيارة ........ يريد والدي شراءها كهربائية. | The car is the object of “buy”, so the pronoun can be left out entirely.
+G1.37 | السيارة ........ تعمل بالكهرباء غالية. | The car is the subject of “runs”, so “which” is required.
+G1.38 | الطبيب ........ تحدثت إليه نصحني بالنوم مبكراً. | For a person as the object, “who” (or “whom”) fits.
+G1.39 | السيارة ........ تعمل بالكهرباء غالية. (لاحظ الفرق) | Here the verb is “running”, so no relative pronoun is needed: “the car running on electricity”.
+G1.40 | الطبيب ........ تحدثت إليه نصحني بالنوم مبكراً. (بعد حرف جر) | After a preposition, use “whom” for a person.
+G1.43 | الجمعة هو اليوم ........ تزور فيه معظم الأسر أقاربها. | The clause describes a time, so “when” fits.
+G1.44 | الجمعة هو اليوم ........ ينتظره كثير من الطلاب كل أسبوع. | Here “which” is the object of “wait for”, so “when” cannot be used.
+G1.45 | القاهرة، ........ هي عاصمة مصر، مدينة مزدحمة. | A non-defining clause about a city uses “which”.
+G1.46 | الطالب ........ إجابته ممتازة نال الثناء. | “Whose” shows that the answer belongs to the student.
+G1.47 | الطالب ........ أجاب عن السؤال نال الثناء. | The student performs the action, so the subject pronoun is “who”.
