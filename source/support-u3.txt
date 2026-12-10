@@ -1,0 +1,66 @@
+9.reading.1 | ما أكثر ما لاحظه الكاتب عند دخوله الكرنك أول مرة؟ | The writer says what struck him first was the silence of the place.
+9.reading.2 | كم استغرق بناء الكرنك؟ | The passage says the building continued for more than two thousand years.
+9.reading.3 | ماذا تحتوي قاعة الأعمدة الكبرى؟ | The text gives the number as 134 massive columns.
+9.reading.4 | لمن صُممت قاعة الأعمدة الكبرى حسب النص؟ | The passage says the hall belonged to the gods, and the pharaoh was their representative on earth.
+9.reading.5 | ما أكثر ما يراه الكاتب أهمية في الكرنك؟ | The writer values the question the site asks Egyptians today more than its size or age.
+9.reading.6 | ماذا يقول الكاتب عن التاريخ؟ | He describes history as something we interpret and carry forward, not a fixed list of dates.
+10.reading.1 | متى فُتح المتحف المصري الكبير للجمهور؟ | The passage gives the opening date as 4 November 2025.
+10.reading.2 | ما المميز في مجموعة توت عنخ آمون في المتحف الكبير؟ | The passage says the collection is displayed together and complete for the first time in history.
+10.reading.3 | كيف رُتبت التماثيل الملكية السبعة والثمانون على الدرج العظيم؟ | The text says they are arranged in chronological order.
+10.reading.4 | من أين تبدأ الرحلة عبر المتحف؟ | The journey begins in prehistory.
+10.reading.5 | كيف يدعم المتحف الكبير الطلاب المصريين؟ | The passage names school trips, workshops and special programs.
+10.reading.6 | ماذا تفعل مختبرات الترميم؟ | They study and restore artifacts using the latest technology.
+11.reading.1 | ماذا يعني أن ينتشر منشور «انتشاراً فيروسياً»؟ | The passage defines it as spreading rapidly and widely online, often within 24 hours.
+11.reading.2 | ما الذي يحرك الانتشار الواسع حسب النص؟ | The text says emotional engagement drives the spread more than accuracy.
+11.reading.3 | لماذا ينتشر منشور خاطئ عن الهرم الأكبر أسرع من تصحيح دقيق؟ | The passage says surprise or pride spreads faster than measured content.
+11.reading.4 | كم استغرق البناء الحقيقي للهرم الأكبر حسب النص؟ | The text says decades, with tens of thousands of workers.
+11.reading.5 | لماذا يُعد انتشار الأساطير التاريخية خطراً في مصر خصوصاً؟ | The passage says ancient heritage is closely connected to national identity.
+11.reading.6 | ما التربية الإعلامية حسب النص؟ | The text defines it as the habit of questioning sources, checking dates and consulting multiple perspectives.
+12.reading.1 | كيف كانت تُنشر أخبار الاكتشاف الكبير في الماضي؟ | The passage says news reached the public through specialist journals months after the excavation began.
+12.reading.2 | ماذا قد يحدث للاكتشاف الأثري اليوم؟ | The text says it can be photographed, posted and shared with millions within hours.
+12.reading.3 | كيف تستخدم المؤسسات الرسمية منصات مثل X وإنستغرام؟ | The passage says they document discoveries in real time.
+12.reading.4 | لماذا يُوصف التوثيق على وسائل التواصل بأنه هش؟ | The passage explains that posts can be deleted, expire or be removed.
+12.reading.5 | ما مشكلة الدقة المذكورة؟ | The text says not every post is published by experts, and claims can be shared out of context.
+12.reading.6 | متى تكون وسائل التواصل أنفع حسب المتخصصين؟ | Specialists say it is most valuable when it works alongside careful academic documentation and preservation.
+13.reading.1 | ما أول سبب لهدر الطعام ذُكر في التقرير؟ | The report names buying more food than a family can use.
+13.reading.2 | لماذا قد تشتري الأسر أو تعدّ كميات كبيرة من الطعام في رمضان؟ | The passage links it to welcoming guests and expressing generosity.
+13.reading.3 | ما السبب الثاني المهم لهدر الطعام؟ | The second cause given is storing food incorrectly.
+13.reading.4 | ماذا يعني تاريخ «يُستهلك قبل»؟ | The passage says the taste or quality might change, but the food is not necessarily unsafe.
+13.reading.5 | أي توصية تتعلق بالمتاجر؟ | The report recommends that shops give safe leftover food to food banks.
+13.reading.6 | ماذا تقول الخاتمة عن تكلفة التغييرات الموصى بها؟ | The conclusion says the recommended changes do not cost a lot of money.
+14.reading.1 | ماذا تحمل الأحذية عند الباب حسب النص؟ | The text says they carry a tick that is more famous than the company's name.
+14.reading.2 | لماذا تستثمر أكبر الشركات بكثافة في بناء العلامة التجارية؟ | The passage says a well-known brand is more valuable than any single product.
+14.reading.3 | ما العلامة التجارية حسب النص؟ | The text describes it as a set of feelings and ideas, not only a logo.
+14.reading.4 | ماذا يحدث في الدماغ عند رؤية الشعار المفضل؟ | The passage says the part linked to personal identity becomes more active.
+14.reading.5 | لماذا يختار الناس منتجاً يحمل علامة تجارية رغم أنه أغلى؟ | The text says the feeling it gives them feels worth more than the price difference.
+14.reading.6 | ما الميزة التي يمنحها فهم العلامات التجارية للمستهلكين؟ | It helps them avoid blind brand loyalty.
+16.reading.1 | ما الشعور الذي يسببه النفور من الخسارة للمتسوق؟ | The text says loss aversion makes not buying something feel like a loss.
+16.reading.2 | ماذا تخلق عبارة مثل «بقيت ٣ قطع فقط»؟ | The passage says such phrases create a feeling of urgency.
+16.reading.3 | ماذا تفعل ساعات العد التنازلي على المواقع؟ | The text says they force you to decide quickly before you think carefully.
+16.reading.4 | ماذا وجد البحث عن الذين يتسوقون في التخفيضات؟ | The passage says they spend more money overall than people who do not.
+16.reading.5 | في مثال السترة، ما السعر بعد الخصم؟ | The passage gives the reduced price as 400 Egyptian pounds.
+16.reading.6 | ما هدف التخفيضات حسب النص؟ | The text says the sale is designed to make you spend more and feel happy about it.
+17.reading.1 | ما السبب الرئيسي لأزمة المناخ حسب العلماء؟ | Scientists name human activity as the primary driver.
+17.reading.2 | ماذا أطلق حرق الوقود الأحفوري منذ الثورة الصناعية؟ | The passage says billions of tons of carbon dioxide.
+17.reading.3 | ماذا قد يحدث لمستويات البحر بحلول ٢١٠٠ من دون تحرك فوري؟ | The text warns they could rise by up to one meter.
+17.reading.4 | لماذا تموت الشعاب المرجانية؟ | The passage names ocean warming and acidification.
+17.reading.5 | من أكثر المتأثرين بتغير المناخ؟ | The text says the poorest communities, who contribute the least to it.
+17.reading.6 | ماذا قد يحدث إذا ارتفعت الحرارة أكثر من ١٫٥ درجة مئوية فوق مستويات ما قبل الصناعة؟ | The passage says the results could be disastrous and irreversible.
+18.reading.1 | أي مصدر متجدد ينمو أسرع عالمياً حسب د. حسين؟ | Dr. Hussain says solar is the fastest growing worldwide.
+18.reading.2 | بكم انخفضت تكلفة الألواح الشمسية في العقد الماضي؟ | The interview gives a fall of nearly ninety percent.
+18.reading.3 | ماذا يقول د. حسين عن الدنمارك؟ | He says Denmark generates over sixty percent of its electricity from wind, which has created thousands of jobs.
+18.reading.4 | ما المشكلة التي يحلها تخزين البطاريات؟ | Battery storage addresses intermittency: the sun and wind are not constant.
+18.reading.5 | ماذا يقول المتحدث عن الاستثمار العام؟ | He says public investment is not enough alone; private investment is also needed.
+18.reading.6 | ما رأي المتحدث النهائي؟ | He concludes that a fully renewable grid is achievable within our lifetime.
+19.reading.1 | أي مشروع يوصف بأنه من أكبر مشروعات الطاقة الشمسية في العالم؟ | The passage names the Benban Solar Park.
+19.reading.2 | ماذا تهدف مبادرة «اتحضر للأخضر» إلى فعله؟ | The passage says it raises awareness about protecting resources, reducing plastic and recycling.
+19.reading.3 | أي مدينة ذُكرت في برنامج المدن الخضراء؟ | Cairo is the city named in the program.
+19.reading.4 | ماذا تساعد القوانين والبرامج الجديدة على إدارته بأمان؟ | The passage says they help manage electronic waste safely.
+19.reading.5 | ماذا يحدث في شرم الشيخ؟ | The passage says hotels use solar energy and public transport is becoming more environmentally friendly.
+19.reading.6 | على ماذا يعتمد النجاح حسب الفقرة الأخيرة؟ | The last paragraph says success depends on governments and on individuals who change their daily habits.
+20.reading.1 | أي منظمة عقدت المؤتمر في القاهرة؟ | The passage names the Egyptian Youth Environment Network.
+20.reading.2 | ماذا قالت السيدة هناء كريم في الافتتاح؟ | She said she had never seen so much determination from young Egyptians.
+20.reading.3 | ماذا صمم فريق عمر طه؟ | His team designed a low-cost solar water heater.
+20.reading.4 | بكم قد يقلل الجهاز فاتورة الكهرباء للأسرة؟ | The passage says it could cut the bill by up to forty percent.
+20.reading.5 | كيف نمت حملة فريدة مصطفى؟ | The text says it grew from five friends to over two hundred volunteers within a year.
+20.reading.6 | ماذا قالت السيدة كريم في نهاية المؤتمر؟ | She said Egypt was specially positioned to lead environmental innovation in Africa.
