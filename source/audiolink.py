@@ -9,14 +9,14 @@ used = set(); nw = ns = 0
 def btn(k, label): return '<button class="spk" type="button" data-au="%s" aria-label="%s">&#9654;</button>' % (k, label)
 for f in glob.glob(OUT + "/l*/vocab.html"):
     s = open(f, encoding="utf-8").read()
-    if 'class="spk"' in s: continue
+    # per-card guard below is idempotent: only cards without a button get one
     def word(m):
         global nw
         w = html.unescape(m.group(2)); k = key(w)
         if not os.path.exists(CACHE + "/" + k + ".mp3"): return m.group(0)
         used.add(k); nw += 1
         return m.group(1) + btn(k, "اسمع الكلمة") + m.group(3)
-    s = re.sub(r'(<div class="vw"[^>]*data-w="([^"]+)">\s*<div class="vtop"><span class="w">[^<]*</span>(?:<span class="pos">[^<]*</span>)?)(<span class="known">)', word, s)
+    s = re.sub(r'(<div class="vw"[^>]*data-w="([^"]+)">\s*<div class="vtop"><span class="w">[^<]*</span>(?:<span class="pos">[^<]*</span>)?)(<span class="known">|<span class="coll2">|<button class="spk")', word, s)
     def ex(m):
         global ns
         t = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip().strip('"\u201c\u201d')

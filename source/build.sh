@@ -91,4 +91,9 @@ python3 grammarfix2.py              # p57 label + L19 counter
 rm -f out/lesson1.html
 python3 grammarfix3.py              # L17 rule 3 table back
 rm -f out/lesson1.html
+python3 grammarfix4.py              # L17 Arabic note + L19 section 7
+rm -f out/lesson1.html
+python3 grammarfix5.py              # L19 section 7 sentence, note, corrections
+python3 audbtn.py                   # a play button on every word card
+rm -f out/lesson1.html
 echo BUILD_OK
