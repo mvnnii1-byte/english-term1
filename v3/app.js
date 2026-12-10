@@ -676,6 +676,6 @@ if(page==='quiz'){
 /* touch targets: the word-audio buttons are 44px on phones */
 (function(){
   var st=document.createElement('style');
-  st.textContent='@media(max-width:600px){.spk{width:44px;height:44px;font-size:14px;margin-inline-start:6px;vertical-align:middle}}';
+  st.textContent='@media(max-width:600px){.spk,.hit .spk{width:44px;height:44px;font-size:14px;margin-inline-start:6px;vertical-align:middle}}';
   document.head.appendChild(st);
 })();
