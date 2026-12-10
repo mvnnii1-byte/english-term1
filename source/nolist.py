@@ -7,9 +7,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
 gone = 0
 for n in (2, 3):
-    for f in glob.glob(os.path.join(OUT, 'l%d' % n, 'listening*')):
-        os.remove(f)
-        gone += 1
+    for f in glob.glob(os.path.join(OUT, 'l%d' % n, 'listening*')) + \
+             glob.glob(os.path.join(OUT, 'l%d' % n, 'l%d_listening.mp3' % n)):
+        if os.path.exists(f):
+            os.remove(f)
+            gone += 1
 
 fixed = 0
 for p in glob.glob(os.path.join(OUT, 'l*', 'index.html')):
