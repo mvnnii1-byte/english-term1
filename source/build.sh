@@ -87,4 +87,6 @@ rm -f out/lesson1.html
 python3 arbook.py                  # the book's own Arabic from its word tables
 python3 armissing.py                # Arabic for the rows the book leaves blank
 rm -f out/lesson1.html
+python3 grammarfix2.py              # p57 label + L19 counter
+rm -f out/lesson1.html
 echo BUILD_OK
