@@ -1,0 +1,6338 @@
+{
+ "1": {
+  "syn_page": 14,
+  "wf_page": 18,
+  "syn": [
+   [
+    "absolute",
+    "certainty, categorical term, unconditional statement",
+    "hedging, cautious, uncertain"
+   ],
+   [
+    "bias",
+    "prejudice, partiality, one-sidedness",
+    "fairness, neutrality, objectivity"
+   ],
+   [
+    "biased",
+    "prejudiced, partial, one-sided",
+    "neutral, objective, balanced, fair"
+   ],
+   [
+    "evaluative",
+    "judgmental, opinion-based, assessment-based",
+    "factual, neutral, descriptive"
+   ],
+   [
+    "hedging",
+    "cautious language, softening language, qualifying expression",
+    "absolute, definite, confident"
+   ],
+   [
+    "highlight-reel effect",
+    "selective presentation, curated reality, idealized snapshot",
+    "full reality, complete picture, honest presentation"
+   ],
+   [
+    "intensifier",
+    "emphasis word, strengthening word, amplifier",
+    "softener, down-toner, weakener"
+   ],
+   [
+    "neutral",
+    "objective, unbiased, balanced",
+    "biased, emotional, subjective"
+   ],
+   [
+    "rhetorical question",
+    "figurative question, effect question",
+    "direct question, information question, real question"
+   ],
+   [
+    "influence",
+    "effect, impact, power, sway",
+    "nothing, irrelevance"
+   ],
+   [
+    "realistic",
+    "practical, true to life, believable",
+    "unrealistic, fantasy, idealised"
+   ],
+   [
+    "unrealistic",
+    "idealised, impractical, fantastic",
+    "realistic, practical, achievable"
+   ],
+   [
+    "comparison",
+    "contrast, similarity check, benchmarking",
+    "difference, distinction"
+   ],
+   [
+    "pressure",
+    "stress, strain, demand",
+    "relief, ease, freedom"
+   ],
+   [
+    "insecure",
+    "anxious, unsure, self-doubting",
+    "confident, secure, self-assured"
+   ],
+   [
+    "confident",
+    "self-assured, sure, positive",
+    "insecure, doubtful, shy"
+   ],
+   [
+    "perfect",
+    "flawless, ideal, faultless",
+    "imperfect, flawed, faulty"
+   ],
+   [
+    "obsessed",
+    "fixated, preoccupied, consumed",
+    "indifferent, uninterested, detached"
+   ],
+   [
+    "share",
+    "post, publish, upload",
+    "hide, delete, keep private"
+   ],
+   [
+    "reveal",
+    "show, expose, disclose",
+    "hide, conceal, cover"
+   ],
+   [
+    "genuine",
+    "real, authentic, sincere",
+    "fake, false, artificial"
+   ],
+   [
+    "curated",
+    "selected, chosen, carefully arranged",
+    "random, unselected, raw"
+   ],
+   [
+    "exaggerate",
+    "overstate, inflate, magnify",
+    "understate, minimise, play down"
+   ],
+   [
+    "harmful",
+    "damaging, dangerous, negative",
+    "harmless, beneficial, helpful"
+   ],
+   [
+    "beneficial",
+    "helpful, useful, positive",
+    "harmful, damaging, useless"
+   ],
+   [
+    "persuade",
+    "convince, win over, influence",
+    "dissuade, discourage, put off"
+   ],
+   [
+    "trend",
+    "fashion, craze, tendency",
+    "tradition, classic, habit"
+   ],
+   [
+    "public",
+    "open, shared, visible",
+    "private, personal, hidden"
+   ],
+   [
+    "constant",
+    "continuous, endless, steady",
+    "occasional, rare, temporary"
+   ],
+   [
+    "isolate",
+    "separate, cut off, detach",
+    "connect, join, include"
+   ],
+   [
+    "ignore",
+    "overlook, disregard, neglect",
+    "notice, attend to, observe"
+   ],
+   [
+    "esteem",
+    "respect, regard, worth",
+    "contempt, disrespect, shame"
+   ],
+   [
+    "criticise",
+    "condemn, blame, find fault with",
+    "praise, compliment, applaud"
+   ]
+  ],
+  "wf": [
+   [
+    "compare",
+    "comparison",
+    "comparative / comparable",
+    "comparatively"
+   ],
+   [
+    "influence",
+    "influence / influencer",
+    "influential",
+    "influentially"
+   ],
+   [
+    "express",
+    "expression",
+    "expressive",
+    "expressively"
+   ],
+   [
+    "create",
+    "creation / creator / creativity",
+    "creative",
+    "creatively"
+   ],
+   [
+    "decide",
+    "decision",
+    "decisive",
+    "decisively"
+   ],
+   [
+    "imagine",
+    "imagination / image",
+    "imaginary / imaginative",
+    "imaginatively"
+   ],
+   [
+    "perform",
+    "performance / performer",
+    "performing",
+    "-"
+   ],
+   [
+    "construct",
+    "construction",
+    "constructive",
+    "constructively"
+   ],
+   [
+    "realise",
+    "reality / realism",
+    "real / realistic",
+    "really / realistically"
+   ],
+   [
+    "satisfy",
+    "satisfaction",
+    "satisfied / satisfactory",
+    "satisfactorily"
+   ],
+   [
+    "depress",
+    "depression",
+    "depressed / depressing",
+    "depressingly"
+   ],
+   [
+    "anxious",
+    "anxiety",
+    "anxious",
+    "anxiously"
+   ],
+   [
+    "confide",
+    "confidence",
+    "confident",
+    "confidently"
+   ],
+   [
+    "connect",
+    "connection",
+    "connected",
+    "-"
+   ],
+   [
+    "communicate",
+    "communication / communicator",
+    "communicative",
+    "-"
+   ],
+   [
+    "behave",
+    "behaviour",
+    "behavioural",
+    "-"
+   ],
+   [
+    "expect",
+    "expectation",
+    "expected / unexpected",
+    "unexpectedly"
+   ],
+   [
+    "suggest",
+    "suggestion",
+    "suggestive",
+    "-"
+   ],
+   [
+    "publish",
+    "publication / publisher",
+    "published",
+    "-"
+   ],
+   [
+    "select",
+    "selection",
+    "selective",
+    "selectively"
+   ],
+   [
+    "transform",
+    "transformation",
+    "transformative",
+    "-"
+   ],
+   [
+    "convince",
+    "conviction",
+    "convincing / convinced",
+    "convincingly"
+   ],
+   [
+    "imply",
+    "implication",
+    "implicit",
+    "implicitly"
+   ],
+   [
+    "emphasise",
+    "emphasis",
+    "emphatic",
+    "emphatically"
+   ],
+   [
+    "exaggerate",
+    "exaggeration",
+    "exaggerated",
+    "-"
+   ],
+   [
+    "persuade",
+    "persuasion",
+    "persuasive",
+    "persuasively"
+   ],
+   [
+    "bias",
+    "bias",
+    "biased",
+    "-"
+   ],
+   [
+    "neutral",
+    "neutrality",
+    "neutral",
+    "neutrally"
+   ],
+   [
+    "instinct",
+    "instinct",
+    "instinctive",
+    "instinctively"
+   ],
+   [
+    "psychology",
+    "psychologist / psychology",
+    "psychological",
+    "psychologically"
+   ],
+   [
+    "sense",
+    "sensitivity",
+    "sensitive",
+    "sensitively"
+   ],
+   [
+    "statistics",
+    "statistic / statistician",
+    "statistical",
+    "statistically"
+   ],
+   [
+    "celebrate",
+    "celebrity / celebration",
+    "celebrated",
+    "-"
+   ],
+   [
+    "dissatisfy",
+    "dissatisfaction",
+    "dissatisfied",
+    "-"
+   ],
+   [
+    "evaluate",
+    "evaluation",
+    "evaluative",
+    "-"
+   ],
+   [
+    "hedge",
+    "hedging",
+    "-",
+    "-"
+   ],
+   [
+    "intensify",
+    "intensity / intensifier",
+    "intense / intensive",
+    "intensely / intensively"
+   ],
+   [
+    "reshape",
+    "shape",
+    "shaped",
+    "-"
+   ],
+   [
+    "curate",
+    "curator",
+    "curated",
+    "-"
+   ],
+   [
+    "filter",
+    "filter",
+    "filtered",
+    "-"
+   ],
+   [
+    "respond",
+    "response / responsibility",
+    "responsive",
+    "-"
+   ]
+  ]
+ },
+ "2": {
+  "syn_page": 44,
+  "wf_page": 47,
+  "syn": [
+   [
+    "measurable",
+    "quantifiable, assessable, calculable",
+    "immeasurable, uncountable"
+   ],
+   [
+    "mindfulness",
+    "awareness, attentiveness, concentration",
+    "mindlessness, distraction, inattention"
+   ],
+   [
+    "processed food",
+    "packaged food, refined food, altered food",
+    "natural food, whole food, fresh food"
+   ],
+   [
+    "sedentary",
+    "inactive, physically inactive, sitting- based",
+    "active, energetic, physically active"
+   ],
+   [
+    "underestimated",
+    "undervalued, underappreciated, underrated",
+    "overestimated, overrated, valued, appreciated"
+   ],
+   [
+    "well-being",
+    "health, welfare, comfort",
+    "poor health, discomfort, unhappiness"
+   ],
+   [
+    "healthy",
+    "fit, well, sound",
+    "unhealthy, sick, unwell"
+   ],
+   [
+    "exercise",
+    "workout, physical activity, training",
+    "inactivity, rest"
+   ],
+   [
+    "vigorous",
+    "energetic, strong, intense",
+    "gentle, weak, mild"
+   ],
+   [
+    "nutritious",
+    "healthy, nourishing, wholesome",
+    "unhealthy, junk, harmful"
+   ],
+   [
+    "balanced",
+    "even, stable, proportionate",
+    "unbalanced, uneven, extreme"
+   ],
+   [
+    "reduce",
+    "lower, cut, decrease",
+    "increase, raise, boost"
+   ],
+   [
+    "boost",
+    "raise, improve, lift",
+    "reduce, lower, weaken"
+   ],
+   [
+    "recovery",
+    "healing, return to health, recuperation",
+    "decline, relapse, worsening"
+   ],
+   [
+    "essential",
+    "vital, necessary, fundamental",
+    "optional, unnecessary, minor"
+   ],
+   [
+    "exhausted",
+    "worn out, drained, tired",
+    "energetic, refreshed, lively"
+   ],
+   [
+    "mindful",
+    "aware, attentive, conscious",
+    "careless, unaware, distracted"
+   ],
+   [
+    "stress",
+    "pressure, tension, strain",
+    "calm, relaxation, ease"
+   ],
+   [
+    "habit",
+    "routine, custom, practice",
+    "one-off, exception"
+   ],
+   [
+    "consume",
+    "eat, use up, take in",
+    "produce, save, make"
+   ],
+   [
+    "overweight",
+    "heavy, above normal weight",
+    "underweight, thin, slim"
+   ],
+   [
+    "moderate",
+    "medium, average, reasonable",
+    "extreme, excessive, intense"
+   ],
+   [
+    "excessive",
+    "too much, extreme, over the top",
+    "moderate, sufficient, limited"
+   ],
+   [
+    "alert",
+    "awake, attentive, wide awake",
+    "drowsy, sleepy, dull"
+   ],
+   [
+    "maintain",
+    "keep, preserve, sustain",
+    "lose, abandon, neglect"
+   ],
+   [
+    "improve",
+    "develop, enhance, upgrade",
+    "worsen, damage, harm"
+   ],
+   [
+    "isolated",
+    "alone, cut off, lonely",
+    "connected, social, included"
+   ],
+   [
+    "motivated",
+    "driven, keen, inspired",
+    "unmotivated, bored, lazy"
+   ]
+  ],
+  "wf": [
+   [
+    "exercise",
+    "exercise",
+    "exercised",
+    "-"
+   ],
+   [
+    "recommend",
+    "recommendation",
+    "recommended",
+    "-"
+   ],
+   [
+    "compete",
+    "competition / competitor",
+    "competitive",
+    "competitively"
+   ],
+   [
+    "nourish",
+    "nutrition / nutritionist / nutrient",
+    "nutritious / nutritional",
+    "nutritionally"
+   ],
+   [
+    "digest",
+    "digestion",
+    "digestive",
+    "-"
+   ],
+   [
+    "strengthen",
+    "strength",
+    "strong",
+    "strongly"
+   ],
+   [
+    "relax",
+    "relaxation",
+    "relaxed / relaxing",
+    "-"
+   ],
+   [
+    "recover",
+    "recovery",
+    "recovered",
+    "-"
+   ],
+   [
+    "consume",
+    "consumption / consumer",
+    "consumed",
+    "-"
+   ],
+   [
+    "reduce",
+    "reduction",
+    "reduced",
+    "-"
+   ],
+   [
+    "maintain",
+    "maintenance",
+    "maintained",
+    "-"
+   ],
+   [
+    "improve",
+    "improvement",
+    "improved",
+    "-"
+   ],
+   [
+    "protect",
+    "protection",
+    "protective",
+    "protectively"
+   ],
+   [
+    "benefit",
+    "benefit",
+    "beneficial",
+    "beneficially"
+   ],
+   [
+    "participate",
+    "participation / participant",
+    "participating",
+    "-"
+   ],
+   [
+    "active",
+    "activity",
+    "active",
+    "actively"
+   ],
+   [
+    "mind",
+    "mindfulness",
+    "mindful",
+    "mindfully"
+   ],
+   [
+    "connect",
+    "connection",
+    "connected",
+    "-"
+   ],
+   [
+    "isolate",
+    "isolation",
+    "isolated",
+    "-"
+   ],
+   [
+    "support",
+    "support / supporter",
+    "supportive",
+    "supportively"
+   ],
+   [
+    "stress",
+    "stress",
+    "stressed / stressful",
+    "-"
+   ],
+   [
+    "sleep",
+    "sleep",
+    "sleepy / asleep",
+    "sleepily"
+   ],
+   [
+    "health",
+    "health",
+    "healthy / unhealthy",
+    "healthily"
+   ],
+   [
+    "fit",
+    "fitness",
+    "fit",
+    "-"
+   ],
+   [
+    "measure",
+    "measurement",
+    "measurable",
+    "-"
+   ],
+   [
+    "process",
+    "processing / process",
+    "processed",
+    "-"
+   ],
+   [
+    "vary",
+    "variety / variation",
+    "varied / various / variable",
+    "variously"
+   ],
+   [
+    "balance",
+    "balance",
+    "balanced",
+    "-"
+   ],
+   [
+    "addict",
+    "addiction",
+    "addicted / addictive",
+    "-"
+   ],
+   [
+    "depend",
+    "dependence / dependency",
+    "dependent",
+    "dependently"
+   ],
+   [
+    "indulge",
+    "indulgence",
+    "indulgent",
+    "indulgently"
+   ],
+   [
+    "sedentary",
+    "-",
+    "sedentary",
+    "-"
+   ],
+   [
+    "moderate",
+    "moderation",
+    "moderate",
+    "moderately"
+   ],
+   [
+    "regulate",
+    "regulation",
+    "regular",
+    "regularly"
+   ],
+   [
+    "energise",
+    "energy",
+    "energetic",
+    "energetically"
+   ],
+   [
+    "motivate",
+    "motivation",
+    "motivated / motivating",
+    "-"
+   ],
+   [
+    "resist",
+    "resistance",
+    "resistant",
+    "-"
+   ],
+   [
+    "achieve",
+    "achievement",
+    "achievable",
+    "-"
+   ],
+   [
+    "develop",
+    "development / developer",
+    "developing / developed",
+    "-"
+   ],
+   [
+    "emerge",
+    "emergence",
+    "emerging",
+    "-"
+   ]
+  ]
+ },
+ "3": {
+  "syn_page": 72,
+  "wf_page": 75,
+  "syn": [
+   [
+    "agency",
+    "independence, power to act, free will",
+    "helplessness, powerlessness"
+   ],
+   [
+    "disempowering",
+    "discouraging, weakening, undermining",
+    "empowering, strengthening, encouraging"
+   ],
+   [
+    "locus of control",
+    "sense of control, perceived control",
+    "helplessness"
+   ],
+   [
+    "nudge",
+    "gentle push, prompt, hint",
+    "order, force, command"
+   ],
+   [
+    "resilience",
+    "toughness, flexibility, ability to bounce back",
+    "weakness, fragility, vulnerability"
+   ],
+   [
+    "self-efficacy",
+    "self-belief, confidence in one's ability",
+    "self-doubt, insecurity"
+   ],
+   [
+    "structural barrier",
+    "systemic obstacle, institutional barrier",
+    "opportunity, support"
+   ],
+   [
+    "responsible",
+    "accountable, answerable, to blame",
+    "irresponsible, innocent, unaccountable"
+   ],
+   [
+    "choice",
+    "option, decision, preference",
+    "compulsion, obligation"
+   ],
+   [
+    "obligation",
+    "duty, responsibility, commitment",
+    "freedom, option"
+   ],
+   [
+    "blame",
+    "fault, accuse, hold responsible",
+    "praise, credit, excuse"
+   ],
+   [
+    "control",
+    "command, power, influence",
+    "helplessness, chaos"
+   ],
+   [
+    "barrier",
+    "obstacle, block, hurdle",
+    "opportunity, access, help"
+   ],
+   [
+    "access",
+    "entry, admission, availability",
+    "exclusion, denial"
+   ],
+   [
+    "affordable",
+    "cheap, reasonable, low-cost",
+    "expensive, costly, unaffordable"
+   ],
+   [
+    "government",
+    "authorities, state, administration",
+    "citizens, individuals"
+   ],
+   [
+    "encourage",
+    "promote, support, inspire",
+    "discourage, deter, prevent"
+   ],
+   [
+    "argue",
+    "claim, maintain, assert",
+    "agree, concede, accept"
+   ],
+   [
+    "challenge",
+    "dispute, question, oppose",
+    "accept, support, agree with"
+   ],
+   [
+    "essential",
+    "key, vital, fundamental",
+    "minor, optional, trivial"
+   ],
+   [
+    "inequality",
+    "unfairness, imbalance, gap",
+    "equality, fairness, balance"
+   ],
+   [
+    "influence",
+    "shape, affect, determine",
+    "ignore, leave alone"
+   ],
+   [
+    "limit",
+    "restrict, reduce, restrain",
+    "allow, expand, extend"
+   ],
+   [
+    "shared",
+    "joint, common, collective",
+    "individual, separate, personal"
+   ],
+   [
+    "individual",
+    "person, single, personal",
+    "group, collective, society"
+   ],
+   [
+    "support",
+    "back, help, assist",
+    "oppose, hinder, undermine"
+   ],
+   [
+    "reject",
+    "refuse, deny, dismiss",
+    "accept, adopt, approve"
+   ],
+   [
+    "raise awareness",
+    "inform, educate, publicise",
+    "ignore, hide"
+   ],
+   [
+    "disempower",
+    "weaken, deprive of power, undermine",
+    "empower, strengthen, enable"
+   ],
+   [
+    "obvious",
+    "clear, evident, plain",
+    "hidden, unclear, obscure"
+   ]
+  ],
+  "wf": [
+   [
+    "respond",
+    "responsibility / response",
+    "responsible / responsive",
+    "responsibly"
+   ],
+   [
+    "choose",
+    "choice",
+    "chosen / choosy",
+    "-"
+   ],
+   [
+    "decide",
+    "decision",
+    "decisive",
+    "decisively"
+   ],
+   [
+    "blame",
+    "blame",
+    "blamed / blameless",
+    "-"
+   ],
+   [
+    "control",
+    "control",
+    "controlled / controllable",
+    "-"
+   ],
+   [
+    "influence",
+    "influence",
+    "influential",
+    "influentially"
+   ],
+   [
+    "shape",
+    "shape",
+    "shaped",
+    "-"
+   ],
+   [
+    "challenge",
+    "challenge / challenger",
+    "challenging",
+    "-"
+   ],
+   [
+    "disempower",
+    "disempowerment",
+    "disempowered",
+    "-"
+   ],
+   [
+    "empower",
+    "empowerment",
+    "empowered / powerful",
+    "powerfully"
+   ],
+   [
+    "afford",
+    "affordability",
+    "affordable",
+    "affordably"
+   ],
+   [
+    "access",
+    "access / accessibility",
+    "accessible",
+    "-"
+   ],
+   [
+    "barrier",
+    "barrier",
+    "-",
+    "-"
+   ],
+   [
+    "govern",
+    "government / governor",
+    "governmental",
+    "-"
+   ],
+   [
+    "regulate",
+    "regulation",
+    "regulatory",
+    "-"
+   ],
+   [
+    "nudge",
+    "nudge",
+    "-",
+    "-"
+   ],
+   [
+    "encourage",
+    "encouragement",
+    "encouraging",
+    "encouragingly"
+   ],
+   [
+    "discourage",
+    "discouragement",
+    "discouraging",
+    "-"
+   ],
+   [
+    "argue",
+    "argument",
+    "argumentative",
+    "arguably"
+   ],
+   [
+    "support",
+    "support",
+    "supportive",
+    "-"
+   ],
+   [
+    "prove",
+    "proof",
+    "proven",
+    "-"
+   ],
+   [
+    "believe",
+    "belief",
+    "believable",
+    "believably"
+   ],
+   [
+    "agree",
+    "agreement",
+    "agreeable",
+    "agreeably"
+   ],
+   [
+    "disagree",
+    "disagreement",
+    "-",
+    "-"
+   ],
+   [
+    "accept",
+    "acceptance",
+    "acceptable",
+    "acceptably"
+   ],
+   [
+    "oppose",
+    "opposition / opponent",
+    "opposite",
+    "oppositely"
+   ],
+   [
+    "depend",
+    "dependence",
+    "dependent",
+    "-"
+   ],
+   [
+    "environment",
+    "environment",
+    "environmental",
+    "environmentally"
+   ],
+   [
+    "society",
+    "society / sociology",
+    "social / sociological",
+    "socially"
+   ],
+   [
+    "economy",
+    "economy / economics",
+    "economic / economical",
+    "economically"
+   ],
+   [
+    "politics",
+    "politics / politician",
+    "political",
+    "politically"
+   ],
+   [
+    "culture",
+    "culture",
+    "cultural",
+    "culturally"
+   ],
+   [
+    "equal",
+    "equality",
+    "equal / unequal",
+    "equally"
+   ],
+   [
+    "fair",
+    "fairness",
+    "fair / unfair",
+    "fairly"
+   ],
+   [
+    "free",
+    "freedom",
+    "free",
+    "freely"
+   ],
+   [
+    "individual",
+    "individual / individuality",
+    "individual",
+    "individually"
+   ],
+   [
+    "create",
+    "creation",
+    "creative",
+    "creatively"
+   ],
+   [
+    "establish",
+    "establishment",
+    "established",
+    "-"
+   ],
+   [
+    "improve",
+    "improvement",
+    "improved",
+    "-"
+   ],
+   [
+    "persuade",
+    "persuasion",
+    "persuasive",
+    "persuasively"
+   ],
+   [
+    "consider",
+    "consideration",
+    "considerable / considerate",
+    "considerably / considerately"
+   ]
+  ]
+ },
+ "4": {
+  "syn_page": 91,
+  "wf_page": 95,
+  "syn": [
+   [
+    "collectivist",
+    "group-oriented, communal, community-minded",
+    "individualistic, independent"
+   ],
+   [
+    "counseling",
+    "guidance, advice, professional support",
+    "neglect, ignoring"
+   ],
+   [
+    "decisive",
+    "crucial, determining, conclusive",
+    "minor, unimportant, indecisive"
+   ],
+   [
+    "individualistic",
+    "independent, self-reliant, personal",
+    "collectivist, communal"
+   ],
+   [
+    "interact",
+    "communicate, engage, connect",
+    "isolate, withdraw"
+   ],
+   [
+    "rank",
+    "order, classify, grade",
+    "mix up, disorder"
+   ],
+   [
+    "rural",
+    "countryside, agricultural, village",
+    "urban, city"
+   ],
+   [
+    "targeted",
+    "focused, specific, aimed",
+    "general, random, broad"
+   ],
+   [
+    "urban",
+    "city, metropolitan, town",
+    "rural, countryside"
+   ],
+   [
+    "variable",
+    "changing factor, element, quantity",
+    "constant, fixed"
+   ],
+   [
+    "stress",
+    "pressure, strain, tension",
+    "relaxation, calm, ease"
+   ],
+   [
+    "anxiety",
+    "worry, fear, nervousness",
+    "calm, peace, confidence"
+   ],
+   [
+    "cope",
+    "manage, deal, survive",
+    "fail, collapse, give in"
+   ],
+   [
+    "overwhelmed",
+    "swamped, overloaded, defeated",
+    "in control, relaxed, calm"
+   ],
+   [
+    "support",
+    "help, assistance, backing",
+    "neglect, abandonment"
+   ],
+   [
+    "counselling",
+    "guidance, advice, therapy",
+    "silence, neglect"
+   ],
+   [
+    "isolated",
+    "lonely, alone, withdrawn",
+    "connected, sociable, included"
+   ],
+   [
+    "significant",
+    "important, major, considerable",
+    "minor, trivial, small"
+   ],
+   [
+    "majority",
+    "most, bulk, main part",
+    "minority, few"
+   ],
+   [
+    "minority",
+    "small number, few, fraction",
+    "majority, most"
+   ],
+   [
+    "survey",
+    "poll, questionnaire, study",
+    "guess, assumption"
+   ],
+   [
+    "sample",
+    "selection, group, representative group",
+    "whole population"
+   ],
+   [
+    "sedentary",
+    "inactive, still, stationary",
+    "active, mobile"
+   ],
+   [
+    "gap",
+    "difference, divide, space",
+    "similarity, link"
+   ],
+   [
+    "reveal",
+    "show, uncover, expose",
+    "hide, conceal"
+   ],
+   [
+    "cite",
+    "mention, quote, refer to",
+    "ignore, omit"
+   ],
+   [
+    "confirm",
+    "prove, support, verify",
+    "deny, disprove, contradict"
+   ],
+   [
+    "mental health",
+    "psychological well-being, emotional health",
+    "mental illness, distress"
+   ],
+   [
+    "recover",
+    "get better, heal, bounce back",
+    "decline, worsen, relapse"
+   ],
+   [
+    "worry",
+    "fear, concern, anxiety",
+    "reassurance, calm, comfort"
+   ],
+   [
+    "resilient",
+    "tough, strong, adaptable",
+    "fragile, weak, vulnerable"
+   ],
+   [
+    "vulnerable",
+    "weak, exposed, at risk",
+    "protected, safe, strong"
+   ],
+   [
+    "reliable",
+    "trustworthy, dependable, consistent",
+    "unreliable, doubtful, biased"
+   ],
+   [
+    "sufficient",
+    "enough, adequate, satisfactory",
+    "insufficient, inadequate, lacking"
+   ]
+  ],
+  "wf": [
+   [
+    "stress",
+    "stress",
+    "stressed / stressful",
+    "-"
+   ],
+   [
+    "anxious",
+    "anxiety",
+    "anxious",
+    "anxiously"
+   ],
+   [
+    "depress",
+    "depression",
+    "depressed / depressing",
+    "depressingly"
+   ],
+   [
+    "suffer",
+    "suffering / sufferer",
+    "-",
+    "-"
+   ],
+   [
+    "worry",
+    "worry",
+    "worried / worrying",
+    "worryingly"
+   ],
+   [
+    "fear",
+    "fear",
+    "fearful / fearless",
+    "fearfully"
+   ],
+   [
+    "panic",
+    "panic",
+    "panicky",
+    "-"
+   ],
+   [
+    "cope",
+    "coping",
+    "-",
+    "-"
+   ],
+   [
+    "manage",
+    "management / manager",
+    "manageable",
+    "-"
+   ],
+   [
+    "counsel",
+    "counselling / counsellor",
+    "-",
+    "-"
+   ],
+   [
+    "treat",
+    "treatment",
+    "treated",
+    "-"
+   ],
+   [
+    "cure",
+    "cure",
+    "curable / incurable",
+    "-"
+   ],
+   [
+    "recover",
+    "recovery",
+    "recovered",
+    "-"
+   ],
+   [
+    "recognise",
+    "recognition",
+    "recognisable",
+    "-"
+   ],
+   [
+    "diagnose",
+    "diagnosis",
+    "diagnostic",
+    "-"
+   ],
+   [
+    "symptom",
+    "symptom",
+    "symptomatic",
+    "-"
+   ],
+   [
+    "tense",
+    "tension",
+    "tense",
+    "tensely"
+   ],
+   [
+    "pressure",
+    "pressure",
+    "pressured",
+    "-"
+   ],
+   [
+    "expect",
+    "expectation",
+    "expected",
+    "-"
+   ],
+   [
+    "perform",
+    "performance",
+    "-",
+    "-"
+   ],
+   [
+    "succeed",
+    "success",
+    "successful",
+    "successfully"
+   ],
+   [
+    "fail",
+    "failure",
+    "failed",
+    "-"
+   ],
+   [
+    "compete",
+    "competition",
+    "competitive",
+    "-"
+   ],
+   [
+    "isolate",
+    "isolation",
+    "isolated",
+    "-"
+   ],
+   [
+    "withdraw",
+    "withdrawal",
+    "withdrawn",
+    "-"
+   ],
+   [
+    "support",
+    "support",
+    "supportive",
+    "-"
+   ],
+   [
+    "resilient",
+    "resilience",
+    "resilient",
+    "-"
+   ],
+   [
+    "survey",
+    "survey",
+    "-",
+    "-"
+   ],
+   [
+    "sample",
+    "sample",
+    "-",
+    "-"
+   ],
+   [
+    "collect",
+    "collection",
+    "collective",
+    "collectively"
+   ],
+   [
+    "collectivism",
+    "collectivism",
+    "collectivist",
+    "-"
+   ],
+   [
+    "individual",
+    "individualism",
+    "individualistic",
+    "-"
+   ],
+   [
+    "significant",
+    "significance",
+    "significant",
+    "significantly"
+   ],
+   [
+    "estimate",
+    "estimate",
+    "estimated",
+    "-"
+   ],
+   [
+    "sedentary",
+    "-",
+    "sedentary",
+    "-"
+   ],
+   [
+    "define",
+    "definition",
+    "definite / defined",
+    "definitely"
+   ],
+   [
+    "report",
+    "report / reporter",
+    "reported",
+    "reportedly"
+   ],
+   [
+    "reveal",
+    "revelation",
+    "revealing",
+    "-"
+   ],
+   [
+    "rank",
+    "rank",
+    "ranked",
+    "-"
+   ],
+   [
+    "cite",
+    "citation",
+    "cited",
+    "-"
+   ],
+   [
+    "conclude",
+    "conclusion",
+    "conclusive",
+    "conclusively"
+   ],
+   [
+    "generalise",
+    "generalisation",
+    "general",
+    "generally"
+   ],
+   [
+    "reliable",
+    "reliability",
+    "reliable",
+    "reliably"
+   ],
+   [
+    "valid",
+    "validity",
+    "valid",
+    "validly"
+   ]
+  ]
+ },
+ "5": {
+  "syn_page": 120,
+  "wf_page": 121,
+  "syn": [
+   [
+    "addictive",
+    "habit-forming, compulsive, hard to stop",
+    "non-addictive, easy to stop"
+   ],
+   [
+    "anxiety",
+    "worry, nervousness, unease",
+    "calmness, confidence, peace of mind"
+   ],
+   [
+    "boundary",
+    "limit, rule, restriction",
+    "freedom, openness"
+   ],
+   [
+    "fulfilling",
+    "satisfying, rewarding, meaningful",
+    "unsatisfying, disappointing, meaningless"
+   ],
+   [
+    "interfere",
+    "disturb, disrupt, get in the way",
+    "help, support, allow"
+   ],
+   [
+    "mindful",
+    "aware, attentive, careful",
+    "careless, unaware, distracted"
+   ],
+   [
+    "replicate",
+    "copy, reproduce, imitate",
+    "create, invent, originate"
+   ],
+   [
+    "withdraw",
+    "pull back, retreat, remove oneself",
+    "join, participate, engage"
+   ],
+   [
+    "acknowledge",
+    "admit, accept, recognise",
+    "deny, ignore, reject"
+   ],
+   [
+    "constant",
+    "continuous, permanent, endless",
+    "occasional, temporary, irregular"
+   ],
+   [
+    "concerned",
+    "worried, anxious, troubled",
+    "calm, careless, unconcerned"
+   ],
+   [
+    "essential",
+    "vital, necessary, key",
+    "unnecessary, optional, minor"
+   ],
+   [
+    "harmful",
+    "damaging, dangerous, bad",
+    "harmless, beneficial, safe"
+   ],
+   [
+    "gain",
+    "get, earn, win",
+    "lose, give up, waste"
+   ],
+   [
+    "entirely",
+    "completely, totally, fully",
+    "partly, slightly, partially"
+   ],
+   [
+    "restore",
+    "bring back, renew, repair",
+    "damage, destroy, harm"
+   ],
+   [
+    "spark",
+    "cause, trigger, start",
+    "prevent, stop, end"
+   ],
+   [
+    "loneliness",
+    "isolation, solitude, emptiness",
+    "company, togetherness, friendship"
+   ],
+   [
+    "depression",
+    "sadness, gloom, low mood",
+    "happiness, joy, cheerfulness"
+   ],
+   [
+    "average",
+    "typical, normal, mean",
+    "extreme, unusual, exceptional"
+   ],
+   [
+    "debate",
+    "discussion, argument, dispute",
+    "agreement, consensus"
+   ],
+   [
+    "overestimate",
+    "exaggerate, overrate, inflate",
+    "underestimate, understate"
+   ],
+   [
+    "mood",
+    "feeling, state of mind, spirit",
+    "nothing"
+   ],
+   [
+    "worth",
+    "value, merit, importance",
+    "worthlessness, uselessness"
+   ],
+   [
+    "effect",
+    "result, impact, influence",
+    "cause, reason"
+   ]
+  ],
+  "wf": [
+   [
+    "addict",
+    "addiction / addict",
+    "addictive / addicted",
+    "-"
+   ],
+   [
+    "anxious",
+    "anxiety",
+    "anxious",
+    "anxiously"
+   ],
+   [
+    "bound",
+    "boundary",
+    "bounded",
+    "-"
+   ],
+   [
+    "fulfil",
+    "fulfilment",
+    "fulfilling / fulfilled",
+    "-"
+   ],
+   [
+    "interfere",
+    "interference",
+    "-",
+    "-"
+   ],
+   [
+    "mind",
+    "mindfulness",
+    "mindful",
+    "mindfully"
+   ],
+   [
+    "replicate",
+    "replication / replica",
+    "-",
+    "-"
+   ],
+   [
+    "withdraw",
+    "withdrawal",
+    "withdrawn",
+    "-"
+   ],
+   [
+    "acknowledge",
+    "acknowledgement",
+    "-",
+    "-"
+   ],
+   [
+    "appear",
+    "appearance",
+    "apparent",
+    "apparently"
+   ],
+   [
+    "concentrate",
+    "concentration",
+    "concentrated",
+    "-"
+   ],
+   [
+    "concern",
+    "concern",
+    "concerned / concerning",
+    "-"
+   ],
+   [
+    "constant",
+    "constancy",
+    "constant",
+    "constantly"
+   ],
+   [
+    "create",
+    "creation / creativity",
+    "creative",
+    "creatively"
+   ],
+   [
+    "depress",
+    "depression",
+    "depressed / depressing",
+    "depressingly"
+   ],
+   [
+    "effect",
+    "effect",
+    "effective",
+    "effectively"
+   ],
+   [
+    "entire",
+    "entirety",
+    "entire",
+    "entirely"
+   ],
+   [
+    "essence",
+    "essence",
+    "essential",
+    "essentially"
+   ],
+   [
+    "harm",
+    "harm",
+    "harmful",
+    "harmfully"
+   ],
+   [
+    "lone",
+    "loneliness",
+    "lonely",
+    "-"
+   ],
+   [
+    "mental",
+    "mentality",
+    "mental",
+    "mentally"
+   ],
+   [
+    "research",
+    "research / researcher",
+    "-",
+    "-"
+   ],
+   [
+    "restore",
+    "restoration",
+    "restored",
+    "-"
+   ],
+   [
+    "socialise",
+    "socialising / society",
+    "social",
+    "socially"
+   ],
+   [
+    "spark",
+    "spark",
+    "-",
+    "-"
+   ],
+   [
+    "worth",
+    "worth",
+    "worthy / worthless",
+    "-"
+   ],
+   [
+    "debate",
+    "debate",
+    "debatable",
+    "debatably"
+   ],
+   [
+    "recognise",
+    "recognition",
+    "recognisable",
+    "-"
+   ],
+   [
+    "significant",
+    "significance",
+    "significant",
+    "significantly"
+   ],
+   [
+    "reduce",
+    "reduction",
+    "reduced",
+    "-"
+   ],
+   [
+    "heavy",
+    "heaviness",
+    "heavy",
+    "heavily"
+   ],
+   [
+    "link",
+    "link",
+    "linked",
+    "-"
+   ]
+  ]
+ },
+ "6": {
+  "syn_page": 136,
+  "wf_page": 138,
+  "syn": [
+   [
+    "arena",
+    "stage, space, setting",
+    "nothing"
+   ],
+   [
+    "authentic",
+    "genuine, real, original",
+    "fake, false, artificial"
+   ],
+   [
+    "cognitive",
+    "mental, intellectual, thinking",
+    "physical, emotional"
+   ],
+   [
+    "engagement",
+    "involvement, participation, commitment",
+    "detachment, indifference"
+   ],
+   [
+    "flexibility",
+    "adaptability, versatility, openness",
+    "rigidity, stiffness"
+   ],
+   [
+    "rehearsal",
+    "practice, run-through, preparation",
+    "performance, improvisation"
+   ],
+   [
+    "absorb",
+    "take in, soak up, understand",
+    "release, reject, ignore"
+   ],
+   [
+    "additional",
+    "extra, more, added",
+    "essential, basic, reduced"
+   ],
+   [
+    "collaboration",
+    "cooperation, teamwork, partnership",
+    "competition, rivalry, working alone"
+   ],
+   [
+    "consistently",
+    "steadily, regularly, reliably",
+    "occasionally, rarely, inconsistently"
+   ],
+   [
+    "contemporary",
+    "modern, current, up-to-date",
+    "traditional, old-fashioned, ancient"
+   ],
+   [
+    "embrace",
+    "accept, welcome, adopt",
+    "reject, avoid, refuse"
+   ],
+   [
+    "failure",
+    "defeat, breakdown, flop",
+    "success, achievement, victory"
+   ],
+   [
+    "heritage",
+    "tradition, legacy, history",
+    "novelty, modernity"
+   ],
+   [
+    "meaningful",
+    "significant, important, purposeful",
+    "meaningless, pointless, trivial"
+   ],
+   [
+    "passive",
+    "inactive, idle, submissive",
+    "active, energetic, involved"
+   ],
+   [
+    "require",
+    "need, demand, call for",
+    "offer, provide, give"
+   ],
+   [
+    "resilience",
+    "toughness, strength, durability",
+    "weakness, fragility, vulnerability"
+   ],
+   [
+    "strengthen",
+    "reinforce, build up, boost",
+    "weaken, damage, reduce"
+   ],
+   [
+    "valuable",
+    "precious, useful, important",
+    "worthless, useless, cheap"
+   ],
+   [
+    "volunteer",
+    "offer, help freely, come forward",
+    "refuse, draft, force"
+   ],
+   [
+    "recovery",
+    "healing, improvement, comeback",
+    "relapse, decline, worsening"
+   ],
+   [
+    "creative",
+    "imaginative, original, inventive",
+    "unimaginative, ordinary, dull"
+   ],
+   [
+    "impact",
+    "effect, influence, force",
+    "nothing, no difference"
+   ],
+   [
+    "evidence",
+    "proof, data, facts",
+    "doubt, guess, opinion"
+   ]
+  ],
+  "wf": [
+   [
+    "absorb",
+    "absorption",
+    "absorbed / absorbing / absorbent",
+    "-"
+   ],
+   [
+    "add",
+    "addition",
+    "additional",
+    "additionally"
+   ],
+   [
+    "collaborate",
+    "collaboration / collaborator",
+    "collaborative",
+    "collaboratively"
+   ],
+   [
+    "condition",
+    "condition",
+    "conditional",
+    "conditionally"
+   ],
+   [
+    "connect",
+    "connection",
+    "connected",
+    "-"
+   ],
+   [
+    "consist",
+    "consistency",
+    "consistent",
+    "consistently"
+   ],
+   [
+    "contemporary",
+    "contemporary",
+    "contemporary",
+    "-"
+   ],
+   [
+    "create",
+    "creation / creativity",
+    "creative",
+    "creatively"
+   ],
+   [
+    "culture",
+    "culture",
+    "cultural",
+    "culturally"
+   ],
+   [
+    "employ",
+    "employer / employee / employment",
+    "employed / unemployed",
+    "-"
+   ],
+   [
+    "entertain",
+    "entertainment / entertainer",
+    "entertaining",
+    "-"
+   ],
+   [
+    "evident",
+    "evidence",
+    "evident",
+    "evidently"
+   ],
+   [
+    "explore",
+    "exploration / explorer",
+    "exploratory",
+    "-"
+   ],
+   [
+    "fail",
+    "failure",
+    "failed",
+    "-"
+   ],
+   [
+    "flexible",
+    "flexibility",
+    "flexible",
+    "flexibly"
+   ],
+   [
+    "inherit",
+    "heritage / inheritance",
+    "inherited",
+    "-"
+   ],
+   [
+    "impact",
+    "impact",
+    "impactful",
+    "-"
+   ],
+   [
+    "instruct",
+    "instrument / instruction",
+    "instrumental",
+    "-"
+   ],
+   [
+    "literal",
+    "literature",
+    "literal / literary",
+    "literally"
+   ],
+   [
+    "mean",
+    "meaning",
+    "meaningful / meaningless",
+    "meaningfully"
+   ],
+   [
+    "music",
+    "music / musician",
+    "musical",
+    "musically"
+   ],
+   [
+    "neurology",
+    "neuroscience / neuroscientist",
+    "neural",
+    "-"
+   ],
+   [
+    "judge",
+    "judgement",
+    "judgmental / non-judgmental",
+    "-"
+   ],
+   [
+    "pass",
+    "passivity",
+    "passive",
+    "passively"
+   ],
+   [
+    "psychology",
+    "psychologist",
+    "psychological",
+    "psychologically"
+   ],
+   [
+    "require",
+    "requirement",
+    "required",
+    "-"
+   ],
+   [
+    "resist",
+    "resilience",
+    "resilient",
+    "-"
+   ],
+   [
+    "strong",
+    "strength",
+    "strong",
+    "strongly"
+   ],
+   [
+    "strengthen",
+    "strength",
+    "strengthened",
+    "-"
+   ],
+   [
+    "value",
+    "value",
+    "valuable / invaluable",
+    "-"
+   ],
+   [
+    "volunteer",
+    "volunteer / volunteering",
+    "voluntary",
+    "voluntarily"
+   ],
+   [
+    "express",
+    "expression / self-expression",
+    "expressive",
+    "expressively"
+   ],
+   [
+    "recover",
+    "recovery",
+    "recovered",
+    "-"
+   ],
+   [
+    "perform",
+    "performance / performer",
+    "performing",
+    "-"
+   ],
+   [
+    "rehearse",
+    "rehearsal",
+    "rehearsed",
+    "-"
+   ],
+   [
+    "authentic",
+    "authenticity",
+    "authentic",
+    "authentically"
+   ],
+   [
+    "engage",
+    "engagement",
+    "engaged / engaging",
+    "-"
+   ],
+   [
+    "measure",
+    "measurement",
+    "measurable",
+    "measurably"
+   ],
+   [
+    "emotion",
+    "emotion",
+    "emotional",
+    "emotionally"
+   ],
+   [
+    "access",
+    "access / accessibility",
+    "accessible",
+    "-"
+   ]
+  ]
+ },
+ "7": {
+  "syn_page": 154,
+  "wf_page": 156,
+  "syn": [
+   [
+    "access",
+    "entry, admission, admittance",
+    "denial, exclusion, restriction"
+   ],
+   [
+    "competitive",
+    "ambitious, driven, striving",
+    "noncompetitive, unambitious, indifferent"
+   ],
+   [
+    "enjoyment",
+    "pleasure, delight, satisfaction, joy",
+    "displeasure, boredom, dislike"
+   ],
+   [
+    "inactive",
+    "idle, sedentary, sluggish",
+    "active, energetic, lively"
+   ],
+   [
+    "life skill",
+    "practical skill, everyday skill",
+    "nothing"
+   ],
+   [
+    "psychological",
+    "mental, emotional",
+    "physical, bodily"
+   ],
+   [
+    "academic",
+    "educational, scholarly, school-related",
+    "practical, non-academic"
+   ],
+   [
+    "beneficial",
+    "helpful, useful, advantageous",
+    "harmful, damaging, useless"
+   ],
+   [
+    "compulsory",
+    "obligatory, mandatory, required",
+    "optional, voluntary"
+   ],
+   [
+    "consistent",
+    "steady, regular, reliable",
+    "inconsistent, irregular, changeable"
+   ],
+   [
+    "crisis",
+    "emergency, disaster, critical situation",
+    "calm, stability"
+   ],
+   [
+    "disengage",
+    "withdraw, detach, pull out",
+    "engage, join in, take part"
+   ],
+   [
+    "endurance",
+    "stamina, staying power, toughness",
+    "weakness, fragility"
+   ],
+   [
+    "expand",
+    "enlarge, widen, increase",
+    "reduce, shrink, narrow"
+   ],
+   [
+    "failure",
+    "defeat, collapse, setback",
+    "success, achievement"
+   ],
+   [
+    "genuinely",
+    "truly, sincerely, honestly",
+    "falsely, insincerely"
+   ],
+   [
+    "gracefully",
+    "elegantly, politely, with dignity",
+    "clumsily, rudely, awkwardly"
+   ],
+   [
+    "harshly",
+    "severely, cruelly, roughly",
+    "gently, kindly, mildly"
+   ],
+   [
+    "increasingly",
+    "more and more, progressively, steadily",
+    "decreasingly, less and less"
+   ],
+   [
+    "intense",
+    "extreme, strong, fierce",
+    "mild, weak, gentle"
+   ],
+   [
+    "persevere",
+    "persist, keep going, carry on",
+    "give up, quit, surrender"
+   ],
+   [
+    "recommend",
+    "suggest, advise, propose",
+    "discourage, warn against"
+   ],
+   [
+    "significant",
+    "important, major, notable",
+    "insignificant, minor, trivial"
+   ],
+   [
+    "transfer",
+    "move, shift, pass on",
+    "keep, stay"
+   ],
+   [
+    "opportunity",
+    "chance, opening, possibility",
+    "obstacle, disadvantage"
+   ],
+   [
+    "peer",
+    "equal, contemporary, classmate",
+    "superior, elder"
+   ],
+   [
+    "target",
+    "goal, aim, objective",
+    "nothing"
+   ],
+   [
+    "strength",
+    "power, force, might",
+    "weakness, frailty"
+   ],
+   [
+    "professional",
+    "expert, skilled, qualified",
+    "amateur, unskilled"
+   ],
+   [
+    "social",
+    "communal, public, collective",
+    "solitary, private, antisocial"
+   ]
+  ],
+  "wf": [
+   [
+    "act",
+    "action / activity / actor",
+    "active / inactive",
+    "actively"
+   ],
+   [
+    "activate",
+    "activation",
+    "activated / deactivated",
+    "-"
+   ],
+   [
+    "compete",
+    "competition / competitor / competitiveness",
+    "competitive",
+    "competitively"
+   ],
+   [
+    "competent",
+    "competence",
+    "competent",
+    "competently"
+   ],
+   [
+    "participate",
+    "participation / participant",
+    "participatory",
+    "-"
+   ],
+   [
+    "motivate",
+    "motivation / motive",
+    "motivated / motivating",
+    "-"
+   ],
+   [
+    "signify",
+    "significance",
+    "significant",
+    "significantly"
+   ],
+   [
+    "include",
+    "inclusion",
+    "inclusive",
+    "inclusively"
+   ],
+   [
+    "access",
+    "access / accessibility",
+    "accessible",
+    "-"
+   ],
+   [
+    "enjoy",
+    "enjoyment",
+    "enjoyable",
+    "enjoyably"
+   ],
+   [
+    "psychology",
+    "psychology / psychologist",
+    "psychological",
+    "psychologically"
+   ],
+   [
+    "academy",
+    "academy",
+    "academic",
+    "academically"
+   ],
+   [
+    "adult",
+    "adulthood / adult",
+    "adult",
+    "-"
+   ],
+   [
+    "belong",
+    "belonging / belongings",
+    "-",
+    "-"
+   ],
+   [
+    "benefit",
+    "benefit",
+    "beneficial",
+    "beneficially"
+   ],
+   [
+    "coordinate",
+    "coordination / coordinator",
+    "coordinated",
+    "-"
+   ],
+   [
+    "disengage",
+    "disengagement",
+    "disengaged",
+    "-"
+   ],
+   [
+    "educate",
+    "education / educator",
+    "educational",
+    "educationally"
+   ],
+   [
+    "emotion",
+    "emotion",
+    "emotional",
+    "emotionally"
+   ],
+   [
+    "endure",
+    "endurance",
+    "enduring",
+    "-"
+   ],
+   [
+    "expand",
+    "expansion",
+    "expansive",
+    "expansively"
+   ],
+   [
+    "fail",
+    "failure",
+    "failed",
+    "-"
+   ],
+   [
+    "grace",
+    "grace",
+    "graceful",
+    "gracefully"
+   ],
+   [
+    "harsh",
+    "harshness",
+    "harsh",
+    "harshly"
+   ],
+   [
+    "increase",
+    "increase",
+    "increasing",
+    "increasingly"
+   ],
+   [
+    "intense",
+    "intensity",
+    "intense / intensive",
+    "intensely / intensively"
+   ],
+   [
+    "lead",
+    "leader / leadership",
+    "leading",
+    "-"
+   ],
+   [
+    "manage",
+    "management / manager",
+    "manageable",
+    "-"
+   ],
+   [
+    "recommend",
+    "recommendation",
+    "recommended",
+    "-"
+   ],
+   [
+    "persevere",
+    "perseverance",
+    "persevering",
+    "perseveringly"
+   ],
+   [
+    "predict",
+    "prediction / predictor",
+    "predictable",
+    "predictably"
+   ],
+   [
+    "profession",
+    "profession / professional",
+    "professional",
+    "professionally"
+   ],
+   [
+    "strong",
+    "strength",
+    "strong",
+    "strongly"
+   ],
+   [
+    "strengthen",
+    "strength",
+    "strengthened",
+    "-"
+   ],
+   [
+    "society",
+    "society",
+    "social",
+    "socially"
+   ],
+   [
+    "transfer",
+    "transfer / transference",
+    "transferable",
+    "-"
+   ],
+   [
+    "simple",
+    "simplicity",
+    "simple",
+    "simply"
+   ],
+   [
+    "simplify",
+    "simplification",
+    "simplified",
+    "-"
+   ],
+   [
+    "dramatic",
+    "drama / dramatist",
+    "dramatic",
+    "dramatically"
+   ],
+   [
+    "create",
+    "creation / creativity",
+    "creative",
+    "creatively"
+   ]
+  ]
+ },
+ "8": {
+  "syn_page": 170,
+  "wf_page": 172,
+  "syn": [
+   [
+    "achievement",
+    "accomplishment, success, feat",
+    "failure, defeat"
+   ],
+   [
+    "insist",
+    "demand, maintain, stress",
+    "give in, yield, agree"
+   ],
+   [
+    "struggle",
+    "strive, battle, fight, find it hard",
+    "cope easily, manage easily"
+   ],
+   [
+    "ache",
+    "hurt, pain, throb",
+    "feel fine, soothe"
+   ],
+   [
+    "admit",
+    "confess, acknowledge, accept",
+    "deny, hide, refuse"
+   ],
+   [
+    "capable",
+    "able, competent, skilled",
+    "incapable, unable, incompetent"
+   ],
+   [
+    "comfort",
+    "ease, relief, consolation",
+    "discomfort, hardship, distress"
+   ],
+   [
+    "considerably",
+    "greatly, significantly, substantially",
+    "slightly, hardly, barely"
+   ],
+   [
+    "defeat",
+    "loss, failure, beating",
+    "victory, win, triumph"
+   ],
+   [
+    "determined",
+    "resolute, firm, persistent",
+    "hesitant, undecided, weak-willed"
+   ],
+   [
+    "effort",
+    "energy, exertion, work",
+    "ease, laziness, idleness"
+   ],
+   [
+    "exhausted",
+    "worn out, drained, very tired",
+    "energetic, fresh, lively"
+   ],
+   [
+    "gentle",
+    "soft, mild, light",
+    "harsh, rough, strong"
+   ],
+   [
+    "immediate",
+    "instant, direct, nearest",
+    "delayed, distant, later"
+   ],
+   [
+    "initial",
+    "first, early, opening",
+    "final, last, closing"
+   ],
+   [
+    "meaningful",
+    "significant, worthwhile, purposeful",
+    "meaningless, pointless, trivial"
+   ],
+   [
+    "minor",
+    "small, slight, unimportant",
+    "major, serious, significant"
+   ],
+   [
+    "obstacle",
+    "barrier, hurdle, difficulty",
+    "help, aid, advantage"
+   ],
+   [
+    "occasional",
+    "infrequent, rare, irregular",
+    "frequent, constant, regular"
+   ],
+   [
+    "overcome",
+    "defeat, conquer, beat, get over",
+    "give in to, surrender to"
+   ],
+   [
+    "pride",
+    "self-respect, satisfaction, dignity",
+    "shame, humility, embarrassment"
+   ],
+   [
+    "realise",
+    "understand, recognise, notice",
+    "ignore, overlook, misunderstand"
+   ],
+   [
+    "stillness",
+    "calm, silence, quiet",
+    "movement, noise, activity"
+   ],
+   [
+    "unexpected",
+    "surprising, sudden, unforeseen",
+    "expected, predictable, planned"
+   ],
+   [
+    "uneven",
+    "irregular, bumpy, patchy even, smooth, regular",
+    ""
+   ],
+   [
+    "contribute",
+    "add, give, donate, help take, withdraw, harm",
+    ""
+   ],
+   [
+    "shimmer",
+    "glisten, sparkle, glow darken, fade, dull",
+    ""
+   ],
+   [
+    "navigate",
+    "steer, find a way through, guide get lost, wander",
+    ""
+   ]
+  ],
+  "wf": [
+   [
+    "achieve",
+    "achievement",
+    "achievable",
+    "-"
+   ],
+   [
+    "insist",
+    "insistence",
+    "insistent",
+    "insistently"
+   ],
+   [
+    "struggle",
+    "struggle",
+    "struggling",
+    "-"
+   ],
+   [
+    "admit",
+    "admission",
+    "admitted",
+    "admittedly"
+   ],
+   [
+    "capable",
+    "capability",
+    "capable",
+    "-"
+   ],
+   [
+    "comfort",
+    "comfort",
+    "comfortable / uncomfortable",
+    "comfortably"
+   ],
+   [
+    "consider",
+    "consideration",
+    "considerable",
+    "considerably"
+   ],
+   [
+    "contribute",
+    "contribution / contributor",
+    "contributory",
+    "-"
+   ],
+   [
+    "defeat",
+    "defeat",
+    "defeated",
+    "-"
+   ],
+   [
+    "determine",
+    "determination",
+    "determined",
+    "determinedly"
+   ],
+   [
+    "direct",
+    "direction / director",
+    "direct",
+    "directly"
+   ],
+   [
+    "distance",
+    "distance",
+    "distant",
+    "-"
+   ],
+   [
+    "exhaust",
+    "exhaustion",
+    "exhausted / exhausting",
+    "-"
+   ],
+   [
+    "experience",
+    "experience",
+    "experienced / inexperienced",
+    "-"
+   ],
+   [
+    "focus",
+    "focus",
+    "focused",
+    "-"
+   ],
+   [
+    "fulfil",
+    "fulfilment",
+    "fulfilled / fulfilling",
+    "-"
+   ],
+   [
+    "gentle",
+    "gentleness",
+    "gentle",
+    "gently"
+   ],
+   [
+    "immediate",
+    "immediacy",
+    "immediate",
+    "immediately"
+   ],
+   [
+    "initial",
+    "initial / initiative",
+    "initial",
+    "initially"
+   ],
+   [
+    "mean",
+    "meaning",
+    "meaningful",
+    "meaningfully"
+   ],
+   [
+    "navigate",
+    "navigation / navigator",
+    "navigable",
+    "-"
+   ],
+   [
+    "occasion",
+    "occasion",
+    "occasional",
+    "occasionally"
+   ],
+   [
+    "overcome",
+    "-",
+    "overcome",
+    "-"
+   ],
+   [
+    "body",
+    "body",
+    "physical / bodily",
+    "physically"
+   ],
+   [
+    "proud",
+    "pride",
+    "proud",
+    "proudly"
+   ],
+   [
+    "realise",
+    "realisation",
+    "realistic",
+    "realistically"
+   ],
+   [
+    "still",
+    "stillness",
+    "still",
+    "still"
+   ],
+   [
+    "stress",
+    "stress / stressor",
+    "stressful / stressed",
+    "-"
+   ],
+   [
+    "expect",
+    "expectation",
+    "expected / unexpected",
+    "unexpectedly"
+   ],
+   [
+    "will",
+    "willingness",
+    "willing / unwilling",
+    "willingly"
+   ],
+   [
+    "effort",
+    "effort",
+    "effortless",
+    "effortlessly"
+   ],
+   [
+    "satisfy",
+    "satisfaction",
+    "satisfied / satisfactory",
+    "satisfactorily"
+   ],
+   [
+    "excite",
+    "excitement",
+    "excited / exciting",
+    "excitedly"
+   ],
+   [
+    "curious",
+    "curiosity",
+    "curious",
+    "curiously"
+   ],
+   [
+    "reflect",
+    "reflection",
+    "reflective",
+    "reflectively"
+   ],
+   [
+    "persuade",
+    "persuasion",
+    "persuasive",
+    "persuasively"
+   ]
+  ]
+ },
+ "9": {
+  "syn_page": 196,
+  "wf_page": 198,
+  "syn": [
+   [
+    "accumulated",
+    "collected, amassed, piled up, gathered",
+    "scattered, dispersed"
+   ],
+   [
+    "devotion",
+    "dedication, commitment, loyalty",
+    "indifference, neglect"
+   ],
+   [
+    "encoded",
+    "embedded, recorded, inscribed, encrypted",
+    "decoded, deciphered"
+   ],
+   [
+    "inscribed",
+    "carved, engraved, etched, recorded",
+    "erased, deleted"
+   ],
+   [
+    "massive",
+    "enormous, huge, gigantic, colossal",
+    "tiny, minute, small"
+   ],
+   [
+    "representative",
+    "delegate, envoy, proxy, symbol",
+    "nothing"
+   ],
+   [
+    "abstract",
+    "theoretical, conceptual, intangible",
+    "concrete, real, tangible"
+   ],
+   [
+    "ambition",
+    "aspiration, drive, goal",
+    "laziness, apathy, contentment"
+   ],
+   [
+    "appreciate",
+    "value, admire, recognise",
+    "ignore, undervalue, despise"
+   ],
+   [
+    "civilization",
+    "culture, society, nation",
+    "barbarism, wilderness"
+   ],
+   [
+    "continuity",
+    "persistence, succession, flow",
+    "break, interruption, change"
+   ],
+   [
+    "enormous",
+    "huge, vast, immense",
+    "tiny, small, minute"
+   ],
+   [
+    "era",
+    "age, period, epoch",
+    "moment, instant"
+   ],
+   [
+    "heritage",
+    "legacy, tradition, inheritance",
+    "novelty, modernity"
+   ],
+   [
+    "impress",
+    "amaze, move, astonish",
+    "bore, disappoint"
+   ],
+   [
+    "influence",
+    "affect, shape, sway",
+    "ignore, have no effect on"
+   ],
+   [
+    "interpret",
+    "explain, understand, translate",
+    "misunderstand, misread"
+   ],
+   [
+    "observe",
+    "watch, notice, see",
+    "ignore, overlook, miss"
+   ],
+   [
+    "preserve",
+    "protect, keep, conserve",
+    "destroy, damage, waste"
+   ],
+   [
+    "reign",
+    "rule, sovereignty, power",
+    "downfall, overthrow"
+   ],
+   [
+    "significant",
+    "important, major, notable",
+    "trivial, minor, insignificant"
+   ],
+   [
+    "silence",
+    "quiet, calm, hush",
+    "noise, sound, din"
+   ],
+   [
+    "stillness",
+    "calm, peace, motionlessness",
+    "movement, activity, noise"
+   ],
+   [
+    "survive",
+    "last, endure, live on",
+    "perish, die, vanish"
+   ],
+   [
+    "vast",
+    "huge, immense, extensive",
+    "small, tiny, limited"
+   ],
+   [
+    "stretch",
+    "extend, spread, reach",
+    "shrink, contract"
+   ],
+   [
+    "landmark",
+    "monument, sight, attraction",
+    "nothing"
+   ]
+  ],
+  "wf": [
+   [
+    "accumulate",
+    "accumulation",
+    "accumulated / accumulative",
+    "-"
+   ],
+   [
+    "devote",
+    "devotion",
+    "devoted",
+    "devotedly"
+   ],
+   [
+    "encode",
+    "encoding",
+    "encoded",
+    "-"
+   ],
+   [
+    "inscribe",
+    "inscription",
+    "inscribed",
+    "-"
+   ],
+   [
+    "mass",
+    "mass",
+    "massive",
+    "massively"
+   ],
+   [
+    "represent",
+    "representation / representative",
+    "representative",
+    "-"
+   ],
+   [
+    "achieve",
+    "achievement",
+    "achievable",
+    "-"
+   ],
+   [
+    "ambition",
+    "ambition",
+    "ambitious",
+    "ambitiously"
+   ],
+   [
+    "appreciate",
+    "appreciation",
+    "appreciative",
+    "appreciatively"
+   ],
+   [
+    "civilise",
+    "civilisation",
+    "civilised",
+    "-"
+   ],
+   [
+    "continue",
+    "continuity / continuation",
+    "continuous / continual",
+    "continuously / continually"
+   ],
+   [
+    "enormous",
+    "enormity",
+    "enormous",
+    "enormously"
+   ],
+   [
+    "generate",
+    "generation",
+    "generative",
+    "-"
+   ],
+   [
+    "history",
+    "history / historian",
+    "historical / historic",
+    "historically"
+   ],
+   [
+    "identify",
+    "identity / identification",
+    "identical",
+    "identically"
+   ],
+   [
+    "impress",
+    "impression",
+    "impressive",
+    "impressively"
+   ],
+   [
+    "influence",
+    "influence",
+    "influential",
+    "influentially"
+   ],
+   [
+    "interpret",
+    "interpretation / interpreter",
+    "interpretive",
+    "-"
+   ],
+   [
+    "observe",
+    "observation / observer",
+    "observant",
+    "observantly"
+   ],
+   [
+    "preserve",
+    "preservation",
+    "preserved",
+    "-"
+   ],
+   [
+    "significant",
+    "significance",
+    "significant",
+    "significantly"
+   ],
+   [
+    "silence",
+    "silence",
+    "silent",
+    "silently"
+   ],
+   [
+    "survive",
+    "survival / survivor",
+    "surviving",
+    "-"
+   ],
+   [
+    "value",
+    "value",
+    "valuable",
+    "-"
+   ],
+   [
+    "vast",
+    "vastness",
+    "vast",
+    "vastly"
+   ],
+   [
+    "stretch",
+    "stretch",
+    "stretched",
+    "-"
+   ]
+  ]
+ },
+ "10": {
+  "syn_page": 214,
+  "wf_page": 216,
+  "syn": [
+   [
+    "accessible",
+    "reachable, available, easy to use",
+    "inaccessible, unreachable, restricted"
+   ],
+   [
+    "artifact",
+    "relic, object, antique, piece",
+    "modern item, copy"
+   ],
+   [
+    "chronological",
+    "in time order, sequential, ordered",
+    "random, jumbled, out of order"
+   ],
+   [
+    "conservation",
+    "preservation, protection, care",
+    "destruction, neglect, damage"
+   ],
+   [
+    "curator",
+    "keeper, custodian, manager",
+    "visitor"
+   ],
+   [
+    "dynasty",
+    "ruling family, royal house, line of kings",
+    "nothing"
+   ],
+   [
+    "multilingual",
+    "polyglot, in several languages",
+    "monolingual, unilingual"
+   ],
+   [
+    "ancient",
+    "old, antique, early",
+    "modern, recent, contemporary"
+   ],
+   [
+    "breathtaking",
+    "amazing, stunning, spectacular",
+    "dull, ordinary, unremarkable"
+   ],
+   [
+    "colossal",
+    "gigantic, huge, giant",
+    "tiny, small, little"
+   ],
+   [
+    "develop",
+    "grow, evolve, advance",
+    "decline, shrink, stop"
+   ],
+   [
+    "display",
+    "show, exhibit, present",
+    "hide, conceal, store"
+   ],
+   [
+    "ensure",
+    "guarantee, make sure, secure",
+    "risk, endanger"
+   ],
+   [
+    "impressive",
+    "striking, remarkable, powerful",
+    "unimpressive, ordinary, dull"
+   ],
+   [
+    "memorable",
+    "unforgettable, notable, striking",
+    "forgettable, ordinary, unremarkable"
+   ],
+   [
+    "ordinary",
+    "common, usual, normal",
+    "extraordinary, special, unusual"
+   ],
+   [
+    "preserve",
+    "conserve, protect, maintain",
+    "destroy, damage, neglect"
+   ],
+   [
+    "recognise",
+    "identify, acknowledge, admit",
+    "ignore, overlook, deny"
+   ],
+   [
+    "remarkable",
+    "extraordinary, notable, striking",
+    "ordinary, unremarkable, dull"
+   ],
+   [
+    "restore",
+    "repair, renovate, rebuild",
+    "damage, destroy, ruin"
+   ],
+   [
+    "royal",
+    "kingly, regal, imperial",
+    "common, ordinary"
+   ],
+   [
+    "variety",
+    "range, diversity, assortment",
+    "sameness, uniformity"
+   ],
+   [
+    "treasure",
+    "valuable, prize, riches",
+    "rubbish, junk"
+   ],
+   [
+    "scale",
+    "size, extent, magnitude",
+    "nothing"
+   ],
+   [
+    "structure",
+    "framework, arrangement, design",
+    "chaos, disorder"
+   ],
+   [
+    "latest",
+    "newest, most recent, up-to-date",
+    "oldest, earliest, outdated"
+   ]
+  ],
+  "wf": [
+   [
+    "access",
+    "access / accessibility",
+    "accessible / inaccessible",
+    "-"
+   ],
+   [
+    "art",
+    "artifact / artefact",
+    "artificial",
+    "artificially"
+   ],
+   [
+    "archaeology",
+    "archaeology / archaeologist",
+    "archaeological",
+    "archaeologically"
+   ],
+   [
+    "chronology",
+    "chronology",
+    "chronological",
+    "chronologically"
+   ],
+   [
+    "conserve",
+    "conservation / conservator",
+    "conservative",
+    "conservatively"
+   ],
+   [
+    "curate",
+    "curation / curator",
+    "curatorial",
+    "-"
+   ],
+   [
+    "dynasty",
+    "dynasty",
+    "dynastic",
+    "-"
+   ],
+   [
+    "language",
+    "language",
+    "monolingual / bilingual / multilingual",
+    "-"
+   ],
+   [
+    "impress",
+    "impression",
+    "impressive",
+    "impressively"
+   ],
+   [
+    "interact",
+    "interaction",
+    "interactive",
+    "interactively"
+   ],
+   [
+    "memory",
+    "memory / memorial",
+    "memorable",
+    "memorably"
+   ],
+   [
+    "narrate",
+    "narrative / narrator / narration",
+    "narrative",
+    "-"
+   ],
+   [
+    "recognise",
+    "recognition",
+    "recognisable",
+    "recognisably"
+   ],
+   [
+    "remark",
+    "remark",
+    "remarkable",
+    "remarkably"
+   ],
+   [
+    "restore",
+    "restoration / restorer",
+    "restored",
+    "-"
+   ],
+   [
+    "vary",
+    "variety / variation",
+    "various / varied",
+    "variously"
+   ],
+   [
+    "structure",
+    "structure",
+    "structural",
+    "structurally"
+   ],
+   [
+    "develop",
+    "development / developer",
+    "developing / developed",
+    "-"
+   ],
+   [
+    "display",
+    "display",
+    "displayed",
+    "-"
+   ],
+   [
+    "ensure",
+    "-",
+    "ensured",
+    "-"
+   ]
+  ]
+ },
+ "11": {
+  "syn_page": 230,
+  "wf_page": 233,
+  "syn": [
+   [
+    "claim",
+    "statement, assertion, allegation",
+    "fact, truth, proof, denial"
+   ],
+   [
+    "consistently",
+    "steadily, regularly, reliably",
+    "inconsistently, rarely, occasionally"
+   ],
+   [
+    "media literacy",
+    "critical media awareness, information literacy",
+    "media illiteracy, media ignorance"
+   ],
+   [
+    "nostalgia",
+    "longing, sentimentality, yearning",
+    "indifference, forgetfulness"
+   ],
+   [
+    "pride",
+    "self-respect, satisfaction, honour",
+    "shame, humility"
+   ],
+   [
+    "priority",
+    "importance, precedence, first concern",
+    "triviality, neglect"
+   ],
+   [
+    "significant",
+    "important, major, notable, considerable",
+    "unimportant, minor, trivial"
+   ],
+   [
+    "verify",
+    "check, prove, confirm",
+    "ignore, disprove, reject"
+   ],
+   [
+    "accurate",
+    "correct, precise, exact",
+    "inaccurate, wrong, false"
+   ],
+   [
+    "accumulate",
+    "gather, collect, build up",
+    "scatter, disperse, spend"
+   ],
+   [
+    "consult",
+    "ask, refer to, check with",
+    "ignore, disregard"
+   ],
+   [
+    "deliberate",
+    "intentional, planned, careful",
+    "accidental, unplanned, careless"
+   ],
+   [
+    "detailed",
+    "thorough, full, in-depth",
+    "brief, vague, general"
+   ],
+   [
+    "distinguish",
+    "differentiate, tell apart, discriminate",
+    "confuse, mix up"
+   ],
+   [
+    "distort",
+    "twist, falsify, misrepresent",
+    "clarify, represent accurately"
+   ],
+   [
+    "exaggerated",
+    "overstated, inflated, overblown",
+    "understated, accurate, modest"
+   ],
+   [
+    "extreme",
+    "severe, radical, intense",
+    "moderate, mild, balanced"
+   ],
+   [
+    "measured",
+    "restrained, careful, balanced",
+    "extreme, careless, wild"
+   ],
+   [
+    "misinformation",
+    "false information, rumours, lies",
+    "facts, truth, accurate information"
+   ],
+   [
+    "promote",
+    "encourage, support, advance",
+    "discourage, hinder, hold back"
+   ],
+   [
+    "provoke",
+    "cause, trigger, stir up",
+    "calm, soothe, prevent"
+   ],
+   [
+    "rapidly",
+    "quickly, fast, swiftly",
+    "slowly, gradually, steadily"
+   ],
+   [
+    "reliable",
+    "trustworthy, dependable, sound",
+    "unreliable, doubtful, untrustworthy"
+   ],
+   [
+    "risk",
+    "endanger, threaten, gamble",
+    "protect, secure, safeguard"
+   ],
+   [
+    "unfold",
+    "develop, emerge, take place",
+    "conceal, fold, stay hidden"
+   ],
+   [
+    "myth",
+    "legend, false belief, fiction",
+    "fact, reality, truth"
+   ]
+  ],
+  "wf": [
+   [
+    "claim",
+    "claim / claimant",
+    "claimed",
+    "-"
+   ],
+   [
+    "consist",
+    "consistency",
+    "consistent",
+    "consistently"
+   ],
+   [
+    "literate",
+    "literacy",
+    "literate",
+    "-"
+   ],
+   [
+    "priority",
+    "priority",
+    "prioritised",
+    "-"
+   ],
+   [
+    "prioritise",
+    "prioritisation",
+    "prioritised",
+    "-"
+   ],
+   [
+    "significant",
+    "significance",
+    "significant",
+    "significantly"
+   ],
+   [
+    "verify",
+    "verification",
+    "verified",
+    "-"
+   ],
+   [
+    "accurate",
+    "accuracy",
+    "accurate",
+    "accurately"
+   ],
+   [
+    "accumulate",
+    "accumulation",
+    "accumulated",
+    "-"
+   ],
+   [
+    "consult",
+    "consultation / consultant",
+    "consultative",
+    "-"
+   ],
+   [
+    "deliberate",
+    "deliberation",
+    "deliberate",
+    "deliberately"
+   ],
+   [
+    "detail",
+    "detail",
+    "detailed",
+    "in detail"
+   ],
+   [
+    "distinguish",
+    "distinction",
+    "distinguished / distinctive",
+    "distinctively"
+   ],
+   [
+    "distort",
+    "distortion",
+    "distorted",
+    "-"
+   ],
+   [
+    "exaggerate",
+    "exaggeration",
+    "exaggerated",
+    "-"
+   ],
+   [
+    "emotion",
+    "emotion",
+    "emotional",
+    "emotionally"
+   ],
+   [
+    "extreme",
+    "extreme / extremist",
+    "extreme",
+    "extremely"
+   ],
+   [
+    "measure",
+    "measure / measurement",
+    "measured",
+    "-"
+   ],
+   [
+    "inform",
+    "information / misinformation",
+    "informative",
+    "-"
+   ],
+   [
+    "promote",
+    "promotion",
+    "promotional",
+    "-"
+   ],
+   [
+    "provoke",
+    "provocation",
+    "provocative",
+    "provocatively"
+   ],
+   [
+    "rapid",
+    "rapidity",
+    "rapid",
+    "rapidly"
+   ],
+   [
+    "rely",
+    "reliability",
+    "reliable",
+    "reliably"
+   ],
+   [
+    "remark",
+    "remark",
+    "remarkable",
+    "remarkably"
+   ],
+   [
+    "unfold",
+    "-",
+    "unfolded",
+    "-"
+   ],
+   [
+    "question",
+    "question / questioning",
+    "questionable",
+    "-"
+   ],
+   [
+    "public",
+    "public / publicity",
+    "public",
+    "publicly"
+   ],
+   [
+    "react",
+    "reaction",
+    "reactive",
+    "-"
+   ]
+  ]
+ },
+ "12": {
+  "syn_page": 246,
+  "wf_page": 248,
+  "syn": [
+   [
+    "accuracy",
+    "correctness, precision, exactness",
+    "inaccuracy, error, mistake"
+   ],
+   [
+    "documentation",
+    "records, evidence, paperwork",
+    "neglect, oversight"
+   ],
+   [
+    "excavation",
+    "dig, digging, unearthing",
+    "burial, covering"
+   ],
+   [
+    "fragile",
+    "delicate, breakable, brittle",
+    "strong, sturdy, durable"
+   ],
+   [
+    "remarkable",
+    "extraordinary, notable, striking",
+    "ordinary, unremarkable, common"
+   ],
+   [
+    "submerged",
+    "underwater, sunken, drowned",
+    "exposed, uncovered, above water"
+   ],
+   [
+    "abroad",
+    "overseas, in another country",
+    "at home, locally"
+   ],
+   [
+    "alongside",
+    "beside, together with, next to",
+    "apart from, away from"
+   ],
+   [
+    "analyze",
+    "examine, study, investigate",
+    "ignore, overlook"
+   ],
+   [
+    "consent",
+    "permission, approval, agreement",
+    "refusal, ban, objection"
+   ],
+   [
+    "discovery",
+    "finding, breakthrough, find",
+    "loss, concealment"
+   ],
+   [
+    "enigmatic",
+    "mysterious, puzzling, cryptic",
+    "clear, obvious, plain"
+   ],
+   [
+    "expert",
+    "specialist, authority, professional",
+    "amateur, beginner, novice"
+   ],
+   [
+    "expire",
+    "end, run out, lapse",
+    "begin, start, continue"
+   ],
+   [
+    "extraordinary",
+    "remarkable, amazing, exceptional",
+    "ordinary, common, usual"
+   ],
+   [
+    "manage",
+    "handle, control, run",
+    "neglect, mismanage"
+   ],
+   [
+    "moderation",
+    "checking, control, restraint",
+    "excess, extremism"
+   ],
+   [
+    "official",
+    "formal, authorised, approved",
+    "unofficial, informal, private"
+   ],
+   [
+    "permanently",
+    "forever, for good, lastingly",
+    "temporarily, briefly"
+   ],
+   [
+    "preservation",
+    "conservation, protection, safeguarding",
+    "destruction, decay"
+   ],
+   [
+    "remove",
+    "delete, take away, clear",
+    "add, keep, install"
+   ],
+   [
+    "royal",
+    "kingly, regal, majestic",
+    "common, ordinary"
+   ],
+   [
+    "sealed",
+    "closed, shut, locked",
+    "open, unsealed"
+   ],
+   [
+    "threaten",
+    "endanger, menace, put at risk",
+    "protect, safeguard"
+   ],
+   [
+    "transform",
+    "change, convert, alter",
+    "keep, preserve, maintain"
+   ],
+   [
+    "uncover",
+    "reveal, discover, expose",
+    "hide, bury, conceal"
+   ],
+   [
+    "viral",
+    "widely shared, spreading fast, popular",
+    "unknown, unnoticed"
+   ]
+  ],
+  "wf": [
+   [
+    "accurate",
+    "accuracy",
+    "accurate",
+    "accurately"
+   ],
+   [
+    "document",
+    "document / documentation",
+    "documented",
+    "-"
+   ],
+   [
+    "excavate",
+    "excavation / excavator",
+    "excavated",
+    "-"
+   ],
+   [
+    "fragile",
+    "fragility",
+    "fragile",
+    "-"
+   ],
+   [
+    "remark",
+    "remark",
+    "remarkable",
+    "remarkably"
+   ],
+   [
+    "submerge",
+    "submergence",
+    "submerged",
+    "-"
+   ],
+   [
+    "academy",
+    "academy / academic",
+    "academic",
+    "academically"
+   ],
+   [
+    "analyse",
+    "analysis / analyst",
+    "analytical",
+    "analytically"
+   ],
+   [
+    "consent",
+    "consent",
+    "-",
+    "-"
+   ],
+   [
+    "discover",
+    "discovery / discoverer",
+    "discovered",
+    "-"
+   ],
+   [
+    "expert",
+    "expert / expertise",
+    "expert",
+    "expertly"
+   ],
+   [
+    "expire",
+    "expiry / expiration",
+    "expired",
+    "-"
+   ],
+   [
+    "extraordinary",
+    "-",
+    "extraordinary",
+    "extraordinarily"
+   ],
+   [
+    "manage",
+    "management / manager",
+    "manageable",
+    "-"
+   ],
+   [
+    "moderate",
+    "moderation / moderator",
+    "moderate",
+    "moderately"
+   ],
+   [
+    "official",
+    "official / officialdom",
+    "official",
+    "officially"
+   ],
+   [
+    "permanent",
+    "permanence",
+    "permanent",
+    "permanently"
+   ],
+   [
+    "preserve",
+    "preservation",
+    "preserved",
+    "-"
+   ],
+   [
+    "publish",
+    "publication / publisher",
+    "published",
+    "-"
+   ],
+   [
+    "organise",
+    "organisation / organiser",
+    "organised",
+    "-"
+   ],
+   [
+    "remove",
+    "removal",
+    "removable",
+    "-"
+   ],
+   [
+    "specialise",
+    "specialist / specialisation",
+    "specialised",
+    "-"
+   ],
+   [
+    "threaten",
+    "threat",
+    "threatening",
+    "threateningly"
+   ],
+   [
+    "transform",
+    "transformation",
+    "transformed",
+    "-"
+   ],
+   [
+    "announce",
+    "announcement",
+    "announced",
+    "-"
+   ],
+   [
+    "reveal",
+    "revelation",
+    "revealing",
+    "-"
+   ]
+  ]
+ },
+ "13": {
+  "syn_page": 265,
+  "wf_page": 267,
+  "syn": [
+   [
+    "confusion",
+    "uncertainty, bewilderment, misunderstanding",
+    "clarity, understanding"
+   ],
+   [
+    "generosity",
+    "kindness, giving, charity",
+    "selfishness, meanness"
+   ],
+   [
+    "leftover",
+    "remaining, spare, surplus",
+    "eaten, used up"
+   ],
+   [
+    "storage",
+    "keeping, saving, warehousing",
+    "disposal"
+   ],
+   [
+    "address",
+    "deal with, tackle, handle",
+    "ignore, neglect"
+   ],
+   [
+    "awareness",
+    "knowledge, understanding, recognition",
+    "ignorance, unawareness"
+   ],
+   [
+    "cause",
+    "reason, source, origin",
+    "effect, result, consequence"
+   ],
+   [
+    "common",
+    "widespread, usual, frequent",
+    "rare, unusual"
+   ],
+   [
+    "discard",
+    "throw away, get rid of, dump",
+    "keep, save, retain"
+   ],
+   [
+    "finding",
+    "result, discovery, conclusion",
+    "question"
+   ],
+   [
+    "waste",
+    "squander, misuse, throw away",
+    "save, conserve"
+   ],
+   [
+    "fresh",
+    "new, crisp, recently made",
+    "stale, old, rotten"
+   ],
+   [
+    "increase",
+    "rise, grow, go up decrease, reduce, fall",
+    ""
+   ],
+   [
+    "issue",
+    "problem, matter, topic solution",
+    ""
+   ],
+   [
+    "local",
+    "regional, nearby, community foreign, international",
+    ""
+   ],
+   [
+    "offer",
+    "give, provide, present refuse, withhold",
+    ""
+   ],
+   [
+    "propose",
+    "suggest, recommend, put forward reject, oppose",
+    ""
+   ],
+   [
+    "purchase",
+    "buy, acquire, obtain sell",
+    ""
+   ],
+   [
+    "quality",
+    "standard, excellence, grade inferiority",
+    ""
+   ],
+   [
+    "recommendation",
+    "advice, suggestion, proposal warning, objection",
+    ""
+   ],
+   [
+    "reduce",
+    "cut, lower, decrease increase, raise",
+    ""
+   ],
+   [
+    "require",
+    "need, demand, oblige allow, permit",
+    ""
+   ],
+   [
+    "serious",
+    "grave, severe, major minor, trivial",
+    ""
+   ],
+   [
+    "significantly",
+    "considerably, markedly, greatly slightly, insignificantly",
+    ""
+   ],
+   [
+    "unsafe",
+    "dangerous, harmful, risky safe, secure",
+    ""
+   ],
+   [
+    "misunderstand",
+    "misread, misinterpret, mistake understand, grasp",
+    ""
+   ]
+  ],
+  "wf": [
+   [
+    "confuse",
+    "confusion",
+    "confused / confusing",
+    "confusingly"
+   ],
+   [
+    "generous",
+    "generosity",
+    "generous",
+    "generously"
+   ],
+   [
+    "store",
+    "storage",
+    "stored",
+    "-"
+   ],
+   [
+    "aware",
+    "awareness",
+    "aware",
+    "-"
+   ],
+   [
+    "cause",
+    "cause",
+    "causal",
+    "-"
+   ],
+   [
+    "consume",
+    "consumer / consumption",
+    "consumable",
+    "-"
+   ],
+   [
+    "discard",
+    "discard",
+    "discarded",
+    "-"
+   ],
+   [
+    "find",
+    "finding",
+    "-",
+    "-"
+   ],
+   [
+    "waste",
+    "waste",
+    "wasteful",
+    "wastefully"
+   ],
+   [
+    "fresh",
+    "freshness",
+    "fresh",
+    "freshly"
+   ],
+   [
+    "increase",
+    "increase",
+    "increasing",
+    "increasingly"
+   ],
+   [
+    "label",
+    "label",
+    "labelled",
+    "-"
+   ],
+   [
+    "purchase",
+    "purchase / purchaser",
+    "purchased",
+    "-"
+   ],
+   [
+    "propose",
+    "proposal",
+    "proposed",
+    "-"
+   ],
+   [
+    "recommend",
+    "recommendation",
+    "recommended",
+    "-"
+   ],
+   [
+    "reduce",
+    "reduction",
+    "reduced",
+    "-"
+   ],
+   [
+    "require",
+    "requirement",
+    "required",
+    "-"
+   ],
+   [
+    "serious",
+    "seriousness",
+    "serious",
+    "seriously"
+   ],
+   [
+    "significant",
+    "significance",
+    "significant",
+    "significantly"
+   ],
+   [
+    "survey",
+    "survey",
+    "-",
+    "-"
+   ],
+   [
+    "safe",
+    "safety",
+    "safe / unsafe",
+    "safely"
+   ],
+   [
+    "poor",
+    "poverty",
+    "poor",
+    "poorly"
+   ],
+   [
+    "correct",
+    "correction",
+    "correct / incorrect",
+    "correctly / incorrectly"
+   ],
+   [
+    "understand",
+    "understanding / misunderstanding",
+    "understandable",
+    "-"
+   ],
+   [
+    "local",
+    "locality",
+    "local",
+    "locally"
+   ]
+  ]
+ },
+ "14": {
+  "syn_page": 283,
+  "wf_page": 285,
+  "syn": [
+   [
+    "belonging",
+    "connection, acceptance, membership",
+    "isolation, exclusion, alienation"
+   ],
+   [
+    "brand",
+    "trademark, make, label",
+    "generic, unbranded product"
+   ],
+   [
+    "loyalty",
+    "faithfulness, devotion, commitment",
+    "disloyalty, betrayal"
+   ],
+   [
+    "preference",
+    "liking, choice, priority",
+    "dislike, indifference"
+   ],
+   [
+    "resist",
+    "refuse, oppose, fight against",
+    "accept, give in, surrender"
+   ],
+   [
+    "active",
+    "busy, energetic, lively",
+    "passive, inactive"
+   ],
+   [
+    "actual",
+    "real, genuine, true",
+    "false, imaginary"
+   ],
+   [
+    "advantage",
+    "benefit, edge, strength",
+    "disadvantage, drawback"
+   ],
+   [
+    "aware",
+    "conscious, mindful, informed",
+    "unaware, ignorant"
+   ],
+   [
+    "challenge",
+    "test, difficulty, problem",
+    "ease, simplicity"
+   ],
+   [
+    "choice",
+    "option, selection, decision",
+    "obligation"
+   ],
+   [
+    "consequently",
+    "therefore, as a result, thus",
+    "in spite of that"
+   ],
+   [
+    "consistently",
+    "steadily, constantly, reliably",
+    "rarely, irregularly"
+   ],
+   [
+    "desirable",
+    "attractive, appealing, wanted",
+    "undesirable, unattractive"
+   ],
+   [
+    "determined",
+    "resolute, firm, decided",
+    "hesitant, uncertain"
+   ],
+   [
+    "elegant",
+    "stylish, graceful, smart",
+    "clumsy, plain"
+   ],
+   [
+    "heavily",
+    "greatly, strongly, deeply",
+    "lightly, slightly"
+   ],
+   [
+    "influence",
+    "affect, shape, impact",
+    "ignore"
+   ],
+   [
+    "invest",
+    "put in, spend, fund",
+    "waste, withdraw"
+   ],
+   [
+    "manipulate",
+    "control, exploit, handle",
+    "respect"
+   ],
+   [
+    "practical",
+    "useful, sensible, realistic",
+    "impractical, useless"
+   ],
+   [
+    "purely",
+    "only, completely, entirely",
+    "partly, partially"
+   ],
+   [
+    "raise",
+    "bring up, lift, increase",
+    "lower, drop"
+   ],
+   [
+    "recognize",
+    "identify, know, realise",
+    "overlook, fail to notice"
+   ],
+   [
+    "similar",
+    "alike, comparable, close",
+    "different, unlike"
+   ],
+   [
+    "survive",
+    "last, remain, continue",
+    "die out, disappear"
+   ],
+   [
+    "valuable",
+    "precious, important, worthwhile",
+    "worthless, useless"
+   ],
+   [
+    "well-known",
+    "famous, popular, familiar",
+    "unknown, obscure"
+   ]
+  ],
+  "wf": [
+   [
+    "belong",
+    "belonging / belongings",
+    "-",
+    "-"
+   ],
+   [
+    "brand",
+    "brand",
+    "branded / unbranded",
+    "-"
+   ],
+   [
+    "loyal",
+    "loyalty",
+    "loyal",
+    "loyally"
+   ],
+   [
+    "prefer",
+    "preference",
+    "preferable",
+    "preferably"
+   ],
+   [
+    "resist",
+    "resistance",
+    "resistant / irresistible",
+    "irresistibly"
+   ],
+   [
+    "act",
+    "action / activity",
+    "active",
+    "actively"
+   ],
+   [
+    "advantage",
+    "advantage",
+    "advantageous",
+    "-"
+   ],
+   [
+    "advertise",
+    "advertisement / advertiser",
+    "advertised",
+    "-"
+   ],
+   [
+    "aware",
+    "awareness",
+    "aware / unaware",
+    "-"
+   ],
+   [
+    "consequence",
+    "consequence",
+    "consequent",
+    "consequently"
+   ],
+   [
+    "consistent",
+    "consistency",
+    "consistent",
+    "consistently"
+   ],
+   [
+    "desire",
+    "desire",
+    "desirable",
+    "-"
+   ],
+   [
+    "determine",
+    "determination",
+    "determined",
+    "-"
+   ],
+   [
+    "elegance",
+    "elegance",
+    "elegant",
+    "elegantly"
+   ],
+   [
+    "heavy",
+    "-",
+    "heavy",
+    "heavily"
+   ],
+   [
+    "influence",
+    "influence",
+    "influential",
+    "-"
+   ],
+   [
+    "invest",
+    "investment / investor",
+    "invested",
+    "-"
+   ],
+   [
+    "manipulate",
+    "manipulation",
+    "manipulative",
+    "-"
+   ],
+   [
+    "practice",
+    "practice",
+    "practical",
+    "practically"
+   ],
+   [
+    "pure",
+    "purity",
+    "pure",
+    "purely"
+   ],
+   [
+    "recognize",
+    "recognition",
+    "recognizable",
+    "-"
+   ],
+   [
+    "survive",
+    "survival / survivor",
+    "surviving",
+    "-"
+   ],
+   [
+    "value",
+    "value",
+    "valuable",
+    "-"
+   ],
+   [
+    "know",
+    "knowledge",
+    "well-known",
+    "-"
+   ],
+   [
+    "choose",
+    "choice",
+    "chosen",
+    "-"
+   ],
+   [
+    "challenge",
+    "challenge",
+    "challenging",
+    "-"
+   ]
+  ]
+ },
+ "15": {
+  "syn_page": 301,
+  "wf_page": 303,
+  "syn": [
+   [
+    "app",
+    "application, software program",
+    "-"
+   ],
+   [
+    "concentration",
+    "focus, attention",
+    "distraction"
+   ],
+   [
+    "notification",
+    "alert, message",
+    "silence, lack of notification"
+   ],
+   [
+    "scroll",
+    "browse, move down a screen",
+    "stop scrolling"
+   ],
+   [
+    "attention",
+    "focus, notice",
+    "inattention, neglect"
+   ],
+   [
+    "average",
+    "typical, normal, ordinary",
+    "exceptional, unusual"
+   ],
+   [
+    "collect",
+    "gather, gain, accumulate",
+    "spread, scatter"
+   ],
+   [
+    "connected",
+    "linked, joined, in touch",
+    "disconnected, isolated"
+   ],
+   [
+    "creative",
+    "imaginative, original, inventive",
+    "unimaginative, dull"
+   ],
+   [
+    "ignore",
+    "disregard, overlook, neglect",
+    "notice, observe"
+   ],
+   [
+    "infinite",
+    "endless, limitless, unlimited",
+    "finite, limited"
+   ],
+   [
+    "memorable",
+    "unforgettable, striking, noteworthy",
+    "forgettable, ordinary"
+   ],
+   [
+    "nearby",
+    "close, at hand, in the area",
+    "far away, distant"
+   ],
+   [
+    "profit",
+    "gain, benefit, earn",
+    "lose, loss"
+   ],
+   [
+    "react",
+    "respond, answer, reply",
+    "ignore"
+   ],
+   [
+    "receive",
+    "get, obtain, be given",
+    "send, give"
+   ],
+   [
+    "reward",
+    "prize, benefit, payment",
+    "punishment, penalty"
+   ],
+   [
+    "access",
+    "reach, enter, obtain",
+    "block, deny"
+   ],
+   [
+    "control",
+    "manage, direct, command",
+    "lose control"
+   ],
+   [
+    "benefit",
+    "gain, advantage, profit",
+    "harm, drawback"
+   ],
+   [
+    "significant",
+    "important, major, considerable",
+    "insignificant, minor"
+   ],
+   [
+    "drawback",
+    "disadvantage, weakness, flaw",
+    "advantage, strength"
+   ]
+  ],
+  "wf": [
+   [
+    "apply",
+    "application / applicant",
+    "applicable",
+    "-"
+   ],
+   [
+    "concentrate",
+    "concentration",
+    "concentrated",
+    "-"
+   ],
+   [
+    "notify",
+    "notification",
+    "notified",
+    "-"
+   ],
+   [
+    "scroll",
+    "scroll / scrolling",
+    "scrollable",
+    "-"
+   ],
+   [
+    "attend",
+    "attention / attendance",
+    "attentive",
+    "attentively"
+   ],
+   [
+    "behave",
+    "behavior",
+    "-",
+    "-"
+   ],
+   [
+    "collect",
+    "collection / collector",
+    "collective",
+    "collectively"
+   ],
+   [
+    "connect",
+    "connection",
+    "connected",
+    "-"
+   ],
+   [
+    "convince",
+    "-",
+    "convincing",
+    "convincingly"
+   ],
+   [
+    "create",
+    "creation / creator / creativity",
+    "creative",
+    "creatively"
+   ],
+   [
+    "design",
+    "design / designer",
+    "designed",
+    "-"
+   ],
+   [
+    "ignore",
+    "ignorance",
+    "ignorant",
+    "-"
+   ],
+   [
+    "interest",
+    "interest",
+    "interesting / interested",
+    "interestingly"
+   ],
+   [
+    "remember",
+    "memory",
+    "memorable",
+    "memorably"
+   ],
+   [
+    "profit",
+    "profit",
+    "profitable",
+    "profitably"
+   ],
+   [
+    "react",
+    "reaction",
+    "reactive",
+    "-"
+   ],
+   [
+    "receive",
+    "reception / receipt",
+    "received",
+    "-"
+   ],
+   [
+    "reward",
+    "reward",
+    "rewarding",
+    "-"
+   ],
+   [
+    "access",
+    "access",
+    "accessible",
+    "-"
+   ],
+   [
+    "benefit",
+    "benefit",
+    "beneficial",
+    "-"
+   ],
+   [
+    "control",
+    "control",
+    "controlled",
+    "-"
+   ],
+   [
+    "distract",
+    "distraction",
+    "distracting",
+    "-"
+   ],
+   [
+    "engage",
+    "engagement",
+    "engaging",
+    "-"
+   ],
+   [
+    "perform",
+    "performance / performer",
+    "-",
+    "-"
+   ],
+   [
+    "respond",
+    "response / responsibility",
+    "responsible",
+    "responsibly"
+   ],
+   [
+    "significance",
+    "significance",
+    "significant",
+    "significantly"
+   ]
+  ]
+ },
+ "16": {
+  "syn_page": 317,
+  "wf_page": 318,
+  "syn": [
+   [
+    "aversion",
+    "dislike, avoidance, reluctance",
+    "attraction, liking"
+   ],
+   [
+    "loss",
+    "losing, damage, waste",
+    "gain, profit"
+   ],
+   [
+    "trick",
+    "deception, trickery, cheat",
+    "honesty"
+   ],
+   [
+    "urgency",
+    "pressure, hurry, impatience",
+    "calmness, patience"
+   ],
+   [
+    "purchase",
+    "buy, acquire, obtain",
+    "sell"
+   ],
+   [
+    "acknowledge",
+    "accept, admit, recognise",
+    "deny, ignore"
+   ],
+   [
+    "attractive",
+    "appealing, tempting, pleasing",
+    "unattractive, repulsive"
+   ],
+   [
+    "chance",
+    "opportunity, opening, possibility",
+    "obstacle"
+   ],
+   [
+    "common",
+    "usual, widespread, frequent",
+    "rare, unusual"
+   ],
+   [
+    "decision",
+    "choice, judgment, resolution",
+    "hesitation"
+   ],
+   [
+    "force",
+    "make, push, oblige",
+    "allow, permit"
+   ],
+   [
+    "harm",
+    "damage, hurt, injure",
+    "help, benefit"
+   ],
+   [
+    "immediately",
+    "at once, instantly, right away",
+    "later, eventually"
+   ],
+   [
+    "impulse",
+    "urge, sudden wish, whim",
+    "plan, reflection"
+   ],
+   [
+    "misleading",
+    "deceptive, false, confusing",
+    "honest, clear"
+   ],
+   [
+    "miss",
+    "lose, fail to catch, skip",
+    "catch, grab, take"
+   ],
+   [
+    "overall",
+    "in general, on the whole, in total",
+    "in part"
+   ],
+   [
+    "save",
+    "keep, store, put aside",
+    "spend, waste"
+   ],
+   [
+    "smart",
+    "clever, sensible, wise",
+    "foolish, silly"
+   ],
+   [
+    "towards",
+    "in the direction of, to",
+    "away from"
+   ]
+  ],
+  "wf": [
+   [
+    "avert",
+    "aversion",
+    "averse",
+    "-"
+   ],
+   [
+    "lose",
+    "loss",
+    "lost / losing",
+    "-"
+   ],
+   [
+    "trick",
+    "trick",
+    "tricky",
+    "trickily"
+   ],
+   [
+    "urge",
+    "urgency",
+    "urgent",
+    "urgently"
+   ],
+   [
+    "purchase",
+    "purchase",
+    "purchased",
+    "-"
+   ],
+   [
+    "acknowledge",
+    "acknowledgement",
+    "acknowledged",
+    "-"
+   ],
+   [
+    "attract",
+    "attraction",
+    "attractive",
+    "attractively"
+   ],
+   [
+    "choose",
+    "chance / choice",
+    "-",
+    "-"
+   ],
+   [
+    "decide",
+    "decision",
+    "decisive",
+    "decisively"
+   ],
+   [
+    "force",
+    "force",
+    "forced / forceful",
+    "forcefully"
+   ],
+   [
+    "harm",
+    "harm",
+    "harmful / harmless",
+    "harmfully"
+   ],
+   [
+    "imagine",
+    "imagination",
+    "imaginary / imaginative",
+    "imaginatively"
+   ],
+   [
+    "immediate",
+    "-",
+    "immediate",
+    "immediately"
+   ],
+   [
+    "mislead",
+    "-",
+    "misleading",
+    "misleadingly"
+   ],
+   [
+    "save",
+    "savings / saver",
+    "saved",
+    "-"
+   ],
+   [
+    "common",
+    "commonness",
+    "common",
+    "commonly"
+   ],
+   [
+    "actual",
+    "-",
+    "actual",
+    "actually"
+   ],
+   [
+    "add",
+    "addition",
+    "additional",
+    "additionally"
+   ],
+   [
+    "discount",
+    "discount",
+    "discounted",
+    "-"
+   ],
+   [
+    "regret",
+    "regret",
+    "regretful / regrettable",
+    "regretfully"
+   ]
+  ]
+ },
+ "17": {
+  "syn_page": 342,
+  "wf_page": 344,
+  "syn": [
+   [
+    "alarming",
+    "worrying, frightening, shocking",
+    "reassuring, comforting"
+   ],
+   [
+    "consensus",
+    "agreement, harmony, general opinion",
+    "disagreement, conflict"
+   ],
+   [
+    "adaptation",
+    "adjustment, change, modification",
+    "rigidity"
+   ],
+   [
+    "consequence",
+    "result, effect, outcome",
+    "cause, reason"
+   ],
+   [
+    "contribute",
+    "add, give, help cause",
+    "take away, prevent"
+   ],
+   [
+    "countless",
+    "numerous, endless, innumerable",
+    "few, limited"
+   ],
+   [
+    "damage",
+    "harm, destroy, injure",
+    "repair, protect"
+   ],
+   [
+    "determine",
+    "decide, find out, establish",
+    "guess"
+   ],
+   [
+    "disaster",
+    "catastrophe, tragedy, calamity",
+    "blessing, success"
+   ],
+   [
+    "disastrous",
+    "catastrophic, terrible, ruinous",
+    "beneficial, fortunate"
+   ],
+   [
+    "extreme",
+    "severe, intense, excessive",
+    "mild, moderate"
+   ],
+   [
+    "frequent",
+    "regular, repeated, common",
+    "rare, occasional"
+   ],
+   [
+    "global",
+    "worldwide, international, universal",
+    "local, regional"
+   ],
+   [
+    "fertile",
+    "productive, rich, fruitful",
+    "barren, infertile"
+   ],
+   [
+    "immediate",
+    "instant, urgent, prompt",
+    "delayed, later"
+   ],
+   [
+    "irreversible",
+    "permanent, lasting, final",
+    "reversible, temporary"
+   ],
+   [
+    "rapid",
+    "fast, quick, swift",
+    "slow, gradual"
+   ],
+   [
+    "release",
+    "let out, emit, discharge",
+    "keep, hold, trap"
+   ],
+   [
+    "severe",
+    "serious, harsh, intense",
+    "mild, slight"
+   ],
+   [
+    "struggle",
+    "fight, strive, battle",
+    "succeed easily"
+   ],
+   [
+    "sustain",
+    "support, maintain, keep going",
+    "end, destroy"
+   ],
+   [
+    "threat",
+    "danger, risk, menace",
+    "safety, protection"
+   ],
+   [
+    "trap",
+    "catch, hold, capture",
+    "release, free"
+   ],
+   [
+    "urgent",
+    "pressing, critical, immediate",
+    "unimportant, minor"
+   ],
+   [
+    "melt",
+    "thaw, dissolve, liquefy",
+    "freeze, harden"
+   ]
+  ],
+  "wf": [
+   [
+    "acid",
+    "acid / acidity",
+    "acidic",
+    "-"
+   ],
+   [
+    "adapt",
+    "adaptation",
+    "adaptable",
+    "-"
+   ],
+   [
+    "agriculture",
+    "agriculture",
+    "agricultural",
+    "-"
+   ],
+   [
+    "advocate",
+    "advocacy / advocate",
+    "-",
+    "-"
+   ],
+   [
+    "contribute",
+    "contribution / contributor",
+    "-",
+    "-"
+   ],
+   [
+    "consequence",
+    "consequence",
+    "consequent",
+    "consequently"
+   ],
+   [
+    "damage",
+    "damage",
+    "damaging / damaged",
+    "-"
+   ],
+   [
+    "determine",
+    "determination",
+    "determined",
+    "-"
+   ],
+   [
+    "disaster",
+    "disaster",
+    "disastrous",
+    "disastrously"
+   ],
+   [
+    "economy",
+    "economy / economics",
+    "economic",
+    "economically"
+   ],
+   [
+    "ecosystem",
+    "ecosystem",
+    "ecological",
+    "ecologically"
+   ],
+   [
+    "emit",
+    "emission",
+    "-",
+    "-"
+   ],
+   [
+    "extreme",
+    "extreme / extremist",
+    "extreme",
+    "extremely"
+   ],
+   [
+    "frequent",
+    "frequency",
+    "frequent",
+    "frequently"
+   ],
+   [
+    "globe",
+    "globalisation",
+    "global",
+    "globally"
+   ],
+   [
+    "fertile",
+    "fertility",
+    "fertile",
+    "-"
+   ],
+   [
+    "intense",
+    "intensity",
+    "intense",
+    "intensely"
+   ],
+   [
+    "insecure",
+    "insecurity",
+    "insecure",
+    "insecurely"
+   ],
+   [
+    "reverse",
+    "reversal",
+    "reversible / irreversible",
+    "-"
+   ],
+   [
+    "prepare",
+    "preparedness / preparation",
+    "prepared",
+    "-"
+   ],
+   [
+    "radiate",
+    "radiation",
+    "radiant",
+    "-"
+   ],
+   [
+    "rapid",
+    "rapidity",
+    "rapid",
+    "rapidly"
+   ],
+   [
+    "science",
+    "scientist",
+    "scientific",
+    "scientifically"
+   ],
+   [
+    "sustain",
+    "sustainability",
+    "sustainable",
+    "sustainably"
+   ],
+   [
+    "threaten",
+    "threat",
+    "threatening",
+    "-"
+   ],
+   [
+    "urgent",
+    "urgency",
+    "urgent",
+    "urgently"
+   ],
+   [
+    "generate",
+    "generation",
+    "-",
+    "-"
+   ]
+  ]
+ },
+ "18": {
+  "syn_page": 359,
+  "wf_page": 361,
+  "syn": [
+   [
+    "achievable",
+    "possible, realistic, attainable",
+    "impossible, unrealistic"
+   ],
+   [
+    "advocate",
+    "support, promote, recommend",
+    "oppose, reject"
+   ],
+   [
+    "economic",
+    "financial, commercial, monetary",
+    "-"
+   ],
+   [
+    "mitigate",
+    "reduce, ease, lessen",
+    "worsen, increase"
+   ],
+   [
+    "fossil fuel",
+    "coal, oil, gas",
+    "renewable energy, clean energy, green energy"
+   ],
+   [
+    "investment",
+    "funding, spending, backing",
+    "withdrawal"
+   ],
+   [
+    "renewable",
+    "sustainable, replaceable, clean",
+    "non-renewable, limited"
+   ],
+   [
+    "barrier",
+    "obstacle, block, hurdle",
+    "help, aid"
+   ],
+   [
+    "commit",
+    "promise, pledge, dedicate",
+    "break a promise"
+   ],
+   [
+    "consistent",
+    "steady, constant, stable",
+    "inconsistent, irregular"
+   ],
+   [
+    "convert",
+    "change, transform, turn",
+    "keep"
+   ],
+   [
+    "currently",
+    "now, at present, today",
+    "previously, formerly"
+   ],
+   [
+    "evaluate",
+    "assess, judge, examine",
+    "ignore"
+   ],
+   [
+    "generate",
+    "produce, create, make",
+    "consume, use"
+   ],
+   [
+    "harness",
+    "use, control, exploit",
+    "waste"
+   ],
+   [
+    "optimistic",
+    "hopeful, positive, confident",
+    "pessimistic, negative"
+   ],
+   [
+    "reliable",
+    "dependable, trustworthy, consistent",
+    "unreliable, unstable"
+   ],
+   [
+    "sufficient",
+    "enough, adequate, ample",
+    "insufficient, inadequate"
+   ],
+   [
+    "sustainable",
+    "lasting, green, long-term",
+    "unsustainable, harmful"
+   ],
+   [
+    "switch",
+    "change, move, shift",
+    "stay"
+   ],
+   [
+    "worldwide",
+    "globally, internationally, everywhere",
+    "locally"
+   ],
+   [
+    "potential",
+    "ability, promise, capacity",
+    "limitation"
+   ],
+   [
+    "approximately",
+    "about, roughly, nearly",
+    "exactly, precisely"
+   ],
+   [
+    "regardless",
+    "anyway, nevertheless, still",
+    "because of"
+   ]
+  ],
+  "wf": [
+   [
+    "achieve",
+    "achievement",
+    "achievable",
+    "-"
+   ],
+   [
+    "advocate",
+    "advocacy / advocate",
+    "-",
+    "-"
+   ],
+   [
+    "economy",
+    "economy / economics",
+    "economic / economical",
+    "economically"
+   ],
+   [
+    "mitigate",
+    "mitigation",
+    "-",
+    "-"
+   ],
+   [
+    "invest",
+    "investment / investor",
+    "-",
+    "-"
+   ],
+   [
+    "renew",
+    "renewal",
+    "renewable",
+    "-"
+   ],
+   [
+    "commit",
+    "commitment",
+    "committed",
+    "-"
+   ],
+   [
+    "consist",
+    "consistency",
+    "consistent",
+    "consistently"
+   ],
+   [
+    "convert",
+    "conversion",
+    "convertible",
+    "-"
+   ],
+   [
+    "current",
+    "currency",
+    "current",
+    "currently"
+   ],
+   [
+    "evaluate",
+    "evaluation",
+    "-",
+    "-"
+   ],
+   [
+    "generate",
+    "generation / generator",
+    "-",
+    "-"
+   ],
+   [
+    "harness",
+    "harness",
+    "-",
+    "-"
+   ],
+   [
+    "optimism",
+    "optimist",
+    "optimistic",
+    "optimistically"
+   ],
+   [
+    "rely",
+    "reliability",
+    "reliable",
+    "reliably"
+   ],
+   [
+    "suffice",
+    "sufficiency",
+    "sufficient",
+    "sufficiently"
+   ],
+   [
+    "sustain",
+    "sustainability",
+    "sustainable",
+    "sustainably"
+   ],
+   [
+    "technology",
+    "technology / technician",
+    "technological / technical",
+    "technologically"
+   ],
+   [
+    "power",
+    "power",
+    "powerful",
+    "powerfully"
+   ],
+   [
+    "transit",
+    "transition",
+    "transitional",
+    "-"
+   ],
+   [
+    "infrastructure",
+    "infrastructure",
+    "-",
+    "-"
+   ],
+   [
+    "manufacture",
+    "manufacturing / manufacturer",
+    "-",
+    "-"
+   ]
+  ]
+ },
+ "19": {
+  "syn_page": 374,
+  "wf_page": 376,
+  "syn": [
+   [
+    "awareness",
+    "knowledge, understanding, recognition",
+    "ignorance, unawareness"
+   ],
+   [
+    "efficiency",
+    "effectiveness, productivity, competence",
+    "waste, inefficiency"
+   ],
+   [
+    "initiative",
+    "plan, project, programme",
+    "inaction, delay"
+   ],
+   [
+    "recycling",
+    "reusing, reprocessing, recovery",
+    "dumping, wasting"
+   ],
+   [
+    "sustainability",
+    "long-term balance, conservation",
+    "depletion, overuse"
+   ],
+   [
+    "action",
+    "step, measure, move",
+    "inaction, delay"
+   ],
+   [
+    "aim",
+    "target, goal, intend",
+    "ignore"
+   ],
+   [
+    "apply",
+    "use, put into practice, employ",
+    "neglect"
+   ],
+   [
+    "citizen",
+    "resident, inhabitant, national",
+    "foreigner, outsider"
+   ],
+   [
+    "considerable",
+    "large, significant, substantial",
+    "slight, small"
+   ],
+   [
+    "effort",
+    "energy, attempt, work",
+    "laziness"
+   ],
+   [
+    "environmental",
+    "ecological, green, natural",
+    "artificial"
+   ],
+   [
+    "manage",
+    "run, control, organise",
+    "mismanage, neglect"
+   ],
+   [
+    "pollution",
+    "contamination, dirt, smog",
+    "purity, cleanliness"
+   ],
+   [
+    "reliance",
+    "dependence, trust, need",
+    "independence"
+   ],
+   [
+    "solution",
+    "answer, remedy, fix",
+    "problem, difficulty"
+   ],
+   [
+    "well-known",
+    "famous, popular, familiar",
+    "unknown, obscure"
+   ],
+   [
+    "effectiveness",
+    "success, power, usefulness",
+    "failure, uselessness"
+   ]
+  ],
+  "wf": [
+   [
+    "aware",
+    "awareness",
+    "aware",
+    "-"
+   ],
+   [
+    "efficient",
+    "efficiency",
+    "efficient",
+    "efficiently"
+   ],
+   [
+    "initiate",
+    "initiative",
+    "initial",
+    "initially"
+   ],
+   [
+    "recycle",
+    "recycling",
+    "recyclable / recycled",
+    "-"
+   ],
+   [
+    "sustain",
+    "sustainability",
+    "sustainable",
+    "sustainably"
+   ],
+   [
+    "act",
+    "action / activist",
+    "active",
+    "actively"
+   ],
+   [
+    "aim",
+    "aim",
+    "aimless",
+    "aimlessly"
+   ],
+   [
+    "apply",
+    "application",
+    "applicable",
+    "-"
+   ],
+   [
+    "citizen",
+    "citizen / citizenship",
+    "-",
+    "-"
+   ],
+   [
+    "consider",
+    "consideration",
+    "considerable",
+    "considerably"
+   ],
+   [
+    "effect",
+    "effect / effectiveness",
+    "effective",
+    "effectively"
+   ],
+   [
+    "environment",
+    "environment / environmentalist",
+    "environmental",
+    "environmentally"
+   ],
+   [
+    "manage",
+    "management / manager",
+    "manageable",
+    "-"
+   ],
+   [
+    "pollute",
+    "pollution / pollutant",
+    "polluted",
+    "-"
+   ],
+   [
+    "rely",
+    "reliance",
+    "reliant / reliable",
+    "reliably"
+   ],
+   [
+    "solve",
+    "solution",
+    "solvable",
+    "-"
+   ],
+   [
+    "tour",
+    "tourism / tourist",
+    "touristic",
+    "-"
+   ],
+   [
+    "learn",
+    "learner / learning",
+    "-",
+    "-"
+   ]
+  ]
+ },
+ "20": {
+  "syn_page": 389,
+  "wf_page": 391,
+  "syn": [
+   [
+    "affordable",
+    "cheap, inexpensive, reasonably priced expensive, costly",
+    ""
+   ],
+   [
+    "commitment",
+    "dedication, devotion, loyalty",
+    "indifference, unwillingness"
+   ],
+   [
+    "determination",
+    "resolve, persistence, strong will",
+    "indecision, hesitation"
+   ],
+   [
+    "innovation",
+    "invention, new idea, breakthrough",
+    "tradition, routine"
+   ],
+   [
+    "innovator",
+    "inventor, creator, pioneer",
+    "follower, imitator"
+   ],
+   [
+    "memorable",
+    "unforgettable, remarkable, noteworthy",
+    "forgettable, ordinary"
+   ],
+   [
+    "rapidly",
+    "quickly, swiftly, fast",
+    "slowly, gradually"
+   ],
+   [
+    "participant",
+    "attendee, member, contributor",
+    "spectator, observer"
+   ],
+   [
+    "campaign",
+    "drive, crusade, movement",
+    "inaction"
+   ],
+   [
+    "challenge",
+    "difficulty, obstacle, test",
+    "ease, advantage"
+   ],
+   [
+    "ordinary",
+    "normal, usual, common",
+    "special, unusual"
+   ],
+   [
+    "volunteer",
+    "helper, unpaid worker",
+    "employee"
+   ],
+   [
+    "annual",
+    "yearly",
+    "monthly, daily"
+   ],
+   [
+    "previous",
+    "earlier, former, past",
+    "next, following"
+   ],
+   [
+    "install",
+    "set up, fit, put in",
+    "remove, uninstall"
+   ],
+   [
+    "low-cost",
+    "cheap, budget, economical",
+    "high-cost, expensive"
+   ],
+   [
+    "advocate",
+    "support, promote, champion",
+    "oppose, reject"
+   ],
+   [
+    "organize",
+    "arrange, plan, coordinate",
+    "disorganise, cancel"
+   ]
+  ],
+  "wf": [
+   [
+    "afford",
+    "affordability",
+    "affordable",
+    "-"
+   ],
+   [
+    "commit",
+    "commitment",
+    "committed",
+    "-"
+   ],
+   [
+    "determine",
+    "determination",
+    "determined",
+    "-"
+   ],
+   [
+    "innovate",
+    "innovation / innovator",
+    "innovative",
+    "-"
+   ],
+   [
+    "participate",
+    "participant / participation",
+    "participatory",
+    "-"
+   ],
+   [
+    "position",
+    "position",
+    "positioned",
+    "-"
+   ],
+   [
+    "memory",
+    "memory",
+    "memorable",
+    "memorably"
+   ],
+   [
+    "memorize",
+    "memorization",
+    "memorized",
+    "-"
+   ],
+   [
+    "rapid",
+    "rapidity",
+    "rapid",
+    "rapidly"
+   ],
+   [
+    "special",
+    "speciality / specialist",
+    "special",
+    "specially"
+   ],
+   [
+    "activate",
+    "activism / activist",
+    "active",
+    "actively"
+   ],
+   [
+    "advocate",
+    "advocate / advocacy",
+    "-",
+    "-"
+   ],
+   [
+    "organize",
+    "organization / organizer",
+    "organized",
+    "-"
+   ],
+   [
+    "volunteer",
+    "volunteer",
+    "voluntary",
+    "voluntarily"
+   ],
+   [
+    "generate",
+    "generation",
+    "generational",
+    "-"
+   ],
+   [
+    "install",
+    "installation",
+    "installed",
+    "-"
+   ],
+   [
+    "coordinate",
+    "coordinator / coordination",
+    "coordinated",
+    "-"
+   ],
+   [
+    "conference",
+    "conference",
+    "-",
+    "-"
+   ]
+  ]
+ }
+}
