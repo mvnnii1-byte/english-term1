@@ -37,6 +37,7 @@ python3 zeroq.py         # a section the book prints without questions says so
 python3 vocabfix2.py       # duplicate cards, missing Arabic, source tag, wrong page numbers
 python3 l15quiz.py             # L15 vocabulary quiz: Extra, from the book's pp299-301 word tables
 python3 l15extras.py           # L15: the three p302 tables, Extra, plus the p301 citation
+python3 addwords.py            # L8: the two book words the page was missing
 python3 faviconfix.py     # an icon that exists on every page
 python3 nolist.py           # l2/l3 print no listening part in the book
 python3 l1l4listen.py          # l1/l4 listening title and the book page the text is printed on
