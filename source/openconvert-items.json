@@ -653,5 +653,173 @@
     "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
     "site": "l2/skills.html",
     "model": "Claim: Physical activity plays a major role in teenagers' well-being. Evidence: According to the text, physical activity releases endorphins, chemicals that reduce stress and anxiety while boosting mood and self-confidence. Explanation: This shows that exercise supports emotional as well as physical health. Teenagers who exercise regularly also tend to sleep more deeply and concentrate better at school. Conclusion: Therefore, regular physical activity helps teenagers feel and perform better."
+  },
+  "R.3": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.5.1",
+    "page": "6",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l1/reading.html",
+    "model": "complete picture"
+  },
+  "R.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.5.2",
+    "page": "6",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l1/reading.html",
+    "model": "neutrality"
+  },
+  "R.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.5.3",
+    "page": "6",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l1/reading.html",
+    "model": "descriptive"
+  },
+  "R.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.5.4",
+    "page": "6",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l1/reading.html",
+    "model": "softener"
+  },
+  "G3.26": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.1",
+    "page": "17",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "The man who is standing by the door is my uncle."
+  },
+  "G3.27": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.2",
+    "page": "17",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "I met a girl whose father is a doctor."
+  },
+  "G3.28": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.3",
+    "page": "18",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "Cairo is a big city where millions of people live."
+  },
+  "G3.29": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.4",
+    "page": "18",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "I remember the day when we first met."
+  },
+  "G3.30": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.5",
+    "page": "18",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "The woman with whom I travelled is my aunt."
+  },
+  "G3.31": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.6",
+    "page": "18",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "He passed the exam, which made his parents proud."
+  },
+  "G3.32": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.7",
+    "page": "18",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "Social media may harm some teenagers' confidence."
+  },
+  "G3.33": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.22.8",
+    "page": "18",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l1/grammar.html",
+    "model": "Some people who use filters may feel unhappy about their real appearance."
+  },
+  "L.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.23.5",
+    "page": "20",
+    "exercise": "Listening and Reading: Social Media and Self-Image - Read the passage, then answer.",
+    "site": "l1/listening.html",
+    "model": "The research found that teenagers who spent more than three hours daily on image-based platforms were twice as likely to report symptoms of low self-esteem and body dissatisfaction as those who used social media for less than one hour a day."
+  },
+  "L.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.23.6",
+    "page": "20",
+    "exercise": "Listening and Reading: Social Media and Self-Image - Read the passage, then answer.",
+    "site": "l1/listening.html",
+    "model": "Social media makes the people teenagers compare themselves with seem closer and more ordinary because they include classmates, acquaintances, and influencers, not just distant celebrities."
+  },
+  "L.7": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.23.7",
+    "page": "20",
+    "exercise": "Listening and Reading: Social Media and Self-Image - Read the passage, then answer.",
+    "site": "l1/listening.html",
+    "model": "The research strongly supports the warning because it gives measurable evidence: teenagers spending more than three hours daily on image-based platforms were twice as likely to report symptoms of low self-esteem and body dissatisfaction as those using them for less than one hour."
+  },
+  "L.8": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.23.8",
+    "page": "20",
+    "exercise": "Listening and Reading: Social Media and Self-Image - Read the passage, then answer.",
+    "site": "l1/listening.html",
+    "model": "Teenagers can remind themselves that online posts show only selected moments rather than complete lives. They can also limit unhealthy comparisons and judge their own progress by realistic personal goals instead of apparently perfect online images."
+  },
+  "J.7": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.25.1",
+    "page": "21",
+    "exercise": "Read, then Answer (‫)مقالي‬ - Read the text, then answer the questions in full sentences.",
+    "site": "l1/skills.html",
+    "model": "Two expressions are \"Everyone who truly cares about well-being\" and \"never choose lazy weekends\". The expression \"lazy weekends\" may make readers feel judged because it suggests that people who cannot attend the 5 a.m. club are lazy or less committed."
+  },
+  "J.8": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.25.2",
+    "page": "21",
+    "exercise": "Read, then Answer (‫)مقالي‬ - Read the text, then answer the questions in full sentences.",
+    "site": "l1/skills.html",
+    "model": "The post may make these students feel guilty, excluded or less committed to their well-being. It suggests that people who truly care should join the 5 a.m. club and describes other weekends as \"lazy\". It also ignores valid reasons for not attending, such as working late, caring for relatives or managing health conditions."
+  },
+  "J.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.27.4",
+    "page": "26",
+    "exercise": "JRE Essay Questions: Social Media and Self-Image - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l1/skills.html",
+    "model": "Justify: I disagree with this opinion. Reasoning: Hedging words such as may, might and some make a claim more careful and fair, which makes the writer more credible. Evidence/Example: The sentence \"Social media may affect some teenagers' self-esteem\" is more accurate than \"Social media destroys everyone's self-esteem\", because it does not claim something that cannot be proved. Readers trust a writer who avoids exaggeration."
+  },
+  "J.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.27.5",
+    "page": "26",
+    "exercise": "JRE Essay Questions: Social Media and Self-Image - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l1/skills.html",
+    "model": "Justify: A school can help by teaching media awareness and promoting real-life activities. Reasoning: When students understand that posts are selected and edited, they judge themselves less harshly, and real activities give them achievements that do not depend on likes. Evidence/Example: A weekly media-awareness lesson could show how filters change a photo, and a sports or art club would let students feel proud of real skills."
+  },
+  "J.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.1.27.6",
+    "page": "27",
+    "exercise": "JRE Essay Questions: Social Media and Self-Image - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l1/skills.html",
+    "model": "Justify: In my opinion, influencers have both a positive and a negative influence on teenagers. Reasoning: They can inspire healthy habits, but they can also present an unrealistic lifestyle that creates pressure. Evidence/Example: The passage says social media can inspire healthy habits and positive change but can also create unrealistic expectations. For example, a fitness influencer may motivate a student to walk daily, while another who posts only luxury trips may make followers feel dissatisfied with their lives."
   }
 }
