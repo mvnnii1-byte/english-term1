@@ -27,6 +27,7 @@ LROW = re.compile(r'<div class="lrow" data-sec="(\w+)">.*?<div class="brow">', r
 # "12 questions", "12 questions · 6 rules in this lesson", "12 سؤال"
 NUM = re.compile(r'<small>(\d+)(\s*(?:questions|سؤال))')
 TOTLINE = re.compile(r'(<span class="num">)\d+(</span> أقسام · <span class="num">)\d+(</span> سؤال)')
+TOTLINE_EN = re.compile(r'(<span class="num">)\d+(</span> sections · <span class="num">)\d+(</span> questions)')
 REM = re.compile(r'(<span class="num" data-rem>)\d+(</span>)')
 
 
@@ -81,6 +82,7 @@ def fix_lesson(n):
 
     h = LROW.sub(lrow, h)
     h = TOTLINE.sub(lambda x: "%s%d%s%d%s" % (x.group(1), len(SECS), x.group(2), total, x.group(3)), h, count=1)
+    h = TOTLINE_EN.sub(lambda x: "%s%d%s%d%s" % (x.group(1), len(SECS), x.group(2), total, x.group(3)), h, count=1)
     h = REM.sub(lambda x: "%s%d%s" % (x.group(1), total, x.group(2)), h, count=1)
     open(ip, "w", encoding="utf-8").write(h)
     return drift
