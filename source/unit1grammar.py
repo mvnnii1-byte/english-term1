@@ -54,6 +54,7 @@ qs = content.count("<article")
 
 s = open(SKEL, encoding="utf-8").read()
 s = s.replace("Unit 2 · Grammar practice", "Unit 1 · Grammar practice")
+s = s.replace("<title>Unit 2 grammar practice</title>", "<title>Unit 1 grammar practice</title>")
 s = s.replace('<div class="lab">Unit <span class="num">2</span>', '<div class="lab">Unit <span class="num">1</span>')
 s = s.replace('./unit2.html', './unit1.html')
 rows = "".join('<a class="mrow" href="%s"><span class="idx">%s</span><span class="nm">Lesson %d</span>'
