@@ -1,0 +1,99 @@
+# -*- coding: utf-8 -*-
+"""Every number a lesson page shows about itself comes from the built pages.
+
+The lesson page carries two kinds of count: the visible per-section labels and
+an embedded JSON map (#pdata) the page's own script uses to work out progress.
+Both were written by the page builder from the lesson data, before the post
+passes added or dropped questions, so they drifted: l15 vocabulary advertised
+129 questions on a page that holds 48, and l1 and l2 vocabulary advertised 69
+and 56 on pages that hold none. A student who counts the page and gets another
+number stops trusting the rest of the site.
+
+This pass runs after every other pass and recounts from the pages themselves:
+one card per data-q in each section page, the word cards on the vocabulary
+page, and the lesson total. It rewrites the embedded map and the visible
+labels, and prints every row where the old number was wrong.
+"""
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+SECS = ("skills", "grammar", "vocab", "reading", "listening")
+
+PDATA = re.compile(r'(<script id="pdata"[^>]*>)(.*?)(</script>)', re.S)
+LROW = re.compile(r'<div class="lrow" data-sec="(\w+)">.*?<div class="brow">', re.S)
+# "12 questions", "12 questions · 6 rules in this lesson", "12 سؤال"
+NUM = re.compile(r'<small>(\d+)(\s*(?:questions|سؤال))')
+TOTLINE = re.compile(r'(<span class="num">)\d+(</span> أقسام · <span class="num">)\d+(</span> سؤال)')
+REM = re.compile(r'(<span class="num" data-rem>)\d+(</span>)')
+
+
+def cards(path):
+    try:
+        s = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return 0, []
+    # one entry per question card: the options carry data-q too, so read the
+    # article tags only
+    return (len(re.findall(r'<div class="vw"', s)),
+            re.findall(r'<article[^>]*data-q="([^"]+)"', s))
+
+
+def fix_lesson(n):
+    d = os.path.join(OUT, "l%d" % n)
+    ip = os.path.join(d, "index.html")
+    if not os.path.exists(ip):
+        return []
+    h = open(ip, encoding="utf-8").read()
+    qsec, tot, drift = {}, {}, []
+    for sid in SECS:
+        nwords, ids = cards(os.path.join(d, sid + ".html"))
+        if sid == "vocab":
+            words = nwords
+        for q in ids:
+            qsec[q] = sid
+        tot[sid] = len(ids)
+
+    m = PDATA.search(h)
+    if not m:
+        return []
+    old = json.loads(m.group(2))
+    total = sum(tot.values())
+    new = {"qsec": qsec, "tot": tot, "words": words, "total": total}
+    for sid in SECS:
+        if old.get("tot", {}).get(sid, 0) != tot[sid]:
+            drift.append((sid, old.get("tot", {}).get(sid, 0), tot[sid]))
+    if old.get("words") != words or old.get("total") != total:
+        drift.append(("words/total", "%s/%s" % (old.get("words"), old.get("total")),
+                      "%s/%s" % (words, total)))
+    body = json.dumps(new, separators=(",", ":"), ensure_ascii=False)
+    h = h[:m.start(2)] + body + h[m.end(2):]
+
+    # the visible per-section labels, same numbers
+    def lrow(mm):
+        sid = mm.group(1)
+        seg = mm.group(0)
+        if sid in tot:
+            seg = NUM.sub(lambda x: '<small>%d%s' % (tot[sid], x.group(2)), seg, count=1)
+        return seg
+
+    h = LROW.sub(lrow, h)
+    h = TOTLINE.sub(lambda x: "%s%d%s%d%s" % (x.group(1), len(SECS), x.group(2), total, x.group(3)), h, count=1)
+    h = REM.sub(lambda x: "%s%d%s" % (x.group(1), total, x.group(2)), h, count=1)
+    open(ip, "w", encoding="utf-8").write(h)
+    return drift
+
+
+def run():
+    rows = 0
+    for n in range(1, 21):
+        drift = fix_lesson(n)
+        for sid, a, b in drift:
+            rows += 1
+            print("secmap: l%d %-10s was %s, now %s" % (n, sid, a, b))
+    print("secmap: %d count row(s) corrected from the built pages" % rows)
+
+
+run()

@@ -77,30 +77,63 @@ A = [
      ["drawback", "flaw", "behavior"], "p301", "the book's definition of strength"),
 ]
 
-# ---- group B: the p301 synonyms and antonyms table ------------------------
-# (kind, word, correct, [distractors], page)
-B = [
-    ("synonym", "app", "software program", ["distraction", "gather", "dull"], "p301"),
-    ("antonym", None, None, None, None),  # the book prints no antonym for app
-    ("synonym", "concentration", "focus", ["spread", "disregard", "unusual"], "p301"),
-    ("antonym", "concentration", "distraction", ["focus", "notice", "gather"], "p301"),
-    ("synonym", "notification", "alert", ["neglect", "ordinary", "inventive"], "p301"),
-    ("antonym", "notification", "silence", ["alert", "message", "dull"], "p301"),
-    ("synonym", "scroll", "browse", ["scatter", "linked", "silence"], "p301"),
-    ("antonym", "scroll", "stop scrolling", ["browse", "linked", "scatter"], "p301"),
-    ("synonym", "attention", "notice", ["gather", "dull", "exceptional"], "p301"),
-    ("antonym", "attention", "inattention", ["focus", "notice", "ordinary"], "p301"),
-    ("synonym", "average", "typical", ["isolated", "inventive", "message"], "p301"),
-    ("antonym", "average", "exceptional", ["typical", "normal", "dull"], "p301"),
-    ("synonym", "collect", "gather", ["isolated", "dull", "ordinary"], "p301"),
-    ("antonym", "collect", "scatter", ["gather", "accumulate", "message"], "p301"),
-    ("synonym", "connected", "linked", ["scatter", "dull", "unusual"], "p301"),
-    ("antonym", "connected", "disconnected", ["linked", "joined", "dull"], "p301"),
-    ("synonym", "creative", "imaginative", ["message", "linked", "typical"], "p301"),
-    ("antonym", "creative", "unimaginative", ["inventive", "original", "message"], "p301"),
-    ("synonym", "ignore", "disregard", ["focus", "gather", "ordinary"], "p301"),
-    ("antonym", "ignore", "notice", ["disregard", "overlook", "gather"], "p301"),
+# ---- group B: the full 22-row synonyms and antonyms table (p301) ---------
+# (word, synonyms as printed, antonyms as printed; app prints a dash)
+ROWS = [
+    ("app", ["application", "software program"], []),
+    ("concentration", ["focus", "attention"], ["distraction"]),
+    ("notification", ["alert", "message"], ["silence", "lack of notification"]),
+    ("scroll", ["browse", "move down a screen"], ["stop scrolling"]),
+    ("attention", ["focus", "notice"], ["inattention", "neglect"]),
+    ("average", ["typical", "normal", "ordinary"], ["exceptional", "unusual"]),
+    ("collect", ["gather", "gain", "accumulate"], ["spread", "scatter"]),
+    ("connected", ["linked", "joined", "in touch"], ["disconnected", "isolated"]),
+    ("creative", ["imaginative", "original", "inventive"], ["unimaginative", "dull"]),
+    ("ignore", ["disregard", "overlook", "neglect"], ["notice", "observe"]),
+    ("infinite", ["endless", "limitless", "unlimited"], ["finite", "limited"]),
+    ("memorable", ["unforgettable", "striking", "noteworthy"], ["forgettable", "ordinary"]),
+    ("nearby", ["close", "at hand", "in the area"], ["far away", "distant"]),
+    ("profit", ["gain", "benefit", "earn"], ["lose", "loss"]),
+    ("react", ["respond", "answer", "reply"], ["ignore"]),
+    ("receive", ["get", "obtain", "be given"], ["send", "give"]),
+    ("reward", ["prize", "benefit", "payment"], ["punishment", "penalty"]),
+    ("access", ["reach", "enter", "obtain"], ["block", "deny"]),
+    ("control", ["manage", "direct", "command"], ["lose control"]),
+    ("benefit", ["gain", "advantage", "profit"], ["harm", "drawback"]),
+    ("significant", ["important", "major", "considerable"], ["insignificant", "minor"]),
+    ("drawback", ["disadvantage", "weakness", "flaw"], ["advantage", "strength"]),
 ]
+
+# a wrong option that is plainly not the answer: the row's own other column
+# first, so the book supplies the distractors, then a neutral pad
+PAD = ["browse", "typical", "gather", "dull", "message", "ordinary",
+       "silence", "scatter", "nearby", "request", "notice", "quiet"]
+
+
+def pick(correct, pool, same):
+    out = []
+    for t in pool:
+        if t != correct and t not in same and t not in out:
+            out.append(t)
+        if len(out) == 3:
+            break
+    for t in PAD:
+        if len(out) == 3:
+            break
+        if t != correct and t not in same and t not in out:
+            out.append(t)
+    return out
+
+
+def group_b():
+    """(kind, word, correct, distractors) for every printed row."""
+    items = []
+    for word, syn, ant in ROWS:
+        items.append(("synonym", word, syn[0], pick(syn[0], ant + PAD, syn + ant)))
+        if ant:
+            items.append(("antonym", word, ant[0], pick(ant[0], syn + PAD, syn + ant)))
+    return items
+
 
 LETTERS = "abcd"
 
@@ -150,15 +183,16 @@ def build():
                         "Extra \u00b7 our question"))
     out.append('</div>')
 
-    b = [r for r in B if r[1]]
+    b = group_b()
     out.append('<div class="qgroup" %s><div class="qg-h">'
                '<span class="ins" dir="ltr">Extra \u00b7 synonyms and antonyms</span>'
                '<span class="ins ar2 num">%d questions</span></div>'
                '<p class="bp">The words, their synonyms and their antonyms come straight from the book\u2019s '
-               'Synonyms and Antonyms table on p301. Only the question form is ours. '
-               'The book prints no antonym for <i>app</i>, so it has a synonym question only.</p>' % (MARK, len(b)))
+               'Synonyms and Antonyms table on p301, all 22 rows of it. Only the question form is ours. '
+               'The book prints a dash for <i>app</i> instead of an antonym, so app has a synonym question only.</p>' % (MARK, len(b)))
     m = 0
-    for kind, word, correct, dis, page in b:
+    for kind, word, correct, dis in b:
+        page = "p301"
         m += 1
         stem = ("Which word is a synonym of <b>%s</b>?" % esc(word) if kind == "synonym"
                 else "Which word is an antonym of <b>%s</b>?" % esc(word))
@@ -181,7 +215,7 @@ def main():
     s = s[:i] + block + s[i:]
     open(PAGE, "w", encoding="utf-8").write(s)
     print("l15quiz: l15/vocab.html -> %d word questions, %d synonym/antonym questions"
-          % (len(A), len([r for r in B if r[1]])))
+          % (len(A), len(group_b())))
 
 
 main()
