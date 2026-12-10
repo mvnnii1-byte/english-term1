@@ -48,7 +48,7 @@ WRITE_CARD = ('<article class="q qopen" data-kind="open" data-q="l2.p24.write" d
 
 
 def main():
-    added = wrapped = scripts = 0
+    added = wrapped = scripts = counted = 0
     for f in sorted(glob.glob(os.path.join(OUT, "l*", "*.html"))):
         if os.path.basename(f) not in [s + ".html" for s in SECS]:
             continue
@@ -74,10 +74,17 @@ def main():
         if 'qopen' in s and 'id="openmark"' not in s:
             s = s.replace("</body>", SCRIPT + "</body>", 1)
             scripts += 1
+        # 4. a section counter on the pages that carry written items, so the
+        #    number moves while he types instead of only on the next load
+        if '<div class="sfin" data-sec=' in s and 'data-gr' not in s:
+            s = s.replace('<span class="pct" data-p>0%</span>',
+                          '<span class="gr" data-gr></span><span class="pct" data-p>0%</span>', 1)
+            counted += 1
         if s != o:
             open(f, "w", encoding="utf-8").write(s)
     print("writtenq: %d written item(s) given a question id, %d write task(s) carded, "
-          "%d page(s) given the marking script" % (added, wrapped, scripts))
+          "%d page(s) given the marking script, %d section counter(s) added"
+          % (added, wrapped, scripts, counted))
 
 
 main()

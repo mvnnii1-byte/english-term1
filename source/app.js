@@ -529,7 +529,7 @@ if(page==='quiz'){
     for(k in D.qsec){ if(D.qsec[k]!==sid) continue; if(q[k]){ans++; if(q[k].ok)right++;} }
     var p=tot?Math.round(right*100/tot):0;
     var g=fin.querySelector('[data-gr]');
-    if(g) g.textContent=right+' / '+tot+' \u00b7 '+p+'%';
+    if(g) g.textContent=ans+' / '+tot+' \u00b7 '+p+'%';
     var b=fin.querySelector('.sdone');
     if(b&&tot&&ans>=tot){ b.textContent='Section done'; b.classList.add('off'); }
   }
