@@ -27,6 +27,9 @@ for rel in FILES:
             return ""
         return art
     s2 = re.sub(r'<article[^>]*>.*?</article>', drop, s, flags=re.S)
+    # a real question whose stem kept the parse prefix: "Blank (5) Find the mistakes ..."
+    s2 = re.sub(r'(<p class="stem">\s*)Blank \(\d\)\s+(?=\S)', r'\1', s2)
+    s2 = re.sub(r'(<div class="bar"[^>]*><span>\s*)Blank \(\d\)\s+(?=\S)', r'\1', s2)
     if n:
         open(p, "w", encoding="utf-8").write(s2)
     print("blanks: removed %d from %s" % (n, rel))
