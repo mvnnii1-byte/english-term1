@@ -51,4 +51,6 @@ python3 vocabsec.py            # the two vocab sections the nav promised
 rm -f out/lesson1.html
 python3 finalfix.py            # Final Review order, p259 set, our story questions labelled
 rm -f out/lesson1.html
+python3 p250fix.py              # the two p250 exercise headings, reading task back to 3
+rm -f out/lesson1.html
 echo BUILD_OK
