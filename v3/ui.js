@@ -340,17 +340,32 @@
     p.querySelector('#rvnx').addEventListener('click', function () { at++; render(); });
   }
 
+  function tidy(s) {
+    return String(s).toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u2010-\u2015]/g, '-')
+      .replace(/\s*-\s*/g, '-')
+      .replace(/[^a-z0-9' -]/g, ' ')
+      .replace(/^(a|an|the)\s+/, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+
   function check() {
     if (answered) return;
     var ins = p.querySelector('#rvin');
     if (!ins) return;
-    var got = (ins.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    var got = tidy(ins.value);
     var q = qs[at].w;
-    var want = (q.w || '').trim().toLowerCase();
+    var want = tidy(q.w);
     if (!got) return;
     answered = true;
-    if (got === want) { right++; fb('Right.'); }
-    else fb('Not quite. The word is: ' + q.w);
+    if (got === want) { right++; fb('Right.'); return; }
+    if (got.replace(/ /g, '') === want.replace(/ /g, '')) { right++; fb('Right (spacing only).'); return; }
+    var a = got.split(' ')[0], b = want.split(' ')[0];
+    if (a.length > 3 && b.length > 3 && (b.indexOf(a) === 0 || a.indexOf(b) === 0)) {
+      right++; fb('Right, close enough. The book writes it: ' + q.w); return;
+    }
+    fb('Not quite. The word is: ' + q.w);
   }
 
   function fb(t) { var e = p.querySelector('#rvfb'); if (e) e.textContent = t; }
@@ -441,10 +456,21 @@
 
   function build() {
     var sents = [];
+    var BAD = /(answer|question|choose|complete|fill|write|explain|justify|why|how|what|which|give|state|support|according to|in your own words)/i;
     Array.prototype.forEach.call(ps, function (el) {
+      if (el.closest && el.closest('.q,.stem,.opts,.ins,.bar,.why,.where,.verdict,.meta,.more,.ans,.num,.nm,.idx,.ck,.pv,.h,.vtop,.ex,.dfn,.vw,.block-h,.vlist')) return;
+      if (el.querySelector && el.querySelector('input,button,label')) return;
       var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (!t) return;
-      t.split(/(?<=[.!?])\s+/).forEach(function (s) { if (s.split(' ').length > 7) sents.push(s); });
+      if (!t || t.length < 40) return;
+      if (/[?]$/.test(t) || /^\s*(q\d|\d+[.)])/i.test(t)) return;
+      t.split(/(?<=[.!?])\s+/).forEach(function (sn) {
+        sn = sn.trim();
+        if (!sn || /[?]$/.test(sn)) return;
+        if (sn.split(' ').length < 9) return;
+        if (/[_]{2,}|\b(True|False)\b/.test(sn)) return;
+        if (BAD.test(sn) && sn.split(' ').length < 16) return;
+        sents.push(sn);
+      });
     });
     var out = [], used = {};
     shuffle(sents).forEach(function (s) {
