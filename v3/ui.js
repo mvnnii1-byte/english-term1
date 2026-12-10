@@ -744,9 +744,10 @@
       + '</div>'
       + '<div class="col">'
       + '<div class="lab2">What the book prints after the question</div>'
-      + '<div class="row"><button type="button" class="sh">Show what the book prints after the question</button></div>'
-      + '<div class="mod">' + (printed ? '<b>The book prints:</b> ' + printed.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; })
-          : 'The book does not print a model answer for this question.') + '</div>'
+      + (printed
+          ? '<div class="mod" style="display:block">The book prints it just below this box, as part of the book\u2019s own page. '
+            + '<button type="button" class="sh" style="display:inline-block;margin-top:8px">Go to the book\u2019s text</button></div>'
+          : '<div class="mod" style="display:block">The book does not print a model answer for this question.</div>')
       + '</div></div>';
     p.parentNode.insertBefore(box, p.nextSibling);
     made++;
@@ -777,9 +778,14 @@
       count(); wt.textContent = '0:00';
       if (tick) { clearInterval(tick); tick = null; tb.textContent = 'Start writing'; }
     });
-    sh.addEventListener('click', function () {
-      mod.classList.toggle('on');
-      sh.textContent = mod.classList.contains('on') ? 'Hide it' : 'Show what the book prints after the question';
+    if (sh) sh.addEventListener('click', function () {
+      if (!next) return;
+      if (!next.id) next.id = 'booktext-' + lesson + '-' + idx;
+      try { next.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { next.scrollIntoView(); }
+      var old = next.style.outline;
+      next.style.outline = '2px solid #414141';
+      next.style.outlineOffset = '6px';
+      setTimeout(function () { next.style.outline = old; next.style.outlineOffset = ''; }, 1600);
     });
   })(ps[i], i);
   if (made) document.head.appendChild(st);
