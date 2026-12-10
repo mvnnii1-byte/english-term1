@@ -547,3 +547,131 @@
   });
   document.head.appendChild(st);
 })();
+
+/* Wave 5: record a speaking answer. The microphone audio never leaves the
+   device - it lives in this page only. If the browser has no recorder or the
+   permission is refused, the panel turns into a timer plus a box to write what
+   was said, saved on this device. */
+(function () {
+  if (!/\/skills\.html$/.test(location.pathname)) return;
+  var parts = document.querySelectorAll('.bpart');
+  var target = null;
+  Array.prototype.forEach.call(parts, function (b) {
+    var h = b.querySelector('.block-h');
+    if (h && /speaking/i.test(h.textContent || '')) target = b;
+  });
+  if (!target) return;
+
+  var lesson = (location.pathname.match(/\/l(\d+)\//) || [])[1] || '0';
+  var st = document.createElement('style');
+  st.textContent = ''
+    + '#spk{border:1px solid #414141;border-radius:14px;padding:16px;margin:16px 0 4px}'
+    + '#spk .lab2{font-size:11px;color:#8A8A8A;letter-spacing:.06em;text-transform:uppercase}'
+    + '#spk h5{font-size:16px;color:#EDEDED;margin:8px 0 4px;font-weight:600}'
+    + '#spk .hint{font-size:13px;color:#8A8A8A;line-height:1.5}'
+    + '#spk .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}'
+    + '#spk button{font:inherit;font-size:14px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:20px;padding:10px 18px;white-space:nowrap}'
+    + '#spk button.rec{background:#EDEDED;color:#0F0F0F;border-color:#EDEDED}'
+    + '#spk .time{font-size:22px;color:#EDEDED;font-variant-numeric:tabular-nums}'
+    + '#spk audio{width:100%;margin-top:12px}'
+    + '#spk textarea{font:inherit;font-size:15px;width:100%;box-sizing:border-box;min-height:96px;background:#151515;'
+    + 'color:#EDEDED;border:1px solid #414141;border-radius:10px;padding:12px;margin-top:10px;resize:vertical}'
+    + '#spk .saved{font-size:12px;color:#8A8A8A;margin-top:6px}';
+
+  var p = document.createElement('div');
+  p.id = 'spk';
+  p.innerHTML = '<div class="lab2">Our addition</div>'
+    + '<h5>Speak your answer</h5>'
+    + '<div class="hint" id="spkh">Say your answer out loud, then hear it back. The recording stays on this device. Nothing is uploaded.</div>'
+    + '<div class="row" id="spkr"><button type="button" class="rec" id="spkgo">Start recording</button>'
+    + '<span class="time" id="spkt">0:00</span></div>'
+    + '<div id="spkout"></div>';
+
+  var anchor = target.querySelector('.block-h');
+  if (anchor && anchor.parentNode) {
+    var after = anchor;
+    while (after.nextSibling && after.nextSibling.nodeType === 1 && !after.nextSibling.classList.contains('bpart')) after = after.nextSibling;
+    target.insertBefore(p, after.nextSibling || null);
+  } else target.appendChild(p);
+
+  var go = p.querySelector('#spkgo'), tm = p.querySelector('#spkt'), out = p.querySelector('#spkout'), h = p.querySelector('#spkh');
+  var rec = null, chunks = [], t0 = 0, tick = null, stream = null, url = null;
+
+  function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function startTick(el) {
+    el = el || tm;
+    t0 = Date.now();
+    el.textContent = '0:00';
+    tick = setInterval(function () { el.textContent = fmt(Math.floor((Date.now() - t0) / 1000)); }, 250);
+  }
+  function stopTick() { if (tick) clearInterval(tick); tick = null; }
+
+  function fallback(msg) {
+    stopTick();
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    h.textContent = msg;
+    go.style.display = 'none';
+    out.innerHTML = '<div class="row"><button type="button" id="spktb">Start timer</button>'
+      + '<span class="time" id="spkt2">0:00</span></div>'
+      + '<textarea id="spkw" placeholder="Write what you said, in your own words"></textarea>'
+      + '<div class="saved" id="spks"></div>';
+    var ta = out.querySelector('#spkw'), tb = out.querySelector('#spktb'), t2 = out.querySelector('#spkt2');
+    var key = 'eng2.v2.spk.' + lesson;
+    try { ta.value = localStorage.getItem(key) || ''; } catch (e) {}
+    if (ta.value) out.querySelector('#spks').textContent = 'Saved on this device.';
+    var running = false;
+    tb.addEventListener('click', function () {
+      running = !running;
+      if (running) { startTick(t2); tb.textContent = 'Stop timer'; }
+      else { stopTick(); tb.textContent = 'Start timer again'; }
+    });
+    ta.addEventListener('input', function () {
+      try { localStorage.setItem(key, ta.value); } catch (e) {}
+      out.querySelector('#spks').textContent = ta.value ? 'Saved on this device.' : '';
+    });
+  }
+
+  go.addEventListener('click', function () {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      fallback('This browser cannot record. Use the timer and write what you said.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      stream = s;
+      chunks = [];
+      rec = new MediaRecorder(s);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        stopTick();
+        var secs = Math.round((Date.now() - t0) / 1000);
+        if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+        if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+        if (!chunks.length) { fallback('Nothing was recorded. Use the timer and write what you said.'); return; }
+        url = URL.createObjectURL(new Blob(chunks, { type: chunks[0].type || 'audio/webm' }));
+        out.innerHTML = '<audio controls src="' + url + '"></audio>'
+          + '<div class="row"><button type="button" id="spkagain">Record again</button>'
+          + '<button type="button" id="spkdel">Delete</button></div>'
+          + '<div class="saved">Recorded ' + fmt(secs) + ' \u00b7 kept on this device only, gone when you close the page.</div>';
+        go.textContent = 'Start recording';
+        go.className = 'rec';
+        out.querySelector('#spkagain').addEventListener('click', function () { out.innerHTML = ''; go.click(); });
+        out.querySelector('#spkdel').addEventListener('click', function () {
+          if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+          url = null; out.innerHTML = ''; tm.textContent = '0:00';
+        });
+      };
+      rec.start();
+      startTick();
+      go.textContent = 'Stop';
+      go.className = 'rec';
+      tm.textContent = '0:00';
+      h.textContent = 'Recording. Say your answer, then press Stop.';
+    }).catch(function () {
+      fallback('The microphone is not available. Use the timer and write what you said instead.');
+    });
+  });
+
+  document.head.appendChild(st);
+})();
