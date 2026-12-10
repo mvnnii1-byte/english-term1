@@ -60,4 +60,6 @@ python3 vlayout.py               # the word card: Arabic on its own line
 rm -f out/lesson1.html
 python3 reffix.py                # grammar page references back on their printed pages
 rm -f out/lesson1.html
+python3 grammar1.py              # L17 rules 4-5, L19 page refs, L16 form ref
+rm -f out/lesson1.html
 echo BUILD_OK
