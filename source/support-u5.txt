@@ -1,0 +1,40 @@
+l1-grammar-b1-1 | المعلم ........ شرح القاعدة هو ابن عمي. | “Who” is the subject of “explained”, so it replaces “he”.
+l1-grammar-b2-2 | المقال ........ قرأته أمس كان متحيزاً. | For a thing as the object of the clause, “which” (or “that”, or no pronoun) is correct.
+l1-grammar-b1-3 | الطلاب ........ هواتفهم قديمة لا يستطيعون استخدام التطبيق. | “Whose” shows possession: the phones belong to the students.
+l1-grammar-b1-4 | يعيش في بلدة ........ يوجد حديقة كبيرة. | “Where” refers to a place after a noun such as “town”.
+l1-grammar-b1-5 | السبب ........ رحلت كان التوتر. | After “the reason”, the relative adverb is “why”.
+l1-grammar-b1-6 | كان لديها ثلاثة امتحانات، كلها ........ كانت صعبة. | After a quantifier and “of”, use “which” for things.
+l1-grammar-b1-7 | الرجل ........ استعرت الكتاب معلم. | A preposition before the relative pronoun comes first, and “whom” follows it.
+l1-grammar-b1-8 | كل ما قاله كان صحيحاً. | After “everything”, use “that”, not “which”.
+l1-grammar-b1-9 | القاهرة، ........ هي مسقط رأسي، مزدحمة. | A non-defining clause about a place uses “which” as the subject, with commas.
+l1-grammar-b1-10 | الطلاب، ومعظمهم ........ نجح، كانوا سعداء. | After “most of”, use “whom” for people.
+l1-grammar-b2-1 | ........ أخبرنا به كان صادماً. | “What” means “the thing that” and is the subject of “was shocking”.
+l1-grammar-b2-3 | كل ما قالته كان لطيفاً. | After “everything”, use “that”, not “what”.
+l1-grammar-b2-4 | الفتاة ........ أخوها طبيب صديقتي. | “Whose” shows that the brother belongs to the girl.
+l1-grammar-b3-4 | الرجل ........ تحدثت إليه هو المدير. | For a person as the object of a preposition at the end, “who”, “whom” or “that” all work.
+l1-grammar-b3-5 | صحّح: This is the film that I saw it yesterday. | The relative pronoun replaces “it”, so the extra object pronoun must be removed.
+l1-grammar-b3-6 | صحّح: The students who works hard succeed. | The relative pronoun is the subject of “work”, and “students” is plural.
+l1-grammar-b2-7 | مصر، ........ تقع في أفريقيا، لديها زوار كثيرون. | A non-defining clause about a country uses “which”, with commas.
+l1-grammar-b2-8 | فشل، ........ كان مؤسفاً. | “Which” can refer to the whole preceding idea.
+l1-grammar-b3-9 | اربط: This is the reason. Teenagers feel stressed for it. (why) | “The reason why” replaces “for it” and joins the two sentences.
+l1-grammar-b2-10 | اختر: The book (what / which) I borrowed was long. | “What” cannot follow a noun; after “the book” use “which”.
+l1-grammar-b4-1 | صحّح: The girl which won the competition is my neighbour. | “Which” is for things; a girl takes “who”.
+l1-grammar-b4-2 | صحّح: The book who I borrowed was very useful. | “Who” is for people; a book takes “which” or “that”.
+l1-grammar-b4-3 | صحّح: Cairo, where is the capital of Egypt, is a huge city. | In this clause “where” would need a place role; the subject is “the capital”, so use “which”.
+l1-grammar-b4-4 | صحّح: The teacher whose I talked to was kind. | “Whose” marks possession; after “talked to” the pronoun is “whom”, with the preposition first.
+l1-grammar-b4-5 | صحّح: I remember the day where we met. | After a time noun such as “day”, use “when”.
+l1-grammar-b4-6 | صحّح: The student whose studies hard will succeed. | The student performs the action, so the subject pronoun is “who”.
+l1-grammar-b4-7 | صحّح: This is the room in which I sleep in. | The preposition already appears before “which”, so the second “in” is redundant.
+l1-grammar-b4-8 | صحّح: Egypt which has many monuments attracts tourists. | This information is extra, so the clause needs commas around it.
+l1-grammar-b4-9 | صحّح: She is the woman that I talked to her. | The relative pronoun replaces “her”, so the object pronoun must be dropped.
+G1.1 | اختصاصي التغذية ........ تبعنا نصيحته شرح أهمية البروتين قليل الدهن. | “Whose” links the advice to the nutritionist.
+G1.2 | المراهق ........ قابلته في العيادة غيّر عادات نومه. | For a person as the object of the verb, use “whom”.
+G1.3 | الطلاب ........ يقضون ساعات على منصات قائمة على الصور قد يشعرون بعدم الرضا عن مظهرهم. | The students do the action, so the subject pronoun is “who”.
+G1.4 | المدرب، ........ هو لاعب سابق، نصحنا بشرب مزيد من الماء. | A non-defining clause about a person uses “who”, with commas.
+G1.5 | الفتاة التي تحدثت ........ عنها كانت مفيدة جداً. | After a preposition, use “whom” for a person.
+G1.6 | هي المؤثرة ........ منشوراتها تجذب ملايين المراهقين. | “Whose” shows that the posts belong to the influencer.
+G1.7 | الصديق ........ أثق به أكثر لا يحكم أبداً على صوري. | After “trust”, the person is the object, so “whom” fits.
+G1.8 | أي جملة صحيحة؟ | Only one option uses “who” as the subject of “lives”; “whose” and “whom” cannot be the subject here.
+G1.9 | المرشد ........ ساعد فرح متدرب على الصحة النفسية. | The counsellor performs the action, so “who” is the subject pronoun.
+G1.10 | مريم، ........ ثقتها انخفضت، توقفت عن تفقد هاتفها لساعات. | “Whose” links the confidence to Mariam.
+G1.11 | التطبيق ........ أستخدمه لعدّ خطواتي مجاني. | For a thing as the object, use “which”.
