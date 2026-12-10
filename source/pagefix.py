@@ -1,67 +1,43 @@
 # -*- coding: utf-8 -*-
-"""l1/grammar page labels, read off the 402-page Explanation Book itself.
+"""Two of the vocabulary complaints from the 2319-row review.
 
-Pages 19-24 hold the whole grammar section: 19 Grammar Focus 1 and the first
-sections, 20 whom/which/sentential/whose, 21 the adverbs and the rest,
-22 the quantifier/preposition/punctuation tables, 23 combining and the tricky
-points, 24 which verb agrees. Each block header gets its section's page, and
-each item inside a block shows the same page as its block.
+The page-level source label on the vocabulary pages from lesson 5 on pointed at
+the previous lesson's pages. Each now carries the pages the book prints for its
+own lesson. And one junk row on lesson 20 had swallowed a table header
+("Word affordable commitment determination", no Arabic, a sentence made of
+antonyms); it is removed.
 """
 import os, re
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-BLOCKS = [
-    (20, 'Grammar Focus 1 · Relative Clauses'),
-    (20, '1. Defining and non-defining relative clauses'),
-    (20, '2. who / that (people)'),
-    (21, '3. whom (formal)'),
-    (21, '4. which / that (things and animals)'),
-    (21, '5. Sentential relative clause'),
-    (21, '6. whose (possession)'),
-    (22, '7. Relative adverbs: when, where, why'),
-    (22, '8. Omitting the relative pronoun'),
-    (22, '9. Reducing a relative clause'),
-    (22, '10. Practice: relative clauses'),
-    (23, 'Grammar Focus 1 (continued) · More about relative clauses'),
-    (23, '10. Quantifier + of + whom / which'),
-    (23, '11. Preposition + relative pronoun'),
-    (23, '13. Punctuation of relative clauses'),
-    (24, '14. Combining sentences with relative clauses'),
-    (24, 'Grammar Focus 1 (continued) · Tricky points'),
-    (24, '1. what or which / that?'),
-    (24, '2. Who or whom? Subject or object?'),
-    (24, '3. Do not repeat the pronoun'),
-    (25, '4. Which verb agrees with which noun?'),
-    (25, '5. whose with things, and the way'),
-    (23, '10. Quantifier + of + whom / which'),
-    (24, '1. what or which / that?'),
-    (25, 'Learn which form follows each verb'),
-]
+OUT = os.path.join(HERE, "out")
 
-def main():
-    p = os.path.join(HERE, 'out', 'l1', 'grammar.html')
-    s = open(p, encoding='utf-8').read()
-    hits = list(re.finditer(r'Explanation Book · p\d+', s))
-    if len(hits) != len(BLOCKS):
-        print('pagefix: %d labels on the page, %d in the table -- skipped'
-              % (len(hits), len(BLOCKS)))
-        return
-    out, last = [], 0
-    for m, (page, _title) in zip(hits, BLOCKS):
-        out.append(s[last:m.start()])
-        out.append('Explanation Book · p%d' % page)
-        last = m.end()
-    out.append(s[last:])
-    s = ''.join(out)
-    # item labels: +3, the offset the reviewer measured for this lesson
-    out, last = [], 0
-    for m in re.finditer(r'<div class="where">(.*?)</div>', s, re.S):
-        new_lab = re.sub(r"· p(\d+)", lambda k: "· p%d" % (int(k.group(1)) + 3), m.group(1))
-        if new_lab != m.group(1):
-            out.append(s[last:m.start()])
-            out.append('<div class="where">%s</div>' % new_lab)
-            last = m.end()
-    out.append(s[last:])
-    open(p, 'w', encoding='utf-8').write(''.join(out))
-    print('pagefix: l1/grammar blocks +1 and items +3 from the 402 book')
+PAGES = {5: "pp117-120", 6: "pp133-137", 7: "pp151-154", 8: "pp167-169", 9: "pp193-195",
+         10: "pp211-213", 11: "pp228-230", 12: "pp243-245", 13: "pp263-265", 14: "pp281-283",
+         15: "pp299-300", 16: "pp315-317", 17: "pp339-342", 18: "pp356-359", 19: "pp373-374",
+         20: "pp388-389"}
 
-main()
+n = 0
+for lesson, rng in PAGES.items():
+    p = os.path.join(OUT, "l%d" % lesson, "vocab.html")
+    if not os.path.exists(p):
+        print("pagefix: no l%d" % lesson); continue
+    s = open(p, encoding="utf-8").read()
+    new = re.sub(r'(<div class="block-h"><span class="ins" dir="ltr">Vocabulary: word tables</span>'
+                 r'<span class="ins">)[^<]*(</span>)', lambda m: m.group(1) + rng + m.group(2), s, count=1)
+    if new != s:
+        open(p, "w", encoding="utf-8").write(new)
+        n += 1
+print("pagefix: page labels corrected on", n, "vocabulary pages")
+
+# the junk row on lesson 20
+p = os.path.join(OUT, "l20", "vocab.html")
+s = open(p, encoding="utf-8").read()
+m = re.search(r'<div class="vw" data-w="word affordable commitment determination">.*?</div>\s*(?=<div class="vw"|</div>)',
+              s, re.S)
+if m:
+    s = s[:m.start()] + s[m.end():]
+    open(p, "w", encoding="utf-8").write(s)
+    print("pagefix: removed the junk row on l20")
+else:
+    print("pagefix: junk row not found")
