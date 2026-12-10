@@ -89,9 +89,13 @@ m = re.search(r'<article[^>]*id="qA5-15-1".*?</article>', s, re.S)
 if m:
     art = m.group(0)
     ins = re.search(r'<div class="ins"[^>]*>.*?</div>', art, re.S).group(0)
-    opts = re.findall(r'<button class="opt" data-l="([a-d])"><span class="ltr">[a-d]</span><span>(.*?)</span></button>', art, re.S)
+    FULL = [("a", "Institutions can widen genuine choice by removing barriers, but individuals are still responsible for the decisions they make within those opportunities."),
+            ("b", "Institutions are fully responsible for every personal decision once barriers are removed."),
+            ("c", "Individuals have no responsibility when schools or governments provide support."),
+            ("d", "Removing barriers means forcing everyone to make exactly the same choice.")]
+    opts = FULL
     if opts:
         cfg = dict(file="exam/unit5-assessments.html", book="Unit 5", answer="a")
-        s = s[:m.start()] + build("A5-15-1", cfg, ins, [(l, html.unescape(t)) for l, t in opts], AR_PROMPT, rtl_prompt=True) + s[m.end():]
+        s = s[:m.start()] + build("A5-15-1", cfg, ins, opts, AR_PROMPT, rtl_prompt=True) + s[m.end():]
         open(path, "w", encoding="utf-8").write(s)
         print("artrans2: A5-15-1 rebuilt with the Arabic question and", len(opts), "English options")

@@ -45,4 +45,8 @@ python3 a5143.py              # A5-14-3: the options the book prints only in Ara
 python3 ar2.py                 # take up / overcome: the Arabic the book prints
 python3 artrans.py             # items whose options are printed only in Arabic
 python3 artrans2.py            # the four translation items as real multiple choice
+python3 fixwave.py             # A5-7-3 answer, the orphan page, one Arabic font
+rm -f out/lesson1.html
+python3 vocabsec.py            # the two vocab sections the nav promised
+rm -f out/lesson1.html
 echo BUILD_OK
