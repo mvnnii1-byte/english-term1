@@ -844,3 +844,27 @@
     });
   });
 })();
+
+/* Wave 8: small screens need bigger targets and a favicon that exists. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = ''
+    + '@media(max-width:600px){'
+    + '.lrow a.go,.lrow .mid,.btn,.bigbtn,.tbtn,.card .btn,button,.opt,.lfoot a{min-height:44px;display:inline-flex;'
+    + 'align-items:center;justify-content:center}'
+    + '.lrow{padding:10px 0}'
+    + '.vlist .vtop .spk{min-width:44px;min-height:44px}'
+    + '.nav a,.back,.topbar a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}'
+    + '.vw .w,.vw .pos{font-size:15px}'
+    + '}';
+  document.head.appendChild(st);
+  if (!document.querySelector('link[rel="icon"]')) {
+    var l = document.createElement('link');
+    l.rel = 'icon';
+    l.href = 'data:image/svg+xml,'
+      + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+        + '<rect width="32" height="32" rx="6" fill="#0B0B0B"/>'
+        + '<text x="16" y="22" font-family="monospace" font-size="16" fill="#EDEDED" text-anchor="middle">S</text></svg>');
+    document.head.appendChild(l);
+  }
+})();
