@@ -84,6 +84,7 @@ python3 ministryblocks.py          # ministry presentation and writing blocks (p
 rm -f out/lesson1.html
 python3 unit1grammar.py             # unit 1 grammar practice page
 rm -f out/lesson1.html
+python3 arbook.py                  # the book's own Arabic from its word tables
 python3 armissing.py                # Arabic for the rows the book leaves blank
 rm -f out/lesson1.html
 echo BUILD_OK
