@@ -1,0 +1,3514 @@
+{
+  "sections": [
+    {
+      "id": "4.3.1",
+      "name": "Definitions",
+      "category": "vocab",
+      "page": 261,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 47
+    },
+    {
+      "id": "4.3.2",
+      "name": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "instructions": "Choose the word that best completes each sentence.",
+      "passage": [],
+      "count": 35
+    },
+    {
+      "id": "4.3.3",
+      "name": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 21
+    },
+    {
+      "id": "4.3.4",
+      "name": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 21
+    },
+    {
+      "id": "4.3.5",
+      "name": "Word Family",
+      "category": "vocab",
+      "page": 270,
+      "instructions": "Choose the correct form of the word.",
+      "passage": [],
+      "count": 5
+    }
+  ],
+  "questions": [
+    {
+      "id": "4.3.1.1",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 261,
+      "wording": "What does \"app / application\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a program for a phone or computer"
+        },
+        {
+          "letter": "b",
+          "text": "always choosing the same brand or person"
+        },
+        {
+          "letter": "c",
+          "text": "a reason why something happens"
+        },
+        {
+          "letter": "d",
+          "text": "a duty"
+        }
+      ],
+      "answer": "a. a program for a phone or computer",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.2",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 261,
+      "wording": "What does \"concentration\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "buying with thought and awareness"
+        },
+        {
+          "letter": "b",
+          "text": "a machine for a purpose"
+        },
+        {
+          "letter": "c",
+          "text": "the ability to focus on one task"
+        },
+        {
+          "letter": "d",
+          "text": "a cool dry place for food"
+        }
+      ],
+      "answer": "c. the ability to focus on one task",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.3",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 261,
+      "wording": "What does \"notification\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a message sent to your device"
+        },
+        {
+          "letter": "b",
+          "text": "who a person is"
+        },
+        {
+          "letter": "c",
+          "text": "a feature that starts the next video by itself"
+        },
+        {
+          "letter": "d",
+          "text": "the last safe date for food"
+        }
+      ],
+      "answer": "a. a message sent to your device",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.4",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 261,
+      "wording": "What does \"scroll\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to feel sorry"
+        },
+        {
+          "letter": "b",
+          "text": "to damage"
+        },
+        {
+          "letter": "c",
+          "text": "to give full attention"
+        },
+        {
+          "letter": "d",
+          "text": "to move through content on a screen"
+        }
+      ],
+      "answer": "d. to move through content on a screen",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.5",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 261,
+      "wording": "What does \"attention\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a feeling of wanting to know more"
+        },
+        {
+          "letter": "b",
+          "text": "a gas that traps heat in the air"
+        },
+        {
+          "letter": "c",
+          "text": "something difficult that tests you"
+        },
+        {
+          "letter": "d",
+          "text": "focus of the mind"
+        }
+      ],
+      "answer": "d. focus of the mind",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.6",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"autoplay\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a machine that keeps food cold"
+        },
+        {
+          "letter": "b",
+          "text": "something that shows a fact"
+        },
+        {
+          "letter": "c",
+          "text": "a feature that starts the next video by itself"
+        },
+        {
+          "letter": "d",
+          "text": "a reduction in price"
+        }
+      ],
+      "answer": "c. a feature that starts the next video by itself",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.7",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"average\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "linked with others or the internet"
+        },
+        {
+          "letter": "b",
+          "text": "very bad or important"
+        },
+        {
+          "letter": "c",
+          "text": "graceful and stylish"
+        },
+        {
+          "letter": "d",
+          "text": "typical; not high or low"
+        }
+      ],
+      "answer": "d. typical; not high or low",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.8",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"behavior\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a short sale that ends fast"
+        },
+        {
+          "letter": "b",
+          "text": "work to make a brand strong"
+        },
+        {
+          "letter": "c",
+          "text": "questions asked to many people"
+        },
+        {
+          "letter": "d",
+          "text": "the way a person acts"
+        }
+      ],
+      "answer": "d. the way a person acts",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.9",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"brain\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "the organ in your head used for thinking"
+        },
+        {
+          "letter": "b",
+          "text": "a gas that traps heat in the air"
+        },
+        {
+          "letter": "c",
+          "text": "a set of questions asked to buyers"
+        },
+        {
+          "letter": "d",
+          "text": "buying without planning"
+        }
+      ],
+      "answer": "a. the organ in your head used for thinking",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.10",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"collect\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to pay no attention to"
+        },
+        {
+          "letter": "b",
+          "text": "to gather"
+        },
+        {
+          "letter": "c",
+          "text": "to know something because you have seen it before"
+        },
+        {
+          "letter": "d",
+          "text": "to form a picture in the mind"
+        }
+      ],
+      "answer": "b. to gather",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.11",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"connected\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "pleasing; making you want it"
+        },
+        {
+          "letter": "b",
+          "text": "almost the same"
+        },
+        {
+          "letter": "c",
+          "text": "knowing that something exists"
+        },
+        {
+          "letter": "d",
+          "text": "linked with others or the internet"
+        }
+      ],
+      "answer": "d. linked with others or the internet",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.12",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"convincingly\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "always in the same way"
+        },
+        {
+          "letter": "b",
+          "text": "before the time"
+        },
+        {
+          "letter": "c",
+          "text": "used to accept a point that is true"
+        },
+        {
+          "letter": "d",
+          "text": "in a way that makes people believe"
+        }
+      ],
+      "answer": "d. in a way that makes people believe",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.13",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"creative\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "very bad or important"
+        },
+        {
+          "letter": "b",
+          "text": "using imagination"
+        },
+        {
+          "letter": "c",
+          "text": "pleasing; making you want it"
+        },
+        {
+          "letter": "d",
+          "text": "linked with others or the internet"
+        }
+      ],
+      "answer": "b. using imagination",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.14",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"designer\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "goods a shop has"
+        },
+        {
+          "letter": "b",
+          "text": "a person who plans how something looks and works"
+        },
+        {
+          "letter": "c",
+          "text": "a stream of posts"
+        },
+        {
+          "letter": "d",
+          "text": "a public notice that sells something"
+        }
+      ],
+      "answer": "b. a person who plans how something looks and works",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.15",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 262,
+      "wording": "What does \"digital habit\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a regular way of using technology"
+        },
+        {
+          "letter": "b",
+          "text": "telling stories to sell an idea"
+        },
+        {
+          "letter": "c",
+          "text": "a plan for spending money"
+        },
+        {
+          "letter": "d",
+          "text": "questions asked to many people"
+        }
+      ],
+      "answer": "a. a regular way of using technology",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.16",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"feature\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "an act of choosing; an option"
+        },
+        {
+          "letter": "b",
+          "text": "a duty"
+        },
+        {
+          "letter": "c",
+          "text": "research on a subject"
+        },
+        {
+          "letter": "d",
+          "text": "an important part of something"
+        }
+      ],
+      "answer": "d. an important part of something",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.17",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"ignore\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to know something because you have seen it before"
+        },
+        {
+          "letter": "b",
+          "text": "to put in the bin"
+        },
+        {
+          "letter": "c",
+          "text": "to understand wrongly"
+        },
+        {
+          "letter": "d",
+          "text": "to pay no attention to"
+        }
+      ],
+      "answer": "d. to pay no attention to",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.18",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"infinite\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "dangerous to use or eat"
+        },
+        {
+          "letter": "b",
+          "text": "without end"
+        },
+        {
+          "letter": "c",
+          "text": "lasting a long time"
+        },
+        {
+          "letter": "d",
+          "text": "known by many people"
+        }
+      ],
+      "answer": "b. without end",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.19",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"interest\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a person who plans how something looks and works"
+        },
+        {
+          "letter": "b",
+          "text": "a feeling of wanting to know more"
+        },
+        {
+          "letter": "c",
+          "text": "something that shows a fact"
+        },
+        {
+          "letter": "d",
+          "text": "a symbol that shows a company"
+        }
+      ],
+      "answer": "b. a feeling of wanting to know more",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.20",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"memorable\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "having a firm decision to do something"
+        },
+        {
+          "letter": "b",
+          "text": "easy to remember"
+        },
+        {
+          "letter": "c",
+          "text": "without end"
+        },
+        {
+          "letter": "d",
+          "text": "recently made or picked"
+        }
+      ],
+      "answer": "b. easy to remember",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.21",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"mental energy\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "the brain's power to think"
+        },
+        {
+          "letter": "b",
+          "text": "an important part of something"
+        },
+        {
+          "letter": "c",
+          "text": "something helpful that puts you ahead"
+        },
+        {
+          "letter": "d",
+          "text": "a funny drawing or film with drawn characters"
+        }
+      ],
+      "answer": "a. the brain's power to think",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.22",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"minors\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "facts and numbers stored"
+        },
+        {
+          "letter": "b",
+          "text": "buying with thought and awareness"
+        },
+        {
+          "letter": "c",
+          "text": "a timer showing the time left"
+        },
+        {
+          "letter": "d",
+          "text": "people under the legal age"
+        }
+      ],
+      "answer": "d. people under the legal age",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.23",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"nearby\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "losing something"
+        },
+        {
+          "letter": "b",
+          "text": "an act of choosing; an option"
+        },
+        {
+          "letter": "c",
+          "text": "to give full attention"
+        },
+        {
+          "letter": "d",
+          "text": "close to you"
+        }
+      ],
+      "answer": "d. close to you",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.24",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"professional\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "how much of something there is"
+        },
+        {
+          "letter": "b",
+          "text": "research on a subject"
+        },
+        {
+          "letter": "c",
+          "text": "a skilled expert"
+        },
+        {
+          "letter": "d",
+          "text": "a machine that keeps food cold"
+        }
+      ],
+      "answer": "c. a skilled expert",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.25",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 263,
+      "wording": "What does \"profit\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "money gained"
+        },
+        {
+          "letter": "b",
+          "text": "a good effect; to gain"
+        },
+        {
+          "letter": "c",
+          "text": "power over something"
+        },
+        {
+          "letter": "d",
+          "text": "a name and image linked to a company's products"
+        }
+      ],
+      "answer": "a. money gained",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.26",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"react\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to put in the bin"
+        },
+        {
+          "letter": "b",
+          "text": "to bring up; to lift"
+        },
+        {
+          "letter": "c",
+          "text": "to respond"
+        },
+        {
+          "letter": "d",
+          "text": "to need; to make someone do"
+        }
+      ],
+      "answer": "c. to respond",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.27",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"receive\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to get"
+        },
+        {
+          "letter": "b",
+          "text": "to do a task"
+        },
+        {
+          "letter": "c",
+          "text": "to keep money; to protect"
+        },
+        {
+          "letter": "d",
+          "text": "to suggest a plan"
+        }
+      ],
+      "answer": "a. to get",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.28",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"reward\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a formal party"
+        },
+        {
+          "letter": "b",
+          "text": "a choice made after thought"
+        },
+        {
+          "letter": "c",
+          "text": "a machine for a purpose"
+        },
+        {
+          "letter": "d",
+          "text": "something given for an action"
+        }
+      ],
+      "answer": "d. something given for an action",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.29",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"access\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to move through content on a screen"
+        },
+        {
+          "letter": "b",
+          "text": "to give or propose"
+        },
+        {
+          "letter": "c",
+          "text": "to buy"
+        },
+        {
+          "letter": "d",
+          "text": "to reach or get into"
+        }
+      ],
+      "answer": "d. to reach or get into",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.30",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"advice\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a time when goods cost less"
+        },
+        {
+          "letter": "b",
+          "text": "an opinion about what to do"
+        },
+        {
+          "letter": "c",
+          "text": "a disadvantage"
+        },
+        {
+          "letter": "d",
+          "text": "a thing that is made to be sold"
+        }
+      ],
+      "answer": "b. an opinion about what to do",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.31",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"ads\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a time when goods cost less"
+        },
+        {
+          "letter": "b",
+          "text": "short for advertisements"
+        },
+        {
+          "letter": "c",
+          "text": "a skilled expert"
+        },
+        {
+          "letter": "d",
+          "text": "an opinion about what to do"
+        }
+      ],
+      "answer": "b. short for advertisements",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.32",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"benefit\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a name and image linked to a company's products"
+        },
+        {
+          "letter": "b",
+          "text": "a good effect; to gain"
+        },
+        {
+          "letter": "c",
+          "text": "power over something"
+        },
+        {
+          "letter": "d",
+          "text": "a piece of paper on a product"
+        }
+      ],
+      "answer": "b. a good effect; to gain",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.33",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"control\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "study to find facts"
+        },
+        {
+          "letter": "b",
+          "text": "money gained"
+        },
+        {
+          "letter": "c",
+          "text": "power over something"
+        },
+        {
+          "letter": "d",
+          "text": "a piece of paper on a product"
+        }
+      ],
+      "answer": "c. power over something",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.34",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"data\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "something bought cheaply"
+        },
+        {
+          "letter": "b",
+          "text": "a strong dislike or wish to avoid"
+        },
+        {
+          "letter": "c",
+          "text": "facts and numbers stored"
+        },
+        {
+          "letter": "d",
+          "text": "something fashionable now"
+        }
+      ],
+      "answer": "c. facts and numbers stored",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.35",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 264,
+      "wording": "What does \"distraction\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a charity that gives food to poor people"
+        },
+        {
+          "letter": "b",
+          "text": "a time when goods cost less"
+        },
+        {
+          "letter": "c",
+          "text": "a skilled expert"
+        },
+        {
+          "letter": "d",
+          "text": "something that stops focus"
+        }
+      ],
+      "answer": "d. something that stops focus",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.36",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"engage\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to do a task"
+        },
+        {
+          "letter": "b",
+          "text": "to suggest a plan"
+        },
+        {
+          "letter": "c",
+          "text": "to hold attention"
+        },
+        {
+          "letter": "d",
+          "text": "to stop yourself from doing something; to fight against"
+        }
+      ],
+      "answer": "c. to hold attention",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.37",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"feed\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a check mark; the swoosh logo"
+        },
+        {
+          "letter": "b",
+          "text": "money given back"
+        },
+        {
+          "letter": "c",
+          "text": "a stream of posts"
+        },
+        {
+          "letter": "d",
+          "text": "liking one thing more than another"
+        }
+      ],
+      "answer": "c. a stream of posts",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.38",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"focus\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to buy"
+        },
+        {
+          "letter": "b",
+          "text": "to give full attention"
+        },
+        {
+          "letter": "c",
+          "text": "to give or propose"
+        },
+        {
+          "letter": "d",
+          "text": "to reach or get into"
+        }
+      ],
+      "answer": "b. to give full attention",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.39",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"perform\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "to pay no attention to"
+        },
+        {
+          "letter": "b",
+          "text": "to suggest a plan"
+        },
+        {
+          "letter": "c",
+          "text": "to form a picture in the mind"
+        },
+        {
+          "letter": "d",
+          "text": "to do a task"
+        }
+      ],
+      "answer": "d. to do a task",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.40",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"platform\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a website or app"
+        },
+        {
+          "letter": "b",
+          "text": "questions asked to many people"
+        },
+        {
+          "letter": "c",
+          "text": "a date after which food may lose quality"
+        },
+        {
+          "letter": "d",
+          "text": "the way a person acts"
+        }
+      ],
+      "answer": "a. a website or app",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.41",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"research\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "rotted food used to feed soil"
+        },
+        {
+          "letter": "b",
+          "text": "money gained"
+        },
+        {
+          "letter": "c",
+          "text": "study to find facts"
+        },
+        {
+          "letter": "d",
+          "text": "a piece of paper on a product"
+        }
+      ],
+      "answer": "c. study to find facts",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.42",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"responsibility\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a disadvantage"
+        },
+        {
+          "letter": "b",
+          "text": "something you do regularly"
+        },
+        {
+          "letter": "c",
+          "text": "a duty"
+        },
+        {
+          "letter": "d",
+          "text": "always choosing the same brand or person"
+        }
+      ],
+      "answer": "c. a duty",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.43",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"screen time\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a strong dislike or wish to avoid"
+        },
+        {
+          "letter": "b",
+          "text": "time spent on a screen"
+        },
+        {
+          "letter": "c",
+          "text": "a person who buys goods"
+        },
+        {
+          "letter": "d",
+          "text": "a reduction in price"
+        }
+      ],
+      "answer": "b. time spent on a screen",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.44",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"significant\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "doing things; working"
+        },
+        {
+          "letter": "b",
+          "text": "graceful and stylish"
+        },
+        {
+          "letter": "c",
+          "text": "large or important"
+        },
+        {
+          "letter": "d",
+          "text": "typical; not high or low"
+        }
+      ],
+      "answer": "c. large or important",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.45",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 265,
+      "wording": "What does \"drawback\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a disadvantage"
+        },
+        {
+          "letter": "b",
+          "text": "time spent on a screen"
+        },
+        {
+          "letter": "c",
+          "text": "an opinion about what to do"
+        },
+        {
+          "letter": "d",
+          "text": "something difficult that tests you"
+        }
+      ],
+      "answer": "a. a disadvantage",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.46",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 266,
+      "wording": "What does \"flaw\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "a fault"
+        },
+        {
+          "letter": "b",
+          "text": "an act of choosing; an option"
+        },
+        {
+          "letter": "c",
+          "text": "a special selling period"
+        },
+        {
+          "letter": "d",
+          "text": "buying without planning"
+        }
+      ],
+      "answer": "a. a fault",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.1.47",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 266,
+      "wording": "What does \"strength\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "instructions for cooking a dish"
+        },
+        {
+          "letter": "b",
+          "text": "advice about what to do"
+        },
+        {
+          "letter": "c",
+          "text": "a good quality"
+        },
+        {
+          "letter": "d",
+          "text": "a choice made after thought"
+        }
+      ],
+      "answer": "c. a good quality",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.1",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Notifications damage ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "identity"
+        },
+        {
+          "letter": "b",
+          "text": "behavior"
+        },
+        {
+          "letter": "c",
+          "text": "advantage"
+        },
+        {
+          "letter": "d",
+          "text": "concentration"
+        }
+      ],
+      "answer": "d. concentration",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.2",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "A ............. can break your focus.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "loss"
+        },
+        {
+          "letter": "b",
+          "text": "digital habit"
+        },
+        {
+          "letter": "c",
+          "text": "notification"
+        },
+        {
+          "letter": "d",
+          "text": "portion"
+        }
+      ],
+      "answer": "c. notification",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.3",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Apps compete for our ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "designer"
+        },
+        {
+          "letter": "b",
+          "text": "attention"
+        },
+        {
+          "letter": "c",
+          "text": "notification"
+        },
+        {
+          "letter": "d",
+          "text": "loss aversion"
+        }
+      ],
+      "answer": "b. attention",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.4",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "............. keeps people watching.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "advice"
+        },
+        {
+          "letter": "b",
+          "text": "attention"
+        },
+        {
+          "letter": "c",
+          "text": "autoplay"
+        },
+        {
+          "letter": "d",
+          "text": "food bank"
+        }
+      ],
+      "answer": "c. autoplay",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.5",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "The ............. teenager uses a phone daily.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "elegant"
+        },
+        {
+          "letter": "b",
+          "text": "long-term"
+        },
+        {
+          "letter": "c",
+          "text": "attractive"
+        },
+        {
+          "letter": "d",
+          "text": "average"
+        }
+      ],
+      "answer": "d. average",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.6",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Apps collect data about ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "chance"
+        },
+        {
+          "letter": "b",
+          "text": "cause"
+        },
+        {
+          "letter": "c",
+          "text": "behavior"
+        },
+        {
+          "letter": "d",
+          "text": "consumer"
+        }
+      ],
+      "answer": "c. behavior",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.7",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "The ............. waits for a reward.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "slogan"
+        },
+        {
+          "letter": "b",
+          "text": "designer"
+        },
+        {
+          "letter": "c",
+          "text": "generosity"
+        },
+        {
+          "letter": "d",
+          "text": "brain"
+        }
+      ],
+      "answer": "d. brain",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.8",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Apps ............. data about users.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "collect"
+        },
+        {
+          "letter": "b",
+          "text": "misunderstand (misunderstood)"
+        },
+        {
+          "letter": "c",
+          "text": "manipulate"
+        },
+        {
+          "letter": "d",
+          "text": "resist"
+        }
+      ],
+      "answer": "a. collect",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.9",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Social media helps people stay ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "connected"
+        },
+        {
+          "letter": "b",
+          "text": "actual"
+        },
+        {
+          "letter": "c",
+          "text": "elegant"
+        },
+        {
+          "letter": "d",
+          "text": "serious"
+        }
+      ],
+      "answer": "a. connected",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.10",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "The advert argued ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "incorrectly"
+        },
+        {
+          "letter": "b",
+          "text": "convincingly"
+        },
+        {
+          "letter": "c",
+          "text": "admittedly"
+        },
+        {
+          "letter": "d",
+          "text": "purely"
+        }
+      ],
+      "answer": "b. convincingly",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.11",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Apps help people be ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "creative"
+        },
+        {
+          "letter": "b",
+          "text": "active"
+        },
+        {
+          "letter": "c",
+          "text": "actual"
+        },
+        {
+          "letter": "d",
+          "text": "fresh"
+        }
+      ],
+      "answer": "a. creative",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.12",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "Autoplay is a ............. that keeps you online.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "best-before date"
+        },
+        {
+          "letter": "b",
+          "text": "feature"
+        },
+        {
+          "letter": "c",
+          "text": "stock"
+        },
+        {
+          "letter": "d",
+          "text": "strength"
+        }
+      ],
+      "answer": "b. feature",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.13",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "The app notes what you ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "expire"
+        },
+        {
+          "letter": "b",
+          "text": "ignore"
+        },
+        {
+          "letter": "c",
+          "text": "address (addressed)"
+        },
+        {
+          "letter": "d",
+          "text": "go bad"
+        }
+      ],
+      "answer": "b. ignore",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.14",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "............. scroll never ends.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "practical"
+        },
+        {
+          "letter": "b",
+          "text": "infinite"
+        },
+        {
+          "letter": "c",
+          "text": "attractive"
+        },
+        {
+          "letter": "d",
+          "text": "desirable"
+        }
+      ],
+      "answer": "b. infinite",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.15",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 266,
+      "wording": "A ............. slogan sells.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "well-known"
+        },
+        {
+          "letter": "b",
+          "text": "aware"
+        },
+        {
+          "letter": "c",
+          "text": "common"
+        },
+        {
+          "letter": "d",
+          "text": "memorable"
+        }
+      ],
+      "answer": "d. memorable",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.16",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Waiting for alerts takes up ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "urgency"
+        },
+        {
+          "letter": "b",
+          "text": "mental energy"
+        },
+        {
+          "letter": "c",
+          "text": "awareness"
+        },
+        {
+          "letter": "d",
+          "text": "product"
+        }
+      ],
+      "answer": "b. mental energy",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.17",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Apps for ............. need special care.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "minors"
+        },
+        {
+          "letter": "b",
+          "text": "finding"
+        },
+        {
+          "letter": "c",
+          "text": "belonging"
+        },
+        {
+          "letter": "d",
+          "text": "sale event"
+        }
+      ],
+      "answer": "a. minors",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.18",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Companies ............. from our time.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "profit"
+        },
+        {
+          "letter": "b",
+          "text": "research"
+        },
+        {
+          "letter": "c",
+          "text": "brand"
+        },
+        {
+          "letter": "d",
+          "text": "waste"
+        }
+      ],
+      "answer": "a. profit",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.19",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Apps record how we ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "discard (discarded)"
+        },
+        {
+          "letter": "b",
+          "text": "invest"
+        },
+        {
+          "letter": "c",
+          "text": "save"
+        },
+        {
+          "letter": "d",
+          "text": "react"
+        }
+      ],
+      "answer": "d. react",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.20",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "The brain waits for a ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "feature"
+        },
+        {
+          "letter": "b",
+          "text": "sign"
+        },
+        {
+          "letter": "c",
+          "text": "reward"
+        },
+        {
+          "letter": "d",
+          "text": "amount"
+        }
+      ],
+      "answer": "c. reward",
+      "answer_page": 64
+    },
+    {
+      "id": "4.3.2.21",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "They ............. information quickly.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "influence"
+        },
+        {
+          "letter": "b",
+          "text": "regret"
+        },
+        {
+          "letter": "c",
+          "text": "purchase (purchased)"
+        },
+        {
+          "letter": "d",
+          "text": "access"
+        }
+      ],
+      "answer": "d. access",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.22",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "The text gives ............. about phones.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "cartoon"
+        },
+        {
+          "letter": "b",
+          "text": "portion"
+        },
+        {
+          "letter": "c",
+          "text": "concentration"
+        },
+        {
+          "letter": "d",
+          "text": "advice"
+        }
+      ],
+      "answer": "d. advice",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.23",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Apps show ............. based on data.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "dry storage"
+        },
+        {
+          "letter": "b",
+          "text": "use-by date"
+        },
+        {
+          "letter": "c",
+          "text": "ads"
+        },
+        {
+          "letter": "d",
+          "text": "preference"
+        }
+      ],
+      "answer": "c. ads",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.24",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Take ............. of your habits.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "compost"
+        },
+        {
+          "letter": "b",
+          "text": "control"
+        },
+        {
+          "letter": "c",
+          "text": "label"
+        },
+        {
+          "letter": "d",
+          "text": "benefit"
+        }
+      ],
+      "answer": "b. control",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.25",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Apps sell your ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "data"
+        },
+        {
+          "letter": "b",
+          "text": "drawback"
+        },
+        {
+          "letter": "c",
+          "text": "reward"
+        },
+        {
+          "letter": "d",
+          "text": "brain"
+        }
+      ],
+      "answer": "a. data",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.26",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Phones are a ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "reception"
+        },
+        {
+          "letter": "b",
+          "text": "distraction"
+        },
+        {
+          "letter": "c",
+          "text": "greenhouse gas"
+        },
+        {
+          "letter": "d",
+          "text": "attention"
+        }
+      ],
+      "answer": "b. distraction",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.27",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "The ............. never ends.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "receipt"
+        },
+        {
+          "letter": "b",
+          "text": "feed"
+        },
+        {
+          "letter": "c",
+          "text": "loss aversion"
+        },
+        {
+          "letter": "d",
+          "text": "advertisement"
+        }
+      ],
+      "answer": "b. feed",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.28",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "............. on one task.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "access"
+        },
+        {
+          "letter": "b",
+          "text": "harm"
+        },
+        {
+          "letter": "c",
+          "text": "regret"
+        },
+        {
+          "letter": "d",
+          "text": "focus"
+        }
+      ],
+      "answer": "d. focus",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.29",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Students ............. less well with phones nearby.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "perform"
+        },
+        {
+          "letter": "b",
+          "text": "go bad"
+        },
+        {
+          "letter": "c",
+          "text": "afford"
+        },
+        {
+          "letter": "d",
+          "text": "manipulate"
+        }
+      ],
+      "answer": "a. perform",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.30",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "............. shows phones harm focus.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "compost"
+        },
+        {
+          "letter": "b",
+          "text": "research"
+        },
+        {
+          "letter": "c",
+          "text": "brand"
+        },
+        {
+          "letter": "d",
+          "text": "benefit"
+        }
+      ],
+      "answer": "b. research",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.31",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Users must take ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "best-before date"
+        },
+        {
+          "letter": "b",
+          "text": "responsibility"
+        },
+        {
+          "letter": "c",
+          "text": "storage"
+        },
+        {
+          "letter": "d",
+          "text": "concentration"
+        }
+      ],
+      "answer": "b. responsibility",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.32",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "Manage your ............. wisely.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "sale event"
+        },
+        {
+          "letter": "b",
+          "text": "identity"
+        },
+        {
+          "letter": "c",
+          "text": "tick"
+        },
+        {
+          "letter": "d",
+          "text": "screen time"
+        }
+      ],
+      "answer": "d. screen time",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.33",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "A ............. drawback is cost.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "well-known"
+        },
+        {
+          "letter": "b",
+          "text": "significant"
+        },
+        {
+          "letter": "c",
+          "text": "practical"
+        },
+        {
+          "letter": "d",
+          "text": "active"
+        }
+      ],
+      "answer": "b. significant",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.34",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "One ............. is distraction.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "study"
+        },
+        {
+          "letter": "b",
+          "text": "food bank"
+        },
+        {
+          "letter": "c",
+          "text": "bargain"
+        },
+        {
+          "letter": "d",
+          "text": "drawback"
+        }
+      ],
+      "answer": "d. drawback",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.2.35",
+      "section": "Words in Context",
+      "category": "vocab",
+      "page": 267,
+      "wording": "One ............. is its simplicity.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "consumer"
+        },
+        {
+          "letter": "b",
+          "text": "strength"
+        },
+        {
+          "letter": "c",
+          "text": "loss"
+        },
+        {
+          "letter": "d",
+          "text": "habit"
+        }
+      ],
+      "answer": "b. strength",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.1",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"app\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "misread"
+        },
+        {
+          "letter": "b",
+          "text": "application"
+        },
+        {
+          "letter": "c",
+          "text": "-"
+        },
+        {
+          "letter": "d",
+          "text": "buy"
+        }
+      ],
+      "answer": "b. application",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.2",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"concentration\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "distraction"
+        },
+        {
+          "letter": "b",
+          "text": "prize"
+        },
+        {
+          "letter": "c",
+          "text": "focus"
+        },
+        {
+          "letter": "d",
+          "text": "benefit"
+        }
+      ],
+      "answer": "c. focus",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.3",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"notification\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "advice"
+        },
+        {
+          "letter": "b",
+          "text": "reason"
+        },
+        {
+          "letter": "c",
+          "text": "alert"
+        },
+        {
+          "letter": "d",
+          "text": "silence"
+        }
+      ],
+      "answer": "c. alert",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.4",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"scroll\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "browse"
+        },
+        {
+          "letter": "b",
+          "text": "damage"
+        },
+        {
+          "letter": "c",
+          "text": "affect"
+        },
+        {
+          "letter": "d",
+          "text": "stop scrolling"
+        }
+      ],
+      "answer": "a. browse",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.5",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"attention\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "inattention"
+        },
+        {
+          "letter": "b",
+          "text": "standard"
+        },
+        {
+          "letter": "c",
+          "text": "focus"
+        },
+        {
+          "letter": "d",
+          "text": "kindness"
+        }
+      ],
+      "answer": "c. focus",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.6",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"average\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "exceptional"
+        },
+        {
+          "letter": "b",
+          "text": "unforgettable"
+        },
+        {
+          "letter": "c",
+          "text": "unusual"
+        },
+        {
+          "letter": "d",
+          "text": "typical"
+        }
+      ],
+      "answer": "d. typical",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.7",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"collect\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "gather"
+        },
+        {
+          "letter": "b",
+          "text": "scatter"
+        },
+        {
+          "letter": "c",
+          "text": "refuse"
+        },
+        {
+          "letter": "d",
+          "text": "spread"
+        }
+      ],
+      "answer": "a. gather",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.8",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"connected\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "clever"
+        },
+        {
+          "letter": "b",
+          "text": "grave"
+        },
+        {
+          "letter": "c",
+          "text": "disconnected"
+        },
+        {
+          "letter": "d",
+          "text": "linked"
+        }
+      ],
+      "answer": "d. linked",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.9",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"creative\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "widespread"
+        },
+        {
+          "letter": "b",
+          "text": "real"
+        },
+        {
+          "letter": "c",
+          "text": "imaginative"
+        },
+        {
+          "letter": "d",
+          "text": "unimaginative"
+        }
+      ],
+      "answer": "c. imaginative",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.10",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"ignore\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "lose"
+        },
+        {
+          "letter": "b",
+          "text": "disregard"
+        },
+        {
+          "letter": "c",
+          "text": "notice"
+        },
+        {
+          "letter": "d",
+          "text": "accept"
+        }
+      ],
+      "answer": "b. disregard",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.11",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"infinite\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "endless"
+        },
+        {
+          "letter": "b",
+          "text": "stylish"
+        },
+        {
+          "letter": "c",
+          "text": "usual"
+        },
+        {
+          "letter": "d",
+          "text": "finite"
+        }
+      ],
+      "answer": "a. endless",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.12",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"memorable\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "resolute"
+        },
+        {
+          "letter": "b",
+          "text": "forgettable"
+        },
+        {
+          "letter": "c",
+          "text": "busy"
+        },
+        {
+          "letter": "d",
+          "text": "unforgettable"
+        }
+      ],
+      "answer": "d. unforgettable",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.13",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"profit\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "gain"
+        },
+        {
+          "letter": "b",
+          "text": "manage"
+        },
+        {
+          "letter": "c",
+          "text": "loss"
+        },
+        {
+          "letter": "d",
+          "text": "lose"
+        }
+      ],
+      "answer": "a. gain",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.14",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"react\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "control"
+        },
+        {
+          "letter": "b",
+          "text": "last"
+        },
+        {
+          "letter": "c",
+          "text": "respond"
+        },
+        {
+          "letter": "d",
+          "text": "ignore"
+        }
+      ],
+      "answer": "c. respond",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.15",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"receive\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "bring up"
+        },
+        {
+          "letter": "b",
+          "text": "get"
+        },
+        {
+          "letter": "c",
+          "text": "send"
+        },
+        {
+          "letter": "d",
+          "text": "keep"
+        }
+      ],
+      "answer": "b. get",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.16",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"reward\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "keeping"
+        },
+        {
+          "letter": "b",
+          "text": "punishment"
+        },
+        {
+          "letter": "c",
+          "text": "losing"
+        },
+        {
+          "letter": "d",
+          "text": "prize"
+        }
+      ],
+      "answer": "d. prize",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.17",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"access\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "reach"
+        },
+        {
+          "letter": "b",
+          "text": "block"
+        },
+        {
+          "letter": "c",
+          "text": "browse"
+        },
+        {
+          "letter": "d",
+          "text": "deny"
+        }
+      ],
+      "answer": "a. reach",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.18",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"control\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "squander"
+        },
+        {
+          "letter": "b",
+          "text": "trademark"
+        },
+        {
+          "letter": "c",
+          "text": "manage"
+        },
+        {
+          "letter": "d",
+          "text": "lose control"
+        }
+      ],
+      "answer": "c. manage",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.19",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 268,
+      "wording": "Choose the word closest in meaning to \"benefit\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "manage"
+        },
+        {
+          "letter": "b",
+          "text": "gain"
+        },
+        {
+          "letter": "c",
+          "text": "harm"
+        },
+        {
+          "letter": "d",
+          "text": "drawback"
+        }
+      ],
+      "answer": "b. gain",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.20",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word closest in meaning to \"significant\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "linked"
+        },
+        {
+          "letter": "b",
+          "text": "important"
+        },
+        {
+          "letter": "c",
+          "text": "insignificant"
+        },
+        {
+          "letter": "d",
+          "text": "unforgettable"
+        }
+      ],
+      "answer": "b. important",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.3.21",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word closest in meaning to \"drawback\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "advantage"
+        },
+        {
+          "letter": "b",
+          "text": "disadvantage"
+        },
+        {
+          "letter": "c",
+          "text": "prize"
+        },
+        {
+          "letter": "d",
+          "text": "choice"
+        }
+      ],
+      "answer": "b. disadvantage",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.1",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"app\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "buy"
+        },
+        {
+          "letter": "b",
+          "text": "application"
+        },
+        {
+          "letter": "c",
+          "text": "misread"
+        },
+        {
+          "letter": "d",
+          "text": "-"
+        }
+      ],
+      "answer": "d. -",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.2",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"concentration\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "alert"
+        },
+        {
+          "letter": "b",
+          "text": "distraction"
+        },
+        {
+          "letter": "c",
+          "text": "losing"
+        },
+        {
+          "letter": "d",
+          "text": "focus"
+        }
+      ],
+      "answer": "b. distraction",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.3",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"notification\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "option"
+        },
+        {
+          "letter": "b",
+          "text": "alert"
+        },
+        {
+          "letter": "c",
+          "text": "result"
+        },
+        {
+          "letter": "d",
+          "text": "silence"
+        }
+      ],
+      "answer": "d. silence",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.4",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"scroll\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "reach"
+        },
+        {
+          "letter": "b",
+          "text": "stop scrolling"
+        },
+        {
+          "letter": "c",
+          "text": "browse"
+        },
+        {
+          "letter": "d",
+          "text": "damage"
+        }
+      ],
+      "answer": "b. stop scrolling",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.5",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"attention\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "focus"
+        },
+        {
+          "letter": "b",
+          "text": "inattention"
+        },
+        {
+          "letter": "c",
+          "text": "urge"
+        },
+        {
+          "letter": "d",
+          "text": "choice"
+        }
+      ],
+      "answer": "b. inattention",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.6",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"average\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "typical"
+        },
+        {
+          "letter": "b",
+          "text": "appealing"
+        },
+        {
+          "letter": "c",
+          "text": "widespread"
+        },
+        {
+          "letter": "d",
+          "text": "exceptional"
+        }
+      ],
+      "answer": "d. exceptional",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.7",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"collect\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "last"
+        },
+        {
+          "letter": "b",
+          "text": "accept"
+        },
+        {
+          "letter": "c",
+          "text": "spread"
+        },
+        {
+          "letter": "d",
+          "text": "gather"
+        }
+      ],
+      "answer": "c. spread",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.8",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"connected\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "disconnected"
+        },
+        {
+          "letter": "b",
+          "text": "appealing"
+        },
+        {
+          "letter": "c",
+          "text": "linked"
+        },
+        {
+          "letter": "d",
+          "text": "deceptive"
+        }
+      ],
+      "answer": "a. disconnected",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.9",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"creative\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "linked"
+        },
+        {
+          "letter": "b",
+          "text": "imaginative"
+        },
+        {
+          "letter": "c",
+          "text": "real"
+        },
+        {
+          "letter": "d",
+          "text": "unimaginative"
+        }
+      ],
+      "answer": "d. unimaginative",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.10",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"ignore\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "lose"
+        },
+        {
+          "letter": "b",
+          "text": "disregard"
+        },
+        {
+          "letter": "c",
+          "text": "notice"
+        },
+        {
+          "letter": "d",
+          "text": "get"
+        }
+      ],
+      "answer": "c. notice",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.11",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"infinite\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "finite"
+        },
+        {
+          "letter": "b",
+          "text": "endless"
+        },
+        {
+          "letter": "c",
+          "text": "famous"
+        },
+        {
+          "letter": "d",
+          "text": "dangerous"
+        }
+      ],
+      "answer": "a. finite",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.12",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"memorable\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "forgettable"
+        },
+        {
+          "letter": "b",
+          "text": "famous"
+        },
+        {
+          "letter": "c",
+          "text": "unforgettable"
+        },
+        {
+          "letter": "d",
+          "text": "regional"
+        }
+      ],
+      "answer": "a. forgettable",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.13",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"profit\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "trademark"
+        },
+        {
+          "letter": "b",
+          "text": "gain"
+        },
+        {
+          "letter": "c",
+          "text": "squander"
+        },
+        {
+          "letter": "d",
+          "text": "lose"
+        }
+      ],
+      "answer": "d. lose",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.14",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"react\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "accept"
+        },
+        {
+          "letter": "b",
+          "text": "gather"
+        },
+        {
+          "letter": "c",
+          "text": "ignore"
+        },
+        {
+          "letter": "d",
+          "text": "respond"
+        }
+      ],
+      "answer": "c. ignore",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.15",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"receive\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "send"
+        },
+        {
+          "letter": "b",
+          "text": "respond"
+        },
+        {
+          "letter": "c",
+          "text": "get"
+        },
+        {
+          "letter": "d",
+          "text": "make"
+        }
+      ],
+      "answer": "a. send",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.16",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"reward\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "result"
+        },
+        {
+          "letter": "b",
+          "text": "disadvantage"
+        },
+        {
+          "letter": "c",
+          "text": "prize"
+        },
+        {
+          "letter": "d",
+          "text": "punishment"
+        }
+      ],
+      "answer": "d. punishment",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.17",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 269,
+      "wording": "Choose the word opposite in meaning to \"access\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "block"
+        },
+        {
+          "letter": "b",
+          "text": "affect"
+        },
+        {
+          "letter": "c",
+          "text": "reach"
+        },
+        {
+          "letter": "d",
+          "text": "browse"
+        }
+      ],
+      "answer": "a. block",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.18",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 270,
+      "wording": "Choose the word opposite in meaning to \"control\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "squander"
+        },
+        {
+          "letter": "b",
+          "text": "manage"
+        },
+        {
+          "letter": "c",
+          "text": "lose control"
+        },
+        {
+          "letter": "d",
+          "text": "gain"
+        }
+      ],
+      "answer": "c. lose control",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.19",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 270,
+      "wording": "Choose the word opposite in meaning to \"benefit\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "manage"
+        },
+        {
+          "letter": "b",
+          "text": "gain"
+        },
+        {
+          "letter": "c",
+          "text": "harm"
+        },
+        {
+          "letter": "d",
+          "text": "squander"
+        }
+      ],
+      "answer": "c. harm",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.20",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 270,
+      "wording": "Choose the word opposite in meaning to \"significant\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "useful"
+        },
+        {
+          "letter": "b",
+          "text": "resolute"
+        },
+        {
+          "letter": "c",
+          "text": "insignificant"
+        },
+        {
+          "letter": "d",
+          "text": "important"
+        }
+      ],
+      "answer": "c. insignificant",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.4.21",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 270,
+      "wording": "Choose the word opposite in meaning to \"drawback\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "liking"
+        },
+        {
+          "letter": "b",
+          "text": "disadvantage"
+        },
+        {
+          "letter": "c",
+          "text": "advantage"
+        },
+        {
+          "letter": "d",
+          "text": "advice"
+        }
+      ],
+      "answer": "c. advantage",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.5.1",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 270,
+      "wording": "Try to ............. on one task.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "concentrate"
+        },
+        {
+          "letter": "b",
+          "text": "concentration"
+        },
+        {
+          "letter": "c",
+          "text": "concentrated"
+        }
+      ],
+      "answer": "a. concentrate",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.5.2",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 270,
+      "wording": "The app will ............. you.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "notify"
+        },
+        {
+          "letter": "b",
+          "text": "notification"
+        },
+        {
+          "letter": "c",
+          "text": "notified"
+        }
+      ],
+      "answer": "a. notify",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.5.3",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 270,
+      "wording": "She applied online. Her ............. was accepted.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "apply"
+        },
+        {
+          "letter": "b",
+          "text": "application"
+        },
+        {
+          "letter": "c",
+          "text": "applicant"
+        }
+      ],
+      "answer": "b. application",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.5.4",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 270,
+      "wording": "The feed is ..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "scroll"
+        },
+        {
+          "letter": "b",
+          "text": "scrolling"
+        },
+        {
+          "letter": "c",
+          "text": "scrollable"
+        }
+      ],
+      "answer": "c. scrollable",
+      "answer_page": 65
+    },
+    {
+      "id": "4.3.5.5",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 270,
+      "wording": "Good ............. is needed for the app.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "connect"
+        },
+        {
+          "letter": "b",
+          "text": "connection"
+        },
+        {
+          "letter": "c",
+          "text": "connected"
+        }
+      ],
+      "answer": "b. connection",
+      "answer_page": 65
+    }
+  ]
+}
