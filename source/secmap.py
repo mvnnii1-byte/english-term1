@@ -86,6 +86,32 @@ def fix_lesson(n):
     return drift
 
 
+def fix_units():
+    """The unit pages carry one card per lesson with the lesson's question count."""
+    rows = 0
+    for u in range(1, 6):
+        fp = os.path.join(OUT, "unit%d.html" % u)
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding="utf-8").read()
+        for k in range(1, 5):
+            n = 4 * (u - 1) + k
+            total = 0
+            for sid in SECS:
+                total += len(cards(os.path.join(OUT, "l%d" % n, sid + ".html"))[1])
+            pat = re.compile(r'(<div class="kt">Unit %d \u00b7 Lesson %d</div>'
+                             r'<div class="kp">)\d+(\s*questions?)' % (u, k))
+            def sub(mm, total=total):
+                return "%s%d%s" % (mm.group(1), total, mm.group(2))
+            new, cnt = pat.subn(sub, h, count=1)
+            if cnt:
+                if new != h:
+                    rows += 1
+                h = new
+        open(fp, "w", encoding="utf-8").write(h)
+    print("secmap: %d unit lesson card(s) corrected" % rows)
+
+
 def run():
     rows = 0
     for n in range(1, 21):
@@ -93,6 +119,7 @@ def run():
         for sid, a, b in drift:
             rows += 1
             print("secmap: l%d %-10s was %s, now %s" % (n, sid, a, b))
+    fix_units()
     print("secmap: %d count row(s) corrected from the built pages" % rows)
 
 
