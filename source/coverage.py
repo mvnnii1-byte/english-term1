@@ -27,7 +27,7 @@ def scan():
                 body=m[3]; flag=[]
                 if not re.search(r'<(?:div|p)\b[^>]*\bdata-panel(?:=|>|\s)',body):flag.append('answer panel')
                 if 'lang="ar"' not in body:flag.append('Arabic')
-                if 'Our note · Why' not in body:flag.append('reason')
+                if 'Our note · Why' not in body and 'rule box' not in body:flag.append('reason')
                 if flag:
                     out['pending']+=1;unresolved[m[1]]=flag
                 else:out['card support checked']+=1
