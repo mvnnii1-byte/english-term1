@@ -70,4 +70,6 @@ python3 exammap.py               # ministry exercises reachable from each lesson
 rm -f out/lesson1.html
 python3 blanks.py                # drop the "Blank (N)" placeholder rows
 rm -f out/lesson1.html
+python3 unit5form.py             # unit 5: the ministry exercises back in their form
+rm -f out/lesson1.html
 echo BUILD_OK
