@@ -612,6 +612,7 @@
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
     h.textContent = msg;
     go.style.display = 'none';
+    tm.style.display = 'none';
     out.innerHTML = '<div class="row"><button type="button" id="spktb">Start timer</button>'
       + '<span class="time" id="spkt2">0:00</span></div>'
       + '<textarea id="spkw" placeholder="Write what you said, in your own words"></textarea>'
