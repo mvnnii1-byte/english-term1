@@ -130,6 +130,53 @@ BLOCKS = {
  ],
 }
 
+BLOCKS["l15/skills.html"] = [
+   part("Digital Consumption Around the World", "Ministry Book · p120",
+        table(["Country", "Digital Consumption", "What I can learn"],
+              [["Egypt", "High social media use; WhatsApp, Instagram, TikTok popular", "Digital literacy education"],
+               ["USA", "High screen time; growing concern about mental health", "Regulation and awareness"],
+               ["China", "Strict app regulations; limits on gaming time for minors", "Government regulation"],
+               ["South Korea", "Very high screen time; government programs for digital balance", "Balance programs"]])
+        + p("<b>Compare and Contrast:</b>",
+            "1. How does digital consumption differ between Egypt and other countries?",
+            "2. What can Egypt learn from countries with healthier digital habits?",
+            "3. What unique challenges does Egypt face regarding digital consumption?")),
+   part("Speaking — Debate Discussion", "Ministry Book · p120",
+        p("<b>Motion:</b> \u201cSocial media platforms do more harm than good for teenagers.\u201d",
+            "The class is divided into two teams: For (agree) and Against (disagree). Each speaker has (2-3) minutes. After all speeches, the class votes on who argued most convincingly.")
+        + table(["Team FOR — Argue that social media harms teenagers.", "Team AGAINST — Argue that social media benefits teenagers."],
+                [["Apps use infinite scroll and autoplay to trap users online.<br>Notifications damage concentration during studying. By 17, teenagers have spent more time on social media than in school. Platforms profit from teenagers' attention without their knowledge.",
+                  "Social media helps people stay connected globally.<br>It gives students access to information and educational content. It supports creativity and self-expression for young people. Being aware of how platforms work puts users in control."]])),
+   part("Oral Review Presentation", "Ministry Book · p121",
+        p("<b>Task:</b> Prepare and deliver a 2-minute spoken review of a digital platform or app of your choice. To succeed, follow these steps:",
+            "1. Choose your topic: Select a digital platform or app that you know well and have a clear opinion about.",
+            "2. Identify your audience: Consider who you are speaking to (e.g. classmates, potential users).",
+            "3. Plan your structure: Your review must follow the same four-part structure as the written review.",
+            "4. Prepare your notes: You may use brief notes (maximum 5).",
+            "5. Practice: Do not read from a full script. Speak naturally to engage your audience.")),
+   part("Writing — Structure of a Review", "Ministry Book · p121",
+        p("A well-written review follows a clear four-part structure. Each paragraph has a specific purpose.")
+        + table(["Part", "Purpose", "What to Include"],
+                [["Paragraph 1", "Introduction", "Name the subject of the review. Give essential background information. State your overall impression in one sentence."],
+                 ["Paragraph 2", "Positives", "Describe the strengths of the subject. Use specific examples or evidence. Explain why each point is positive."],
+                 ["Paragraph 3", "Negatives", "Discuss the weaknesses or limitations fairly. Avoid being overly tough. Use a balanced, simple and professional tone."],
+                 ["Paragraph 4", "Conclusion", "Summarize your overall judgement. State who you would recommend it to, and why. End with a memorable final sentence."]])
+        + p("A review is a critical evaluation of a subject \u2013 such as a book, product, service, performance, or piece of writing. Its primary purpose is to provide an informed opinion that helps others decide whether they should engage with that subject or avoid it.")),
+   part("Useful Phrases", "Ministry Book · p122",
+        table(["\u201cFor\u201d phrases", "\u201cAgainst\u201d phrases"],
+              [["- ... is a [type] designed for ...<br>- At first glance, ... appears to ...<br>- One of its greatest strengths is ...<br>- What makes it particularly impressive is ...<br>- Research has shown that ...",
+                "- It is worth noting that ...<br>- However, it is not without its flaws.<br>- On the other hand, ...<br>- A significant drawback is that ..."]])),
+   part("Writing Task", "Ministry Book · p122",
+        p("Write a review of (150-180) words about \u201ca social media app or digital platform of your choice\u201d. Your review should discuss both its benefits and its drawbacks, and end with a clear recommendation.")),
+   part("Review Checklist", "Ministry Book · p122",
+        ticks("l15.skills.m122", "Review Checklist",
+              ["My review has four clear paragraphs.",
+               "My introduction names the purpose and gives an overall impression.",
+               "I use at least two useful phrases from the phrase bank.",
+               "My conclusion includes a specific recommendation and a target audience.",
+               "I check spelling, punctuation, and grammar."])),
+]
+
 for rel, parts in BLOCKS.items():
     f = os.path.join(OUT, rel)
     s = open(f, encoding="utf-8").read()
