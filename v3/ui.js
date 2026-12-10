@@ -139,3 +139,81 @@
     first.insertBefore(bar, first.firstChild);
   }
 })();
+
+/* Wave 3b: tap a word in the reading text and see its book meaning (the same
+   card the lesson's vocabulary page carries: the book's definition, its Arabic,
+   and the word's own recording). Nothing is added to the text: only the words
+   the book already lists become tappable. */
+(function () {
+  if (!/\/reading\.html$/.test(location.pathname)) return;
+  var paras = document.querySelectorAll('.bp');
+  if (!paras.length) return;
+  var CSS = '.wm{cursor:pointer;border-bottom:1px dotted #6A6A6A}'
+    + '#wmpop{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0F0F0F;border-top:1px solid #414141;'
+    + 'padding:12px 16px 16px;display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}'
+    + '#wmpop.on{display:block}#wmpop .h{display:flex;justify-content:space-between;align-items:center;gap:12px}'
+    + '#wmpop .w{font-size:17px;color:#EDEDED}#wmpop .d{font-size:13px;color:#C9C9C9;margin-top:6px;line-height:1.5}'
+    + '#wmpop .a{font-size:13px;color:#8A8A8A;margin-top:4px;direction:rtl;text-align:right}'
+    + '#wmpop button{font:inherit;font-size:13px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:20px;padding:5px 10px;cursor:pointer}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+  var pop = document.createElement('div');
+  pop.id = 'wmpop';
+  pop.innerHTML = '<div class="h"><span class="w"></span><span><button type="button" class="p">Play</button> '
+    + '<button type="button" class="x">Close</button></span></div><div class="d"></div><div class="a"></div>';
+  document.body.appendChild(pop);
+  var pw = pop.querySelector('.w'), pd = pop.querySelector('.d'), pa = pop.querySelector('.a'), pb = pop.querySelector('.p');
+  pop.querySelector('.x').addEventListener('click', function () { pop.classList.remove('on'); });
+  var curAu = '';
+  pb.addEventListener('click', function () {
+    if (!curAu) return;
+    new Audio('/english-term1/v3/audio/' + curAu + '.mp3').play();
+  });
+
+  function show(rec) {
+    pw.textContent = rec.w; pd.textContent = rec.def || ''; pa.textContent = rec.ar || '';
+    curAu = rec.au || ''; pb.style.display = curAu ? '' : 'none';
+    pop.classList.add('on');
+  }
+
+  fetch('vocab.html').then(function (r) { return r.text(); }).then(function (html) {
+    var box = document.createElement('div');
+    box.innerHTML = html;
+    var map = {};
+    var cards = box.querySelectorAll('.vw[data-w]');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], w = (c.getAttribute('data-w') || '').trim();
+      if (!w || map[w.toLowerCase()]) continue;
+      var dfn = c.querySelector('.dfn'), ar = c.querySelector('.arv'), au = c.querySelector('.spk[data-au]');
+      map[w.toLowerCase()] = { w: w, def: dfn ? dfn.textContent.trim() : '',
+        ar: ar ? ar.textContent.trim() : '', au: au ? au.getAttribute('data-au') : '' };
+    }
+    var keys = Object.keys(map).sort(function (a, b) { return b.length - a.length; });
+    if (!keys.length) return;
+    var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    var rx = new RegExp('\\b(' + keys.map(esc).join('|') + ')\\b', 'gi');
+    for (var p = 0; p < paras.length; p++) {
+      var walker = document.createTreeWalker(paras[p], NodeFilter.SHOW_TEXT, null, false);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (var n = 0; n < nodes.length; n++) (function (node) {
+        var txt = node.nodeValue, out = document.createDocumentFragment(), last = 0, m;
+        rx.lastIndex = 0;
+        while ((m = rx.exec(txt))) {
+          var rec = map[m[1].toLowerCase()];
+          if (!rec) continue;
+          if (m.index > last) out.appendChild(document.createTextNode(txt.slice(last, m.index)));
+          var sp = document.createElement('span');
+          sp.className = 'wm'; sp.textContent = m[0];
+          sp.addEventListener('click', function (e) { e.stopPropagation(); show(rec); });
+          out.appendChild(sp);
+          last = m.index + m[0].length;
+        }
+        if (!last) return;
+        if (last < txt.length) out.appendChild(document.createTextNode(txt.slice(last)));
+        node.parentNode.replaceChild(out, node);
+      })(nodes[n]);
+    }
+  }).catch(function () {});
+})();
