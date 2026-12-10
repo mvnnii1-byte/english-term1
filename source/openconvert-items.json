@@ -1,0 +1,418 @@
+{
+  "4.reading.1": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.4.1",
+    "page": "67",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l4/reading.html",
+    "model": "counseling"
+  },
+  "4.reading.2": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.4.2",
+    "page": "67",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l4/reading.html",
+    "model": "collectivist"
+  },
+  "4.reading.3": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.4.3",
+    "page": "67",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l4/reading.html",
+    "model": "targeted"
+  },
+  "4.reading.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.4.4",
+    "page": "67",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l4/reading.html",
+    "model": "urban"
+  },
+  "4.reading.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.4.5",
+    "page": "67",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l4/reading.html",
+    "model": "individualistic"
+  },
+  "4.reading.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.4.6",
+    "page": "67",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l4/reading.html",
+    "model": "interacted"
+  },
+  "4.reading.9": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.6.3",
+    "page": "68",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l4/reading.html",
+    "model": "collectivist"
+  },
+  "4.reading.10": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.6.4",
+    "page": "68",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l4/reading.html",
+    "model": "interacted"
+  },
+  "4.reading.11": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.6.5",
+    "page": "68",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l4/reading.html",
+    "model": "targeted"
+  },
+  "4.vocab.49": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.1",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "decision"
+  },
+  "4.vocab.58": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.10",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "vary"
+  },
+  "4.vocab.59": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.11",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "collectively"
+  },
+  "4.vocab.60": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.12",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "rurality"
+  },
+  "4.vocab.50": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.2",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "counselor"
+  },
+  "4.vocab.51": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.3",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "urbanization"
+  },
+  "4.vocab.52": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.4",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "interaction"
+  },
+  "4.vocab.53": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.5",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "individually"
+  },
+  "4.vocab.54": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.6",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "decisive"
+  },
+  "4.vocab.55": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.7",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "targeted"
+  },
+  "4.vocab.56": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.8",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "interactive"
+  },
+  "4.vocab.57": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.8.9",
+    "page": "69",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l4/vocab.html",
+    "model": "ranks"
+  },
+  "4.grammar.36": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.12.1",
+    "page": "73",
+    "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l4/grammar.html",
+    "model": "skips"
+  },
+  "4.grammar.37": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.12.2",
+    "page": "73",
+    "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l4/grammar.html",
+    "model": "has"
+  },
+  "4.grammar.38": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.12.3",
+    "page": "73",
+    "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l4/grammar.html",
+    "model": "call"
+  },
+  "4.grammar.39": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.12.4",
+    "page": "73",
+    "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l4/grammar.html",
+    "model": "continue"
+  },
+  "4.grammar.40": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.12.5",
+    "page": "73",
+    "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l4/grammar.html",
+    "model": "in case"
+  },
+  "4.grammar.83": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.1",
+    "page": "77",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "If I see her, I will tell her. (Mistake: No will after if in the first conditional.)"
+  },
+  "4.grammar.84": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.2",
+    "page": "77",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "If he had studied, he would have passed the exam. (Mistake: Third conditional: would have + past participle.)"
+  },
+  "4.grammar.86": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.4",
+    "page": "77",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "Unless you hurry, you will be late. (Mistake: Unless already means if not. Do not add another negative.)"
+  },
+  "4.grammar.87": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.5",
+    "page": "78",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "Should you need help, call me. (Mistake: After should, use the base form.)"
+  },
+  "4.grammar.88": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.6",
+    "page": "78",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "Had I known the answer, I would have told you. (Mistake: Had + past participle in inversion.)"
+  },
+  "4.grammar.89": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.7",
+    "page": "78",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "Take your jacket in case it rains. (Mistake: No will after in case.)"
+  },
+  "4.grammar.90": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.18.8",
+    "page": "78",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l4/grammar.html",
+    "model": "If you heat ice, it melts. (Mistake: General truth: present simple in both clauses.)"
+  },
+  "4.grammar.91": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.1",
+    "page": "78",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "Should you need help, call me."
+  },
+  "4.grammar.92": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.2",
+    "page": "78",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "Were I you, I would apologise."
+  },
+  "4.grammar.93": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.3",
+    "page": "78",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "Had he left earlier, he would have caught the bus."
+  },
+  "4.grammar.94": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.4",
+    "page": "78",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "Unless you study, you will fail."
+  },
+  "4.grammar.95": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.5",
+    "page": "78",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "You can come as long as you promise to be quiet."
+  },
+  "4.grammar.96": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.6",
+    "page": "79",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "But for your help, we would have failed."
+  },
+  "4.grammar.97": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.19.7",
+    "page": "79",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l4/grammar.html",
+    "model": "Take an umbrella in case it rains."
+  },
+  "4.listening.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.20.5",
+    "page": "80",
+    "exercise": "Listening and Reading: Understanding Mental Health - Read the passage, then answer.",
+    "site": "l4/listening.html",
+    "model": "74% of urban schools offered some form of counselling, while the figure was only 31% in rural schools."
+  },
+  "4.listening.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.20.6",
+    "page": "80",
+    "exercise": "Listening and Reading: Understanding Mental Health - Read the passage, then answer.",
+    "site": "l4/listening.html",
+    "model": "The sample included only 450 teenagers aged 14-17 from five governorates, so the findings may not represent every teenager or school in Egypt."
+  },
+  "4.listening.7": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.20.7",
+    "page": "81",
+    "exercise": "Listening and Reading: Understanding Mental Health - Read the passage, then answer.",
+    "site": "l4/listening.html",
+    "model": "The evidence is reasonably reliable because the survey included both urban and rural schools and presented clear numerical results. However, its reliability is limited because the sample covered only five governorates and much of the information was self-reported."
+  },
+  "4.listening.8": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.20.8",
+    "page": "81",
+    "exercise": "Listening and Reading: Understanding Mental Health - Read the passage, then answer.",
+    "site": "l4/listening.html",
+    "model": "A nationwide school survey found that regular physical activity was associated with substantially lower stress among teenagers. It also revealed that rural schools had far less access to counseling than urban schools."
+  },
+  "4.skills.1": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.22.1",
+    "page": "81",
+    "exercise": "Read, then Answer (‫)مقالي‬ - Read the text, then answer the questions in full sentences.",
+    "site": "l4/skills.html",
+    "model": "Two habits are taking a ten-minute walk or stretching, and drinking enough water. Drinking enough water helps the writer stay focused while arranging flowers."
+  },
+  "4.skills.2": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.22.2",
+    "page": "82",
+    "exercise": "Read, then Answer (‫)مقالي‬ - Read the text, then answer the questions in full sentences.",
+    "site": "l4/skills.html",
+    "model": "Taking a ten-minute walk or stretching is most likely to help. The writer says that when their shoulders feel tense after standing, they take a walk or stretch by an open window."
+  },
+  "4.skills.3": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.23.1",
+    "page": "82",
+    "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l4/skills.html",
+    "model": "Justify: The survey shows that academic pressure is the main cause, and I agree it is the most serious. Reasoning: It affects sleep, mood and health every day, especially in exam periods. Evidence/Example: Students ranked academic pressure first (82%), followed by social media comparison (61%), insufficient sleep (57%) and family expectations (49%), and 68% reported moderate to high stress during exams."
+  },
+  "4.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.23.2",
+    "page": "82",
+    "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l4/skills.html",
+    "model": "Justify: Yes, every school should have a counselor. Reasoning: Students need someone trained to listen to them, and access should not depend on where they live. Evidence/Example: The passage shows that 74% of urban schools offered counselling but only 31% of rural schools did, and the study concluded that targeted mental health support could reduce stress."
+  },
+  "4.skills.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.23.3",
+    "page": "83",
+    "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l4/skills.html",
+    "model": "Justify: The passage strongly supports this statement. Reasoning: The study measured stress levels for active and inactive teenagers and found a clear difference. Evidence/Example: Teenagers who did at least 30 minutes of exercise four or more times a week reported stress levels that were, on average, 34% lower than those of their sedentary peers. However, exercise is probably one of several helpful habits."
+  },
+  "4.skills.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.23.4",
+    "page": "83",
+    "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l4/skills.html",
+    "model": "Justify: Neither seems always better. Reasoning: The most useful strategy depends on the quality of support a teenager can reach. Evidence/Example: Students from collectivist families often sought emotional support from parents or siblings, while those from individualistic homes used strategies such as listening to music or exercising alone. The study found neither approach was universally more effective."
+  },
+  "4.skills.7": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.23.5",
+    "page": "83",
+    "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l4/skills.html",
+    "model": "Justify: The survey is useful but not completely reliable for all of Egypt. Reasoning: It includes urban and rural schools and clear numbers, but the sample is small compared with the whole country and the answers were reported by the students themselves. Evidence/Example: Only five governorates were included, so teenagers in other areas may have different experiences."
+  },
+  "4.skills.8": {
+    "book": "Questions Book",
+    "ref": "Q 1.4.23.6",
+    "page": "84",
+    "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l4/skills.html",
+    "model": "Justify: A good plan combines support, habits and communication. Reasoning: Stress has several causes, so one solution is not enough. Evidence/Example: The school could offer a counselor, because students with strong support networks cope better, organize short exercise breaks, because active teenagers reported lower stress, and hold a parents' meeting about realistic expectations, since family expectations were a source of stress for 49% of students."
+  }
+}

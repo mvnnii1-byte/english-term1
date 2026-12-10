@@ -101,6 +101,7 @@ python3 audbtn.py                   # a play button on every word card
 rm -f out/lesson1.html
 python3 ministryblocks2.py          # L1 p17/p18 and L2 p24 ministry work
 python3 l2match.py             # L2 p24 seven-word match as tappable questions
+python3 openconvert.py         # L4: the book's open-ended form restored
 python3 writtenq.py            # written answers count as questions, never scored
 rm -f out/lesson1.html
 python3 grammarfix6.py              # L17/L19 block order
