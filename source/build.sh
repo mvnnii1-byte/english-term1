@@ -49,4 +49,6 @@ python3 fixwave.py             # A5-7-3 answer, the orphan page, one Arabic font
 rm -f out/lesson1.html
 python3 vocabsec.py            # the two vocab sections the nav promised
 rm -f out/lesson1.html
+python3 finalfix.py            # Final Review order, p259 set, our story questions labelled
+rm -f out/lesson1.html
 echo BUILD_OK
