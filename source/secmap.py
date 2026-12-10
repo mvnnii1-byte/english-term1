@@ -90,8 +90,9 @@ def fix_lesson(n):
         return seg
 
     h = LROW.sub(lrow, h)
-    h = TOTLINE.sub(lambda x: "%s%d%s%d%s" % (x.group(1), len(SECS), x.group(2), total, x.group(3)), h, count=1)
-    h = TOTLINE_EN.sub(lambda x: "%s%d%s%d%s" % (x.group(1), len(SECS), x.group(2), total, x.group(3)), h, count=1)
+    section_count = len(re.findall(r'<div class="lrow" data-sec="', h))
+    h = TOTLINE.sub(lambda x: "%s%d%s%d%s" % (x.group(1), section_count, x.group(2), total, x.group(3)), h, count=1)
+    h = TOTLINE_EN.sub(lambda x: "%s%d%s%d%s" % (x.group(1), section_count, x.group(2), total, x.group(3)), h, count=1)
     h = REM.sub(lambda x: "%s%d%s" % (x.group(1), total, x.group(2)), h, count=1)
     open(ip, "w", encoding="utf-8").write(h)
     return drift
