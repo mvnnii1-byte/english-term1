@@ -212,8 +212,9 @@ button{font-family:inherit}
 .opt.correct{background:var(--ink);border-color:var(--ink);color:#0B0B0B;font-weight:600}
 .opt.correct .ltr{color:#0B0B0B}
 .opt.correct::after{content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-weight:700}
-.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim)}
+.opt.wrong{border:2px solid var(--line2);text-decoration:line-through;text-decoration-thickness:1px;color:var(--dim);padding-right:38px}
 .opt.wrong .ltr{text-decoration:none}
+.opt.wrong:not(.chosen)::after{content:"\00d7";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:16px;line-height:1;font-weight:700;color:var(--ink)}
 .opt[disabled]{cursor:default}
 .ans{margin-top:14px;border-top:1px solid var(--line);padding-top:0}
 .ans .bar{background:var(--ink);color:#0B0B0B;font-size:13px;letter-spacing:.01em;padding:9px 12px;display:flex;justify-content:space-between;gap:10px;direction:ltr;align-items:flex-start;margin-top:12px;height:auto;overflow:visible;white-space:normal;overflow-wrap:anywhere}
