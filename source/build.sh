@@ -96,4 +96,8 @@ rm -f out/lesson1.html
 python3 grammarfix5.py              # L19 section 7 sentence, note, corrections
 python3 audbtn.py                   # a play button on every word card
 rm -f out/lesson1.html
+python3 ministryblocks2.py          # L1 p17/p18 and L2 p24 ministry work
+rm -f out/lesson1.html
+python3 grammarfix6.py              # L17/L19 block order
+rm -f out/lesson1.html
 echo BUILD_OK
