@@ -35,6 +35,7 @@ python3 pagefix.py       # l1/grammar block labels straight from the 402 book
 python3 l3label.py       # l3/grammar block label: printed pp76-77
 python3 zeroq.py         # a section the book prints without questions says so
 python3 vocabfix2.py       # duplicate cards, missing Arabic, source tag, wrong page numbers
+python3 l15quiz.py             # L15 vocabulary quiz: Extra, from the book's pp299-301 word tables
 python3 faviconfix.py     # an icon that exists on every page
 python3 nolist.py           # l2/l3 print no listening part in the book
 python3 l1l4listen.py          # l1/l4 listening title and the book page the text is printed on
@@ -100,4 +101,5 @@ python3 ministryblocks2.py          # L1 p17/p18 and L2 p24 ministry work
 rm -f out/lesson1.html
 python3 grammarfix6.py              # L17/L19 block order
 rm -f out/lesson1.html
+python3 counters.py            # final pass: every count reads the finished pages
 echo BUILD_OK
