@@ -7,6 +7,7 @@ finally were the only two genuinely missing. Both rows come from the
 Explanation Book's Lesson 8 word table, with the book's Arabic, definition,
 example and collocation.
 """
+import hashlib
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,12 +22,20 @@ CARDS = [
 ]
 
 
+def key(t):
+    return hashlib.sha1(t.strip().encode("utf-8")).hexdigest()[:10]
+
+
 def card(w, pos, ar, dfn, ex, coll):
     return ('<div class="vw" data-w="%s"> <div class="vtop"><span class="w">%s</span>'
-            '<span class="pos">%s</span><span class="known">Known</span></div> '
+            '<span class="pos">%s</span>'
+            '<button class="spk" type="button" data-au="%s" aria-label="Hear the word">&#9654;</button>'
+            '<span class="known">Known</span></div> '
             '<div class="armean"><span class="arv">%s</span><span class="src">From the book</span></div> '
-            '<div class="ex">%s</div> <div class="coll">%s</div> <div class="dfn">%s</div> </div>'
-            % (w, w, pos, ar, ex, coll, dfn))
+            '<div class="ex">%s<button class="spk" type="button" data-au="%s" '
+            'aria-label="Hear the sentence">&#9654;</button></div> '
+            '<div class="coll">%s</div> <div class="dfn">%s</div> </div>'
+            % (w, w, pos, key(w), ar, ex, key(ex), coll, dfn))
 
 
 def main():
