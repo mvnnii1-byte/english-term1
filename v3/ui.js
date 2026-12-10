@@ -106,13 +106,15 @@
     }
     var bar = document.createElement('div');
     bar.className = 'lab';
-    bar.style.cssText = 'display:flex;align-items:center;gap:10px;margin:6px 0 12px';
+    bar.style.cssText = 'display:flex;align-items:center;gap:12px;margin:6px 0 12px;flex-wrap:wrap';
     var out = document.createElement('span');
     out.id = 'wpmout'; out.className = 'ins';
     out.textContent = words + ' words';
+    out.style.whiteSpace = 'nowrap';
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'tbtn'; btn.id = 'wpmbtn';
-    btn.style.cssText = 'font-size:13px;padding:6px 10px';
+    btn.style.cssText = 'font-size:13px;padding:6px 12px;width:auto;min-width:104px;height:auto;'
+      + 'white-space:nowrap;border-radius:20px;border:1px solid #414141';
     btn.textContent = 'Start timing';
     var t0 = 0, iv = 0;
     btn.addEventListener('click', function () {
