@@ -13,8 +13,11 @@ OUT = os.path.join(HERE, "out")
 
 # printed page range each lesson owns, read off the book's own lesson headings
 LESSON_PAGES = {
-    1: [(1, 2, 7), (2, 8, 14), (3, 15, 20), (4, 21, 32)],
-    2: [(1, 59, 63), (2, 64, 67), (3, 68, 71), (4, 72, 80)],
+    1: [(1, 2, 7), (2, 8, 14), (3, 15, 20), (4, 21, 37)],
+    2: [(1, 59, 63), (2, 64, 67), (3, 68, 71), (4, 72, 88)],
+    3: [(1, 119, 122), (2, 123, 125), (3, 126, 128), (4, 129, 145)],
+    4: [(1, 162, 165), (2, 166, 169), (3, 170, 173), (4, 174, 190)],
+    5: [(1, 221, 224), (2, 225, 228), (3, 229, 231), (4, 232, 248)],
 }
 
 def lesson_for(unit, page):
@@ -24,7 +27,7 @@ def lesson_for(unit, page):
     return None
 
 report = []
-for unit in (1, 2):
+for unit in (1, 2, 3, 4, 5):
     p = os.path.join(OUT, "exam", "unit%d.html" % unit)
     if not os.path.exists(p):
         continue
@@ -54,7 +57,7 @@ print("exammap: lesson tag on", report, "blocks")
 
 # ---- ids on the blocks, then a link block at the end of each lesson page
 LINKS = {}
-for unit in (1, 2):
+for unit in (1, 2, 3, 4, 5):
     p = os.path.join(OUT, "exam", "unit%d.html" % unit)
     if not os.path.exists(p):
         continue
