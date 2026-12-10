@@ -15,7 +15,7 @@ OUT = HERE / 'out'
 ITEMS = json.loads((HERE / 'openconvert-items.json').read_text(encoding='utf-8'))
 
 
-def article(qid, stem, r, meta='From the book'):
+def article(qid, stem, r):
     model = r['model']
     book, ref, page = (escape(r[k]) for k in ('book', 'ref', 'page'))
     answer = (f'<p><b>{escape(model)}</b></p>' if model else
@@ -23,7 +23,7 @@ def article(qid, stem, r, meta='From the book'):
     caption = 'GuideAnswer model answer' if model else 'Book answer note'
     return (f'<article class="q qopen" data-kind="open" data-q="{qid}" '
             f'data-openconvert="{qid}" id="q{qid}">'
-            f'<div class="meta"><span class="ins">{meta}</span>'
+            '<div class="meta"><span class="ins">From the book</span>'
             '<span class="ins">Open answer · from the book</span></div>'
             f'<p class="stem">{stem}</p>'
             '<textarea class="wans" rows="3" aria-label="Write your answer" placeholder="Write your answer here"></textarea>'
@@ -59,12 +59,11 @@ def convert_page(page, rows):
         stem = re.search(r'<p class="stem">(.*?)</p>', blk, re.S)
         if not stem:
             raise ValueError(f'No stem for {qid} on {page}')
-        meta = re.search(r'<span class="ins">([^<]*)</span>', blk[:stem.start()])
         prefix = ''
         if exercise not in seen_groups:
             prefix = instruction(exercise)
             seen_groups.add(exercise)
-        s = s[:m.start()] + prefix + article(qid, stem[1].strip(), r, meta[1] if meta else 'From the book') + s[m.end():]
+        s = s[:m.start()] + prefix + article(qid, stem[1].strip(), r) + s[m.end():]
     for exercise, cards in gaps.items():
         title = exercise.partition(' - ')[0]
         group = re.compile(r'(<div class="qgroup"><div class="qg-h">(?:(?!</div>).)*?>' + re.escape(title) +

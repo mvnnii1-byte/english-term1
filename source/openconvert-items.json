@@ -821,5 +821,245 @@
     "exercise": "JRE Essay Questions: Social Media and Self-Image - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
     "site": "l1/skills.html",
     "model": "Justify: In my opinion, influencers have both a positive and a negative influence on teenagers. Reasoning: They can inspire healthy habits, but they can also present an unrealistic lifestyle that creates pressure. Evidence/Example: The passage says social media can inspire healthy habits and positive change but can also create unrealistic expectations. For example, a fitness influencer may motivate a student to walk daily, while another who posts only luxury trips may make followers feel dissatisfied with their lives."
+  },
+  "3.reading.1": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.4.1",
+    "page": "54",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l3/reading.html",
+    "model": "control"
+  },
+  "3.reading.2": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.4.2",
+    "page": "54",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l3/reading.html",
+    "model": "gentle prompt"
+  },
+  "3.reading.3": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.4.3",
+    "page": "54",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l3/reading.html",
+    "model": "adaptability"
+  },
+  "3.reading.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.4.4",
+    "page": "54",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l3/reading.html",
+    "model": "confidence"
+  },
+  "3.reading.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.4.5",
+    "page": "54",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l3/reading.html",
+    "model": "systemic obstacle"
+  },
+  "3.reading.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.4.6",
+    "page": "54",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l3/reading.html",
+    "model": "discouraging"
+  },
+  "3.vocab.48": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.1",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "resilient"
+  },
+  "3.vocab.49": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.2",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "agency"
+  },
+  "3.vocab.50": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.3",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "disempowering"
+  },
+  "3.vocab.51": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.4",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "structural"
+  },
+  "3.vocab.52": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.5",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "strengthen"
+  },
+  "3.vocab.53": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.6",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "efficacy"
+  },
+  "3.vocab.54": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.7",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "responsibility"
+  },
+  "3.vocab.55": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.8",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "confidence"
+  },
+  "3.vocab.56": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.8.9",
+    "page": "56",
+    "exercise": "Word Family - Complete each sentence with the correct form of the word in brackets.",
+    "site": "l3/vocab.html",
+    "model": "enable"
+  },
+  "3.skills.1": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.11.1",
+    "page": "60",
+    "exercise": "JRE Essay Questions: Whose Responsibility Is It? - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l3/skills.html",
+    "model": "Justify: I believe the responsibility is shared. Reasoning: Individuals make choices, but their choices depend on what is available and affordable. Evidence/Example: The passage explains that people have agency, but a teenager in a neighborhood with no safe parks cannot simply choose to exercise. A school that provides a sports field and a student who decides to use it both play a part."
+  },
+  "3.skills.2": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.11.2",
+    "page": "60",
+    "exercise": "JRE Essay Questions: Whose Responsibility Is It? - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l3/skills.html",
+    "model": "Justify: I largely agree. Reasoning: If someone believes nothing he does can change the result, he stops trying. Evidence/Example: The passage says that when individuals attribute their choices entirely to outside forces, they risk becoming passive. A student who blames the teacher for every low mark may stop reviewing his lessons and never improve."
+  },
+  "3.skills.3": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.11.3",
+    "page": "61",
+    "exercise": "JRE Essay Questions: Whose Responsibility Is It? - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l3/skills.html",
+    "model": "Justify: I think such policies are acceptable when they are well designed. Reasoning: They guide people toward healthier choices without removing their freedom. Evidence/Example: The passage says that these measures reshape the environment so that the healthier choice becomes the easier choice. Restrictions on junk-food advertising near schools, for example, protect young people who are easily influenced."
+  },
+  "3.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.11.4",
+    "page": "61",
+    "exercise": "JRE Essay Questions: Whose Responsibility Is It? - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l3/skills.html",
+    "model": "Justify: A nudge is a small change in the situation that helps people choose better without forcing them. Reasoning: People often follow the easiest option, so changing the setting changes behavior. Evidence/Example: In the passage, small well-designed changes can shift behavior without restricting freedom. In my school canteen, placing fruit at the front of the counter makes students more likely to choose it, although they can still buy snacks."
+  },
+  "3.skills.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.3.11.5",
+    "page": "61",
+    "exercise": "JRE Essay Questions: Whose Responsibility Is It? - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l3/skills.html",
+    "model": "Justify: They can strongly shape what teenagers want and buy. Reasoning: Teenagers are at an impressionable stage, and companies design campaigns to influence habits. Evidence/Example: The passage says brands invest billions in campaigns designed to shape preferences and habits, often targeting teenagers. For example, a student may ask for a sugary drink only because every influencer he follows advertises it."
+  },
+  "16.skills.1": {
+    "book": "Questions Book",
+    "ref": "Q 4.4.7.1",
+    "page": "283",
+    "exercise": "JRE Essay Questions: Black Friday and Sales Culture - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l16/skills.html",
+    "model": "Claim: I strongly agree that shoppers should think carefully. Reason: This is because sale offers are designed to create urgency, not to help buyers. Evidence: The text states that countdown clocks force you to decide quickly, before you have time to think carefully. Explanation: This suggests that quick decisions lead to unnecessary purchases, so careful thinking protects money. Conclusion: Therefore, shoppers should pause and compare before they buy."
+  },
+  "16.skills.2": {
+    "book": "Questions Book",
+    "ref": "Q 4.4.7.2",
+    "page": "284",
+    "exercise": "JRE Essay Questions: Black Friday and Sales Culture - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l16/skills.html",
+    "model": "Claim: Loss aversion makes a discount attractive because not buying feels like a loss. Reason: This is because the brain focuses on the chance to save. Evidence: The text gives a jacket marked from 800 LE to 400 LE and says the brain thinks, if I don't buy it, I will lose the chance to save 400 pounds. Explanation: This suggests that the feeling of loss, not real need, drives the purchase. Conclusion: Therefore, a discount can make us buy things we do not need."
+  },
+  "16.skills.3": {
+    "book": "Questions Book",
+    "ref": "Q 4.4.7.3",
+    "page": "284",
+    "exercise": "JRE Essay Questions: Black Friday and Sales Culture - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l16/skills.html",
+    "model": "Claim: Sales do not always save people money. Reason: This is because shoppers often spend more overall. Evidence: The text says people who shop during sales actually spend more money overall than people who do not, and feel they have saved when they have spent more. Explanation: This suggests that the sale is designed to increase spending. Conclusion: Therefore, sales save money only for planned purchases."
+  },
+  "16.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 4.4.7.4",
+    "page": "284",
+    "exercise": "JRE Essay Questions: Black Friday and Sales Culture - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l16/skills.html",
+    "model": "Claim: No, countdown clocks do not help shoppers make good decisions. Reason: This is because they force quick decisions. Evidence: The text says countdown clocks on websites force you to decide quickly, before you have time to think carefully. Explanation: This suggests that pressure replaces careful thinking. Conclusion: Therefore, shoppers should ignore the clock and think first."
+  },
+  "16.skills.5": {
+    "book": "Questions Book",
+    "ref": "Q 4.4.7.5",
+    "page": "285",
+    "exercise": "JRE Essay Questions: Black Friday and Sales Culture - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l16/skills.html",
+    "model": "Claim: Yes, shoppers should think carefully before responding to sale offers. Reason: This is because the tricks make products seem more valuable than they are. Evidence: The text says urgency, crowds and clocks work together to push you towards buying, and that many people spend more than they planned. Explanation: This suggests that a pause protects the budget. Conclusion: Therefore, shoppers should decide in advance what they need."
+  },
+  "20.skills.1": {
+    "book": "Questions Book",
+    "ref": "Q 5.4.7.1",
+    "page": "344",
+    "exercise": "JRE Essay Questions: Young Egyptians Taking Action for Our Planet - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l20/skills.html",
+    "model": "Claim: It was important because it is cheap and saves money. Reason: This is because the device can be installed on ordinary rooftops. Evidence: Omar explained that it could reduce a family's electricity bill by up to forty percent and that the materials cost less than three thousand Egyptian pounds. Explanation: This means low-income families can afford clean energy. Conclusion: Therefore, the heater helps ordinary families."
+  },
+  "20.skills.2": {
+    "book": "Questions Book",
+    "ref": "Q 5.4.7.2",
+    "page": "344",
+    "exercise": "JRE Essay Questions: Young Egyptians Taking Action for Our Planet - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l20/skills.html",
+    "model": "Claim: The main principle is that young people can start real change with limited resources. Reason: This is because both stories show action by students. Evidence: The text says Omar's team designed a low-cost solar water heater, and Farida began a Nile clean-up with five friends that grew to over two hundred volunteers. Explanation: This suggests that determination matters more than size or age. Conclusion: Therefore, young people can lead environmental action."
+  },
+  "20.skills.3": {
+    "book": "Questions Book",
+    "ref": "Q 5.4.7.3",
+    "page": "345",
+    "exercise": "JRE Essay Questions: Young Egyptians Taking Action for Our Planet - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l20/skills.html",
+    "model": "Claim: A good headline is Young Egyptians Lead the Way for the Planet. Reason: This is because the text focuses on students creating solutions. Evidence: The text says the solutions are already being developed by students and young innovators, and gives the stories of Omar and Farida. Explanation: This suggests that youth action is the main idea. Conclusion: Therefore, this headline suits the passage."
+  },
+  "20.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 5.4.7.4",
+    "page": "345",
+    "exercise": "JRE Essay Questions: Young Egyptians Taking Action for Our Planet - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l20/skills.html",
+    "model": "Claim: Omar's heater is important for ordinary families because it is cheap and useful. Reason: This is because it lowers bills and is affordable. Evidence: The text says it could reduce a family's electricity bill by up to forty percent, and the materials cost less than three thousand Egyptian pounds. Explanation: This suggests that ordinary families can afford it and save money. Conclusion: Therefore, it helps both families and the environment."
+  },
+  "20.skills.5": {
+    "book": "Questions Book",
+    "ref": "Q 5.4.7.5",
+    "page": "345",
+    "exercise": "JRE Essay Questions: Young Egyptians Taking Action for Our Planet - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l20/skills.html",
+    "model": "Claim: Farida's campaign is likely to have the greater immediate effect. Reason: This is because it directly cleans the river now, while the heater needs installation. Evidence: The text says her campaign grew to over two hundred volunteers within a year, and that the river was changing rapidly. Explanation: This suggests that cleaning the Nile gives visible results quickly, while the heater saves energy over time. Conclusion: Therefore, the campaign has the greater immediate effect, and the heater the greater long-term effect."
   }
 }
