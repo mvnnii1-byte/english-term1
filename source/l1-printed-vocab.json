@@ -1,0 +1,1601 @@
+{
+  "sections": [
+    {
+      "id": "1.1.1",
+      "name": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 26
+    },
+    {
+      "id": "1.1.2",
+      "name": "Definitions",
+      "category": "vocab",
+      "page": 3,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 7
+    },
+    {
+      "id": "1.1.3",
+      "name": "Synonyms",
+      "category": "vocab",
+      "page": 5,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 5
+    },
+    {
+      "id": "1.1.4",
+      "name": "Antonyms",
+      "category": "vocab",
+      "page": 5,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 4
+    },
+    {
+      "id": "1.1.6",
+      "name": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 11
+    },
+    {
+      "id": "1.1.7",
+      "name": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "instructions": "Complete each sentence with the correct form of the word in brackets.",
+      "passage": [],
+      "count": 11
+    }
+  ],
+  "questions": [
+    {
+      "id": "1.1.1.1",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "The lecturer said, \"Who wants to live under pressure?\" He asked a/an ............. question to make the students think, not to receive an answer.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "selective"
+        },
+        {
+          "letter": "b",
+          "text": "rhetorical"
+        },
+        {
+          "letter": "c",
+          "text": "unrealistic"
+        },
+        {
+          "letter": "d",
+          "text": "filtered"
+        }
+      ],
+      "answer": "b. rhetorical",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.2",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "In \"extremely popular\", the meaning became stronger because of the.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "acquaintance"
+        },
+        {
+          "letter": "b",
+          "text": "version"
+        },
+        {
+          "letter": "c",
+          "text": "symptom"
+        },
+        {
+          "letter": "d",
+          "text": "intensifier"
+        }
+      ],
+      "answer": "d. intensifier",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.3",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "She said, \"Online life is never real.\" This comment sounds.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "absolute"
+        },
+        {
+          "letter": "b",
+          "text": "ordinary"
+        },
+        {
+          "letter": "c",
+          "text": "hedged"
+        },
+        {
+          "letter": "d",
+          "text": "social"
+        }
+      ],
+      "answer": "a. absolute",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.4",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "The article praised influencers and ignored their negative effects, so readers noticed its .............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "reality"
+        },
+        {
+          "letter": "b",
+          "text": "treasure"
+        },
+        {
+          "letter": "c",
+          "text": "bias"
+        },
+        {
+          "letter": "d",
+          "text": "research"
+        }
+      ],
+      "answer": "c. bias",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.5",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "The comment became............. when the writer called the photo \"terrible\".",
+      "options": [
+        {
+          "letter": "a",
+          "text": "psychological"
+        },
+        {
+          "letter": "b",
+          "text": "hedged"
+        },
+        {
+          "letter": "c",
+          "text": "evaluative"
+        },
+        {
+          "letter": "d",
+          "text": "ordinary"
+        }
+      ],
+      "answer": "c. evaluative",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.6",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "The lesson asked us to make a/an............. between online photos and real life.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "expectation"
+        },
+        {
+          "letter": "b",
+          "text": "comparison"
+        },
+        {
+          "letter": "c",
+          "text": "symptom"
+        },
+        {
+          "letter": "d",
+          "text": "version"
+        }
+      ],
+      "answer": "b. comparison",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.7",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "The lesson links online posts to students' friendships and online interactions, so it discusses............. effects.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "psychological"
+        },
+        {
+          "letter": "b",
+          "text": "ordinary"
+        },
+        {
+          "letter": "c",
+          "text": "distant"
+        },
+        {
+          "letter": "d",
+          "text": "social"
+        }
+      ],
+      "answer": "d. social",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.8",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "The report was............. because it supported one opinion and attacked the other.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "neutral"
+        },
+        {
+          "letter": "b",
+          "text": "ordinary"
+        },
+        {
+          "letter": "c",
+          "text": "distant"
+        },
+        {
+          "letter": "d",
+          "text": "biased"
+        }
+      ],
+      "answer": "d. biased",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.9",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 1,
+      "wording": "Khalid reported every foul committed by one team but ignored similar fouls by its rival. Readers criticized him for bias. Which situation best demonstrates \"bias\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A film reviewer applies the same standards when judging films from different studios."
+        },
+        {
+          "letter": "b",
+          "text": "A film reviewer changes a rating after discovering that an earlier fact was wrong."
+        },
+        {
+          "letter": "c",
+          "text": "A film reviewer gives equally strong films similar scores regardless of who produced them."
+        },
+        {
+          "letter": "d",
+          "text": "A film reviewer regularly praises one studio while judging equally good films from its rival much more harshly."
+        }
+      ],
+      "answer": "d. A film reviewer regularly praises one studio while judging equally good films from its rival much more harshly.",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.10",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "A podcast host invited only guests who agreed with his views and dismissed opposing opinions without discussing them fairly. Listeners described the program as biased. Which situation is the clearest example of being \"biased\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A judge scores every performance according to the same published rules."
+        },
+        {
+          "letter": "b",
+          "text": "A judge gives a friend a higher score even though another performer clearly did better."
+        },
+        {
+          "letter": "c",
+          "text": "A judge asks another official to review a result that is extremely close."
+        },
+        {
+          "letter": "d",
+          "text": "A judge changes a score after noticing a genuine mistake in the first calculation."
+        }
+      ],
+      "answer": "b. A judge gives a friend a higher score even though another performer clearly did better.",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.11",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "Rodayna was choosing between traveling by train or bus. She considered the travel time, comfort and cost of both; this comparison helped her decide. Which situation best demonstrates \"comparison\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A family describes the rooms in the flat they already live in."
+        },
+        {
+          "letter": "b",
+          "text": "A family asks a landlord when a broken window will be repaired."
+        },
+        {
+          "letter": "c",
+          "text": "A family checks the rent, location and size of two flats before choosing one. Fae"
+        },
+        {
+          "letter": "d",
+          "text": "A family chooses the first flat they visit without looking at another one."
+        }
+      ],
+      "answer": "c. A family checks the rent, location and size of two flats before choosing one. Fae",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.12",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "A book club meets every Friday, and members often stay afterwards to talk and get to know one another. It has become an important social activity in the neighborhood. Which situation best reflects the meaning of \"social''?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A teenager spends Saturday repairing his bicycle alone in the garage."
+        },
+        {
+          "letter": "b",
+          "text": "A large family gathering gives relatives who rarely meet a chance to talk and reconnect."
+        },
+        {
+          "letter": "c",
+          "text": "A runner follows an individual training programme at home every evening."
+        },
+        {
+          "letter": "d",
+          "text": "A reader spends the weekend finishing a novel quietly in her room."
+        }
+      ],
+      "answer": "b. A large family gathering gives relatives who rarely meet a chance to talk and reconnect.",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.13",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "Many students bought the bag after a/an............. had recommended it.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Viewer"
+        },
+        {
+          "letter": "b",
+          "text": "influencer"
+        },
+        {
+          "letter": "c",
+          "text": "acquaintance"
+        },
+        {
+          "letter": "d",
+          "text": "teenager"
+        }
+      ],
+      "answer": "b. influencer",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.14",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "Kareem kept criticizing his work; this is what we may call..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "low self-esteem"
+        },
+        {
+          "letter": "b",
+          "text": "research"
+        },
+        {
+          "letter": "c",
+          "text": "formation"
+        },
+        {
+          "letter": "d",
+          "text": "decade"
+        }
+      ],
+      "answer": "a. low self-esteem",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.15",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "Salma feels............. with her schoolwork; she thinks she can do better.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "dissatisfaction"
+        },
+        {
+          "letter": "b",
+          "text": "mechanism"
+        },
+        {
+          "letter": "c",
+          "text": "gap"
+        },
+        {
+          "letter": "d",
+          "text": "version"
+        }
+      ],
+      "answer": "a. dissatisfaction",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.16",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "Be careful when you comment on appearance; many students are............. about their photos.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "distant"
+        },
+        {
+          "letter": "b",
+          "text": "sensitive"
+        },
+        {
+          "letter": "c",
+          "text": "selective"
+        },
+        {
+          "letter": "d",
+          "text": "ordinary"
+        }
+      ],
+      "answer": "b. sensitive",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.17",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 2,
+      "wording": "Because the app depends mainly on photos, not long texts, it is described as.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "ordinary"
+        },
+        {
+          "letter": "b",
+          "text": "sensitive"
+        },
+        {
+          "letter": "c",
+          "text": "image-based"
+        },
+        {
+          "letter": "d",
+          "text": "distant"
+        }
+      ],
+      "answer": "c. image-based",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.18",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "The photo looked............. as Omar used an app that made his skin smoother and the sky brighter.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "filtered"
+        },
+        {
+          "letter": "b",
+          "text": "distant"
+        },
+        {
+          "letter": "c",
+          "text": "ordinary"
+        },
+        {
+          "letter": "d",
+          "text": "sensitive"
+        }
+      ],
+      "answer": "a. filtered",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.19",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "Comparing herself with perfect posts affected Mariam's confidence and mood; this effect is ............. .",
+      "options": [
+        {
+          "letter": "a",
+          "text": "social"
+        },
+        {
+          "letter": "b",
+          "text": "ordinary"
+        },
+        {
+          "letter": "c",
+          "text": "psychological _"
+        },
+        {
+          "letter": "d",
+          "text": "filtered"
+        }
+      ],
+      "answer": "c. psychological _",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.20",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "Expecting your daily life to look like perfect Instagram posts is.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Sensitive"
+        },
+        {
+          "letter": "b",
+          "text": "ordinary"
+        },
+        {
+          "letter": "c",
+          "text": "selective"
+        },
+        {
+          "letter": "d",
+          "text": "unrealistic"
+        }
+      ],
+      "answer": "d. unrealistic",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.21",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "Grandpa still gets the news from TV and newspapers, not from social apps; he trusts ............. more.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "biased language"
+        },
+        {
+          "letter": "b",
+          "text": "traditional media"
+        },
+        {
+          "letter": "c",
+          "text": "neutral language"
+        },
+        {
+          "letter": "d",
+          "text": "low self-esteem"
+        }
+      ],
+      "answer": "b. traditional media",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.22",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "Headaches and poor sleep can be............. of too much online stress.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "mechanisms"
+        },
+        {
+          "letter": "b",
+          "text": "versions"
+        },
+        {
+          "letter": "c",
+          "text": "symptoms"
+        },
+        {
+          "letter": "d",
+          "text": "acquaintances"
+        }
+      ],
+      "answer": "c. symptoms",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.23",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "You can notice the differences by............. the filtered photos with the original ones.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "publishing"
+        },
+        {
+          "letter": "b",
+          "text": "comparing"
+        },
+        {
+          "letter": "c",
+          "text": "constructing"
+        },
+        {
+          "letter": "d",
+          "text": "transforming"
+        }
+      ],
+      "answer": "b. comparing",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.24",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "The account has only a ............. feed; it posts medals and parties but leaves out failures and boredom.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "distant"
+        },
+        {
+          "letter": "b",
+          "text": "psychological"
+        },
+        {
+          "letter": "c",
+          "text": "selective"
+        },
+        {
+          "letter": "d",
+          "text": "ordinary"
+        }
+      ],
+      "answer": "c. selective",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.25",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "The article explains the............. behind online comparison, showing how perfect posts lead students to misjudge themselves.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "mechanism"
+        },
+        {
+          "letter": "b",
+          "text": "symptom"
+        },
+        {
+          "letter": "c",
+          "text": "version"
+        },
+        {
+          "letter": "d",
+          "text": "decade"
+        }
+      ],
+      "answer": "a. mechanism",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.1.26",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 3,
+      "wording": "The lesson shows the wide............. between perfect online images and normal daily life.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "decade"
+        },
+        {
+          "letter": "b",
+          "text": "viewer"
+        },
+        {
+          "letter": "c",
+          "text": "influencer"
+        },
+        {
+          "letter": "d",
+          "text": "gap"
+        }
+      ],
+      "answer": "d. gap",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.1",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 3,
+      "wording": "After reading the novel, Mariam wrote, \"The theme is strong, but the ending is disappointing.\" Her teacher asked her to identify the evaluative adjectives. What does \"evaluative adjective\" mean in this context?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "An adjective that states a factual quality such as size or color"
+        },
+        {
+          "letter": "b",
+          "text": "An adjective that expresses a judgment about quality or value"
+        },
+        {
+          "letter": "c",
+          "text": "An adjective that makes a statement less certain or definite"
+        },
+        {
+          "letter": "d",
+          "text": "An adjective that identifies when or where something happened"
+        }
+      ],
+      "answer": "b. An adjective that expresses a judgment about quality or value",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.2",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 4,
+      "wording": "Using a hedging word, Dina changed \"This habit improves sleep\" to \"This habit may improve sleep.\" What does \"hedging word\" mean in this context?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A word that makes a claim less certain or more cautious"
+        },
+        {
+          "letter": "b",
+          "text": "A word that makes a claim stronger and more definite"
+        },
+        {
+          "letter": "c",
+          "text": "A word that expresses approval or disapproval of something"
+        },
+        {
+          "letter": "d",
+          "text": "A word that introduces a comparison between two things"
+        }
+      ],
+      "answer": "a. A word that makes a claim less certain or more cautious",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.3",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 4,
+      "wording": "You see only influencers' holidays, celebrations and achievements online and begin to believe that their lives are always perfect. You are experiencing the highlight-reel effect. Which definition describes the meaning of \"highlight-reel effect\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "The habit of comparing prices before buying something"
+        },
+        {
+          "letter": "b",
+          "text": "The practice of sharing every detail of daily life online"
+        },
+        {
+          "letter": "c",
+          "text": "The tendency to show only the best moments and create an unrealistic picture of life"
+        },
+        {
+          "letter": "d",
+          "text": "The habit of judging online information by checking several sources"
+        }
+      ],
+      "answer": "c. The tendency to show only the best moments and create an unrealistic picture of life",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.4",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 4,
+      "wording": "The travel review described the old market as \"extremely crowded\" and the atmosphere as \"incredibly lively.\" The words extremely and incredibly are intensifiers. In this context, what does \"intensifier\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A word that reduces the certainty of a statement"
+        },
+        {
+          "letter": "b",
+          "text": "A word that introduces a different point of view"
+        },
+        {
+          "letter": "c",
+          "text": "A word that removes personal judgement from language"
+        },
+        {
+          "letter": "d",
+          "text": "A word that increases the strength or degree of an expression"
+        }
+      ],
+      "answer": "d. A word that increases the strength or degree of an expression",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.5",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 4,
+      "wording": "The news article used neutral language to describe what both teams did without praising or attacking either one. Based on the sentence above, what does \"neutral language\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Strongly emotional language used to influence readers"
+        },
+        {
+          "letter": "b",
+          "text": "Balanced, objective language that is free from bias"
+        },
+        {
+          "letter": "c",
+          "text": "Cautious language used to show uncertainty"
+        },
+        {
+          "letter": "d",
+          "text": "Descriptive language used to make an idea stronger"
+        }
+      ],
+      "answer": "b. Balanced, objective language that is free from bias",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.6",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 4,
+      "wording": "During a talk about wasting water, Rokaya asked the rhetorical question, \"Do we really want a future without enough clean water?\" What does \"rhetorical question\" mean in this context?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A question used for effect or reflection rather than to obtain an answer"
+        },
+        {
+          "letter": "b",
+          "text": "A question asked to obtain specific factual information from someone"
+        },
+        {
+          "letter": "c",
+          "text": "A question asked to compare two possible choices directly"
+        },
+        {
+          "letter": "d",
+          "text": "A question asked to check whether a previous statement is accurate"
+        }
+      ],
+      "answer": "a. A question used for effect or reflection rather than to obtain an answer",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.2.7",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 5,
+      "wording": "After seeing his friends' posts about expensive vacations, Youssef began to judge his own life against theirs. This kind of social comparison affected how satisfied he felt. Which meaning best matches \"social comparison\" as used in this sentence?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Examining how two communities organize their daily lives"
+        },
+        {
+          "letter": "b",
+          "text": "Discussing similarities between people in the same family"
+        },
+        {
+          "letter": "c",
+          "text": "Evaluating yourself by comparing yourself with other people"
+        },
+        {
+          "letter": "d",
+          "text": "Studying how people communicate in different social situations"
+        }
+      ],
+      "answer": "c. Evaluating yourself by comparing yourself with other people",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.3.1",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The article avoided direct judgment by using hedging.\" The underlined word is closest in meaning to.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "absolute"
+        },
+        {
+          "letter": "b",
+          "text": "confident"
+        },
+        {
+          "letter": "c",
+          "text": "cautious language"
+        },
+        {
+          "letter": "d",
+          "text": "definite"
+        }
+      ],
+      "answer": "c. cautious language",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.3.2",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The report showed clear bias against one side.\" The underlined word is closest in",
+      "options": [
+        {
+          "letter": "a",
+          "text": "fairness"
+        },
+        {
+          "letter": "b",
+          "text": "neutrality"
+        },
+        {
+          "letter": "c",
+          "text": "balance"
+        },
+        {
+          "letter": "d",
+          "text": "prejudice"
+        }
+      ],
+      "answer": "d. prejudice",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.3.3",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The phrase \"completely wrong\" contains an intensifier.\" The underlined word is closest in meaning to..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "softener"
+        },
+        {
+          "letter": "b",
+          "text": "emphasis word"
+        },
+        {
+          "letter": "c",
+          "text": "weakener"
+        },
+        {
+          "letter": "d",
+          "text": "downtoner"
+        }
+      ],
+      "answer": "b. emphasis word",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.3.4",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The writer used a neutral tone throughout the paragraph.\" The underlined word is closest in meaning to.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "biased"
+        },
+        {
+          "letter": "b",
+          "text": "emotional"
+        },
+        {
+          "letter": "c",
+          "text": "objective"
+        },
+        {
+          "letter": "d",
+          "text": "subjective"
+        }
+      ],
+      "answer": "c. objective",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.3.5",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"Social media often creates a highlight-reel effect.\" The underlined phrase is closest in",
+      "options": [
+        {
+          "letter": "a",
+          "text": "complete picture"
+        },
+        {
+          "letter": "b",
+          "text": "honest presentation"
+        },
+        {
+          "letter": "c",
+          "text": "real image"
+        },
+        {
+          "letter": "d",
+          "text": "curated reality"
+        }
+      ],
+      "answer": "d. curated reality",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.4.1",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The article showed clear bias.\" The antonym of the underlined word is.............,",
+      "options": [
+        {
+          "letter": "a",
+          "text": "prejudice"
+        },
+        {
+          "letter": "b",
+          "text": "one-sidedness"
+        },
+        {
+          "letter": "c",
+          "text": "neutrality"
+        },
+        {
+          "letter": "d",
+          "text": "partiality"
+        }
+      ],
+      "answer": "c. neutrality",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.4.2",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The speaker used an intensifier before the adjective.\" The antonym of the underlined",
+      "options": [
+        {
+          "letter": "a",
+          "text": "amplifier"
+        },
+        {
+          "letter": "b",
+          "text": "strengthening word"
+        },
+        {
+          "letter": "c",
+          "text": "emphasis word"
+        },
+        {
+          "letter": "d",
+          "text": "softener"
+        }
+      ],
+      "answer": "d. softener",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.4.3",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 5,
+      "wording": "\"The post created a highlight-reel effect.\" The antonym of the underlined phrase is.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "complete picture"
+        },
+        {
+          "letter": "b",
+          "text": "curated reality"
+        },
+        {
+          "letter": "c",
+          "text": "selective presentation"
+        },
+        {
+          "letter": "d",
+          "text": "idealized snapshot effect"
+        }
+      ],
+      "answer": "a. complete picture",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.4.4",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 6,
+      "wording": "\"The writer asked a rhetorical question.\" The antonym of the underlined phrase is.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "persuasive question"
+        },
+        {
+          "letter": "b",
+          "text": "emphatic question"
+        },
+        {
+          "letter": "c",
+          "text": "question for effect"
+        },
+        {
+          "letter": "d",
+          "text": "direct question"
+        }
+      ],
+      "answer": "d. direct question",
+      "answer_page": 1
+    },
+    {
+      "id": "1.1.6.1",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "I usually wake ............. early when I have an important journey.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "with"
+        },
+        {
+          "letter": "b",
+          "text": "into"
+        },
+        {
+          "letter": "c",
+          "text": "to"
+        },
+        {
+          "letter": "d",
+          "text": "up"
+        }
+      ],
+      "answer": "d. up",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.2",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "Over time, the area transformed ............. a quiet village into a busy town.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "from"
+        },
+        {
+          "letter": "b",
+          "text": "with"
+        },
+        {
+          "letter": "c",
+          "text": "into"
+        },
+        {
+          "letter": "d",
+          "text": "at"
+        }
+      ],
+      "answer": "a. from",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.3",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "People tend ............. check their phones when they hear a notification.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "at"
+        },
+        {
+          "letter": "b",
+          "text": "into"
+        },
+        {
+          "letter": "c",
+          "text": "to"
+        },
+        {
+          "letter": "d",
+          "text": "with"
+        }
+      ],
+      "answer": "c. to",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.4",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "Poor sleep can be linked ............. heavy phone use at night.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "as"
+        },
+        {
+          "letter": "b",
+          "text": "to"
+        },
+        {
+          "letter": "c",
+          "text": "at"
+        },
+        {
+          "letter": "d",
+          "text": "into"
+        }
+      ],
+      "answer": "b. to",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.5",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "The advertisement presents the phone ............. the perfect choice for teenagers.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "as"
+        },
+        {
+          "letter": "b",
+          "text": "at"
+        },
+        {
+          "letter": "c",
+          "text": "into"
+        },
+        {
+          "letter": "d",
+          "text": "with"
+        }
+      ],
+      "answer": "a. as",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.6",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "My article compares city life ............. village life in several ways.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "from"
+        },
+        {
+          "letter": "b",
+          "text": "as"
+        },
+        {
+          "letter": "c",
+          "text": "with"
+        },
+        {
+          "letter": "d",
+          "text": "into"
+        }
+      ],
+      "answer": "c. with",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.7",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 6,
+      "wording": "An artist reshaped the old piece of wood ............. a beautiful decoration.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "at"
+        },
+        {
+          "letter": "b",
+          "text": "as"
+        },
+        {
+          "letter": "c",
+          "text": "from"
+        },
+        {
+          "letter": "d",
+          "text": "into"
+        }
+      ],
+      "answer": "d. into",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.8",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 7,
+      "wording": "That empty building was transformed ............. a modern community center.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "from"
+        },
+        {
+          "letter": "b",
+          "text": "as"
+        },
+        {
+          "letter": "c",
+          "text": "into"
+        },
+        {
+          "letter": "d",
+          "text": "with"
+        }
+      ],
+      "answer": "c. into",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.9",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 7,
+      "wording": "Teachers often ............. a major role in shaping their students' characters.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "treat"
+        },
+        {
+          "letter": "b",
+          "text": "play"
+        },
+        {
+          "letter": "c",
+          "text": "avoid"
+        },
+        {
+          "letter": "d",
+          "text": "find"
+        }
+      ],
+      "answer": "b. play",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.10",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 7,
+      "wording": "Doing sports regularly ............. healthy habits.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "neglects"
+        },
+        {
+          "letter": "b",
+          "text": "discourages"
+        },
+        {
+          "letter": "c",
+          "text": "inspires"
+        },
+        {
+          "letter": "d",
+          "text": "destroys"
+        }
+      ],
+      "answer": "c. inspires",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.6.11",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The doctor helped her follow a/an ............. balanced diet.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "perfectly"
+        },
+        {
+          "letter": "b",
+          "text": "identity"
+        },
+        {
+          "letter": "c",
+          "text": "ability"
+        },
+        {
+          "letter": "d",
+          "text": "silly"
+        }
+      ],
+      "answer": "a. perfectly",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.1",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The article revealed a clear ............. (biased) in favour of one side of the argument.",
+      "options": [],
+      "answer": "bias",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.2",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "Before she bought her phone yesterday, Mariam ............. (comparison) its price and features with those of another model.",
+      "options": [],
+      "answer": "compared",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.3",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The reviewer used several ............. (evaluate) adjectives, such as “excellent” and “disappointing.”",
+      "options": [],
+      "answer": "evaluative",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.4",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "In the final draft, the writer ............. (hedging) the claim by changing will to might.",
+      "options": [],
+      "answer": "hedged",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.5",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "In the phrase “extremely important”, the word “extremely” is used to ............. (intensifier) the meaning of the adjective.",
+      "options": [],
+      "answer": "intensify",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.6",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "A fair article should describe both sides ............. (neutral) without favouring either one.",
+      "options": [],
+      "answer": "neutrally",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.7",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The speaker asked the question ............. (rhetorical) to make the audience reflect rather than reply.",
+      "options": [],
+      "answer": "rhetorically",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.8",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The speaker was ............. (absolute) certain that his solution was the only possible one.",
+      "options": [],
+      "answer": "absolutely",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.9",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The article's ............. (neutral) helped readers trust that both sides were treated fairly.",
+      "options": [],
+      "answer": "neutrality",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.10",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The final ............. (compare) between the two adverts showed how differently they presented the same product.",
+      "options": [],
+      "answer": "comparison",
+      "answer_page": 2
+    },
+    {
+      "id": "1.1.7.11",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 7,
+      "wording": "The critic's careful ............. (evaluative) of the film included both its strengths and its weaknesses.",
+      "options": [],
+      "answer": "evaluation",
+      "answer_page": 2
+    }
+  ]
+}

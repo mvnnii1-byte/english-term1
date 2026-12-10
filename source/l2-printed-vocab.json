@@ -1,0 +1,1453 @@
+{
+  "sections": [
+    {
+      "id": "1.2.1",
+      "name": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 27
+    },
+    {
+      "id": "1.2.2",
+      "name": "Definitions",
+      "category": "vocab",
+      "page": 30,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 7
+    },
+    {
+      "id": "1.2.3",
+      "name": "Synonyms",
+      "category": "vocab",
+      "page": 31,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 5
+    },
+    {
+      "id": "1.2.5",
+      "name": "Antonyms",
+      "category": "vocab",
+      "page": 32,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 4
+    },
+    {
+      "id": "1.2.7",
+      "name": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "instructions": "Choose the correct answer from a, b, c or d.",
+      "passage": [],
+      "count": 6
+    },
+    {
+      "id": "1.2.8",
+      "name": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "instructions": "Complete each sentence with the correct form of the word in brackets.",
+      "passage": [],
+      "count": 7
+    }
+  ],
+  "questions": [
+    {
+      "id": "1.2.1.1",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "A ............. advises people about healthy food choices and balanced diets.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "nutritionist"
+        },
+        {
+          "letter": "b",
+          "text": "architect"
+        },
+        {
+          "letter": "c",
+          "text": "mechanic"
+        },
+        {
+          "letter": "d",
+          "text": "journalist"
+        }
+      ],
+      "answer": "a. nutritionist",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.2",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "Before the exam, Sama spent five quiet minutes focusing on her breathing; she was",
+      "options": [
+        {
+          "letter": "a",
+          "text": "anxiety"
+        },
+        {
+          "letter": "b",
+          "text": "mindfulness"
+        },
+        {
+          "letter": "c",
+          "text": "fatigue"
+        },
+        {
+          "letter": "d",
+          "text": "well-being"
+        }
+      ],
+      "answer": "b. mindfulness",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.3",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "Exercise, healthy meals, and enough sleep lead to.............. .",
+      "options": [
+        {
+          "letter": "a",
+          "text": "stress"
+        },
+        {
+          "letter": "b",
+          "text": "loneliness"
+        },
+        {
+          "letter": "c",
+          "text": "fatigue"
+        },
+        {
+          "letter": "d",
+          "text": "well-being"
+        }
+      ],
+      "answer": "d. well-being",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.4",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "The effect of poor sleep on mood is often............. by teenagers.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "measurable"
+        },
+        {
+          "letter": "b",
+          "text": "sedentary"
+        },
+        {
+          "letter": "c",
+          "text": "screen-based"
+        },
+        {
+          "letter": "d",
+          "text": "underestimated"
+        }
+      ],
+      "answer": "d. underestimated",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.5",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "The football team employed ............. to check whether the players' meals were OK.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "survey"
+        },
+        {
+          "letter": "b",
+          "text": "lifestyle"
+        },
+        {
+          "letter": "c",
+          "text": "nutritionist"
+        },
+        {
+          "letter": "d",
+          "text": "mindfulness"
+        }
+      ],
+      "answer": "c. nutritionist",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.6",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "The coach tracked players' daily step counts, so their progress was.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "measurable"
+        },
+        {
+          "letter": "b",
+          "text": "sedentary"
+        },
+        {
+          "letter": "c",
+          "text": "underestimated"
+        },
+        {
+          "letter": "d",
+          "text": "screen-based"
+        }
+      ],
+      "answer": "a. measurable",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.7",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 27,
+      "wording": "When a meal comes in a sealed packet and has been prepared in a factory, we say it is",
+      "options": [
+        {
+          "letter": "a",
+          "text": "junk food"
+        },
+        {
+          "letter": "b",
+          "text": "processed food"
+        },
+        {
+          "letter": "c",
+          "text": "whole grain"
+        },
+        {
+          "letter": "d",
+          "text": "lean protein"
+        }
+      ],
+      "answer": "b. processed food",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.8",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 28,
+      "wording": "When you spend most of the day sitting and rarely exercise, your lifestyle is.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "mindful"
+        },
+        {
+          "letter": "b",
+          "text": "measurable"
+        },
+        {
+          "letter": "c",
+          "text": "sedentary"
+        },
+        {
+          "letter": "d",
+          "text": "non-judgmental"
+        }
+      ],
+      "answer": "c. sedentary",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.9",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 28,
+      "wording": "Hala recorded how many minutes she walked each day and compared the totals at the end of the month. Her progress was measurable. Which situation best illustrates the meaning of the word \"measurable\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A man feels that his health has improved but keeps no record of any changes."
+        },
+        {
+          "letter": "b",
+          "text": "A woman hopes her new routine will help her feel better in the future."
+        },
+        {
+          "letter": "c",
+          "text": "A shop owner compares this month's sales figures with last month's figures."
+        },
+        {
+          "letter": "d",
+          "text": "A football fan believes his team is playing better because the matches seem more exciting."
+        }
+      ],
+      "answer": "c. A shop owner compares this month's sales figures with last month's figures.",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.10",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 28,
+      "wording": "After Ahmed became worried about his eating habits, he visited a nutritionist, who examined what he usually ate and suggested healthier choices. The advice helped him improve his daily diet. Which situation demonstrates the role of a \"nutritionist\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A coach shows a runner how to improve his speed before an important race."
+        },
+        {
+          "letter": "b",
+          "text": "A doctor treats a patient who has broken his arm in a fall."
+        },
+        {
+          "letter": "c",
+          "text": "A counsellor helps a teenager deal with feelings of anxiety and loneliness."
+        },
+        {
+          "letter": "d",
+          "text": "A specialist advises a family how to choose balanced meals that meet their dietary needs."
+        }
+      ],
+      "answer": "d. A specialist advises a family how to choose balanced meals that meet their dietary needs.",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.11",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 28,
+      "wording": "Nour compared plain oats with a colorful breakfast cereal containing added sugar, flavoring, and several other ingredients. She chose the oats because she wanted to eat less processed food. Which situation best illustrates \"processed food''?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A family slices fresh watermelon and serves it after lunch."
+        },
+        {
+          "letter": "b",
+          "text": "A man boils an egg and eats it with fresh tomatoes and flavors."
+        },
+        {
+          "letter": "c",
+          "text": "A woman washes some grapes and puts them in a bowl for her children."
+        },
+        {
+          "letter": "d",
+          "text": "A boy eats frozen chicken nuggets made from chicken mixed with coating, salt, and flavors."
+        }
+      ],
+      "answer": "d. A boy eats frozen chicken nuggets made from chicken mixed with coating, salt, and flavors.",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.12",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 28,
+      "wording": "During the holiday, Youssef spent hours gaming, traveled even short distances by car, and rarely did anything physically active. His routine had become sedentary. In which situation is someone leading a similarly \"sedentary\" lifestyle?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "During her long holiday, Salma spends most days drawing at a table, ordering what she needs online, and rarely going outside."
+        },
+        {
+          "letter": "b",
+          "text": "During her long holiday, Dina reads for several hours but walks every morning and goes shopping on foot."
+        },
+        {
+          "letter": "c",
+          "text": "During her long holiday, Huda rests for two days after a hiking trip and then returns to her usual active routine."
+        },
+        {
+          "letter": "d",
+          "text": "During her long holiday, Mona watches films in the evening after spending each afternoon swimming or cycling."
+        }
+      ],
+      "answer": "a. During her long holiday, Salma spends most days drawing at a table, ordering what she needs online, and rarely going outside.",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.13",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "Everyone in Adel's family paid close attention to food and exercise, but they regularly cut their sleeping time when they became busy. After several weeks of tiredness and poor concentration, they realized that sleep had been underestimated. Which situation best reflects the meaning of \"underestimated\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A family forgets to bring water on a journey because nobody puts it on the packing list."
+        },
+        {
+          "letter": "b",
+          "text": "Football fans expect a new player to score in every match before they have even seen him play."
+        },
+        {
+          "letter": "c",
+          "text": "Organizers spend most of their money on decorations, then discover from visitors' complaints that comfortable seating mattered far more than they had expected."
+        },
+        {
+          "letter": "d",
+          "text": "Travellers check the distance, weather, and cost carefully before deciding whether a trip will be difficult."
+        }
+      ],
+      "answer": "c. Organizers spend most of their money on decorations, then discover from visitors' complaints that comfortable seating mattered far more than they had expected.",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.14",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "The small intestine can............. nutrients from healthy food.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "absorb"
+        },
+        {
+          "letter": "b",
+          "text": "consume"
+        },
+        {
+          "letter": "c",
+          "text": "maintain"
+        },
+        {
+          "letter": "d",
+          "text": "reduce"
+        }
+      ],
+      "answer": "a. absorb",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.15",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "The report compared exam marks before and after the programme to measure",
+      "options": [
+        {
+          "letter": "a",
+          "text": "concentration"
+        },
+        {
+          "letter": "b",
+          "text": "academic performance"
+        },
+        {
+          "letter": "c",
+          "text": "mental health"
+        },
+        {
+          "letter": "d",
+          "text": "emotional resilience"
+        }
+      ],
+      "answer": "b. academic performance",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.16",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "Before presenting her project, Mariam's fear and racing thoughts were caused by.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "fatigue"
+        },
+        {
+          "letter": "b",
+          "text": "lifestyle"
+        },
+        {
+          "letter": "c",
+          "text": "anxiety"
+        },
+        {
+          "letter": "d",
+          "text": "concentration"
+        }
+      ],
+      "answer": "c. anxiety",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.17",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "A short walk between study sessions can.............. your energy.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "boost"
+        },
+        {
+          "letter": "b",
+          "text": "absorb"
+        },
+        {
+          "letter": "c",
+          "text": "maintain"
+        },
+        {
+          "letter": "d",
+          "text": "consume"
+        }
+      ],
+      "answer": "a. boost",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.18",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "Ahmed switched off his phone because he needed strong............. to finish the difficult task.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "emotional resilience"
+        },
+        {
+          "letter": "b",
+          "text": "concentration"
+        },
+        {
+          "letter": "c",
+          "text": "well-being"
+        },
+        {
+          "letter": "d",
+          "text": "academic performance"
+        }
+      ],
+      "answer": "b. concentration",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.19",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "After failing the quiz, Adel talked to his teacher to............. his disappointment.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "maintain"
+        },
+        {
+          "letter": "b",
+          "text": "absorb"
+        },
+        {
+          "letter": "c",
+          "text": "cope with"
+        },
+        {
+          "letter": "d",
+          "text": "boost"
+        }
+      ],
+      "answer": "c. cope with",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.20",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "During childhood, nutritious food and enough sleep support healthy..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "academic performance"
+        },
+        {
+          "letter": "b",
+          "text": "emotional control"
+        },
+        {
+          "letter": "c",
+          "text": "recovery"
+        },
+        {
+          "letter": "d",
+          "text": "brain development"
+        }
+      ],
+      "answer": "d. brain development",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.21",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "Before buying snacks, a/an............. consumer checks the ingredients and sugar content.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "sedentary"
+        },
+        {
+          "letter": "b",
+          "text": "non-judgemental"
+        },
+        {
+          "letter": "c",
+          "text": "conscious"
+        },
+        {
+          "letter": "d",
+          "text": "emotional"
+        }
+      ],
+      "answer": "c. conscious",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.22",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 29,
+      "wording": "Doctors advise us not to............. too much caffeine before bed.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "absorb"
+        },
+        {
+          "letter": "b",
+          "text": "maintain"
+        },
+        {
+          "letter": "c",
+          "text": "release"
+        },
+        {
+          "letter": "d",
+          "text": "consume"
+        }
+      ],
+      "answer": "d. consume",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.23",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 30,
+      "wording": "Our parents made ............. plan to reduce our screen time, not a quick decision.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "deliberate"
+        },
+        {
+          "letter": "b",
+          "text": "sedentary"
+        },
+        {
+          "letter": "c",
+          "text": "chemical"
+        },
+        {
+          "letter": "d",
+          "text": "non-judgmental"
+        }
+      ],
+      "answer": "a. deliberate",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.24",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 30,
+      "wording": "Feeling sad after one difficult day is not always.............; that feeling must be serious and long-lasting.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "anxiety"
+        },
+        {
+          "letter": "b",
+          "text": "depression"
+        },
+        {
+          "letter": "c",
+          "text": "stress"
+        },
+        {
+          "letter": "d",
+          "text": "fatigue"
+        }
+      ],
+      "answer": "b. depression",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.25",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 30,
+      "wording": "The ability to manage anger and other feelings before they lead to harmful behavior is",
+      "options": [
+        {
+          "letter": "a",
+          "text": "concentration"
+        },
+        {
+          "letter": "b",
+          "text": "self-confidence"
+        },
+        {
+          "letter": "c",
+          "text": "emotional control"
+        },
+        {
+          "letter": "d",
+          "text": "academic performance"
+        }
+      ],
+      "answer": "c. emotional control",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.26",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 30,
+      "wording": "After exercise, the body can release a/an............., often called a \"feel-good\" chemical.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "survey"
+        },
+        {
+          "letter": "b",
+          "text": "target"
+        },
+        {
+          "letter": "c",
+          "text": "recovery"
+        },
+        {
+          "letter": "d",
+          "text": "endorphin"
+        }
+      ],
+      "answer": "d. endorphin",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.1.27",
+      "section": "Key and Important Vocabulary in Context",
+      "category": "vocab",
+      "page": 30,
+      "wording": "Trust and respect are the............. of a supportive classroom.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "foundation"
+        },
+        {
+          "letter": "b",
+          "text": "perception"
+        },
+        {
+          "letter": "c",
+          "text": "intake"
+        },
+        {
+          "letter": "d",
+          "text": "chemical"
+        }
+      ],
+      "answer": "a. foundation",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.1",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 30,
+      "wording": "Sara recorded her walking distance each week, so the improvement in her fitness was measurable. Based on the sentence above, what does \"measurable\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Able to be tracked or counted"
+        },
+        {
+          "letter": "b",
+          "text": "Difficult to notice or compare"
+        },
+        {
+          "letter": "c",
+          "text": "Likely to change without warning"
+        },
+        {
+          "letter": "d",
+          "text": "Impossible to judge with evidence"
+        }
+      ],
+      "answer": "a. Able to be tracked or counted",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.2",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 30,
+      "wording": "Before going to bed, Karim practises mindfulness by focusing quietly on his breathing instead of worrying about tomorrow. Which definition describes the meaning of \"mindfulness\"?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Planning carefully for future events"
+        },
+        {
+          "letter": "b",
+          "text": "Paying careful attention to the present moment"
+        },
+        {
+          "letter": "c",
+          "text": "Remembering past experiences in detail"
+        },
+        {
+          "letter": "d",
+          "text": "Concentrating on several activities at once"
+        }
+      ],
+      "answer": "b. Paying careful attention to the present moment",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.3",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 30,
+      "wording": "I had been feeling tired, so a nutritionist looked carefully at what I usually ate and suggested adding more vegetables, drinking more water, and reducing sugary snacks. Based on the sentence above, what does \"nutritionist\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "A health specialist who advises people about suitable food and eating habits"
+        },
+        {
+          "letter": "b",
+          "text": "A health specialist who treats injuries to muscles, bones, and joints"
+        },
+        {
+          "letter": "c",
+          "text": "A fitness specialist who plans exercise routines to improve physical strength"
+        },
+        {
+          "letter": "d",
+          "text": "A mental-health specialist who helps people deal with emotional difficulties"
+        }
+      ],
+      "answer": "a. A health specialist who advises people about suitable food and eating habits",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.4",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 31,
+      "wording": "We began eating less processed food, replacing packaged snacks and ready-made meals with fresher choices. Which meaning best matches \"processed food\" as used here?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Food grown without using any machines"
+        },
+        {
+          "letter": "b",
+          "text": "Food prepared and eaten immediately at home"
+        },
+        {
+          "letter": "c",
+          "text": "Food chosen mainly for its nutritional value"
+        },
+        {
+          "letter": "d",
+          "text": "Food changed from its natural state before being sold"
+        }
+      ],
+      "answer": "d. Food changed from its natural state before being sold",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.5",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 31,
+      "wording": "During the summer holiday, Mahmoud spent hours gaming, used the lift even for one floor, and usually went everywhere by car. His routine had become sedentary. What does \"sedentary\" mean in this context?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Involving frequent changes from one activity to another"
+        },
+        {
+          "letter": "b",
+          "text": "Involving strict control over daily eating habits"
+        },
+        {
+          "letter": "c",
+          "text": "Involving very little physical movement"
+        },
+        {
+          "letter": "d",
+          "text": "Involving regular participation in energetic outdoor activities"
+        }
+      ],
+      "answer": "c. Involving very little physical movement",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.6",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 31,
+      "wording": "The importance of sleep is often underestimated; many people give more attention to diet and exercise than to getting enough rest. What does \"underestimated\" mean in this context?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "Considered more important than it really is"
+        },
+        {
+          "letter": "b",
+          "text": "Completely ignored or never noticed"
+        },
+        {
+          "letter": "c",
+          "text": "Valued less than it deserves"
+        },
+        {
+          "letter": "d",
+          "text": "Carefully examined before being judged"
+        }
+      ],
+      "answer": "c. Valued less than it deserves",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.2.7",
+      "section": "Definitions",
+      "category": "vocab",
+      "page": 31,
+      "wording": "Regular exercise, enough sleep, and supportive relationships can all contribute to a person's well-being. Based on the sentence above, what does \"well-being\" mean?",
+      "options": [
+        {
+          "letter": "a",
+          "text": "The ability to succeed in difficult tasks"
+        },
+        {
+          "letter": "b",
+          "text": "A state of being healthy, comfortable, and happy"
+        },
+        {
+          "letter": "c",
+          "text": "The habit of following a strict daily routine"
+        },
+        {
+          "letter": "d",
+          "text": "A feeling of excitement caused by achievement"
+        }
+      ],
+      "answer": "b. A state of being healthy, comfortable, and happy",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.3.1",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 31,
+      "wording": "\"Sleep is often underestimated.\" The underlined adjective \"underestimated\" is closest",
+      "options": [
+        {
+          "letter": "a",
+          "text": "undervalued"
+        },
+        {
+          "letter": "b",
+          "text": "overrated"
+        },
+        {
+          "letter": "c",
+          "text": "praised"
+        },
+        {
+          "letter": "d",
+          "text": "measured"
+        }
+      ],
+      "answer": "a. undervalued",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.3.2",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 31,
+      "wording": "\"The results were measurable.\" The underlined adjective \"measurable\" can be replaced by ............. .",
+      "options": [
+        {
+          "letter": "a",
+          "text": "hidden"
+        },
+        {
+          "letter": "b",
+          "text": "unclear"
+        },
+        {
+          "letter": "c",
+          "text": "trackable"
+        },
+        {
+          "letter": "d",
+          "text": "emotional"
+        }
+      ],
+      "answer": "c. trackable",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.3.3",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 31,
+      "wording": "\"The article discusses well-being.\" The underlined noun \"well-being\" is closest in",
+      "options": [
+        {
+          "letter": "a",
+          "text": "illness"
+        },
+        {
+          "letter": "b",
+          "text": "pressure"
+        },
+        {
+          "letter": "c",
+          "text": "anxiety"
+        },
+        {
+          "letter": "d",
+          "text": "wellness"
+        }
+      ],
+      "answer": "d. wellness",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.3.4",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 31,
+      "wording": "\"Teenagers should avoid processed food.\" The underlined phrase \"processed food\" has a similar meaning to............. food.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "fresh"
+        },
+        {
+          "letter": "b",
+          "text": "natural"
+        },
+        {
+          "letter": "c",
+          "text": "packaged"
+        },
+        {
+          "letter": "d",
+          "text": "whole"
+        }
+      ],
+      "answer": "c. packaged",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.3.5",
+      "section": "Synonyms",
+      "category": "vocab",
+      "page": 31,
+      "wording": "\"Mindfulness' is to \"............. ' as 'sedentary' is to \"inactive'.\"",
+      "options": [
+        {
+          "letter": "a",
+          "text": "distraction"
+        },
+        {
+          "letter": "b",
+          "text": "awareness"
+        },
+        {
+          "letter": "c",
+          "text": "pressure"
+        },
+        {
+          "letter": "d",
+          "text": "fatigue"
+        }
+      ],
+      "answer": "b. awareness",
+      "answer_page": 8
+    },
+    {
+      "id": "1.2.5.1",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 32,
+      "wording": "\"Many teenagers have sedentary habits.\" The antonym of \"sedentary\" is.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "inactive"
+        },
+        {
+          "letter": "b",
+          "text": "active"
+        },
+        {
+          "letter": "c",
+          "text": "sitting-based"
+        },
+        {
+          "letter": "d",
+          "text": "is still"
+        }
+      ],
+      "answer": "b. active",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.5.2",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 32,
+      "wording": "\"Processed food may contain too much sugar.\" The antonym of \"processed\" is..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "packaged"
+        },
+        {
+          "letter": "b",
+          "text": "refined"
+        },
+        {
+          "letter": "c",
+          "text": "altered"
+        },
+        {
+          "letter": "d",
+          "text": "fresh"
+        }
+      ],
+      "answer": "d. fresh",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.5.3",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 32,
+      "wording": "\"Sleep is underestimated.\" The antonym of \"underestimated\" is..............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "undervalued"
+        },
+        {
+          "letter": "b",
+          "text": "ignored"
+        },
+        {
+          "letter": "c",
+          "text": "appreciated"
+        },
+        {
+          "letter": "d",
+          "text": "forgotten"
+        }
+      ],
+      "answer": "c. appreciated",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.5.4",
+      "section": "Antonyms",
+      "category": "vocab",
+      "page": 32,
+      "wording": "\"The results were measurable.\" The antonym of \"measurable\" is.............",
+      "options": [
+        {
+          "letter": "a",
+          "text": "immeasurable"
+        },
+        {
+          "letter": "b",
+          "text": "observable"
+        },
+        {
+          "letter": "c",
+          "text": "counted"
+        },
+        {
+          "letter": "d",
+          "text": "trackable"
+        }
+      ],
+      "answer": "a. immeasurable",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.7.1",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "wording": "After twenty years in the city, the family moved............. Cairo to a smaller town.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "with"
+        },
+        {
+          "letter": "b",
+          "text": "from"
+        },
+        {
+          "letter": "c",
+          "text": "to"
+        },
+        {
+          "letter": "d",
+          "text": "towards"
+        }
+      ],
+      "answer": "b. from",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.7.2",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "wording": "In your paragraph, support your opinion.............. one clear example.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "of"
+        },
+        {
+          "letter": "b",
+          "text": "to"
+        },
+        {
+          "letter": "c",
+          "text": "with"
+        },
+        {
+          "letter": "d",
+          "text": "from"
+        }
+      ],
+      "answer": "c. with",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.7.3",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "wording": "Mona coped scsi: the long journey by taking short breaks.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "with"
+        },
+        {
+          "letter": "b",
+          "text": "of"
+        },
+        {
+          "letter": "c",
+          "text": "to"
+        },
+        {
+          "letter": "d",
+          "text": "from"
+        }
+      ],
+      "answer": "a. with",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.7.4",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "wording": "The hall quickly filled............. excited fans before the match began.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "in"
+        },
+        {
+          "letter": "b",
+          "text": "from"
+        },
+        {
+          "letter": "c",
+          "text": "of"
+        },
+        {
+          "letter": "d",
+          "text": "with"
+        }
+      ],
+      "answer": "d. with",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.7.5",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "wording": "We arrived early and set............. our tent before it got dark.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "up"
+        },
+        {
+          "letter": "b",
+          "text": "with"
+        },
+        {
+          "letter": "c",
+          "text": "from"
+        },
+        {
+          "letter": "d",
+          "text": "to"
+        }
+      ],
+      "answer": "a. up",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.7.6",
+      "section": "Collocations, Expressions, Idioms and Prepositions",
+      "category": "vocab",
+      "page": 33,
+      "wording": "It's important to............. our intake of processed food to stay healthy.",
+      "options": [
+        {
+          "letter": "a",
+          "text": "support"
+        },
+        {
+          "letter": "b",
+          "text": "boost"
+        },
+        {
+          "letter": "c",
+          "text": "fill"
+        },
+        {
+          "letter": "d",
+          "text": "limit"
+        }
+      ],
+      "answer": "d. limit",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.1",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "The fitness app showed a ............. (measure) improvement: his daily steps rose from 4,000 to 7,000.",
+      "options": [],
+      "answer": "measurable",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.2",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "A few minutes of ............. (mindful) each morning can help Mariam focus calmly on the present moment.",
+      "options": [],
+      "answer": "mindfulness",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.3",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "The doctor advised Karim to improve his ............. (nutritionist) by eating more fresh fruit and vegetables.",
+      "options": [],
+      "answer": "nutrition",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.4",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "Many packaged snacks are highly ............. (process) before they reach supermarket shelves.",
+      "options": [],
+      "answer": "processed",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.5",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "Spending most of the day sitting can gradually lead to a more ............. (sedentariness) lifestyle.",
+      "options": [],
+      "answer": "sedentary",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.6",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "The widespread ............. (underestimated) of the importance of sleep can lead people to neglect getting enough rest.",
+      "options": [],
+      "answer": "underestimation",
+      "answer_page": 9
+    },
+    {
+      "id": "1.2.8.7",
+      "section": "Word Family",
+      "category": "vocab",
+      "page": 33,
+      "wording": "After a full night's sleep and a relaxing morning, I feel ............. (well-being) enough to enjoy the rest of my day.",
+      "options": [],
+      "answer": "well",
+      "answer_page": 9
+    }
+  ]
+}

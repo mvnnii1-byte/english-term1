@@ -890,6 +890,10 @@ function show(card,answer){
   });
   const verdict=card.querySelector('.verdict');if(verdict)verdict.textContent=answer?(answer.ok?'Your answer is right':'Your answer is wrong'):'';
 }
+cards.filter(card=>card.dataset.kind==='open').forEach(card=>{
+  const reveal=card.querySelector('.rev'),panel=card.querySelector('[data-panel]');
+  if(reveal&&panel)reveal.addEventListener('click',()=>{panel.style.display='block';});
+});
 multi.forEach(card=>{
   const id=card.dataset.q; show(card,(read().q||{})[id]);
   card.addEventListener('click',e=>{
