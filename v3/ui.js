@@ -4,6 +4,18 @@
   var CSS = '#printbtn{font-size:15px}.wc{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8A8A8A;margin:4px 0 10px}';
   var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
 
+  // 1a. search every word
+  var tb0 = document.querySelector('.topbar .tbin');
+  if (tb0) {
+    var sr = document.createElement('a');
+    sr.className = 'tbtn'; sr.id = 'wordsearchbtn'; sr.href = '/english-term1/v3/words.html';
+    sr.title = 'Search every word'; sr.setAttribute('aria-label', 'Search every word');
+    sr.textContent = 'Aa';
+    sr.style.fontFamily = 'ui-monospace,SFMono-Regular,Menlo,monospace';
+    sr.style.fontSize = '13px'; sr.style.letterSpacing = '0';
+    tb0.appendChild(sr);
+  }
+
   // 1. print this page
   var tb = document.querySelector('.topbar .tbin');
   if (tb) {
