@@ -18,9 +18,9 @@ def text(s):return re.sub(r'\s+',' ',unescape(re.sub(r'<[^>]+>','',s))).strip()
 def info(group,stem):
     q=re.search(r'[“"‘\']([^“”"‘’\']+)[”"’\']',stem)
     if not q:return None
-    if group=='Definitions' and re.fullmatch(r'What does .+ mean\?',stem):return 'definition',q[1]
-    if group in ('Synonyms','Antonyms') and (stem.startswith('Choose the word closest in meaning to ') or stem.startswith('Choose the word opposite in meaning to ')):
-        return ('synonym' if group=='Synonyms' else 'antonym'),q[1]
+    if group=='Definitions' and re.search(r'\bwhat does .+? mean',stem,re.I):return 'definition',q[1]
+    if group=='Synonyms' and re.search(r'(closest in meaning to|has a similar meaning to|is closest in$)',stem,re.I):return 'synonym',q[1]
+    if group=='Antonyms' and re.search(r'(opposite in meaning to|is opposite in$|antonym of)',stem,re.I):return 'antonym',q[1]
     return None
 
 def content(kind,word,answer):

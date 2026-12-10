@@ -10,7 +10,7 @@ import re
 
 OUT=Path(__file__).resolve().parent/'out'
 ART=re.compile(r'(<article\b(?=[^>]*\bdata-q="([^"]+)")[^>]*>)(.*?)(</article>)',re.S)
-CTX=re.compile(r'(?:Words in Context|Key and Important Vocabulary in Context)')
+CTX=re.compile(r'(?:Words in Context|Key and Important Vocabulary in Context|Word Family)')
 GROUP=re.compile(r'<div class="qgroup">(.*?)(?=<div class="qgroup">|</div></main>|\Z)',re.S)
 
 
@@ -20,8 +20,9 @@ def clean(s):return ' '.join(unescape(re.sub(r'<[^>]+>',' ',s)).split())
 def tables(b):
     """word -> (Arabic, definition, printed page label) from this page's word tables."""
     label=''
-    m=re.search(r'Vocabulary: word tables</span><span class="ins">([^<]+)</span>',b)
+    m=re.search(r'Vocabulary: word tables.{0,80}?(p{1,2}\d+(?:[-–]\d+)?)',b,re.S)
     if m:label=unescape(m[1]).strip()
+    if not label:label="the book's word table"
     out={}
     for v in re.finditer(r'<div class="vw" data-w="([^"]*)">(.*?)(?=<div class="vw"|</div></div>)',b,re.S):
         w=unescape(v[1]).strip().lower();ar=re.search(r'<span class="arv">(.*?)</span>',v[2],re.S);df=re.search(r'<div class="dfn">(.*?)</div>',v[2],re.S)
@@ -44,13 +45,23 @@ def main():
                 ans=re.search(r'\bdata-ans="([^"]+)"',m[1]);stem=re.search(r'<p\b[^>]*class="stem"[^>]*>(.*?)</p>',body,re.S)
                 if not ans or not stem:return m[0]
                 key=unescape(ans[1]).strip().lower()
-                if key not in words:return m[0]
+                if key not in words:
+                    best=''
+                    for w in words:
+                        n=0
+                    # longest shared opening of five letters or more
+                    for w in words:
+                        n=0
+                        while n<min(len(w),len(key)) and w[n]==key[n]:n+=1
+                        if n>=5 and n>len(best):best=w
+                    if not best:return m[0]
+                    key=best
                 ar,dfn,label=words[key]
                 tr=('<p class="bp" dir="rtl" lang="ar">الكلمة المطلوبة تعني «%s»<br>'
                     '<small lang="en" dir="ltr">From the book · %s</small></p>' % (escape(ar),escape(label)))
                 wp=('<p class="bp" dir="ltr"><small>Our note · Why</small><br>'
                     'The book defines “%s” as %s, which is what the sentence needs.</p>'
-                    % (escape(unescape(ans[1]).strip()),escape(dfn[:1].lower()+dfn[1:] if dfn[:1].isupper() else dfn)))
+                    % (escape(key),escape(dfn[:1].lower()+dfn[1:] if dfn[:1].isupper() else dfn)))
                 body=body[:stem.end()]+tr+body[stem.end():]
                 loc=re.search(r'<div class="(?:rule1|where|more)"',body)
                 if loc:body=body[:loc.start()]+wp+body[loc.start():]
