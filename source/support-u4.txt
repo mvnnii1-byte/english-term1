@@ -1,0 +1,53 @@
+l6-g-1 | تحب ........ (ترسم) في وقت فراغها. اختر الصيغة الصحيحة. | After “enjoy”, use the -ing form: enjoy painting.
+RW6.2 | قرر ........ (ينضم) إلى أوركسترا المدرسة. | After “decide”, use the to-infinitive: decided to join.
+l6-g-3 | لديها موهبة في ........ (الرسم). | After a preposition such as “at”, use the -ing form.
+l6-g-4 | اتفقوا على ........ (يتقابلون) في السادسة. | After “agree”, use the to-infinitive.
+l6-g-5 | أتطلع إلى ........ (أراك). | In “look forward to”, “to” is a preposition, so the -ing form follows.
+l6-g-6 | كان الفيلم يستحق ........ (المشاهدة). | After “worth”, use the -ing form.
+l6-g-7 | نصحني معلمي أن ........ (أقرأ) أكثر. | The pattern is “advise someone to do something”.
+l6-g-8 | توقف ........ (ليشتري) فرشاة في طريق العودة. (بمعنى توقف مؤقتاً) | “Stop to do” means pausing one action in order to start another.
+l6-g-9 | ظلت ........ (تتدرب) حتى أتقنت. | After “keep”, use the -ing form.
+l6-g-10 | عاد إلى البيت مبكراً ........ (يتجنب) الزحام. | The to-infinitive expresses purpose: he went home early in order to avoid the traffic.
+l6-g-11 | لا تسمح المدرسة للطلاب ........ (باستخدام) الهواتف. | The pattern is “allow someone to do something”.
+l6-g-12 | لا فائدة من ........ (الشكوى). | The fixed expression is “it is no use” plus the -ing form.
+l6-g-13 | اقترح ........ (ألّا يذهب) إلى النادي. | After “suggest”, use the -ing form, and “not” comes before it.
+l6-g-14 | نسيت ........ (أحضر) كتابي فاستعرت واحداً. | “Forget to do” means the action was not done at all.
+RW6.15 | جعلوه ........ (يعيد كتابة) المقال. | After “make” plus an object, use the bare infinitive: made him rewrite.
+l7-g-1 | انضم النادي الجديد إلى ........ (منافسة) صعبة. | After “a tough”, a noun is needed, and the noun from “compete” is “competition”.
+l7-g-2 | يشارك كثير من الطلاب في الرياضة أسبوعياً. اكتب الفعل المناسب. | The subject “students” needs a present-tense verb: participate in.
+l7-g-3 | أصبحت ........ (نشط) منخرطة في المشروع. | The gap modifies the verb “involved”, so an adverb is needed: actively.
+l7-g-4 | تمنح التغذية الراجعة الإيجابية الناس ........ (حافز) قوياً. | After “strong”, the noun from “motivate” is “motivation”.
+l7-g-5 | كان الفيلم ........ (ممل) فشعرت بالملل أيضاً. | The film causes the feeling (“boring”); the person feels it (“bored”).
+l7-g-6 | كان الخطاب ........ (ملهم) للفريق كله. | The speech causes the feeling, so the -ing adjective “inspiring” describes it.
+l7-g-7 | أراد المخرج أن ........ (يبسّط) الأفكار الصعبة. | After “to”, use the verb form “simplify”.
+l7-g-8 | سيقوي التمرين المنتظم عظامك. اكتب الفعل المناسب. | After “will”, use the base verb “strengthen”.
+l7-g-9 | تلعب ........ (برشاقة) تحت الضغط. | The gap describes how she plays, so an adverb is needed: gracefully.
+l7-g-10 | كان هناك تحسن ........ (مهم) في الحضور. | The gap modifies the noun “improvement”, so the adjective “significant” fits.
+l7-g-11 | جعل التطبيق الحجز ........ (أسهل) على الآباء. | After “made”, the comparative adjective “easier” describes the booking.
+l7-g-12 | يحتاج المعلمون إلى ........ (توسيع) نطاق الأنشطة. | After “to”, use the verb “expand”.
+l8-g-1 | عندما استيقظت كانت الشمس ........ (أشرقت بالفعل). | The past perfect “had already risen” marks the earlier of two past events.
+l8-g-2 | بينما كنا ........ (نتنقل بالدراجات) بدأ المطر. | The past continuous describes the action in progress when the rain began.
+l8-g-3 | كانت منهكة لأنها ........ (كانت تجري) ساعتين. | The past perfect continuous shows how long an action had been going on before another past moment.
+l8-g-4 | وصلنا القرية بعد أن ........ (قدنا) ثلاث ساعات. | The arrival is the later event, so it takes the past simple; the ride before it takes the past perfect.
+RW8.5 | اعتدت أن أظن أن الترفيه يعني عدم فعل شيء. اكتب الصيغة المنفية من «used to». | The negative of “used to” is “did not use to” plus the base verb.
+l8-g-6 | كان النيل ........ (يلمع) بينما كانت الطيور ........ (تغني). | Two actions in progress at the same past moment both take the past continuous.
+l8-g-7 | أنهى السباق ثم جلس. | Two finished actions in sequence take the past simple.
+l8-g-8 | بحلول وصول المدرب كنا ........ (غادرنا). | “By the time” plus a past event calls for the past perfect for the earlier action.
+l8-g-9 | في الثامنة ليل أمس كنت ........ (أقرأ) في غرفتي. | A past action in progress at a stated past time takes the past continuous.
+l8-g-10 | في طفولتها كانت ........ (تسبح) كل جمعة. (عادة في الماضي) | “Would” plus the base verb can describe a repeated past habit.
+l8-g-11 | كان الأطفال ........ (يلعبون) خارجاً عندما ........ (بدأ) المطر. | The ongoing action takes the past continuous; the interrupting event takes the past simple.
+l8-g-12 | لم أدرك كم ........ (قدنا) من المسافة. | The realization is past simple; the cycling that had happened before it takes the past perfect.
+l9-g-1 | غادر القطار ........ الوقت، في الثامنة تماماً. | The fixed phrase is “on time”, meaning exactly at the planned time.
+l9-g-2 | وصلنا ........ المتحف بعد فتحه بقليل. | “Arrive at” is used with a building or a specific place.
+l9-g-3 | يتدفق النيل ........ مصر. | “Through” describes movement from one side of an area to the other.
+l9-g-4 | وُلد أحمد ........ ٢٠٠٩ ........ ٢٤ أكتوبر. | “In” is used with years and “on” with dates.
+l9-g-5 | يقف التمثال ........ نهاية الممر. | The fixed expression is “at the end of”.
+l9-g-6 | زاروا المعبد ........ الصباح. | “In the morning” is the fixed phrase for parts of the day.
+l9-g-7 | الكتاب ........ الطاولة، ........ المصباح. | “On” places the book on the surface, and “under” places it below the lamp.
+l9-g-8 | يعيش هنا ........ ٢٠١٥. | “Since” marks the starting point of a period that continues.
+l9-g-9 | انتظرت ........ الغروب. | “Until” marks the end point of waiting.
+l9-g-10 | استمر المهرجان ........ ثلاثة أيام. | “For” is used with the length of a period.
+l9-g-11 | اجلس ........ الطلاب الثلاثة. | “Among” is used with more than two people.
+l9-g-12 | وصلوا ........ الإسكندرية مبكراً. | “Arrive in” is used with a city or country.
+l9-g-13 | يقف المتجر ........ زاوية الشارع. | The fixed expression is “on the corner” for a building at a street corner.
+l9-g-14 | سلّم عملك ........ الجمعة. (في موعد أقصاه) | “By” means not later than a given time.
