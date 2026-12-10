@@ -105,6 +105,7 @@ python3 l15printed.py          # L15: original Questions Book vocabulary exercis
 python3 openconvert.py         # restore reviewed items to the book's open-ended form
 python3 l15lesson.py           # L15 verified bilingual, non-audio lesson tasks
 python3 l15review.py           # preserve the printed review guide and word-count task
+python3 l15reading.py         # reading passage Arabic support
 python3 unit1vocab.py          # restore the printed L1 and L2 Questions Book vocabulary
 python3 writtenq.py            # written answers count as questions, never scored
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
