@@ -555,11 +555,14 @@
 (function () {
   if (!/\/skills\.html$/.test(location.pathname)) return;
   var parts = document.querySelectorAll('.bpart');
-  var target = null;
+  var target = null, fallback = null;
   Array.prototype.forEach.call(parts, function (b) {
     var h = b.querySelector('.block-h');
-    if (h && /speaking/i.test(h.textContent || '')) target = b;
+    var t = h ? (h.textContent || '') : '';
+    if (/speaking model/i.test(t) && !target) target = b;   // the model the student speaks after
+    if (/speaking/i.test(t) && !fallback) fallback = b;
   });
+  if (!target) target = fallback;
   if (!target) return;
 
   var lesson = (location.pathname.match(/\/l(\d+)\//) || [])[1] || '0';
