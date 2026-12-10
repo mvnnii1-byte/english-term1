@@ -29,7 +29,7 @@ MAP={
     ('special cases','6. Inverted (formal) conditionals'),('check your understanding','7. Common mistakes'),
     ('only one sentence','7. Common mistakes')],
 }
-FALLBACK={1:'Grammar Focus 1 · Relative Clauses',2:'Grammar Focus 2 · Participial Phrases',4:'Grammar Focus 3 · Conditional Structures'}
+FALLBACK={1:'1. Defining and non-defining relative clauses',2:'1. Present participial phrases'}
 
 
 def clean(s):return ' '.join(unescape(re.sub(r'<[^>]+>',' ',s)).split())
@@ -47,7 +47,10 @@ def blocks(html):
     for b in BLOCK.finditer(html):
         head=re.search(r'<span class="ins"[^>]*>([^<]*)</span>',b[1]); title=re.search(r'<span class="ins">([^<]*)</span>',b[1])
         hdr=clean(b[1][:b[1].find('</div>')])
-        texts=[clean(x) for x in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',b[1],re.S)]
+        # only the rule text itself: what follows an <h4> sub-heading is a
+        # how-to-decide note or a practice line, not the rule box.
+        body=b[1].split('<h4 class="bh4">')[0]
+        texts=[clean(x) for x in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',body,re.S)]
         ar=[t for t in texts if AR.search(t) and len(t.split())>6]
         en=[t for t in texts if t and not AR.search(t) and len(t.split())>=8]
         en.sort(key=lambda t:0 if t.endswith(('.',':')) else 1)
@@ -56,10 +59,19 @@ def blocks(html):
     return out
 
 
+def intro(b):
+    """A Grammar Focus section intro, not one of its numbered rules."""
+    h=b['hdr'].lower()
+    return 'grammar focus' in h and '(continued)' not in h and not re.search(r'\d+\.',h)
+
+
 def pick(blocks_list,keys):
     for key in keys:
-        for b in blocks_list:
-            if key.lower() in b['hdr'].lower() and b['en']:return b
+        hits=[b for b in blocks_list if key.lower() in b['hdr'].lower() and b['en']]
+        hits=[b for b in hits if not intro(b)]
+        if not hits:continue
+        hits.sort(key=lambda b:0 if re.search(r'\d+\.',b['hdr']) else 1)
+        return hits[0]
     return None
 
 
@@ -72,15 +84,23 @@ def card_rule(body, l, bl):
     stem=clean(re.sub(r'<[^>]+>',' ',body)).lower()
     if any(w in opts.split() for w in ('who','whom','whose','which','that','where','when')) or 'relative' in stem:
         return pick(CROSS[1],['Tricky points in relative clauses'])
-    if re.search(r'\b\w+ing\b',opts) and 'having' in (opts+stem) or 'participle' in stem:
+    if l==2 and (re.search(r'\b\w+ing\b',opts) and 'having' in (opts+stem) or 'participle' in stem):
         return pick(CROSS[2],['1. Present participial phrases'])
     return pick(bl,[FALLBACK[l]])
+
+
+  
+# The book prints "... in which أو at which." on p25; the word which wrapped to
+# the next line and the text extraction left it behind. Restore the printed word.
+WRAP_FIX=[('أو</span> at</p>','أو</span> at which.</p>'),
+          ('in which أو at</p>','in which أو at which.</p>')]
 
 
 def main():
     total=0
     for l in (1,2,4):
         p=OUT/f'l{l}'/'grammar.html'; s=p.read_text(); bl=blocks(s)
+        for a,b in WRAP_FIX:s=s.replace(a,b)
         for g in list(GROUP.finditer(s))[::-1]:
             head=re.search(r'<div class="qg-h"><span class="ins"[^>]*>([^<]+)</span>',g[1])
             if not head:continue
@@ -90,7 +110,7 @@ def main():
             for key,box in MAP.get(l,[]):
                 if key in name.lower():rule=pick(bl,[box]);break
             mixed=('review' in name.lower())
-            if not rule and not mixed:rule=pick(bl,[FALLBACK[l]])
+            if not rule and not mixed and l in FALLBACK:rule=pick(bl,[FALLBACK[l]])
             if not rule:continue
             cite=('From the book · rule box · p%s' % rule['page']) if rule['page'] else 'From the book · rule box'
             en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(rule['en']))

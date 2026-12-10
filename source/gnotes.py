@@ -21,6 +21,24 @@ CSS = ('<style>.gn{border-left:2px solid #414141;padding:2px 0 2px 14px;margin:1
        '.gn .gd{font-size:13px;line-height:1.55;color:#B4B4B4}'
        '.gn .gp{font-size:13px;color:#9A9A9A;line-height:1.5}</style>')
 
+def keynorm(s):
+    s = re.sub(r'^\s*\d+\s*[.)]\s*', '', str(s or ''))
+    s = re.sub(r'[^a-z0-9 ]+', ' ', s.lower())
+    return re.sub(r'\s+', ' ', s).strip()
+
+def our_note(lesson, title):
+    """Our own example for a rule, matched by its wording, not its number."""
+    block = OURS.get(str(lesson)) or {}
+    want = keynorm(title)
+    for k, v in block.items():
+        if keynorm(k) == want:
+            return v or {}
+    for k, v in block.items():
+        kk = keynorm(k)
+        if kk and (kk in want or want in kk):
+            return v or {}
+    return {}
+
 def strip(s):
     s = re.sub(r'<button[^>]*>.*?</button>', '', s or '', flags=re.S)
     s = re.sub(r'<[^>]+>', ' ', s)
@@ -82,7 +100,7 @@ for n in range(1, 21):
             out.append(ch)
             continue
         exs = examples(ch)
-        ours = (OURS.get(str(n)) or {}).get(title) or {}
+        ours = our_note(n, title)
         bits = []
         if len(exs) >= 2:
             more = exs[1:3]
@@ -90,10 +108,10 @@ for n in range(1, 21):
                         '<div class="gx">%s</div>' % '<br>'.join(E(x) for x in more))
         elif ours.get('ex'):
             bits.append('<span class="gl">Our example</span><div class="gx">%s</div>'
-                        '<div class="gp">The book prints one example for this rule, above.</div>' % E(ours['ex']))
+                        '<div class="gp">Our example, not printed in the book. The book\'s own examples for this rule are in the rule box above.</div>' % E(ours['ex']))
         else:
             bits.append('<span class="gl">Another example</span>'
-                        '<div class="gp">The book prints one example for this rule, and no second one.</div>')
+                        '<div class="gp">The book\'s own examples for this rule are in the rule box above.</div>')
         ct = contrast(ch, title)
         if ct:
             bits.append('<span class="gl">From the book · the difference it states</span>'
