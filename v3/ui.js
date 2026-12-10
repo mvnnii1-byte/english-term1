@@ -772,3 +772,59 @@
   })(ps[i], i);
   if (made) document.head.appendChild(st);
 })();
+
+/* Wave 7b: tap a sentence in the reading and hear it. The sentence is the
+   book's own text; the voice is the device's own speech engine, so nothing is
+   generated or stored. A tap on a word still opens the word meaning instead. */
+(function () {
+  if (!/\/reading\.html$/.test(location.pathname)) return;
+  if (!('speechSynthesis' in window)) return;
+  var box = document.querySelector('.passage');
+  if (!box) return;
+  var ps = document.querySelectorAll('.bp');
+  if (!ps.length) return;
+
+  var hint = document.createElement('div');
+  hint.style.cssText = 'font-size:12px;color:#8A8A8A;margin:10px 0 0';
+  hint.textContent = 'Our addition \u00b7 tap any sentence in the text and it is read out loud.';
+  var last = ps[ps.length - 1];
+  last.parentNode.insertBefore(hint, last.nextSibling);
+
+  function sentenceAt(el, x, y) {
+    var text = el.textContent || '';
+    var pos = 0;
+    if (document.caretPositionFromPoint) {
+      var cp = document.caretPositionFromPoint(x, y);
+      if (cp && cp.offsetNode && el.contains(cp.offsetNode)) {
+        pos = cp.offset;
+      }
+    } else if (document.caretRangeFromPoint) {
+      var cr = document.caretRangeFromPoint(x, y);
+      if (cr) pos = cr.startOffset;
+    }
+    var before = text.slice(0, pos);
+    var start = Math.max(before.lastIndexOf('. '), before.lastIndexOf('? '), before.lastIndexOf('! '), before.lastIndexOf('.\n'));
+    start = start < 0 ? 0 : start + 2;
+    var rest = text.slice(pos);
+    var m = rest.match(/[.!?](\s|$)/);
+    var end = m ? pos + m.index + 1 : text.length;
+    var sn = text.slice(start, end).trim();
+    return sn.length > 2 ? sn : '';
+  }
+
+  Array.prototype.forEach.call(ps, function (p) {
+    p.style.cursor = 'text';
+    p.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.wm,button,a')) return;
+      var sn = sentenceAt(p, e.clientX, e.clientY);
+      if (!sn) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(sn);
+        u.lang = 'en-GB';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (err) {}
+    });
+  });
+})();
