@@ -73,3 +73,69 @@
     });
   })(opens[j]);
 })();
+
+/* Wave 3: listen without text, and a reading-speed readout on the reading pages. */
+(function () {
+  var CSS = '.blind{font-size:14px}';
+  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+
+  // 1. listen without the text: hide the printed passage while the recording plays
+  var psg = document.querySelector('.passage');
+  var aud = document.querySelector('audio');
+  var row = document.querySelector('.player');
+  if (psg && aud && row) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pbtn blind'; b.id = 'blindbtn';
+    b.textContent = 'Hide the text';
+    b.addEventListener('click', function () {
+      var hidden = psg.style.display === 'none';
+      psg.style.display = hidden ? '' : 'none';
+      b.textContent = hidden ? 'Hide the text' : 'Show the text';
+    });
+    row.insertBefore(b, row.firstChild.nextSibling || null);
+  }
+
+  // 2. reading speed: how many words a minute he actually reads this text
+  if (/\/reading\.html$/.test(location.pathname)) {
+    var bps = document.querySelectorAll('.bp');
+    if (!bps.length) return;
+    var words = 0;
+    for (var i = 0; i < bps.length; i++) {
+      var t = (bps[i].textContent || '').trim();
+      if (t) words += t.split(/\s+/).length;
+    }
+    var bar = document.createElement('div');
+    bar.className = 'lab';
+    bar.style.cssText = 'display:flex;align-items:center;gap:10px;margin:6px 0 12px';
+    var out = document.createElement('span');
+    out.id = 'wpmout'; out.className = 'ins';
+    out.textContent = words + ' words';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'tbtn'; btn.id = 'wpmbtn';
+    btn.style.cssText = 'font-size:13px;padding:6px 10px';
+    btn.textContent = 'Start timing';
+    var t0 = 0, iv = 0;
+    btn.addEventListener('click', function () {
+      if (!t0) {
+        t0 = Date.now();
+        btn.textContent = 'Stop timing';
+        out.textContent = words + ' words · 0:00';
+        iv = setInterval(function () {
+          var s = Math.floor((Date.now() - t0) / 1000);
+          out.textContent = words + ' words · ' + Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+        }, 500);
+      } else {
+        clearInterval(iv);
+        var s2 = Math.max(1, Math.round((Date.now() - t0) / 1000));
+        var wpm = Math.round(words * 60 / s2);
+        out.textContent = words + ' words in ' + Math.floor(s2 / 60) + ':' + ('0' + (s2 % 60)).slice(-2)
+          + ' · ' + wpm + ' words a minute';
+        t0 = 0;
+        btn.textContent = 'Time it again';
+      }
+    });
+    bar.appendChild(btn); bar.appendChild(out);
+    var first = bps[0].parentNode;
+    first.insertBefore(bar, first.firstChild);
+  }
+})();
