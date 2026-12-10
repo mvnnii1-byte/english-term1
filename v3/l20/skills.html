@@ -645,6 +645,7 @@ S.q=S.q||{};S.v=S.v||{};
 function save(){try{localStorage.setItem('eng2.v2',JSON.stringify(S));}catch(e){}}
 Array.prototype.forEach.call(document.querySelectorAll('.qopen'),function(q){
   var id=q.getAttribute('data-q'), panel=q.querySelector('[data-panel]'), rev=q.querySelector('.rev');
+  if(!rev||!panel)return;
   function show(){panel.style.display='block';q.classList.add('revealed');}
   if(S.q[id])show();
   rev.addEventListener('click',show);

@@ -173,7 +173,8 @@
     "page": "73",
     "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
     "site": "l4/grammar.html",
-    "model": "skips"
+    "model": "skips",
+    "gap_stem": "He knows that if he (1) ............. (skip) breakfast, he feels tired before noon."
   },
   "4.grammar.37": {
     "book": "Questions Book",
@@ -181,7 +182,8 @@
     "page": "73",
     "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
     "site": "l4/grammar.html",
-    "model": "has"
+    "model": "has",
+    "gap_stem": "If he (2) ............. (have) enough food with him tomorrow, he will not need to buy snacks."
   },
   "4.grammar.38": {
     "book": "Questions Book",
@@ -189,7 +191,8 @@
     "page": "73",
     "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
     "site": "l4/grammar.html",
-    "model": "call"
+    "model": "call",
+    "gap_stem": "He has promised that if the bus is delayed, he will (3) ............. (call) his family immediately."
   },
   "4.grammar.39": {
     "book": "Questions Book",
@@ -197,7 +200,8 @@
     "page": "73",
     "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
     "site": "l4/grammar.html",
-    "model": "continue"
+    "model": "continue",
+    "gap_stem": "If you feel dizzy, do not (4) ............. (continue) walking; stop and rest."
   },
   "4.grammar.40": {
     "book": "Questions Book",
@@ -205,7 +209,8 @@
     "page": "73",
     "exercise": "Text A: Conditionals - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
     "site": "l4/grammar.html",
-    "model": "in case"
+    "model": "in case",
+    "gap_stem": "She also puts a light jacket in his bag (5) ............. (case) the weather turns cold."
   },
   "4.grammar.83": {
     "book": "Questions Book",
@@ -414,5 +419,239 @@
     "exercise": "JRE Essay Questions: Understanding Mental Health - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
     "site": "l4/skills.html",
     "model": "Justify: A good plan combines support, habits and communication. Reasoning: Stress has several causes, so one solution is not enough. Evidence/Example: The school could offer a counselor, because students with strong support networks cope better, organize short exercise breaks, because active teenagers reported lower stress, and hold a parents' meeting about realistic expectations, since family expectations were a source of stress for 49% of students."
+  },
+  "2.reading.1": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.4.1",
+    "page": "32",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l2/reading.html",
+    "model": "wellness"
+  },
+  "2.reading.2": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.4.2",
+    "page": "32",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l2/reading.html",
+    "model": "inactive"
+  },
+  "2.reading.3": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.4.3",
+    "page": "32",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l2/reading.html",
+    "model": "diet expert"
+  },
+  "2.reading.4": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.4.4",
+    "page": "32",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l2/reading.html",
+    "model": "packaged food"
+  },
+  "2.reading.5": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.4.5",
+    "page": "32",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l2/reading.html",
+    "model": "undervalued"
+  },
+  "2.reading.6": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.4.6",
+    "page": "32",
+    "exercise": "Synonyms: find in the text - Read the text, then find the word or phrase in the text that could meaningfully replace each word below.",
+    "site": "l2/reading.html",
+    "model": "awareness"
+  },
+  "2.reading.10": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.6.4",
+    "page": "33",
+    "exercise": "Antonyms: find in the text - Read the text, then find the word or phrase in the text that is an antonym of each word below.",
+    "site": "l2/reading.html",
+    "model": "immeasurable"
+  },
+  "2.grammar.53": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.14.4",
+    "page": "38",
+    "exercise": "Text B: Participial phrases - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l2/grammar.html",
+    "model": "altered",
+    "gap_stem": "Not (4) ............. (alter) during the repairs, they kept their original detail."
+  },
+  "2.grammar.58": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.14.5",
+    "page": "38",
+    "exercise": "Text B: Participial phrases - Complete the text with the appropriate structure. Use the word in brackets where one is given.",
+    "site": "l2/grammar.html",
+    "model": "been repaired",
+    "gap_stem": "Having (5) ............. (repair) before winter, the roof showed no leaks during the rainy season."
+  },
+  "2.grammar.82": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.1",
+    "page": "40",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "Walking home, I met my teacher. (Mistake: Use the -ing form for an active action at the same time.)"
+  },
+  "2.grammar.83": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.2",
+    "page": "41",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "Surprised by the news, she sat down. (Mistake: Use the past participle for a passive meaning.)"
+  },
+  "2.grammar.84": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.3",
+    "page": "41",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "Having finished the report, he left. (Mistake: Perfect participle: having + past participle.)"
+  },
+  "2.grammar.85": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.4",
+    "page": "41",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "The man standing at the door is my uncle. (Mistake: Reduce the relative clause with -ing.)"
+  },
+  "2.grammar.86": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.5",
+    "page": "41",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "Not understanding the question, he gave the wrong answer. (Mistake: The participle's subject must be the subject of the main clause.)"
+  },
+  "2.grammar.87": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.6",
+    "page": "41",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "The letter written in 1990 is still here. (Mistake: Use the past participle for a passive meaning.)"
+  },
+  "2.grammar.88": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.18.7",
+    "page": "41",
+    "exercise": "Error Correction (Spot the Mistake) - Each sentence has one grammar mistake. Find it and rewrite the sentence correctly.",
+    "site": "l2/grammar.html",
+    "model": "Having been decorated, the hall looked brighter. (Mistake: Perfect passive: having been + past participle.)"
+  },
+  "2.grammar.89": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.1",
+    "page": "41",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "The boy sitting on the bench is my cousin."
+  },
+  "2.grammar.90": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.2",
+    "page": "41",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "The photographs taken last year are on the wall."
+  },
+  "2.grammar.91": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.3",
+    "page": "41",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "Feeling tired, she went to bed early."
+  },
+  "2.grammar.92": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.4",
+    "page": "42",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "Having finished his homework, he played football."
+  },
+  "2.grammar.93": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.5",
+    "page": "42",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "Having been cleaned, the room looked tidy."
+  },
+  "2.grammar.94": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.6",
+    "page": "42",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "Not knowing the answer, she asked her teacher."
+  },
+  "2.grammar.95": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.19.7",
+    "page": "42",
+    "exercise": "Sentence Rewriting - Rewrite each sentence as the instruction asks.",
+    "site": "l2/grammar.html",
+    "model": "Written in simple English, the book was easy to read."
+  },
+  "2.skills.11": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.23.1",
+    "page": "47",
+    "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l2/skills.html",
+    "model": "Justify: I believe sleep and nutrition are the most important. Reasoning: A rested body and a balanced diet affect mood, concentration and school performance every day. Evidence/Example: The passage states that teenagers need eight to ten hours of sleep to support brain development, emotional control and physical recovery, and that poor nutrition is linked to fatigue and difficulty concentrating."
+  },
+  "2.skills.12": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.23.2",
+    "page": "48",
+    "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l2/skills.html",
+    "model": "Justify: I only partly agree. Reasoning: Technology can encourage sedentary habits and late-night screen use, but it also helps people track their steps, learn about nutrition and stay in touch with friends. Evidence/Example: The passage says that sedentary screen-based habits are a major reason why many teenagers miss the daily activity target, yet a fitness app that records steps can motivate a student to walk more."
+  },
+  "2.skills.13": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.23.3",
+    "page": "48",
+    "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l2/skills.html",
+    "model": "Justify: Yes, I think schools should teach mindfulness. Reasoning: It is simple, free and helps students manage stress before exams. Evidence/Example: The passage says that even ten minutes of daily mindfulness practice can lead to measurable reductions in stress hormones over four to six weeks. A short breathing exercise at the start of the school day could help students concentrate."
+  },
+  "2.skills.14": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.23.4",
+    "page": "48",
+    "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l2/skills.html",
+    "model": "Justify: Sleep is underestimated because its benefits are less visible than the benefits of exercise or diet. Reasoning: People notice the results of a workout quickly, but tiredness builds slowly and is often blamed on other things. Evidence/Example: Teenagers who sleep fewer than seven hours are more likely to report anxiety and depression, but a student who stays up late to study may still believe he is helping himself."
+  },
+  "2.skills.15": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.23.5",
+    "page": "49",
+    "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l2/skills.html",
+    "model": "Justify: A good routine combines movement, rest and connection. Reasoning: Each part supports a different area of well-being. Evidence/Example: A student could walk to school or exercise for thirty minutes, because physical activity releases endorphins that reduce stress. He could avoid screens for an hour before bed to sleep better, and spend ten minutes talking face to face with family, which reduces loneliness."
+  },
+  "2.skills.16": {
+    "book": "Questions Book",
+    "ref": "Q 1.2.23.6",
+    "page": "49",
+    "exercise": "JRE Essay Questions: Exploring Modern Lifestyles - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l2/skills.html",
+    "model": "Claim: Physical activity plays a major role in teenagers' well-being. Evidence: According to the text, physical activity releases endorphins, chemicals that reduce stress and anxiety while boosting mood and self-confidence. Explanation: This shows that exercise supports emotional as well as physical health. Teenagers who exercise regularly also tend to sleep more deeply and concentrate better at school. Conclusion: Therefore, regular physical activity helps teenagers feel and perform better."
   }
 }
