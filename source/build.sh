@@ -53,6 +53,9 @@ python3 finalfix.py            # Final Review order, p259 set, our story questio
 rm -f out/lesson1.html
 python3 p250fix.py              # the two p250 exercise headings, reading task back to 3
 rm -f out/lesson1.html
+python3 wfcheck.py               # a row without every printed column fails the build
 python3 wfsections.py           # synonyms/antonyms and word-family tables, all 20 lessons
+rm -f out/lesson1.html
+python3 vlayout.py               # the word card: Arabic on its own line
 rm -f out/lesson1.html
 echo BUILD_OK
