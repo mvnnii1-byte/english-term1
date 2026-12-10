@@ -1,0 +1,27 @@
+l2.p24.1 | صل كلمة «well-being» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “well-being” with this meaning.
+l2.p24.2 | صل كلمة «sedentary» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “sedentary” with this meaning.
+l2.p24.3 | صل كلمة «mindfulness» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “mindfulness” with this meaning.
+l2.p24.4 | صل كلمة «nutritionist» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “nutritionist” with this meaning.
+l2.p24.5 | صل كلمة «underestimated» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “underestimated” with this meaning.
+l2.p24.6 | صل كلمة «measurable» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “measurable” with this meaning.
+l2.p24.7 | صل عبارة «processed food» بالمعنى الصحيح. | The Ministry Book's p24 key pairs “processed food” with this meaning.
+l2-grammar-b1-1 | ........ في المرآة، لم تعجبها بليزتها الجديدة. (look) | “Looking” is an active participle describing the person who looked in the mirror.
+l2-grammar-b1-2 | ........ الباب، أدركت أن أحمد نائم. (open) | The person opened the door, so the active -ing participle is needed.
+l2-grammar-b1-3 | ........ من الشرطة، أُخذ اللص إلى السجن. (arrest) | The thief received the action, so the past participle “Arrested” carries the passive meaning.
+l2-grammar-b1-4 | ........ التقرير، أخذ أيمن قسطاً من الراحة. (finish; action done before) | The report was finished before the rest, so the perfect participle “Having finished” is needed.
+l2-grammar-b1-5 | ........ في الوقت المناسب، اضطررت إلى الاعتذار للمدير. (not arrive) | The negative participle puts “Not” before the -ing form.
+l2-grammar-b1-6 | ........ من أسرتها، تشعر ندى بالثقة. (support) | Nada received the support, so the past participle “Supported” fits.
+l2-grammar-b1-7 | الرجل ........ سترة سوداء هو عمي. (wear) | “Wearing” shortens the active relative clause “who is wearing”.
+l2-grammar-b1-8 | دمّرت العاصفة بيوتاً كثيرة، ........ كثيرين بلا مأوى. (leave) | “Leaving” describes the result that followed from the storm.
+l2-grammar-b1-9 | ادمج: Teenagers follow healthy habits. As a result, they improve their well-being. | “Following healthy habits” replaces the first clause and keeps the same subject.
+l2-grammar-b1-10 | اختصر: The advice which was given by the nutritionist was useful. | The advice received the action, so “given by the nutritionist” replaces the passive relative clause.
+l2-grammar-b2-1 | ........ لساعات، شعرت بالتعب. | The person studied, so the active participle “Studying” is correct.
+l2-grammar-b2-2 | وصلت الرسالة ........ أمس. | The letter received the action, so the past participle “sent” describes it.
+l2-grammar-b2-3 | ........ التقرير، اتخذ قراراً. | Reading the report came first, so the perfect participle “Having read” fits.
+l2-grammar-b2-4 | كان الفيلم ........ لدرجة أننا غادرنا مبكراً. | The film causes the feeling, so the -ing adjective “boring” is used.
+l2-grammar-b2-5 | كنا ........ بالنتائج. | We felt the surprise, so the past participle adjective “surprised” fits.
+l2-grammar-b2-6 | أعد الكتابة باستخدام «Having»: After he had eaten, he went out. | “Having eaten” shows that the eating was completed before he went out.
+l2-grammar-b2-7 | أعد الكتابة باستخدام «Frightened»: Because she was frightened, she screamed. | The past participle replaces the passive cause clause and describes her state.
+l2-grammar-b2-8 | أعد الكتابة باستخدام «sitting»: The girl who is sitting there is my sister. | “Sitting there” replaces the active relative clause “who is sitting”.
+l2-grammar-b2-9 | أعد الكتابة باستخدام «Taken»: If it is taken daily, the medicine helps. | “Taken daily” keeps the passive meaning and shortens the conditional clause.
+l2-grammar-b2-10 | أعد الكتابة باستخدام «Not»: She did not know the answer, so she stayed silent. | The negative participle “Not knowing” replaces the cause clause.
