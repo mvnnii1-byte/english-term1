@@ -58,4 +58,6 @@ python3 wfsections.py           # synonyms/antonyms and word-family tables, all 
 rm -f out/lesson1.html
 python3 vlayout.py               # the word card: Arabic on its own line
 rm -f out/lesson1.html
+python3 reffix.py                # grammar page references back on their printed pages
+rm -f out/lesson1.html
 echo BUILD_OK
