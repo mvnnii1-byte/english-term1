@@ -638,7 +638,15 @@
       fallback('This browser cannot record. Use the timer and write what you said.');
       return;
     }
+    h.textContent = 'Asking for the microphone\u2026';
+    go.textContent = 'Waiting for the microphone';
+    var watchdog = setTimeout(function () {
+      if (!rec || rec.state !== 'recording') {
+        fallback('No microphone answer yet. If you do not want to allow it, use the timer and write what you said.');
+      }
+    }, 6000);
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+      clearTimeout(watchdog);
       stream = s;
       chunks = [];
       rec = new MediaRecorder(s);
@@ -669,6 +677,7 @@
       tm.textContent = '0:00';
       h.textContent = 'Recording. Say your answer, then press Stop.';
     }).catch(function () {
+      clearTimeout(watchdog);
       fallback('The microphone is not available. Use the timer and write what you said instead.');
     });
   });
