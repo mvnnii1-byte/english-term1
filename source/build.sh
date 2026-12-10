@@ -64,4 +64,6 @@ python3 grammar1.py              # L17 rules 4-5, L19 page refs, L16 form ref
 rm -f out/lesson1.html
 python3 l2review.py              # L2 review: participial phrases and relative clauses (p57)
 rm -f out/lesson1.html
+python3 l8grammar.py             # L8: the p185-186 grammar its questions test
+rm -f out/lesson1.html
 echo BUILD_OK
