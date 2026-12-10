@@ -8,7 +8,7 @@ ART=re.compile(r'(<article\b(?=[^>]*\bdata-q="([^"]+)")[^>]*>)(.*?)(</article>)'
 
 def main():
     notes={}
-    for f in sorted(ROOT.glob('support-u*.txt')):
+    for f in sorted(ROOT.glob("support-u*.txt")):
         for line in f.read_text().splitlines():
             if not line.strip() or line.startswith('#'):continue
             q,ar,why=line.split(' | ',2)

@@ -1,0 +1,24 @@
+5.reading.1 | حسب التقرير، كم ساعة يقضي المراهقون يومياً أمام الشاشات في المتوسط، من دون حساب العمل المدرسي؟ | The passage gives the average as seven hours a day, not counting schoolwork.
+5.reading.2 | إلى ماذا قد يدفع ضغط الحصول على الإعجابات والمتابعين المراهقين؟ | The passage says the pressure can make teenagers withdraw from real-world social activities.
+5.reading.3 | متى يصبح اللعب إدماناً حسب النص؟ | The text defines it by the inability to stop even when the person wants to.
+5.reading.4 | ماذا حدث في ٢٠١٩؟ | In 2019 the World Health Organization recognized gaming disorder as a mental health condition.
+5.reading.5 | ماذا تقول الدراسات عن فترات قصيرة في الطبيعة أو عن النشاط البدني؟ | The passage reports that they can significantly reduce stress and restore mental focus.
+5.reading.6 | ما الرسالة الأساسية للباحثين؟ | The researchers' message is that screens are not entirely harmful, but balance matters.
+6.reading.1 | ماذا يسمي علماء النفس حالة الاندماج الكامل في مهمة ذات معنى؟ | The passage names that state of complete absorption “flow”.
+6.reading.2 | ماذا تفعل ثلاثون دقيقة من النشاط الإبداعي يومياً حسب البحث؟ | The research reported that it can reduce levels of the stress hormone cortisol.
+6.reading.3 | كيف يختلف النشاط الإبداعي عن الترفيه السلبي أمام الشاشة؟ | In creative activity the brain produces something rather than merely consuming it.
+6.reading.4 | ماذا تقدم الأشكال الفنية التقليدية مثل الخط للشباب المصري؟ | The passage says it offers a connection to their heritage in a new and contemporary way.
+6.reading.5 | ما المهارات التي تنميها الفرق الموسيقية والعروض المسرحية؟ | The passage names listening to each other and working toward a shared goal.
+6.reading.6 | لماذا تُوصف لوحة لم تخرج كما هو مخطط بأنها درس؟ | The passage says there is no single correct answer in art, and that failure teaches resilience.
+7.reading.1 | كم من النشاط البدني توصي به منظمة الصحة العالمية لمن هم بين ٥ و١٧ سنة؟ | The recommendation is at least sixty minutes of medium to hard activity every day.
+7.reading.2 | ماذا وجد استطلاع ٢٠٢٤ لوزارة الشباب والرياضة المصرية؟ | The survey found that fewer than one in three secondary school students met the recommended activity levels.
+7.reading.3 | ما فوائد الرياضات الجماعية المذكورة في النص؟ | The passage lists higher self-esteem, better emotional regulation and greater social competence.
+7.reading.4 | ماذا يقول النص عن فرص الوصول إلى الرياضة؟ | Access is not the same for everyone because of cost, location or lack of resources.
+7.reading.5 | ما أقوى مؤشر على استمرار المشاركة في الرياضة على المدى الطويل؟ | The passage names enjoyment as the strongest predictor of long-term participation.
+7.reading.6 | ماذا يحدث عندما يُدفع الشباب إلى رياضة تنافسية لا يحبونها؟ | The passage says they disengage.
+8.reading.1 | ما كانت فكرة الراوي عن الترفيه في بداية النص؟ | He expected leisure to mean staying at home, watching a series and doing nothing.
+8.reading.2 | ماذا وعد صديق الراوي عن رحلة الدراجات؟ | The friend promised it would be relaxing and that he would feel amazing afterwards.
+8.reading.3 | كيف كانت الساعة الأولى من الرحلة؟ | The narrator says everything felt as promised and he enjoyed the view.
+8.reading.4 | ما الذي جعل الرحلة أصعب بعد ذلك؟ | The road became longer and less shaded, and the sun grew stronger.
+8.reading.5 | ما الذي منع الراوي من استدعاء سيارة أجرة؟ | The passage says pride and curiosity about whether he could finish kept him going.
+8.reading.6 | كيف تغيّر فهم الراوي للترفيه؟ | He learned that leisure is not always about comfort and that effort can bring achievement.
