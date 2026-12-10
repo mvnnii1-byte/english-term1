@@ -871,3 +871,29 @@
     document.head.appendChild(l);
   }
 })();
+
+/* Book checklists: one real checkbox per printed line, remembered on the device. */
+(function(){
+  var P='eng2.v2.chk.';
+  var boxes=document.querySelectorAll('.chk');
+  for(var b=0;b<boxes.length;b++){(function(box){
+    var key=box.getAttribute('data-chk')||'chk';
+    var out=box.querySelector('[data-n]');
+    var rows=box.querySelectorAll('.chkrow');
+    function count(){
+      var n=0;
+      for(var i=0;i<rows.length;i++){if(rows[i].querySelector('input').checked)n++;}
+      if(out)out.textContent=n+' of '+rows.length;
+    }
+    for(var i=0;i<rows.length;i++){(function(row,idx){
+      var cb=row.querySelector('input'), k=P+key+'.'+(idx+1);
+      try{if(localStorage.getItem(k)==='1'){cb.checked=true;row.className+=' done';}}catch(e){}
+      cb.addEventListener('change',function(){
+        try{if(cb.checked)localStorage.setItem(k,'1');else localStorage.removeItem(k);}catch(e){}
+        row.className=cb.checked?row.className.replace(/\s*done/,'')+' done':row.className.replace(/\s*done/,'');
+        count();
+      });
+    })(rows[i],i);}
+    count();
+  })(boxes[b]);}
+})();

@@ -78,4 +78,6 @@ python3 drilllabel.py              # 67 site-authored practice sentences labelle
 rm -f out/lesson1.html
 python3 unit1assess.py            # unit 1 assessments: five-blank answer
 rm -f out/lesson1.html
+python3 checklist.py               # book checklists rendered as real checklists
+rm -f out/lesson1.html
 echo BUILD_OK
