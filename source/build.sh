@@ -89,4 +89,6 @@ python3 armissing.py                # Arabic for the rows the book leaves blank
 rm -f out/lesson1.html
 python3 grammarfix2.py              # p57 label + L19 counter
 rm -f out/lesson1.html
+python3 grammarfix3.py              # L17 rule 3 table back
+rm -f out/lesson1.html
 echo BUILD_OK
