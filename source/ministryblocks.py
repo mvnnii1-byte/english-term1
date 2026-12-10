@@ -197,7 +197,7 @@ BLOCKS["l1/reading.html"] = [
 ]
 BLOCKS["l1/skills.html"].extend([
    part("Speaking — Discussion Questions in groups", "Ministry Book · p20",
-        p("<b>Analyze</b> — How does the writer\\u2019s purpose affect the language choices they make?",
+        p("<b>Analyze</b> — How does the writer\u2019s purpose affect the language choices they make?",
           "<b>Analyze</b> — Can the same information be presented differently depending on the audience? Give an example.",
           "<b>Evaluation</b> — To what extent does social media create unrealistic expectations about lifestyle and identity? Justify your position with reasons and examples from your own observations.")),
    part("Self-Reflection", "Ministry Book · p20",
@@ -205,24 +205,24 @@ BLOCKS["l1/skills.html"].extend([
                    ["What new vocabulary did you learn in this section?",
                     "Which skill (identifying bias, analyzing language, evaluating arguments) do you feel most confident in?",
                     "Which skill do you need more practice with?",
-                    "How can you apply what you\\u2019ve learned about media literacy to your daily life?",
+                    "How can you apply what you\u2019ve learned about media literacy to your daily life?",
                     "What questions do you still have about social media and self-image?",
                     "How would you know you have improved your media literacy skills?"])),
 ])
 BLOCKS["l3/reading.html"] = [
    part("Section B 1.3 — Whose Responsibility Is It?", "Ministry Book · p28",
         p("Who is responsible for the way we live?",
-          "People have different opinions about who is responsible for a person\\u2019s lifestyle and well-being. Some believe that individuals should make their own healthy choices and take control of their habits. Others argue that family, society, money, and social media strongly influence people\\u2019s decisions. The article explores different perspectives on responsibility, well-being, and the factors that shape human behavior and identity.")
+          "People have different opinions about who is responsible for a person\u2019s lifestyle and well-being. Some believe that individuals should make their own healthy choices and take control of their habits. Others argue that family, society, money, and social media strongly influence people\u2019s decisions. The article explores different perspectives on responsibility, well-being, and the factors that shape human behavior and identity.")
         + table(["Personal Choices", "Family & Upbringing", "Society & Media"],
                 [["diet, exercise, sleep, habits", "values, routines, role models", "advertising, culture, peer pressure"]])
-        + p("<b>Inquiry Question:</b> What factors might affect a person\\u2019s ability to live a healthy life?",
+        + p("<b>Inquiry Question:</b> What factors might affect a person\u2019s ability to live a healthy life?",
             "<b>Discussion in pairs</b>",
-            "<b>Explain</b> — What does \\u201ctaking responsibility for your life\\u201d mean to you?",
+            "<b>Explain</b> — What does \u201ctaking responsibility for your life\u201d mean to you?",
             "<b>Analyze</b> — Look at the table above. Which factor do you think has the greatest influence over how we live?",
             "<b>Evaluate</b> — How far do personal choices shape human behavior and identity?")),
    part("Brainstorming", "Ministry Book · p28 (printed in the margin)",
         p("<b>Brainstorm : Responsibility</b>",
-          "1. In 2 minutes, write as many words or short ideas as possible about \\u201cresponsibility\\u201d.",
+          "1. In 2 minutes, write as many words or short ideas as possible about \u201cresponsibility\u201d.",
           "2. Group your ideas in categories (e.g. personal, school ...).",
           "3. Share with a partner and explain one idea.")),
 ]
@@ -236,12 +236,12 @@ BLOCKS["l3/skills.html"] = [
    part("Writing Task", "Ministry Book · p32",
         p("To what extent is personal responsibility important in maintaining a healthy lifestyle?",
           "Write an analytical paragraph of (150-180) words. Use ideas from the text to support your answer using:",
-          "I believe that ...... . \\u00b7 The text shows that ...... . \\u00b7 Therefore, ...... . \\u00b7 It\\u2019s suggested that ...... . \\u00b7 This is because ...... . \\u00b7 However, ...... . \\u00b7 It\\u2019s argued that ...... .")
+          "I believe that ...... . \u00b7 The text shows that ...... . \u00b7 Therefore, ...... . \u00b7 It\u2019s suggested that ...... . \u00b7 This is because ...... . \u00b7 However, ...... . \u00b7 It\u2019s argued that ...... .")
         + '<textarea class="wans" rows="6" placeholder="Write your paragraph here"></textarea>'),
 ]
 BLOCKS["l4/grammar.html"] = [
    part("Grammar in Context", "Ministry Book · p35",
-        p("<b>A. Complete the sentences with \\u201cif\\u201d conditionals.</b>",
+        p("<b>A. Complete the sentences with \u201cif\u201d conditionals.</b>",
           "1. If teenagers exercise regularly, they ............ .",
           "2. If schools had offered health support earlier, fewer students ............ stress.",
           "3. If social media were less popular, teenagers ............ less pressure.")),
