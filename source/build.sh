@@ -107,6 +107,7 @@ python3 l15lesson.py           # L15 verified bilingual, non-audio lesson tasks
 python3 l15review.py           # preserve the printed review guide and word-count task
 python3 l15reading.py         # reading passage Arabic support
 python3 unit1vocab.py          # restore the printed L1 and L2 Questions Book vocabulary
+python3 vocab-support.py       # Arabic and meanings for direct Sparkles vocabulary prompts
 python3 writtenq.py            # written answers count as questions, never scored
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
 rm -f out/lesson1.html
