@@ -707,7 +707,13 @@
     + '.wr .ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#C9C9C9;margin-top:8px;line-height:1.4}'
     + '.wr .ck input{margin:2px 0 0}'
     + '.wr .mod{display:none;margin-top:10px;font-size:13px;color:#C9C9C9;line-height:1.55}'
-    + '.wr .mod.on{display:block}';
+    + '.wr .mod.on{display:block}'
+    + '.wr .cols{display:block}'
+    + '@media(min-width:900px){.wr .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}'
+    + '.wr .cols > .col{min-width:0}'
+    + '.wr .cols > .col + .col{border-left:1px solid #262626;padding-left:18px}'
+    + '.wr .cols > .col + .col .mod{display:block}'
+    + '.wr .cols > .col + .col .sh{display:none}}';
 
   var made = 0;
   for (var i = 0; i < ps.length; i++) (function (p, idx) {
@@ -724,7 +730,9 @@
     var key = 'eng2.v2.write.' + lesson + '.' + idx;
     var box = document.createElement('div');
     box.className = 'wr';
-    box.innerHTML = '<div class="lab2">Your answer</div>'
+    box.innerHTML = '<div class="cols">'
+      + '<div class="col">'
+      + '<div class="lab2">Your answer</div>'
       + '<textarea placeholder="Write your answer here. It saves on this device as you type."></textarea>'
       + '<div class="row"><button type="button" class="tm">Start writing</button>'
       + '<span class="stat"><span class="wc">0</span> words &middot; <span class="wt">0:00</span></span>'
@@ -733,9 +741,13 @@
       + '<label class="ck"><input type="checkbox"><span>I answered the question itself, not something near it.</span></label>'
       + '<label class="ck"><input type="checkbox"><span>I used the grammar of this lesson at least twice.</span></label>'
       + '<label class="ck"><input type="checkbox"><span>I read it once more for spelling and full stops.</span></label>'
+      + '</div>'
+      + '<div class="col">'
+      + '<div class="lab2">What the book prints after the question</div>'
       + '<div class="row"><button type="button" class="sh">Show what the book prints after the question</button></div>'
       + '<div class="mod">' + (printed ? '<b>The book prints:</b> ' + printed.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; })
-          : 'The book does not print a model answer for this question.') + '</div>';
+          : 'The book does not print a model answer for this question.') + '</div>'
+      + '</div></div>';
     p.parentNode.insertBefore(box, p.nextSibling);
     made++;
 
