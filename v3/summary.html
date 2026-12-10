@@ -430,7 +430,8 @@ table{width:100%}
   .rt td[data-l]:before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;
     text-transform:uppercase;color:#8A8A8A;margin-bottom:2px}
   .rt td.p{font-size:13px}
-  .lnk a,.rt a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px}
+  /* a row of five lesson numbers must fit 360: 44x44 each, no clipped last number */
+  .lnk a,.rt a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
 }
 @media print{
   html,body{background:#fff!important;color:#000!important}
