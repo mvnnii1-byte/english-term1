@@ -685,3 +685,90 @@
 
   document.head.appendChild(st);
 })();
+
+/* Wave 7: a writing space for every JRE question. The answer is saved on this
+   device, the timer and the word count are there to keep him honest about how
+   long he really wrote, and the checklist is ours (labelled). If the book prints
+   nothing after the question, the page says that instead of inventing a model. */
+(function () {
+  var ps = document.querySelectorAll('p.bp.callout, p.callout');
+  if (!ps.length) return;
+  var lesson = (location.pathname.match(/\/l(\d+)\//) || [])[1] || '0';
+  var st = document.createElement('style');
+  st.textContent = ''
+    + '.wr{border:1px solid #2B2B2B;border-radius:12px;padding:14px;margin:8px 0 18px}'
+    + '.wr .lab2{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A}'
+    + '.wr textarea{font:inherit;font-size:15px;width:100%;box-sizing:border-box;min-height:120px;background:#151515;'
+    + 'color:#EDEDED;border:1px solid #414141;border-radius:10px;padding:12px;margin-top:8px;resize:vertical;line-height:1.5}'
+    + '.wr .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}'
+    + '.wr button{font:inherit;font-size:13px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:20px;padding:8px 14px;white-space:nowrap}'
+    + '.wr .stat{font-size:12px;color:#9A9A9A;font-variant-numeric:tabular-nums}'
+    + '.wr .ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#C9C9C9;margin-top:8px;line-height:1.4}'
+    + '.wr .ck input{margin:2px 0 0}'
+    + '.wr .mod{display:none;margin-top:10px;font-size:13px;color:#C9C9C9;line-height:1.55}'
+    + '.wr .mod.on{display:block}';
+
+  var made = 0;
+  for (var i = 0; i < ps.length; i++) (function (p, idx) {
+    var txt = (p.textContent || '').trim();
+    if (!/^JRE QUESTION/i.test(txt)) return;
+    if (p.nextSibling && p.nextSibling.nodeType === 1 && p.nextSibling.className === 'wr') return;
+    // what the book prints after the question, if anything
+    var next = p.nextSibling;
+    while (next && next.nodeType !== 1) next = next.nextSibling;
+    var printed = '';
+    if (next && /^(p|div)$/i.test(next.tagName) && !/^JRE QUESTION/i.test(next.textContent || '')) {
+      printed = (next.textContent || '').trim();
+    }
+    var key = 'eng2.v2.write.' + lesson + '.' + idx;
+    var box = document.createElement('div');
+    box.className = 'wr';
+    box.innerHTML = '<div class="lab2">Your answer</div>'
+      + '<textarea placeholder="Write your answer here. It saves on this device as you type."></textarea>'
+      + '<div class="row"><button type="button" class="tm">Start writing</button>'
+      + '<span class="stat"><span class="wc">0</span> words &middot; <span class="wt">0:00</span></span>'
+      + '<button type="button" class="cl">Clear</button></div>'
+      + '<div class="lab2" style="margin-top:12px">Our addition &middot; check before you compare</div>'
+      + '<label class="ck"><input type="checkbox"><span>I answered the question itself, not something near it.</span></label>'
+      + '<label class="ck"><input type="checkbox"><span>I used the grammar of this lesson at least twice.</span></label>'
+      + '<label class="ck"><input type="checkbox"><span>I read it once more for spelling and full stops.</span></label>'
+      + '<div class="row"><button type="button" class="sh">Show what the book prints after the question</button></div>'
+      + '<div class="mod">' + (printed ? '<b>The book prints:</b> ' + printed.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; })
+          : 'The book does not print a model answer for this question.') + '</div>';
+    p.parentNode.insertBefore(box, p.nextSibling);
+    made++;
+
+    var ta = box.querySelector('textarea'), wc = box.querySelector('.wc'), wt = box.querySelector('.wt');
+    var tb = box.querySelector('.tm'), cl = box.querySelector('.cl'), sh = box.querySelector('.sh'), mod = box.querySelector('.mod');
+    var t0 = null, tick = null;
+    try { ta.value = localStorage.getItem(key) || ''; } catch (e) {}
+    function count() {
+      var v = ta.value.trim();
+      wc.textContent = v ? v.split(/\s+/).length : 0;
+    }
+    function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    count();
+    ta.addEventListener('input', function () {
+      try { localStorage.setItem(key, ta.value); } catch (e) {}
+      count();
+    });
+    tb.addEventListener('click', function () {
+      if (tick) { clearInterval(tick); tick = null; tb.textContent = 'Start writing'; return; }
+      t0 = Date.now();
+      tb.textContent = 'Stop the clock';
+      tick = setInterval(function () { wt.textContent = fmt(Math.round((Date.now() - t0) / 1000)); }, 500);
+    });
+    cl.addEventListener('click', function () {
+      ta.value = '';
+      try { localStorage.removeItem(key); } catch (e) {}
+      count(); wt.textContent = '0:00';
+      if (tick) { clearInterval(tick); tick = null; tb.textContent = 'Start writing'; }
+    });
+    sh.addEventListener('click', function () {
+      mod.classList.toggle('on');
+      sh.textContent = mod.classList.contains('on') ? 'Hide it' : 'Show what the book prints after the question';
+    });
+  })(ps[i], i);
+  if (made) document.head.appendChild(st);
+})();
