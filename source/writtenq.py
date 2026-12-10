@@ -24,7 +24,13 @@ SCRIPT = ('<script id="openmark">(function(){'
           'function load(){var s=null;try{s=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}'
           's=s||{};s.q=s.q||{};return s}'
           'function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}'
-          'function bump(){if(window.__paint){try{window.__paint()}catch(e){}}}'
+          'function bump(){'
+          'var g=document.querySelector(".sfin[data-sec] [data-gr]");'
+          'if(g){var ids=[],els=document.querySelectorAll("article[data-q]");'
+          'for(var k=0;k<els.length;k++)ids.push(els[k].getAttribute("data-q"));'
+          'var st=load().q||{},n=0;for(var k2=0;k2<ids.length;k2++)if(st[ids[k2]])n++;'
+          'g.textContent=n+" / "+ids.length+" answered"}'
+          'if(window.__paint){try{window.__paint()}catch(e){}}}'
           'var items=document.querySelectorAll("article.qopen");'
           'for(var i=0;i<items.length;i++)(function(a){'
           'var ta=a.querySelector("textarea.wans"),id=a.getAttribute("data-q");'
@@ -54,6 +60,7 @@ def main():
             continue
         s = open(f, encoding="utf-8").read()
         o = s
+        sec = os.path.basename(f)[:-5]
         # 1. a written item with data-id and no data-q
         def addq(m):
             nonlocal added
@@ -76,7 +83,15 @@ def main():
             scripts += 1
         # 4. a section counter on the pages that carry written items, so the
         #    number moves while he types instead of only on the next load
-        if '<div class="sfin" data-sec=' in s and 'data-gr' not in s:
+        if 'class="sfin"' not in s and 'class="nextbar"' in s:
+            block = ('<div class="secfoot"><div class="sfin" data-sec="%s">'
+                     '<span class="gr" data-gr></span><span class="pct" data-p>0%%</span>'
+                     '<span class="bar"><i></i></span>'
+                     '<button class="sdone" id="sdone" data-id="%s">\u062e\u0644\u0635\u062a \u0627\u0644\u0642\u0633\u0645</button>'
+                     '</div></div>' % (sec, sec))
+            s = s.replace('<div class="nextbar">', block + '<div class="nextbar">', 1)
+            counted += 1
+        elif '<div class="sfin" data-sec=' in s and 'data-gr' not in s:
             s = s.replace('<span class="pct" data-p>0%</span>',
                           '<span class="gr" data-gr></span><span class="pct" data-p>0%</span>', 1)
             counted += 1
