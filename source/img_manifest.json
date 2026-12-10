@@ -1,0 +1,222 @@
+{
+ "1": {
+  "topic": {
+   "file": "img/l1_topic.jpg",
+   "title": "Woman with smartphone, Moscow",
+   "page": "https://www.flickr.com/photos/157635012@N07/40851099253",
+   "license": "CC0",
+   "artist": "Artem Beliaikin",
+   "source": "openverse",
+   "bytes": 72286
+  },
+  "passage": {
+   "file": "img/l1_passage.jpg",
+   "title": "File:\"He who reads a lot and walk a lot, seen a lot and knows a lot.\" - Flickr - hernanpba.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%22He_who_reads_a_lot_and_walk_a_lot,_seen_a_lot_and_knows_a_lot.%22_-_Flickr_-_hernanpba.jpg",
+   "license": "CC BY-SA 2.0",
+   "artist": "Hernán Piñera from Marbella",
+   "query": "reading book park bench",
+   "bytes": 67172
+  },
+  "skills": {
+   "file": "img/l1_skills.jpg",
+   "title": "File:Lab Notebook.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lab_Notebook.jpg",
+   "license": "CC BY 4.0",
+   "artist": "Katherine Stember",
+   "query": "student writing notebook",
+   "bytes": 67424
+  },
+  "grammar": null,
+  "vocab": {
+   "file": "img/l1_vocab.jpg",
+   "title": "File:Community English, a book of undertakings for boys and girls (1921) (14783859492).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Community_English,_a_book_of_undertakings_for_boys_and_girls_(1921)_(14783859492).jpg",
+   "license": "No restrictions",
+   "artist": "Internet Archive Book Images",
+   "source": "commons",
+   "bytes": 73594
+  },
+  "reading": null,
+  "listening": {
+   "file": "img/l1_listening.jpg",
+   "title": "File:Jackson hedden apple headphones.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jackson_hedden_apple_headphones.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Idlover265",
+   "query": "headphones white background",
+   "bytes": 31609
+  }
+ },
+ "2": {
+  "topic": {
+   "file": "img/l2_topic.jpg",
+   "title": "File:Food-salad-healthy-colorful (24242433051).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Food-salad-healthy-colorful_(24242433051).jpg",
+   "license": "CC0",
+   "artist": "www.Pixel.la Free Stock Photos",
+   "query": "healthy food salad",
+   "bytes": 77711
+  },
+  "passage": {
+   "file": "img/l2_passage.jpg",
+   "title": "File:DFC 1758 Vendors busy arranging fresh vegetables at a lively outdoor market stall preparing produce for customers.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:DFC_1758_Vendors_busy_arranging_fresh_vegetables_at_a_lively_outdoor_market_stall_preparing_produce_for_customers.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "PattayaPatrol",
+   "query": "vegetable market stall fresh produce",
+   "bytes": 78677
+  },
+  "skills": {
+   "file": "img/l2_skills.jpg",
+   "title": "File:Library Group Study 0-5 - 013G, Davison Building, Royal Holloway University of London, Surrey - September 2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Library_Group_Study_0-5_-_013G,_Davison_Building,_Royal_Holloway_University_of_London,_Surrey_-_September_2026.jpg",
+   "license": "CC0",
+   "artist": "Mertbiol",
+   "query": "study group library",
+   "bytes": 45275
+  },
+  "grammar": null,
+  "vocab": {
+   "file": "img/l2_vocab.jpg",
+   "title": "File:Historical Dictionary of Zambia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Historical_Dictionary_of_Zambia.jpg",
+   "license": "Public domain",
+   "artist": "Government of Zambia (flag) and Scarecrow Press",
+   "query": "dictionary book",
+   "bytes": 56747
+  },
+  "reading": null,
+  "listening": {
+   "file": "img/l2_listening.jpg",
+   "title": "File:A Headphone.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Headphone.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kid Keen 47",
+   "source": "commons",
+   "bytes": 73770
+  }
+ },
+ "3": {
+  "topic": {
+   "file": "img/l3_topic.jpg",
+   "title": "File:2015 REI Volunteers (21723169441).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2015_REI_Volunteers_(21723169441).jpg",
+   "license": "CC BY 2.0",
+   "artist": "Mount Rainier National Park from Ashford, WA, United States",
+   "query": "volunteers community park",
+   "bytes": 70555
+  },
+  "passage": {
+   "file": "img/l3_passage.jpg",
+   "title": "Stars Complex Urban Garden",
+   "page": "https://www.flickr.com/photos/42647587@N06/3934925003",
+   "license": "BY",
+   "artist": "Gabriel Kamener, Sown Together",
+   "source": "openverse",
+   "bytes": 73677
+  },
+  "skills": {
+   "file": "img/l3_skills.jpg",
+   "title": "File:Education Workshop by USAID Pakistan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Education_Workshop_by_USAID_Pakistan.jpg",
+   "license": "Public domain",
+   "artist": "USAID Pakistan",
+   "query": "students group discussion",
+   "bytes": 78528
+  },
+  "grammar": {
+   "file": "img/l3_grammar.jpg",
+   "title": "File:(115) Books on humanities in a shelf 23.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:(115)_Books_on_humanities_in_a_shelf_23.jpg",
+   "license": "CC BY-SA 4.0",
+   "artist": "Yemiwrites",
+   "query": "library books shelf",
+   "bytes": 45135
+  },
+  "vocab": {
+   "file": "img/l3_vocab.jpg",
+   "title": "File:Open Internal Pages of the Book Detrás del espejo 08.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Open_Internal_Pages_of_the_Book_Detr%C3%A1s_del_espejo_08.png",
+   "license": "CC BY-SA 4.0",
+   "artist": "HonysTorresArt",
+   "query": "open book pages",
+   "bytes": 58253
+  },
+  "reading": {
+   "file": "img/l3_reading.jpg",
+   "title": "File:Vegetable garden and greenhouse at Eisenhower National Historic Site. (2dae8a01-707a-4122-bb74-c04d3b3bb4ad).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vegetable_garden_and_greenhouse_at_Eisenhower_National_Historic_Site._(2dae8a01-707a-4122-bb74-c04d3b3bb4ad).jpg",
+   "license": "Public domain",
+   "artist": "Mary O'Neill",
+   "query": "vegetable garden plot",
+   "bytes": 76313
+  },
+  "listening": {
+   "file": "img/l3_listening.jpg",
+   "title": "File:Microphone poised above drums in a cozy studio setting undefined.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Microphone_poised_above_drums_in_a_cozy_studio_setting_undefined.jpg",
+   "license": "CC BY 2.0",
+   "artist": "Shixart1985",
+   "query": "microphone studio",
+   "bytes": 29354
+  }
+ },
+ "4": {
+  "topic": {
+   "file": "img/l4_topic.jpg",
+   "title": "File:Hand-writing-exam-classroom.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hand-writing-exam-classroom.jpg",
+   "license": "CC BY 3.0",
+   "artist": "Alison wood",
+   "query": "student exam classroom",
+   "bytes": 41585
+  },
+  "passage": {
+   "file": "img/l4_passage.jpg",
+   "title": "File:A classroom of Afghan students share a laugh during a visit from Afghan National Civil Order Police and Coalition Forces. (4677626513).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_classroom_of_Afghan_students_share_a_laugh_during_a_visit_from_Afghan_National_Civil_Order_Police_and_Coalition_Forces._(4677626513).jpg",
+   "license": "Public domain",
+   "artist": "NATO Training Mission-Afghanistan\n\nMass Communication Specialist 3rd Class Kirk Putnam/Mass Communication Specialist 3rd Class Kirk Putnam",
+   "query": "classroom students desks",
+   "bytes": 61659
+  },
+  "skills": {
+   "file": "img/l4_skills.jpg",
+   "title": "File:Left-handed writing with wristwatch.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Left-handed_writing_with_wristwatch.jpg",
+   "license": "CC0",
+   "artist": "Alejandro Escamilla",
+   "query": "writing notes hand",
+   "bytes": 43254
+  },
+  "grammar": null,
+  "vocab": {
+   "file": "img/l4_vocab.jpg",
+   "title": "File:A comprehensive dictionary of the Bible (1871) (14763325272).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_comprehensive_dictionary_of_the_Bible_(1871)_(14763325272).jpg",
+   "license": "No restrictions",
+   "artist": "Internet Archive Book Images",
+   "source": "commons",
+   "bytes": 74597
+  },
+  "reading": {
+   "file": "img/l4_reading.jpg",
+   "title": "File:Friends talking over tea (Unsplash).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Friends_talking_over_tea_(Unsplash).jpg",
+   "license": "CC0",
+   "artist": "Matthew Henry matthewhenry",
+   "query": "friends talking",
+   "bytes": 57669
+  },
+  "listening": {
+   "file": "img/l4_listening.jpg",
+   "title": "File:=Headphone.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:%3DHeadphone.JPG",
+   "license": "CC BY-SA 3.0",
+   "artist": "Gajarion27",
+   "query": "headphones listening",
+   "bytes": 71079
+  }
+ }
+}

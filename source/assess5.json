@@ -1,0 +1,1931 @@
+{
+ "blocks": [
+  {
+   "lesson": "Lesson 1: The Climate Crisis",
+   "block": "Class Performance",
+   "page": 240,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "The greenhouse effect happens when gases in the atmosphere ..........heat.",
+     "opts": [
+      [
+       "a",
+       "trap"
+      ],
+      [
+       "b",
+       "recycle"
+      ],
+      [
+       "c",
+       "remove"
+      ],
+      [
+       "d",
+       "divide"
+      ]
+     ],
+     "ans": "a. trap",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "The variety of plant and animal life in an area is called ..........",
+     "opts": [
+      [
+       "a",
+       "intensity"
+      ],
+      [
+       "b",
+       "biodiversity"
+      ],
+      [
+       "c",
+       "fraction"
+      ],
+      [
+       "d",
+       "consensus"
+      ]
+     ],
+     "ans": "b. biodiversity",
+     "how": "stem",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "A general agreement among a group of people is a ..........",
+     "opts": [
+      [
+       "a",
+       "consensus"
+      ],
+      [
+       "b",
+       "hurricane"
+      ],
+      [
+       "c",
+       "fraction"
+      ],
+      [
+       "d",
+       "bleaching"
+      ]
+     ],
+     "ans": "a. consensus",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "The process in which oceans become more acidic is called ..........",
+     "opts": [
+      [
+       "a",
+       "acidification"
+      ],
+      [
+       "b",
+       "irrigation"
+      ],
+      [
+       "c",
+       "adaptation"
+      ],
+      [
+       "d",
+       "conservation"
+      ]
+     ],
+     "ans": "a. acidification",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "5",
+     "grp": 1,
+     "stem": "Which connector is followed by a noun phrase?",
+     "opts": [
+      [
+       "a",
+       "because"
+      ],
+      [
+       "b",
+       "since"
+      ],
+      [
+       "c",
+       "due to"
+      ],
+      [
+       "d",
+       "therefore"
+      ]
+     ],
+     "ans": "c. due to",
+     "how": "stem",
+     "al": "c"
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "_______ the planet is warming, glaciers are melting faster than ever.",
+     "opts": [],
+     "ans": "................ the planet is warming, glaciers are melting faster than ever. Because / Since",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "Extreme heat is increasing; .........., crop yields are falling.",
+     "opts": [],
+     "ans": "...... , crop yields are falling. as a result / consequently",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "_______ changing rainfall patterns, many fertile regions are becoming increasingly arid.",
+     "opts": [],
+     "ans": "................ changing rainfall patterns, many fertile regions are becoming increasingly arid. Due to",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "Habitats are shifting and temperatures are changing. _______, many species struggle to adapt.",
+     "opts": [],
+     "ans": "Habitats are shifting and temperatures are changing. ................ , many species struggle to adapt. As a result / Therefore",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "heat.",
+    "a. trap b. recycle c. remove d. divide",
+    "a. intensity b. biodiversity c. fraction d. consensus",
+    "a. consensus b. hurricane c. fraction d. bleaching",
+    "a. acidification b. irrigation c. adaptation d. conservation",
+    "a. because b. since c. due to d. therefore",
+    "increasingly arid.",
+    "species struggle to adapt.",
+    "False (F). Justify your answer.",
+    "Human activity, especially the burning of fossil fuels, releases large",
+    "amounts of carbon dioxide. These emissions strengthen the greenhouse",
+    "effect and raise global temperatures.",
+    "Burning fossil fuels has no connection with the rise in global temperatures.",
+    "True: _______ False: _______ Justification: _______ Climate change can",
+    "increase extreme weather, threaten food security, raise sea levels, and",
+    "damage biodiversity.",
+    "The effects of climate change are limited to weather and do not affect",
+    "ecosystems or food.",
+    "True: _______ False: _______ Justification: _______"
+   ]
+  },
+  {
+   "lesson": "Lesson 1: The Climate Crisis",
+   "block": "Home Assessment",
+   "page": 240,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Write a 150–180-word argumentative paragraph about: “Humans are mainly responsible for climate change.” State a clear claim, support it with reasons/evidence, acknowledge an opposing view, and use at least two cause-and-effect connectors.",
+     "opts": [],
+     "ans": "Humans are mainly responsible for climate change, primarily through the large-scale burning of fossil fuels. Because industrial activity, transportation, and energy production release enormous quantities of carbon dioxide into the atmosphere, the greenhouse effect has intensified dramatically over the past century, trapping more heat and raising global temperatures. As a result, glaciers are melting faster, sea levels are rising, and extreme weather events are becoming more frequent — patterns that closely track the rise of industrialization rather than any natural cycle alone. Some argue that natural factors, such as volcanic activity or solar cycles, also influence the climate, and this is true to a limited extent. However, the speed and scale of recent warming far exceed what natural causes alone can explain, strongly pointing to human activity as the dominant driver. In conclusion, while natural factors play a minor role, the overwhelming scientific consensus confirms that human emissions are the primary cause of today’s climate crisis, making urgent human action essential. (≈165 words) 1- Choose the correct answer from a, b, c, or d.",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Write a 150–180-word argumentative paragraph about:",
+    "“Humans are mainly responsible for climate change.”",
+    "State a clear claim, support it with reasons/evidence, acknowledge an",
+    "opposing view, and use at least two cause-and-effect connectors.",
+    "Sustainable Future"
+   ]
+  },
+  {
+   "lesson": "Lesson 2: Renewable Energy - Powering a Sustainable Future",
+   "block": "Class Performance",
+   "page": 242,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Solar photovoltaic panels convert sunlight into ..........",
+     "opts": [
+      [
+       "a",
+       "electricity"
+      ],
+      [
+       "b",
+       "fossil fuel"
+      ],
+      [
+       "c",
+       "coal"
+      ],
+      [
+       "d",
+       "natural gas"
+      ]
+     ],
+     "ans": "a. electricity",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "Wind turbines harness the ..........energy of wind.",
+     "opts": [
+      [
+       "a",
+       "kinetic"
+      ],
+      [
+       "b",
+       "chemical"
+      ],
+      [
+       "c",
+       "nuclear"
+      ],
+      [
+       "d",
+       "stored"
+      ]
+     ],
+     "ans": "a. kinetic",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "Which source uses the Earth’s heat?",
+     "opts": [
+      [
+       "a",
+       "hydro"
+      ],
+      [
+       "b",
+       "solar"
+      ],
+      [
+       "c",
+       "geothermal"
+      ],
+      [
+       "d",
+       "wind"
+      ]
+     ],
+     "ans": "c. geothermal",
+     "how": "stem",
+     "al": "c"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "Which modal best gives a recommendation?",
+     "opts": [
+      [
+       "a",
+       "should"
+      ],
+      [
+       "b",
+       "might"
+      ],
+      [
+       "c",
+       "could"
+      ],
+      [
+       "d",
+       "can"
+      ]
+     ],
+     "ans": "a. should",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "5",
+     "grp": 1,
+     "stem": "Which modal completes the sentence to show a weak possibility?",
+     "opts": [
+      [
+       "a",
+       "might"
+      ],
+      [
+       "b",
+       "must"
+      ],
+      [
+       "c",
+       "should"
+      ],
+      [
+       "d",
+       "ought to"
+      ]
+     ],
+     "ans": "a. might",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "6",
+     "grp": 1,
+     "stem": "Which feature is essential in an informational leaflet?",
+     "opts": [
+      [
+       "a",
+       "an eye-catching headline"
+      ],
+      [
+       "b",
+       "a long fictional plot"
+      ],
+      [
+       "c",
+       "dialogue between characters"
+      ],
+      [
+       "d",
+       "a secret ending"
+      ]
+     ],
+     "ans": "a. an eye-catching headline",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "Wind farms _______ generate enough electricity when supported by proper infrastructure. (ability/capacity)",
+     "opts": [],
+     "ans": "Wind farms should generate enough electricity when supported by proper infrastructure. (ability/capacity) can/could",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "Governments _______ invest more in renewable energy. (advice/ recommendation)",
+     "opts": [],
+     "ans": "Governments should invest more in renewable energy. (advice/ recommendation) should",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "Electric vehicles _______ become the global standard within a decade, although this is not certain. (possibility)",
+     "opts": [],
+     "ans": "Electric vehicles ................ become the global standard within a decade, although this is not certain. (possibility) might/could",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "Governments _______ act quickly when environmental damage becomes severe. (strong necessity)",
+     "opts": [],
+     "ans": "Governments must act quickly when environmental damage becomes severe. (strong necessity) must",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 3,
+     "stem": "Give one environmental advantage of solar power.",
+     "opts": [],
+     "ans": "One environmental advantage of solar power: it reduces dependence on fossil fuels, which lowers greenhouse gas emissions and air pollution.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 3,
+     "stem": "Why may infrastructure and storage be important in the energy transition?",
+     "opts": [],
+     "ans": "Infrastructure and storage matter because solar power is not always available (e.g. at night or on cloudy days); reliable storage and proper infrastructure are needed to ensure a steady, dependable energy supply during the transition away from fossil fuels. Informational leaflet: “Power Your Future with Renewable Energy” Create the written content for an informational leaflet titled: “Power Your Future with Renewable Energy” Include: an eye-catching headline, two subheadings, concise bullet points, at least two modal verbs, and a clear call to action. Why Renewable Energy Matters Fossil fuels are running out and damaging our planet — renewable sources like solar, wind, and geothermal energy offer a cleaner path forward. Egypt’s Benban Solar Park shows that large-scale clean energy is already possible here at home. What You Should Know Solar panels can convert sunlight directly into electricity for homes and businesses. Governments should invest in infrastructure and storage to make renewable energy reliable every day, not just when the sun shines or the wind blows. Take Action Today Support clean energy in your community — ask your school to consider solar panels, and choose energy-saving habits at home. Together, we can power a sustainable future. A.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "a. electricity b. fossil fuel c. coal d. natural gas",
+    "a. kinetic b. chemical c. nuclear d. stored",
+    "a. hydro b. solar c. geothermal d. wind",
+    "a. should b. might c. could d. can",
+    "It _______ rain later.",
+    "a. might b. must c. should d. ought to",
+    "a. an eye-catching headline b. a long fictional plot",
+    "c. dialogue between characters d. a secret ending",
+    "proper infrastructure. (ability/capacity)",
+    "recommendation)",
+    "although this is not certain. (possibility)",
+    "becomes severe. (strong necessity)",
+    "Benban Solar Park is one of Egypt’s major clean-energy projects. Solar",
+    "power can reduce dependence on fossil fuels, but renewable-energy",
+    "systems also require investment, infrastructure, and reliable storage.",
+    "transition?"
+   ]
+  },
+  {
+   "lesson": "Lesson 2: Renewable Energy - Powering a Sustainable Future",
+   "block": "Home Assessment",
+   "page": 242,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Create the written content for an informational leaflet titled: “Power Your Future with Renewable Energy” Include: an eye-catching headline, two subheadings, concise bullet points, at least two modal verbs, and a clear call to action.",
+     "opts": [],
+     "ans": "Why Renewable Energy Matters Fossil fuels are running out and damaging our planet — renewable sources like solar, wind, and geothermal energy offer a cleaner path forward. Egypt’s Benban Solar Park shows that large-scale clean energy is already possible here at home. What You Should Know Solar panels can convert sunlight directly into electricity for homes and businesses. Governments should invest in infrastructure and storage to make renewable energy reliable every day, not just when the sun shines or the wind blows. Take Action Today Support clean energy in your community — ask your school to consider solar panels, and choose energy-saving habits at home. Together, we can power a sustainable future. A. Choose the correct answer",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Create the written content for an informational leaflet titled:",
+    "“Power Your Future with Renewable Energy”",
+    "Include: an eye-catching headline, two subheadings, concise bullet points,",
+    "at least two modal verbs, and a clear call to action."
+   ]
+  },
+  {
+   "lesson": "Lesson 2: Renewable Energy - Powering a Sustainable Future",
+   "block": "Weekly Assessment",
+   "page": 243,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "An area with many different kinds of plants and animals has rich _______. ..........",
+     "opts": [
+      [
+       "a",
+       "biodiversity"
+      ],
+      [
+       "b",
+       "intensity"
+      ],
+      [
+       "c",
+       "fraction"
+      ],
+      [
+       "d",
+       "consensus"
+      ]
+     ],
+     "ans": "a. biodiversity",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Which modal verb is most commonly used to give advice or make a recommendation?",
+     "opts": [
+      [
+       "a",
+       "should"
+      ],
+      [
+       "b",
+       "might"
+      ],
+      [
+       "c",
+       "can"
+      ],
+      [
+       "d",
+       "could"
+      ]
+     ],
+     "ans": "a. should",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "A general agreement is a ...........",
+     "opts": [
+      [
+       "a",
+       "consensus"
+      ],
+      [
+       "b",
+       "hurricane"
+      ],
+      [
+       "c",
+       "fraction"
+      ],
+      [
+       "d",
+       "bleaching"
+      ]
+     ],
+     "ans": "a. consensus",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "Geothermal energy uses ...........",
+     "opts": [
+      [
+       "a",
+       "Earth’s heat"
+      ],
+      [
+       "b",
+       "moving water"
+      ],
+      [
+       "c",
+       "sunlight"
+      ],
+      [
+       "d",
+       "coal"
+      ]
+     ],
+     "ans": "a. Earth’s heat",
+     "how": "",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "Schools _______ consider installing solar panels. (recommendation)",
+     "opts": [],
+     "ans": "Schools should consider installing solar panels. (recommendation) should C. JRE. Can renewable energy significantly reduce the effects of the climate crisis? Give judgment, reasoning, and a relevant example. Judgment: Yes, it can make a significant difference. Reasoning: Replacing fossil fuels with clean sources directly reduces the greenhouse gas emissions that drive global warming. Evidence: For example, large projects like Benban Solar Park reduce reliance on fossil fuels at scale, showing renewable energy’s real potential to cut emissions. A. Choose the correct answer",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "Ocean acidification means oceans become more ...........",
+     "opts": [
+      [
+       "a",
+       "acidic"
+      ],
+      [
+       "b",
+       "fertile"
+      ],
+      [
+       "c",
+       "stable"
+      ],
+      [
+       "d",
+       "dry"
+      ]
+     ],
+     "ans": "a. acidic",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "A leaflet should usually include a clear ...........",
+     "opts": [
+      [
+       "a",
+       "call to action"
+      ],
+      [
+       "b",
+       "fictional climax"
+      ],
+      [
+       "c",
+       "dialogue"
+      ],
+      [
+       "d",
+       "secret"
+      ]
+     ],
+     "ans": "a. call to action",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 3,
+     "stem": "Solar energy _______ power entire cities by 2050. (possibility/potential)",
+     "opts": [],
+     "ans": "Solar energy ................ power entire cities by 2050. (possibility/potential) could/might C. JRE. Which is more important for a sustainable energy future: technology or public action? Give judgment, reasoning, and evidence/example. Judgment: Both are essential, though public action determines whether technology is actually adopted. Reasoning: Even the best renewable technology has little impact unless governments and individuals choose to invest in and use it. Evidence: For example, solar panel technology already exists and works, but its impact depends on public and government willingness to fund and install projects like Benban Solar Park.",
+     "how": "after",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer:",
+    "_______.",
+    "(biodiversity / intensity / fraction / consensus)",
+    "recommendation?(should / might / can / could)",
+    "B. 1- Rewrite using a cause connector: “The ice melts. Sea levels rise.”",
+    "this is not certain.",
+    "C. JRE. Should governments invest urgently in renewable energy? Justify",
+    "your judgment, give reasoning, and support it with evidence/example.",
+    "Group B",
+    "A. Choose the correct answer",
+    "B.",
+    "C. JRE. Can renewable energy significantly reduce the effects of the",
+    "climate crisis? Give judgment, reasoning, and a relevant example.",
+    "Group C",
+    "A. Choose the correct answer",
+    "/ dry).",
+    "dialogue / secret).",
+    "B.",
+    "C. JRE. Which is more important for a sustainable energy future:",
+    "technology or public action? Give judgment, reasoning, and",
+    "evidence/example."
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Greening Projects in Egypt",
+   "block": "Class Performance",
+   "page": 244,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "The state of knowing about and understanding an issue is ..........",
+     "opts": [
+      [
+       "a",
+       "awareness"
+      ],
+      [
+       "b",
+       "recycling"
+      ],
+      [
+       "c",
+       "emissions"
+      ],
+      [
+       "d",
+       "efficiency"
+      ]
+     ],
+     "ans": "a. awareness",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "A plan or program introduced to achieve a specific goal is an ..........",
+     "opts": [
+      [
+       "a",
+       "initiative"
+      ],
+      [
+       "b",
+       "emission"
+      ],
+      [
+       "c",
+       "frequency"
+      ],
+      [
+       "d",
+       "argument"
+      ]
+     ],
+     "ans": "a. initiative",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "Converting waste materials into new, reusable products is ..........",
+     "opts": [
+      [
+       "a",
+       "recycling"
+      ],
+      [
+       "b",
+       "bleaching"
+      ],
+      [
+       "c",
+       "consumption"
+      ],
+      [
+       "d",
+       "extraction"
+      ]
+     ],
+     "ans": "a. recycling",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "The ability to meet present needs without harming future generations is ..........",
+     "opts": [
+      [
+       "a",
+       "sustainability"
+      ],
+      [
+       "b",
+       "urgency"
+      ],
+      [
+       "c",
+       "intensity"
+      ],
+      [
+       "d",
+       "loyalty"
+      ]
+     ],
+     "ans": "a. sustainability",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "5",
+     "grp": 1,
+     "stem": "Egypt has significantly expanded clean-energy projects. What does “significantly” show here?",
+     "opts": [
+      [
+       "a",
+       "degree"
+      ],
+      [
+       "b",
+       "place"
+      ],
+      [
+       "c",
+       "time only"
+      ],
+      [
+       "d",
+       "manner only"
+      ]
+     ],
+     "ans": "a. degree",
+     "how": "",
+     "al": "a"
+    },
+    {
+     "n": "6",
+     "grp": 1,
+     "stem": "“Regularly” mainly shows ..........",
+     "opts": [
+      [
+       "a",
+       "frequency"
+      ],
+      [
+       "b",
+       "cause"
+      ],
+      [
+       "c",
+       "contrast"
+      ],
+      [
+       "d",
+       "result"
+      ]
+     ],
+     "ans": "a. frequency",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "Egypt has _______ expanded several clean-energy projects. (degree)",
+     "opts": [],
+     "ans": "Egypt has significantly expanded several clean-energy projects.",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "Schools _______ organize environmental awareness activities. (frequency)",
+     "opts": [],
+     "ans": "Schools ................ organize environmental awareness activities. (frequency) regularly / frequently",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "Recycling can _______ reduce the amount of waste sent to landfills. (degree)",
+     "opts": [],
+     "ans": "Recycling can ................ reduce the amount of waste sent to landfills. (degree) greatly / significantly",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "JRE. To what extent does Benban Solar Park help protect the environment?",
+     "opts": [],
+     "ans": "Justify: Benban Solar Park helps protect the environment to a considerable extent. Reasoning: By generating large amounts of clean electricity, it reduces Egypt’s dependence on fossil fuels and cuts greenhouse gas emissions, contributing directly to reducing the greenhouse effect. Evidence: As one of Egypt’s major clean-energy projects, its scale allows it to significantly offset the energy that would otherwise have been produced by burning fossil fuels, though its impact is limited by broader challenges of infrastructure and storage across the wider energy system. Write a 150–180 word argumentative paragraph about: “Government projects are more effective than individual actions in protecting Egypt’s environment.” Use clear claims, supporting evidence/examples from green projects in Egypt, a concession, and adverbials of degree/frequency. Government projects are generally more effective than individual actions in protecting Egypt’s environment, mainly because of their scale and resources. Large-scale initiatives such as Benban Solar Park can significantly reduce national dependence on fossil fuels in a way that no number of individual choices could match on their own, since governments have the funding and infrastructure to implement clean energy at a national level. Government policy can also regularly enforce environmental standards across entire industries, creating consistent, widespread impact. It must be conceded, however, that individual actions still matter: recycling, reducing consumption, and raising awareness frequently build the public support that makes large government projects politically possible in the first place. In conclusion, while individual efforts play a meaningful supporting role, government-led projects remain significantly more effective at protecting Egypt’s environment because of their far greater scale, funding, and long-term impact. (≈160 words)",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "a. awareness b. recycling c. emissions d. efficiency",
+    "a. initiative b. emission c. frequency d. argument",
+    "a. recycling b. bleaching c. consumption d. extraction",
+    "........... .",
+    "a. sustainability b. urgency c. intensity d. loyalty",
+    "“significantly” show here?",
+    "a. degree b. place c. time only d. manner only",
+    "a. frequency b. cause c. contrast d. result",
+    "(frequency)",
+    "(degree)",
+    "To what extent does Benban Solar Park help protect the environment?",
+    "Justify: _______",
+    "Reasoning: _______",
+    "Evidence: _______"
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Greening Projects in Egypt",
+   "block": "Home Assessment",
+   "page": 244,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Write a 150–180 word argumentative paragraph about: “Government projects are more effective than individual actions in protecting Egypt’s environment.” Use clear claims, supporting evidence/examples from green projects in Egypt, a concession, and adverbials of degree/frequency. Performance PerformanceTasks Tasksand andAssessments Assessments Actions week:",
+     "opts": [],
+     "ans": "Government projects are generally more effective than individual actions in protecting Egypt’s environment, mainly because of their scale and resources. Large-scale initiatives such as Benban Solar Park can significantly reduce national dependence on fossil fuels in a way that no number of individual choices could match on their own, since governments have the funding and infrastructure to implement clean energy at a national level. Government policy can also regularly enforce environmental standards across entire industries, creating consistent, widespread impact. It must be conceded, however, that individual actions still matter: recycling, reducing consumption, and raising awareness frequently build the public support that makes large government projects politically possible in the first place. In conclusion, while individual efforts play a meaningful supporting role, government-led projects remain significantly more effective at protecting Egypt’s environment because of their far greater scale, funding, and long-term impact. (≈160 words)",
+     "how": "",
+     "page": 246,
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Write a 150–180 word argumentative paragraph about:",
+    "“Government projects are more effective than individual actions in",
+    "protecting Egypt’s environment.”",
+    "Use clear claims, supporting evidence/examples from green projects in",
+    "Egypt, a concession, and adverbials of degree/frequency.",
+    "Performance PerformanceTasks Tasksand andAssessments Assessments",
+    "Actions week:"
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Individual and Collective Actions",
+   "block": "Class Performance",
+   "page": 244,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A strong will to finish a task is ..........",
+     "opts": [
+      [
+       "a",
+       "determination"
+      ],
+      [
+       "b",
+       "communication"
+      ],
+      [
+       "c",
+       "innovation"
+      ],
+      [
+       "d",
+       "participation"
+      ]
+     ],
+     "ans": "a. determination",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Which action best represents eco-activism?",
+     "opts": [
+      [
+       "a",
+       "organizing a community recycling campaign"
+      ],
+      [
+       "b",
+       "ignoring local waste"
+      ],
+      [
+       "c",
+       "increasing unnecessary consumption"
+      ],
+      [
+       "d",
+       "avoiding all teamwork"
+      ]
+     ],
+     "ans": "a. organizing a community recycling campaign",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Read and answer.\nA group of students designs a low-cost solar device, presents it at a youth summit, and then works with volunteers to install similar devices in their community.\n1. What shows that the project combines innovation and collective action?\n2. What evidence would you need to evaluate whether the project is successful?",
+     "opts": [],
+     "ans": "c. Its materials cost less than 3000 Egyptian pounds, which is within the project’s stated budget.",
+     "how": "stem",
+     "al": "c"
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "Young environmental leaders can create change through ..........",
+     "opts": [
+      [
+       "a",
+       "innovation and community action"
+      ],
+      [
+       "b",
+       "silence and isolation"
+      ],
+      [
+       "c",
+       "waste and overconsumption"
+      ],
+      [
+       "d",
+       "avoiding evidence"
+      ]
+     ],
+     "ans": "a. innovation and community action",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "persistence → _______",
+     "opts": [],
+     "ans": "determination",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "inexpensive → _______",
+     "opts": [],
+     "ans": "affordable / low-cost",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "very well-placed → _______",
+     "opts": [],
+     "ans": "strategically located / well-positioned",
+     "how": "",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "representative → _______",
+     "opts": [],
+     "ans": "→ delegate / spokesperson",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Performance 1- Choose",
+    "Choosethe thecorrect correctanswer answerfromfroma, a,b,b,c,c,or ord.",
+    "d.",
+    "Readand andanswer.",
+    "answer.",
+    "AAgroup groupof ofstudents studentsdesigns designsaalow-cost low-",
+    "costsolar solardevice, device,presents presentsititatataayouth youthsummit,",
+    "summit, and andthen thenworks workswith withvolunteers volunteersto",
+    "toinstall installsimilar similardevices devicesinintheir theircommunity.",
+    "community.",
+    "combinesinnovation innovationand andcollective collectiveaction?",
+    "action?",
+    "evaluatewhether whetherthe theproject projectisissuccessful?",
+    "successful?",
+    "First FirstTerm Term 75"
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Individual and Collective Actions",
+   "block": "Home Assessment",
+   "page": 246,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Prepare a short proposal for a school Eco-Leaders project. Include: the environmental problem, your proposed action, who will participate, evidence that the action is realistic, and how you will measure success.",
+     "opts": [],
+     "ans": "Proposal: School Solar-Charging Station Project Environmental problem: Our school relies entirely on grid electricity, some of which comes from fossil fuels, and students frequently waste paper and plastic without a proper recycling system. Proposed action: Install a small solar-panel charging station in the courtyard and launch a weekly recycling collection run by student volunteers. Participants: A team of Eco-Leaders (student volunteers), supervised by a science teacher, with support from the school administration for funding and space. Evidence the action is realistic: Similar low-cost solar devices have already been successfully built and installed by student groups in their communities, and basic recycling bins are inexpensive and easy to maintain. Measuring success: We will track the amount of recycled material collected each month and measure the electricity generated and used by the solar station, comparing results term by term to show real, growing impact. A. Choose the correct answer",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Prepare a short proposal for a school Eco-Leaders project.",
+    "Include: the environmental problem, your proposed action, who will",
+    "participate, evidence that the action is realistic, and how you will measure",
+    "success."
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Individual and Collective Actions",
+   "block": "Weekly Assessment",
+   "page": 246,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Converting waste into reusable products is ...........",
+     "opts": [
+      [
+       "a",
+       "recycling"
+      ],
+      [
+       "b",
+       "emissions"
+      ],
+      [
+       "c",
+       "efficiency"
+      ],
+      [
+       "d",
+       "awareness"
+      ]
+     ],
+     "ans": "a. recycling",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A strong will to finish a task is ...........",
+     "opts": [
+      [
+       "a",
+       "determination"
+      ],
+      [
+       "b",
+       "communication"
+      ],
+      [
+       "c",
+       "participation"
+      ],
+      [
+       "d",
+       "fraction"
+      ]
+     ],
+     "ans": "a. determination",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Egypt has _______ expanded clean-energy projects. Choose an adverb of degree.",
+     "opts": [],
+     "ans": "Egypt has significantly expanded clean-energy projects. Choose an adverb of degree. significantly",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Schools _______ organize awareness activities. Choose an adverb of frequency.",
+     "opts": [],
+     "ans": "Schools regularly organize awareness activities. Choose an adverb of frequency. regularly C. A youth team runs a recycling campaign every month and measures how much waste is collected. Explain one strength of the project and one piece of evidence that could show its effectiveness. Strength: the campaign runs consistently every month, building a sustainable habit rather than a one-off effort. Evidence of effectiveness: the measured amount of waste collected each month, especially if it shows a rising or steady trend over time. D. JRE. Are government projects more effective than individual actions in Egypt? Give judgment, reasoning, and evidence/example. Judgment: Government projects are generally more effective at scale, but individual actions remain valuable. Reasoning: Government projects have the funding and infrastructure to create nationwide impact, while individual actions build the public support and daily habits that sustain larger change. Evidence: For example, Benban Solar Park (a government-led project) has a far larger environmental impact than any single individual’s actions could achieve alone, though community recycling campaigns still meaningfully reduce local waste. A. Choose the correct answer",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A program introduced to achieve a goal is an ...........",
+     "opts": [
+      [
+       "a",
+       "initiative"
+      ],
+      [
+       "b",
+       "emission"
+      ],
+      [
+       "c",
+       "frequency"
+      ],
+      [
+       "d",
+       "consensus"
+      ]
+     ],
+     "ans": "a. initiative",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Meeting present needs without harming future generations is ...........",
+     "opts": [
+      [
+       "a",
+       "sustainability"
+      ],
+      [
+       "b",
+       "urgency"
+      ],
+      [
+       "c",
+       "bleaching"
+      ],
+      [
+       "d",
+       "loss aversion"
+      ]
+     ],
+     "ans": "a. sustainability",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Recycling can _______ reduce waste sent to landfills. Use an adverb of degree.",
+     "opts": [],
+     "ans": "Recycling can regularly reduce waste sent to landfills. Use an adverb of degree. significantly/greatly",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Volunteers _______ meet to clean the local area. Use an adverb of frequency.",
+     "opts": [],
+     "ans": "Volunteers regularly meet to clean the local area. Use an adverb of frequency. regularly C. Students build an inexpensive solar device and train families to use it. Identify the innovation, the collective action, and one way to measure the project’s impact. Innovation: the students design an inexpensive solar device themselves. Collective action: they train families in the community to use it. One way to measure impact: track how many families adopt and continue to use the device successfully over time. D. JRE. To what extent can young people lead environmental change in their communities? Give judgment, reasoning, and evidence. Judgment: Young people can lead meaningful, though not unlimited, environmental change. Reasoning: Youth-led initiatives bring energy, innovation, and community mobilization, though they often still need adult or institutional support for funding and scale. Evidence: For example, a student group that designs a low-cost solar device and works with volunteers to install it shows how youth innovation combined with collective action can produce real, tangible community impact. A. Choose the correct answer",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Gases released into the atmosphere are ...........",
+     "opts": [
+      [
+       "a",
+       "emissions"
+      ],
+      [
+       "b",
+       "initiatives"
+      ],
+      [
+       "c",
+       "efficiency"
+      ],
+      [
+       "d",
+       "awareness"
+      ]
+     ],
+     "ans": "a. emissions",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Young people working together on a campaign show ...........",
+     "opts": [
+      [
+       "a",
+       "participation"
+      ],
+      [
+       "b",
+       "isolation"
+      ],
+      [
+       "c",
+       "indifference"
+      ],
+      [
+       "d",
+       "waste"
+      ]
+     ],
+     "ans": "a. participation",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "The city has _______ improved waste management. Use an adverb of degree.",
+     "opts": [],
+     "ans": "The city has regularly improved waste management. Use an adverb of degree. significantly/greatly",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Community volunteers _______ plant trees in the neighborhood. Use an adverb of frequency.",
+     "opts": [],
+     "ans": "Community volunteers regularly plant trees in the neighborhood. Use an adverb of frequency. regularly C. Read and evaluate. A city launches clean transport, recycling, and awareness projects, while residents change daily habits. Explain why both institutional and individual actions may be necessary. Both are necessary because institutional projects (clean transport, recycling systems) create the large-scale infrastructure needed for real change, while individual habit changes (residents adjusting daily behavior) ensure that infrastructure is actually used effectively — neither alone is sufficient. D. JRE. Which creates more lasting environmental change: large-scale projects or repeated small actions? Give judgment, reasoning, and evidence/example. Judgment: Large-scale projects create more lasting structural change, but repeated small actions sustain it. Reasoning: Large projects such as solar parks or public transport systems change the underlying infrastructure, while consistent small individual actions maintain and reinforce that change day to day. Evidence: For example, Benban Solar Park creates a lasting reduction in fossil-fuel dependence, but this impact is reinforced by ongoing small actions like households reducing daily energy consumption.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer",
+    "efficiency / awareness).",
+    "participation / fraction).",
+    "B. Complete the following:",
+    "of degree.",
+    "frequency.",
+    "C. A youth team runs a recycling campaign every month and measures",
+    "how much waste is collected. Explain one strength of the project and one",
+    "piece of evidence that could show its effectiveness.",
+    "D. JRE. Are government projects more effective than individual actions in",
+    "Egypt?",
+    "Give judgment, reasoning, and evidence/example.",
+    "Group B",
+    "A. Choose the correct answer",
+    "frequency / consensus).",
+    "(sustainability / urgency / bleaching / loss aversion).",
+    "B. Complete the following:",
+    "degree.",
+    "frequency.",
+    "C. Students build an inexpensive solar device and train families to use it.",
+    "Identify the innovation, the collective action, and one way to measure the",
+    "project’s impact.",
+    "D. JRE. To what extent can young people lead environmental change in",
+    "their communities? Give judgment, reasoning, and evidence.",
+    "Group C",
+    "A. Choose the correct answer",
+    "efficiency / awareness).",
+    "isolation / indifference / waste).",
+    "B. Complete the following:",
+    "degree.",
+    "adverb of frequency.",
+    "C. Read and evaluate. A city launches clean transport, recycling, and",
+    "awareness projects, while residents change daily habits. Explain why both",
+    "institutional and individual actions may be necessary.",
+    "D. JRE. Which creates more lasting environmental change: large-scale",
+    "projects or repeated small actions? Give judgment, reasoning, and",
+    "evidence/example.",
+    "Chapter 5, Trapped in the Lost World- Part 1"
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Class Performance",
+   "page": 248,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Explain how the iguanodons provide strong evidence that Challenger’s story is true.",
+     "opts": [],
+     "ans": "Justify: State your judgment. Yes, by this stage the claim has been effectively proved. Reasoning: Explain why the discoveries are or are not enough. Direct, repeated firsthand sightings of living prehistoric creatures leave little room for reasonable doubt, unlike earlier evidence which relied on sketches or photographs that could theoretically be questioned. Evidence: Use at least two discoveries from the chapter. The explorers directly witness a herd of living iguanodons and are attacked by pterodactyls at the swamp — two separate, undeniable firsthand encounters with prehistoric life that confirm Challenger’s original claim.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "What happens at the pterodactyl swamp, and why are the explorers forced to escape quickly?",
+     "opts": [],
+     "ans": "The explorers disturb a colony (rookery) of pterodactyls at the swamp, and the creatures react aggressively, attacking the group; because the pterodactyls are large, numerous, and dangerous, the explorers must retreat quickly to avoid being seriously hurt or killed.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Explain what the damaged supplies at Fort Challenger suggest about another danger on the plateau.",
+     "opts": [],
+     "ans": "The damaged supplies suggest that some other creature or unknown danger has entered the camp while the explorers were away, indicating the plateau holds additional, unseen threats beyond the animals they have already directly encountered. By this stage, has Challenger’s scientific claim been proved to the other explorers? Justify: State your judgment. Yes, by this stage the claim has been effectively proved. Reasoning: Explain why the discoveries are or are not enough. Direct, repeated firsthand sightings of living prehistoric creatures leave little room for reasonable doubt, unlike earlier evidence which relied on sketches or photographs that could theoretically be questioned. Evidence: Use at least two discoveries from the chapter. The explorers directly witness a herd of living iguanodons and are attacked by pterodactyls at the swamp — two separate, undeniable firsthand encounters with prehistoric life that confirm Challenger’s original claim.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "story is true.",
+    "forced to escape quickly?",
+    "another danger on the plateau."
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Home Assessment",
+   "page": 248,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "JRE (Justify, Reasoning & Evidence) By this stage, has Challenger’s scientific claim been proved to the other explorers?",
+     "opts": [],
+     "ans": "Justify: State your judgment. Yes, by this stage the claim has been effectively proved. Reasoning: Explain why the discoveries are or are not enough. Direct, repeated firsthand sightings of living prehistoric creatures leave little room for reasonable doubt, unlike earlier evidence which relied on sketches or photographs that could theoretically be questioned. Evidence: Use at least two discoveries from the chapter. The explorers directly witness a herd of living iguanodons and are attacked by pterodactyls at the swamp — two separate, undeniable firsthand encounters with prehistoric life that confirm Challenger’s original claim.",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "JRE (Justify, Reasoning & Evidence)",
+    "By this stage, has Challenger’s scientific claim been proved to the other",
+    "explorers?",
+    "Justify: State your judgment.",
+    "Reasoning: Explain why the discoveries are or are not enough.",
+    "Evidence: Use at least two discoveries from the chapter.",
+    "Chapter 5, Trapped in the Lost World- Part 2"
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Class Performance",
+   "page": 249,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Analyze how Summerlee’s reaction to the prehistoric animals shows a change in his role as the expedition’s skeptic.",
+     "opts": [],
+     "ans": "Having demanded firsthand proof before joining the expedition, Summerlee’s role shifts from doubter to witness once he directly sees the iguanodons and pterodactyls — his skepticism, rather than being abandoned, is now satisfied by genuine evidence, showing that his doubt was always open to being changed by sufficient proof.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "How does the chapter present the lost world as both wonderful and dangerous?",
+     "opts": [],
+     "ans": "The plateau is wonderful because it offers an extraordinary, scientifically unprecedented glimpse of surviving prehistoric life, exciting and amazing the explorers; it is dangerous because that same wildlife, such as the aggressive pterodactyls, poses a genuine, life- threatening physical risk to the team.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Analyze the contrast between the scientists’ excitement and Lord John’s practical response during the pterodactyl encounter.",
+     "opts": [],
+     "ans": "Challenger and Summerlee are absorbed in scientific wonder and excitement at the discovery, while Lord John, the experienced adventurer, focuses on immediate practical safety, managing the danger and helping the group escape — the contrast JRE (Justify, Reasoning & Evidence) Is scientific curiosity shown as a strength or a danger in this chapter? Justify: State your judgment. It is shown as both a strength and a danger, ultimately requiring practical judgment. Reasoning: Explain how curiosity affects the explorers’ choices. Curiosity drives the explorers to seek out and confirm extraordinary discoveries, which is a real strength, but unchecked curiosity also leads them into direct danger, such as the pterodactyl attack, showing the need to balance it with caution. Evidence: Use details from the iguanodons, pterodactyls, or the camp. The iguanodon sighting rewards their curiosity with proof of Challenger’s claims (a strength), while approaching the pterodactyl rookery too closely nearly gets them seriously hurt (a danger). A. Choose the stronger argumentative move: (acknowledge an opposing view and refute it / ignore every opposing view). Then write one suitable cause-andeffect connector. Stronger argumentative move: acknowledge an opposing view and refute it. Suitable connector: “Although” / “As a result”. B.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "change in his role as the expedition’s skeptic.",
+    "dangerous?",
+    "practical response during the pterodactyl encounter."
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Home Assessment",
+   "page": 249,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "JRE (Justify, Reasoning & Evidence) Is scientific curiosity shown as a strength or a danger in this chapter?",
+     "opts": [],
+     "ans": "Justify: State your judgment. It is shown as both a strength and a danger, ultimately requiring practical judgment. Reasoning: Explain how curiosity affects the explorers’ choices. Curiosity drives the explorers to seek out and confirm extraordinary discoveries, which is a real strength, but unchecked curiosity also leads them into direct danger, such as the pterodactyl attack, showing the need to balance it with caution. Evidence: Use details from the iguanodons, pterodactyls, or the camp. The iguanodon sighting rewards their curiosity with proof of Challenger’s claims (a strength), while approaching the pterodactyl rookery too closely nearly gets them seriously hurt (a danger). A. Choose the stronger argumentative move: (acknowledge an opposing view and refute it / ignore every opposing view). Then write one suitable cause-andeffect connector. Stronger argumentative move: acknowledge an opposing view and refute it. Suitable connector: “Although” / “As a result”. B.",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "JRE (Justify, Reasoning & Evidence)",
+    "Is scientific curiosity shown as a strength or a danger in this chapter?",
+    "Justify: State your judgment.",
+    "Reasoning: Explain how curiosity affects the explorers’ choices.",
+    "Evidence: Use details from the iguanodons, pterodactyls, or the camp."
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Weekly Assessment",
+   "page": 249,
+   "items": [
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A modal expressing strong necessity is _______.",
+     "opts": [],
+     "ans": "must",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Converting waste into reusable products is _______.",
+     "opts": [],
+     "ans": "recycling",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "The state of knowing about and understanding a particular issue is_______.",
+     "opts": [],
+     "ans": "awareness",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Renewable energy can reduce dependence on fossil fuels, although large- scale transition also requires investment, infrastructure, and reliable storage. االعتمــاد تقلــل أن المتجــددة للطاقــة يمكــن ، النطــاق واســع التحــول أن رغــم األحفــوري الوقــود علــى .a التحتيــة والبنيــة االســتثمار أيضــا . يتطلــب ألنها استثمار أو تحتية بنية إلى المتجددة الطاقة تحتاج ال . الموثــوق والتخزيــن الظروف كل في ًيا تلقائ تعمل .b . توسع كلما األحفوري الوقود على االعتماد يزداد المتجددة الطاقة استخدام .c . المتجددة الطاقة إلى التحول يجعل الموثوق التخزين ممكن غير .d",
+     "opts": [],
+     "ans": "scale transition also requires investment, infrastructure, and reliable storage.” — choose the correct Arabic translation:             . a .                . b .            . c .          . d",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Scientific curiosity can lead to important discoveries, but evidence from the story also shows that curiosity without practical caution may create serious danger. اكتشــافات إلــى العلمــي الفضــول يقــود قــد ، ُتظهــر القصــة أدلــة لكــن مهمــة خطـ يســبب قــد عملــي حــذر ًما جســي ـرا دون الفضــول أن أيضــا .a . . معرفة أي عنه ينتج وال الخطر إلى إال يؤدي ال العلمي الفضول أن القصة تثبت .b . مهمة اكتشافات أي إلى الوصول من العلماء العملي الحذر يمنع عالقة توجد ال .c . المستكشفون يواجهها التي والمخاطر الفضول بين القصة في .d",
+     "opts": [],
+     "ans": "” — choose the correct Arabic translation:                . a .                . b .            . c .            . d",
+     "how": "stem",
+     "al": ""
+    }
+   ]
+  },
+  {
+   "lesson": "",
+   "block": "Final Review – Units 1–5",
+   "page": 250,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Translation — Choose the correct translation from a, b, c, or d. ة ᓼ إزالـ خــال ن ᓼ مـ ي ᓼ الحقيقـ االختيــار نطــاق ع ᓼ سـ ، ا ᓼ مـ األفرــاد ن ᓼ لكـ ن ᓼᓼ ع ؤـولين ᓼ مس وا ᓼ زالـ . ١ . تو أن للمؤسســات ن ᓼ يمكـ ق العوائـ ᓼ رص ᓼ الفـ ك ᓼᓼ تل ل ᓼᓼ داخ ا ᓼᓼ يتخذونه ي ᓼᓼ الت رـارات ᓼ الق are still responsible for the decisions they make within those opportunities. same choice.",
+     "opts": [
+      [
+       "a",
+       "Institutions can widen genuine choice by removing barriers, but individuals"
+      ],
+      [
+       "b",
+       "Institutions are fully responsible for every personal decision once barriers are removed."
+      ],
+      [
+       "c",
+       "Individuals have no responsibility when schools or governments provide support."
+      ],
+      [
+       "d",
+       "Removing barriers means forcing everyone to make exactly the"
+      ]
+     ],
+     "ans": "a. Institutions can widen genuine choice by removing barriers, but individuals",
+     "how": "options",
+     "al": "a",
+     "page": 250
+    },
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Which statement best captures the idea of shared responsibility?",
+     "opts": [
+      [
+       "a",
+       "Healthy outcomes depend only on willpower."
+      ],
+      [
+       "b",
+       "Institutions shape opportunities while individuals also make choices within them."
+      ],
+      [
+       "c",
+       "Schools should make every decision for students."
+      ],
+      [
+       "d",
+       "Structural barriers disappear when people are motivated."
+      ]
+     ],
+     "ans": "b. Institutions shape opportunities while individuals also make choices within them.",
+     "how": "options",
+     "al": "b",
+     "page": 250
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "A post about climate change gives no source but uses alarming images and absolute claims. The most appropriate first response is to ..........",
+     "opts": [
+      [
+       "a",
+       "share it quickly because the issue is urgent"
+      ],
+      [
+       "b",
+       "verify the source, evidence, date, and relevant expert information"
+      ],
+      [
+       "c",
+       "reject climate science completely"
+      ],
+      [
+       "d",
+       "judge it only by the number of views"
+      ]
+     ],
+     "ans": "b. verify the source, evidence, date, and relevant expert information",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "A city installs solar panels, improves public transport, and runs recycling campaigns while residents change daily habits. This most strongly supports the claim that ..........",
+     "opts": [
+      [
+       "a",
+       "only individual action matters"
+      ],
+      [
+       "b",
+       "environmental change may require both institutional and individual action"
+      ],
+      [
+       "c",
+       "technology alone solves environmental problems"
+      ],
+      [
+       "d",
+       "awareness campaigns make infrastructure unnecessary"
+      ]
+     ],
+     "ans": "b. environmental change may require both institutional and individual action",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "Which option is the strongest evidence-based conclusion?",
+     "opts": [
+      [
+       "a",
+       "All digital platforms are harmful."
+      ],
+      [
+       "b",
+       "Renewable energy is perfect and has no limitations."
+      ],
+      [
+       "c",
+       "Different problems require evaluation of evidence, context, benefits, limitations, and responsibility."
+      ],
+      [
+       "d",
+       "Popular choices are usually the most reliable choices."
+      ]
+     ],
+     "ans": "c. Different problems require evaluation of evidence, context, benefits, limitations, and responsibility.",
+     "how": "options",
+     "al": "c",
+     "page": 251
+    },
+    {
+     "n": "5",
+     "grp": 1,
+     "stem": "The variety of plant and animal life in an area is called ..........",
+     "opts": [
+      [
+       "a",
+       "biodiversity"
+      ],
+      [
+       "b",
+       "urgency"
+      ],
+      [
+       "c",
+       "resilience"
+      ],
+      [
+       "d",
+       "chronology"
+      ]
+     ],
+     "ans": "a. biodiversity",
+     "how": "options",
+     "al": "a",
+     "page": 251
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "carefully selected to present an ideal image: _______",
+     "opts": [],
+     "ans": "“a perfectly curated post” (curated)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "trustworthy documented information: _______",
+     "opts": [],
+     "ans": "“reliable records”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "false pressure to act immediately: _______",
+     "opts": [],
+     "ans": "“artificial urgency”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "ability to continue without exhausting resources: _______",
+     "opts": [],
+     "ans": "“long-term sustainability”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 2,
+     "stem": "range of plant and animal life: _______",
+     "opts": [],
+     "ans": "“the variety of living species” (biodiversity)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 3,
+     "stem": "Community support can increase young people’s sense of _______ and participation. (belong)",
+     "opts": [],
+     "ans": "Community support can increase young people’s sense of belonging and participation.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 3,
+     "stem": "Historical researchers should value _______ when presenting evidence. (accurate)",
+     "opts": [],
+     "ans": "Historical researchers should value accuracy when presenting evidence.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 3,
+     "stem": "Investment in clean transport may improve environmental _______ over time. (sustain)",
+     "opts": [],
+     "ans": "Investment in clean transport may improve environmental sustainability over time.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 3,
+     "stem": "Supportive relationships can strengthen emotional _______ during difficult periods. (resilient)",
+     "opts": [],
+     "ans": "Supportive relationships can strengthen emotional resilience during difficult periods.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 3,
+     "stem": "Public campaigns can raise environmental _______ without removing individual choice. (aware)",
+     "opts": [],
+     "ans": "Public campaigns can raise environmental awareness without removing individual choice.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 4,
+     "stem": "Burning fossil fuels releases greenhouse gases that strengthen the greenhouse effect and contribute to rising global temperatures. Statement: Reducing fossil-fuel dependence can be relevant to climate action because emissions are connected with warming. True: _______ False: _______ Justification: _______",
+     "opts": [],
+     "ans": "True. Justification: The passage confirms that burning fossil fuels releases greenhouse gases that strengthen the greenhouse effect and raise temperatures, so reducing that dependence is directly relevant to climate action.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 4,
+     "stem": "A school survey based on a very small, unrepresentative sample may not justify a broad conclusion about all teenagers. Statement: A claim becomes reliable automatically if it is expressed confidently, even when the sample is weak. True: _______ False: _______ Justification: _______",
+     "opts": [],
+     "ans": "False Justification: A weak, unrepresentative sample does not become reliable just because a claim is stated confidently — the passage shows that a small sample may not justify a broad conclusion, regardless of how confidently it is expressed.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 4,
+     "stem": "Creative hobbies may support flow and resilience, while clear screen- time boundaries can protect sleep and attention. Statement: The book presents healthy leisure as a choice between completely rejecting technology and using screens without limits. True: _______ False: _______ Justification: _______",
+     "opts": [],
+     "ans": "False Justification: The book actually presents a balanced middle path — creative hobbies supporting flow and resilience alongside clear screen-time boundaries — not an all-or- nothing choice between total rejection and unlimited use.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "6",
+     "grp": 4,
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer.",
+     "opts": [],
+     "ans": "1. a. If support had been available earlier, some students might have managed the pressure more effectively.  2. a. Despite its enormous size, the museum can guide visitors through a clear chronological route.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 4,
+     "stem": "more effective.",
+     "opts": [
+      [
+       "a",
+       "If support had been available earlier, some students might have managed the pressure more effectively."
+      ],
+      [
+       "b",
+       "If support had been available earlier, some students might managed the pressure more effectively."
+      ],
+      [
+       "c",
+       "If support was available earlier, some students might have manage the pressure."
+      ],
+      [
+       "d",
+       "If support had available earlier, students might have managed"
+      ]
+     ],
+     "ans": "a. If support had been available earlier, some students might have managed the pressure more effectively.",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 5,
+     "stem": "Schools _______ (introduce) several programs to support student well- being in recent years.",
+     "opts": [],
+     "ans": "Schools ................ (introduce) several programs to support student wellbeing in recent years. have introduced",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 5,
+     "stem": "Digital platforms _______ (change) the way people receive information and advertising.",
+     "opts": [],
+     "ans": "Digital platforms ................ (change) the way people receive information and advertising. have changed",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 5,
+     "stem": "Museums _______ (develop) new ways to preserve and share historical records.",
+     "opts": [],
+     "ans": "Museums ................ (develop) new ways to preserve and share historical records. have developed",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 5,
+     "stem": "Many communities _______ (begin) investing in renewable-energy projects.",
+     "opts": [],
+     "ans": "Many communities ................ (begin) investing in renewable-energy projects. have begun",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 5,
+     "stem": "Researchers _______ (find) that evidence and context are essential when evaluating broad claims.",
+     "opts": [],
+     "ans": "Researchers ................ (find) that evidence and context are essential when evaluating broad claims. have found",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 6,
+     "stem": "Analyze how Malone changes from a young man seeking adventure partly to impress Gladys into a participant who must respond to genuine scientific and physical danger.",
+     "opts": [],
+     "ans": "Malone begins the story chasing danger largely to prove his courage to Gladys, driven more by personal desire than by any real understanding of risk; by the plateau, however, he must respond to genuine, life-threatening dangers — pterodactyl attacks, being trapped by Gomez’s betrayal — that force him to develop real courage and resourcefulness independent of any wish to impress anyone, showing authentic personal growth.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 6,
+     "stem": "Challenger is difficult, secretive, and sometimes violent. Evaluate whether the evidence across Chapters 2–5 nevertheless establishes his scientific credibility.",
+     "opts": [],
+     "ans": "Despite his poor personal conduct, the cumulative physical evidence — the sketchbook, photograph, wing fragment, and finally direct sightings of living iguanodons and pterodactyls — independently and repeatedly confirms his original claims, establishing strong scientific credibility that stands apart from, and ultimately outweighs, the reader’s or other characters’ personal dislike of him.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 6,
+     "stem": "Compare Summerlee’s skepticism before the expedition with his reaction to the prehistoric animals. What does this change suggest about responsible scientific doubt?",
+     "opts": [],
+     "ans": "Before the expedition, Summerlee firmly doubted Challenger’s claims and demanded firsthand proof; once he witnesses the prehistoric animals directly, his skepticism gives way to genuine acceptance. This change suggests that responsible scientific doubt is not stubborn, permanent rejection, but a reasonable, evidence-based position that should — and does — change when sufficient direct evidence is presented.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 6,
+     "stem": "Contrast Gomez’s betrayal with Zambo’s loyalty. How do their actions change the meaning of courage and responsibility in the expedition?",
+     "opts": [],
+     "ans": "Gomez’s betrayal, driven by personal revenge, actively endangers the entire expedition by trapping them on the plateau, while Zambo’s continued loyal support from below, despite danger and difficulty, becomes essential to their survival. Together, their contrasting actions show that courage and responsibility are ultimately defined not by strength or skill, but by whether a person’s choices support or endanger others in a crisis.",
+     "how": "stem",
+     "al": ""
+    }
+   ]
+  }
+ ],
+ "tasks": 110,
+ "copy": 108
+}

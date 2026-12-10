@@ -1,0 +1,56 @@
+{
+ "1": {
+  "Defining and non-defining relative clauses": {
+   "ex": "The teacher who marks our papers is on holiday. / Our teacher, who marks our papers, is on holiday.",
+   "diff": "This is the first rule in the lesson, so there is no earlier rule to compare with. The pair above shows the whole difference in one place: without commas the clause picks out which teacher; with commas it only adds information."
+  },
+  "who / that (people)": {
+   "ex": "The student that won the prize is my cousin. (that is fine here; who is also correct.)",
+   "diff": "The rule above was about the comma, this one is about the word. In a defining clause you may use that for a person; in a non-defining clause you may not."
+  },
+  "whom (formal)": {
+   "ex": "The author whom we interviewed writes for a science magazine.",
+   "diff": "who is the subject of its clause, whom is the object. If you can replace it with he/she use who; if you can replace it with him/her use whom."
+  },
+  "which / that (things and animals)": {
+   "ex": "The chart that shows the results is on page 12.",
+   "diff": "The rule above was about people; this one is about things and animals. which works in both kinds of clause, that only in a defining one."
+  },
+  "Sentential relative clause": {
+   "ex": "He arrived late again, which made the teacher angry.",
+   "diff": "In the rule above, which points back to one noun. Here it points back to the whole sentence before it, so you cannot replace it with that."
+  },
+  "whose (possession)": {
+   "ex": "The girl whose phone rang apologised at once.",
+   "diff": "The rules above replace a person or a thing; whose replaces a possessive: not the girl, but her phone."
+  },
+  "Relative adverbs": {
+   "ex": "This is the café where we first met. / I remember the day when we moved here.",
+   "diff": "The rules above replace a pronoun (who, which); when, where and why replace a whole prepositional phrase: in the café, on the day, for the reason."
+  },
+  "Omitting the relative pronoun": {
+   "ex": "The book I borrowed is due tomorrow. (that/which is left out because it is the object.)",
+   "diff": "You may drop the pronoun only when it is the object, as above. In every rule before this one the pronoun stayed, and it must stay when it is the subject: the book that fell, not the book fell."
+  },
+  "Reducing a relative clause to a participial phrase": {
+   "ex": "The students waiting outside are from Unit 2. (= the students who are waiting outside)",
+   "diff": "The rule above cut the pronoun and kept the verb; this one cuts the pronoun and the auxiliary too, leaving only the -ing or -ed word."
+  },
+  "Quantifier + of + whom / which": {
+   "ex": "She has two brothers, both of whom live in Cairo.",
+   "diff": "The rule above was about leaving words out; this one adds a group word (both, all, some, none) before of, which no earlier rule allowed."
+  },
+  "Preposition + relative pronoun": {
+   "ex": "The friend to whom I lent the book has returned it.",
+   "diff": "Here the preposition moves to the front with the pronoun. In the everyday version (the friend I lent the book to) the preposition stays at the end and the pronoun can be dropped."
+  },
+  "Punctuation of relative clauses": {
+   "ex": "My brother, who lives in Cairo, is a doctor. / The man who lives next door is a doctor.",
+   "diff": "The first rule in the lesson named the two kinds; this rule gives the test: commas for extra information, no commas for information you need. Never put one comma only."
+  },
+  "Combining sentences with relative clauses": {
+   "ex": "The scientist wrote the report. The report changed the policy. -> The scientist wrote the report that changed the policy.",
+   "diff": "Every rule above worked inside one sentence. This one joins two sentences, so first decide which noun the second sentence describes, then replace that noun with the right pronoun."
+  }
+ }
+}
