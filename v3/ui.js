@@ -897,3 +897,29 @@
     count();
   })(boxes[b]);}
 })();
+
+/* Peer assessment rows (Yes / No + a written comment), remembered on the device. */
+(function(){
+  var P='eng2.v2.chk.';
+  var rows=document.querySelectorAll('.ynrow');
+  for(var i=0;i<rows.length;i++){(function(row){
+    var k=row.getAttribute('data-k');
+    var btns=row.querySelectorAll('.ynb button');
+    var inp=row.querySelector('.ync input');
+    function paint(v){
+      for(var b=0;b<btns.length;b++){btns[b].className=(btns[b].getAttribute('data-v')===v)?'on':'';}
+    }
+    try{var cur=localStorage.getItem(P+k);if(cur==='y'||cur==='n')paint(cur);
+        var c=localStorage.getItem(P+k+'.c');if(c&&inp)inp.value=c;}catch(e){}
+    for(var b=0;b<btns.length;b++){(function(btn){
+      btn.addEventListener('click',function(){
+        var v=btn.getAttribute('data-v');
+        paint(v);
+        try{localStorage.setItem(P+k,v);}catch(e){}
+      });
+    })(btns[b]);}
+    if(inp){inp.addEventListener('input',function(){
+      try{localStorage.setItem(P+k+'.c',inp.value);}catch(e){}
+    });}
+  })(rows[i]);}
+})();
