@@ -525,15 +525,21 @@ if(page==='quiz'){
   var fin=document.querySelector('.sfin[data-sec]'); if(!fin)return;
   var sid=fin.getAttribute('data-sec'), tot=(D.tot&&D.tot[sid])||0;
   function paint(){
-    var S=load(), q=S.q||{}, right=0, ans=0, k;
-    for(k in D.qsec){ if(D.qsec[k]!==sid) continue; if(q[k]){ans++; if(q[k].ok)right++;} }
-    var p=tot?Math.round(right*100/tot):0;
+    var S=load(), q=S.q||{}, right=0, ans=0, scored=0, k, written=D.written||{};
+    for(k in D.qsec){
+      if(D.qsec[k]!==sid) continue;
+      if(q[k])ans++;
+      if(written[k]||(q[k]&&q[k].open))continue;
+      scored++;
+      if(q[k]&&q[k].ok)right++;
+    }
+    var p=scored?Math.round(right*100/scored):0;
     var g=fin.querySelector('[data-gr]');
-    if(g) g.textContent=ans+' / '+tot+' \u00b7 '+p+'%';
+    if(g) g.textContent=ans+' / '+tot+' answered'+(scored?' \u00b7 '+p+'% scored':'');
     var b=fin.querySelector('.sdone');
     if(b&&tot&&ans>=tot){ b.textContent='Section done'; b.classList.add('off'); }
   }
-  try{if(!window.__paint)window.__paint=paint;}catch(e){}
+  try{var prior=window.__paint;window.__paint=function(){if(prior)prior();paint();};}catch(e){}
 
   paint();
   document.addEventListener('click',function(){setTimeout(paint,60);},true);
@@ -655,7 +661,7 @@ if(page==='quiz'){
   list.parentNode.insertBefore(box,list);
   function draw(){
     var S=load(), q=S.q||{}, ids=[], id;
-    for(id in q){ if(!q[id].ok && iso(new Date(q[id].t||0))===today) ids.push(id); }
+    for(id in q){ if(q[id].ok===false && !q[id].open && iso(new Date(q[id].t||0))===today) ids.push(id); }
     if(!ids.length){ box.innerHTML=''; return; }
     ids.sort(function(a,b){return (q[b].t||0)-(q[a].t||0)});
     window.ENG.bank(function(b){

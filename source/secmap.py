@@ -35,11 +35,12 @@ def cards(path):
     try:
         s = open(path, encoding="utf-8").read()
     except FileNotFoundError:
-        return 0, []
+        return 0, [], []
     # one entry per question card: the options carry data-q too, so read the
     # article tags only
+    open_ids = re.findall(r'<article\b(?=[^>]*data-kind="open")(?=[^>]*data-q="([^"]+)")[^>]*>', s)
     return (len(re.findall(r'<div class="vw"', s)),
-            re.findall(r'<article[^>]*data-q="([^"]+)"', s))
+            re.findall(r'<article[^>]*data-q="([^"]+)"', s), open_ids)
 
 
 def fix_lesson(n):
@@ -48,21 +49,22 @@ def fix_lesson(n):
     if not os.path.exists(ip):
         return []
     h = open(ip, encoding="utf-8").read()
-    qsec, tot, drift = {}, {}, []
+    qsec, tot, drift, written = {}, {}, [], {}
     for sid in SECS:
-        nwords, ids = cards(os.path.join(d, sid + ".html"))
+        nwords, ids, opens = cards(os.path.join(d, sid + ".html"))
         if sid == "vocab":
             words = nwords
         for q in ids:
             qsec[q] = sid
         tot[sid] = len(ids)
+        written.update(dict.fromkeys(opens, 1))
 
     m = PDATA.search(h)
     if not m:
         return []
     old = json.loads(m.group(2))
     total = sum(tot.values())
-    new = {"qsec": qsec, "tot": tot, "words": words, "total": total}
+    new = {"qsec": qsec, "tot": tot, "words": words, "total": total, "written": written}
     for sid in SECS:
         if old.get("tot", {}).get(sid, 0) != tot[sid]:
             drift.append((sid, old.get("tot", {}).get(sid, 0), tot[sid]))
@@ -71,6 +73,13 @@ def fix_lesson(n):
                       "%s/%s" % (words, total)))
     body = json.dumps(new, separators=(",", ":"), ensure_ascii=False)
     h = h[:m.start(2)] + body + h[m.end(2):]
+    for sid in SECS:
+        section = os.path.join(d, sid + '.html')
+        if os.path.isfile(section):
+            page = open(section, encoding='utf-8').read()
+            new_page = PDATA.sub(lambda match: match[1] + body + match[3], page, count=1)
+            if page != new_page:
+                open(section, 'w', encoding='utf-8').write(new_page)
 
     # the visible per-section labels, same numbers
     def lrow(mm):
