@@ -26,7 +26,7 @@ for page in sorted(glob.glob(os.path.join(OUT, "exam", "*.html"))):
         total += 1
         if not ans:
             bad.append((os.path.basename(page), qid, "EMPTY", "mcq" if mcq else "open"))
-        elif not re.search(r"[A-Za-z0-9]", ans):
+        elif not re.search(r"[A-Za-z0-9\u0600-\u06FF]", ans):
             bad.append((os.path.basename(page), qid, repr(ans[:20]), "mcq" if mcq else "open"))
         elif not mcq and len(ans) < 3:
             bad.append((os.path.basename(page), qid, repr(ans[:20]), "open"))

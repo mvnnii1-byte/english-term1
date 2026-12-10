@@ -44,4 +44,5 @@ python3 audiofix.py            # every page with a word-audio button loads the s
 python3 a5143.py              # A5-14-3: the options the book prints only in Arabic
 python3 ar2.py                 # take up / overcome: the Arabic the book prints
 python3 artrans.py             # items whose options are printed only in Arabic
+python3 artrans2.py            # the four translation items as real multiple choice
 echo BUILD_OK
