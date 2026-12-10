@@ -533,6 +533,8 @@ if(page==='quiz'){
     var b=fin.querySelector('.sdone');
     if(b&&tot&&ans>=tot){ b.textContent='Section done'; b.classList.add('off'); }
   }
+  try{if(!window.__paint)window.__paint=paint;}catch(e){}
+
   paint();
   document.addEventListener('click',function(){setTimeout(paint,60);},true);
   window.addEventListener('storage',paint);
