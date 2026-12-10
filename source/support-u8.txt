@@ -1,0 +1,26 @@
+l4-grammar-b1-1 | إذا مارس المراهقون الرياضة بانتظام فإنهم ........ (الشرط الأول) | The first conditional puts “will” (or “may”) plus the base verb in the result clause.
+l4-grammar-b1-2 | لو أن المدارس قدمت دعماً صحياً أبكر لكان عدد أقل من الطلاب ........ التوتر. (experience) | An unreal past condition takes “would have” plus the past participle in the result.
+l4-grammar-b1-3 | لو كانت وسائل التواصل أقل شعبية لشعر المراهقون بضغط أقل. (feel) | The second conditional uses “would” plus the base verb for an unreal present.
+l4-grammar-b1-5 | إذا كان لديه مال كثير فسيساعد الأطفال الفقراء. (الشرط الأول) | In a first-conditional if-clause, use the present simple “has”, not “will have”.
+l4-grammar-b1-6 | سأبقى في البيت ........ كان الطقس عاصفاً. | The condition is introduced by “if” before the past subjunctive “were”.
+l4-grammar-b1-7 | لو كنت مكانك لذهبت إلى الطبيب. (be) | “If I were you” is the fixed second-conditional form.
+l4-grammar-b1-8 | أعد الكتابة باستخدام «Should»: If he has a lot of money, he will help poor children. | “Should he have” replaces “If he has” without changing the meaning.
+l4-grammar-b1-9 | أعد الكتابة باستخدام «Had»: If he had finished the report, he would have left the office. | “Had he finished” is the inverted third conditional.
+l4-grammar-b1-10 | «Unless he earns enough money» تعني: ........ earning enough money, he will have to sell his car. | “Without” plus the -ing form expresses the same missing condition as “unless”.
+l4-grammar-b2-1 | يمكنك الانضمام إلى النادي ........ تتبع قواعده. | “Provided that” introduces a condition that must be met.
+l4-grammar-b2-2 | ........ نصيحة الطبيب كان سيمرض. | “But for” means “without” and introduces the missing condition.
+l4-grammar-b2-3 | ........ تحسّن الطقس فسنخرج. | “Should” plus the subject and base verb forms a formal conditional.
+l4-grammar-b2-4 | احتفظ بمصباح في السيارة ........ انقطعت الأنوار. | “In case” means as a preparation for a possible event.
+l4-grammar-b2-5 | لن تنجح ........ تعمل بجد. | “Unless” means “if not”, so the sentence needs no other negative.
+l4-grammar-b2-6 | أعد الكتابة باستخدام «Were»: If I were sick, I would see a doctor. | “Were I sick” is the inversion of “If I were sick”.
+l4-grammar-b2-7 | أعد الكتابة باستخدام «Had»: If they had informed us, we would have come. | “Had they informed” replaces “If they had informed” in an unreal past condition.
+l4-grammar-b2-8 | أعد الكتابة باستخدام «if»: Unless you leave now, you will miss the train. | “Unless” means “if not”, so the rewrite is “If you don't leave now”.
+l4-grammar-b3-1 | إذا ........ (تدرس) بجد فستنجح. | The first conditional uses the present simple “studies” after “she”.
+l4-grammar-b3-2x | لو ........ (أكون) مكانك لاعتذرت. | The second conditional uses “were” with every subject.
+l4-grammar-b3-3 | لو ........ (غادروا) أبكر للحقوا بالقطار. | The third conditional takes the past perfect “had left” after “if”.
+l4-grammar-b3-4 | إذا خلطت الأزرق والأصفر فإنك ........ (تحصل على) الأخضر. | A general truth takes the zero conditional: present simple in both clauses.
+l4-grammar-b3-5 | أتمنى لو كان لدي غرفة أكبر. (have) | After “I wish”, an unreal present wish takes the past simple “had”.
+l4-grammar-b3-6 | ليتـه استمع إلى النصيحة أمس! (listen) | An unreal past wish after “if only” takes the past perfect “had listened”.
+l4-grammar-b3-7 | ما لم ........ (يسرع) فسيتأخر. | After “unless”, use the present simple “hurries”.
+l4-grammar-b3-8 | لو نمت أبكر لما ........ (لا أكون) متعباً الآن. | A past condition with a present result takes “would not be”.
+l4-grammar-b3-9 | أعد الكتابة باستخدام «if»: Should you need help, call me. | The inverted “Should you need” becomes “If you should need”.
