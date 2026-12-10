@@ -397,10 +397,11 @@
    lists for the lesson, with the book's own meaning shown after answering. */
 (function () {
   if (!/\/reading\.html$/.test(location.pathname)) return;
-  var box = document.querySelector('.passage');
-  if (!box) return;
-  var ps = box.querySelectorAll('p');
-  if (!ps.length) return;
+  var ps = document.querySelectorAll('.passage p');
+  var anchor = document.querySelector('.passage');
+  if (!ps.length) { ps = document.querySelectorAll('.bp'); anchor = ps.length ? ps[ps.length - 1] : null; }
+  if (!ps.length || !anchor) return;
+  var box = anchor;
 
   var st = document.createElement('style');
   st.textContent = ''
