@@ -219,3 +219,304 @@
     }
   }).catch(function () {});
 })();
+
+/* Wave 4a: three-level word review on words.html. Level 1 recognise the Arabic,
+   level 2 recall the word from the Arabic, level 3 produce it from the English
+   meaning. Everything comes from the book's own word list already on the page. */
+(function () {
+  if (!/\/words\.html$/.test(location.pathname)) return;
+  var dataEl = document.getElementById('wdata');
+  if (!dataEl) return;
+  var ALL = [];
+  try { ALL = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  ALL = ALL.filter(function (x) { return x && x.w && x.a; });
+  if (ALL.length < 8) return;
+
+  var st = document.createElement('style');
+  st.textContent = ''
+    + '#rvbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}'
+    + '#rvbar button{font:inherit;font-size:13px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:20px;padding:7px 14px;white-space:nowrap}'
+    + '#rvbar button[aria-pressed="true"]{background:#EDEDED;color:#0F0F0F;border-color:#EDEDED}'
+    + '#rvp{border:1px solid #414141;border-radius:14px;padding:16px;margin:10px 0 18px;display:none}'
+    + '#rvp.on{display:block}'
+    + '#rvp .qh{font-size:12px;color:#8A8A8A;letter-spacing:.04em;text-transform:uppercase}'
+    + '#rvp .q{font-size:20px;color:#EDEDED;margin:10px 0 4px;line-height:1.35}'
+    + '#rvp .hint{font-size:13px;color:#8A8A8A;margin-bottom:12px}'
+    + '#rvp .opts{display:grid;gap:8px;margin-top:12px}'
+    + '#rvp .opt{font:inherit;font-size:15px;text-align:left;background:transparent;color:#EDEDED;'
+    + 'border:1px solid #414141;border-radius:10px;padding:12px 14px;direction:rtl}'
+    + '#rvp .opt.right{border-color:#EDEDED;background:#1C1C1C}'
+    + '#rvp .opt.wrong{border-style:dashed;color:#8A8A8A}'
+    + '#rvp input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;background:#151515;color:#EDEDED;'
+    + 'border:1px solid #414141;border-radius:10px;padding:12px 14px;margin-top:10px}'
+    + '#rvp .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}'
+    + '#rvp .row button{font:inherit;font-size:14px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:20px;padding:9px 16px}'
+    + '#rvp .fb{font-size:14px;margin-top:12px;color:#C9C9C9;min-height:20px}'
+    + '#rvp .score{font-size:13px;color:#8A8A8A;margin-top:6px}';
+
+  var bar = document.createElement('div');
+  bar.id = 'rvbar';
+  var labels = ['1 \u00b7 Recognise', '2 \u00b7 Recall', '3 \u00b7 Produce'];
+  var p = document.createElement('div');
+  p.id = 'rvp';
+
+  var head = document.querySelector('.srch');
+  var wrap = document.querySelector('.wrap') || document.body;
+  wrap.insertBefore(bar, head || wrap.firstChild);
+  wrap.insertBefore(p, head || wrap.firstChild);
+
+  var level = 0, qs = [], at = 0, right = 0, answered = false;
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem('eng2.v2') || '{}') || {}; } catch (e) { store = {}; }
+  if (!store.rv) store.rv = { l1: 0, l2: 0, l3: 0 };
+
+  function save() { try { localStorage.setItem('eng2.v2', JSON.stringify(store)); } catch (e) {} }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function build(lv) {
+    var pool = shuffle(ALL).slice(0, 10);
+    qs = pool.map(function (w) {
+      var others = shuffle(ALL.filter(function (x) { return x.w !== w.w && x.a !== w.a; })).slice(0, 3);
+      return { w: w, others: others };
+    });
+    at = 0; right = 0;
+    render();
+  }
+
+  function render() {
+    if (at >= qs.length) return done();
+    var q = qs[at].w, o = qs[at].others;
+    answered = false;
+    var h = '';
+    if (level === 1) {
+      h += '<div class="qh">Level 1 \u00b7 ' + (at + 1) + ' of ' + qs.length + '</div>'
+        + '<div class="q">' + esc(q.w) + '</div><div class="hint">Which meaning does the book give it?</div>'
+        + '<div class="opts">';
+      shuffle([q].concat(o)).forEach(function (x) {
+        h += '<button class="opt" data-ok="' + (x.w === q.w ? '1' : '0') + '">' + esc(x.a) + '</button>';
+      });
+      h += '</div>';
+    } else if (level === 2) {
+      h += '<div class="qh">Level 2 \u00b7 ' + (at + 1) + ' of ' + qs.length + '</div>'
+        + '<div class="q" dir="rtl" style="text-align:right">' + esc(q.a) + '</div>'
+        + '<div class="hint">Write the English word.</div>'
+        + '<input id="rvin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="the word">';
+    } else {
+      h += '<div class="qh">Level 3 \u00b7 ' + (at + 1) + ' of ' + qs.length + '</div>'
+        + '<div class="q" style="font-size:16px">' + esc(q.d || q.e || '') + '</div>'
+        + '<div class="hint">Write the word the book uses for it.</div>'
+        + '<input id="rvin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="the word">';
+    }
+    h += '<div class="fb" id="rvfb"></div>'
+      + '<div class="row">' + (level === 1 ? '' : '<button id="rvck">Check</button>')
+      + '<button id="rvsh">Show answer</button>'
+      + '<button id="rvnx">Next</button></div>'
+      + '<div class="score">Best so far: level ' + level + ' \u00b7 ' + (store.rv['l' + level] || 0) + ' / 10</div>';
+    p.innerHTML = h;
+    p.classList.add('on');
+    var ins = p.querySelector('#rvin');
+    if (ins) { ins.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); }); ins.focus(); }
+    Array.prototype.forEach.call(p.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        if (answered) return;
+        answered = true;
+        if (b.getAttribute('data-ok') === '1') { b.className = 'opt right'; right++; fb('Right.'); }
+        else {
+          b.className = 'opt wrong';
+          Array.prototype.forEach.call(p.querySelectorAll('.opt'), function (o2) {
+            if (o2.getAttribute('data-ok') === '1') o2.className = 'opt right';
+          });
+          fb('The book means: ' + q.a);
+        }
+      });
+    });
+    p.querySelector('#rvck') && p.querySelector('#rvck').addEventListener('click', check);
+    p.querySelector('#rvsh').addEventListener('click', function () {
+      answered = true;
+      fb('Answer: ' + q.w + (q.a ? ' \u00b7 ' + q.a : ''));
+    });
+    p.querySelector('#rvnx').addEventListener('click', function () { at++; render(); });
+  }
+
+  function check() {
+    if (answered) return;
+    var ins = p.querySelector('#rvin');
+    if (!ins) return;
+    var got = (ins.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    var q = qs[at].w;
+    var want = (q.w || '').trim().toLowerCase();
+    if (!got) return;
+    answered = true;
+    if (got === want) { right++; fb('Right.'); }
+    else fb('Not quite. The word is: ' + q.w);
+  }
+
+  function fb(t) { var e = p.querySelector('#rvfb'); if (e) e.textContent = t; }
+
+  function done() {
+    if (right > (store.rv['l' + level] || 0)) { store.rv['l' + level] = right; save(); }
+    p.innerHTML = '<div class="qh">Level ' + level + ' \u00b7 finished</div>'
+      + '<div class="q">' + right + ' / ' + qs.length + ' right</div>'
+      + '<div class="row"><button id="rvag">Ten more</button>'
+      + (level < 3 ? '<button id="rvup">Level ' + (level + 1) + '</button>' : '')
+      + '</div>';
+    p.classList.add('on');
+    p.querySelector('#rvag').addEventListener('click', function () { build(level); });
+    var up = p.querySelector('#rvup');
+    if (up) up.addEventListener('click', function () { setLevel(level + 1); });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function setLevel(lv) {
+    level = lv;
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b, i) {
+      b.setAttribute('aria-pressed', i + 1 === lv ? 'true' : 'false');
+    });
+    build(lv);
+  }
+
+  labels.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t;
+    b.addEventListener('click', function () { setLevel(i + 1); });
+    bar.appendChild(b);
+  });
+  var hint = document.createElement('div');
+  hint.style.cssText = 'font-size:12px;color:#8A8A8A;margin:0 0 14px';
+  hint.textContent = 'Review the words in three steps: see it, recall it, produce it.';
+  bar.parentNode.insertBefore(hint, bar.nextSibling);
+  document.head.appendChild(st);
+})();
+
+/* Wave 4b: gap-fill from the reading text. The sentences are the book's own
+   sentences from this lesson; the missing words are words the book itself
+   lists for the lesson, with the book's own meaning shown after answering. */
+(function () {
+  if (!/\/reading\.html$/.test(location.pathname)) return;
+  var box = document.querySelector('.passage');
+  if (!box) return;
+  var ps = box.querySelectorAll('p');
+  if (!ps.length) return;
+
+  var st = document.createElement('style');
+  st.textContent = ''
+    + '#gfbar{margin:16px 0 6px}'
+    + '#gfbar button{font:inherit;font-size:13px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:20px;padding:8px 16px;white-space:nowrap}'
+    + '#gfp{border:1px solid #414141;border-radius:14px;padding:16px;margin:12px 0 20px;display:none}'
+    + '#gfp.on{display:block}'
+    + '#gfp .it{padding:12px 0;border-top:1px solid #262626}'
+    + '#gfp .it:first-of-type{border-top:0;padding-top:0}'
+    + '#gfp .sn{font-size:15px;color:#EDEDED;line-height:1.7}'
+    + '#gfp .sn b{letter-spacing:2px;color:#EDEDED}'
+    + '#gfp .ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}'
+    + '#gfp .ops button{font:inherit;font-size:14px;background:transparent;color:#EDEDED;border:1px solid #414141;'
+    + 'border-radius:16px;padding:7px 13px}'
+    + '#gfp .ops button.ok{background:#EDEDED;color:#0F0F0F;border-color:#EDEDED}'
+    + '#gfp .ops button.no{border-style:dashed;color:#8A8A8A}'
+    + '#gfp .fb{font-size:13px;color:#C9C9C9;margin-top:8px;min-height:18px}'
+    + '#gfp .tot{font-size:13px;color:#8A8A8A;margin-top:14px}';
+
+  var bar = document.createElement('div');
+  bar.id = 'gfbar';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Gap-fill practice';
+  bar.appendChild(btn);
+  var p = document.createElement('div');
+  p.id = 'gfp';
+  box.parentNode.insertBefore(bar, box.nextSibling);
+  box.parentNode.insertBefore(p, bar.nextSibling);
+
+  var map = null, state = [];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function norm(s) { return String(s).toLowerCase().replace(/[^a-z' -]/g, '').trim(); }
+
+  function build() {
+    var sents = [];
+    Array.prototype.forEach.call(ps, function (el) {
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!t) return;
+      t.split(/(?<=[.!?])\s+/).forEach(function (s) { if (s.split(' ').length > 7) sents.push(s); });
+    });
+    var out = [], used = {};
+    shuffle(sents).forEach(function (s) {
+      if (out.length >= 5) return;
+      var toks = s.split(' ');
+      var hits = toks.map(function (tok, i) { return { tok: tok, i: i, key: norm(tok) }; })
+        .filter(function (x) { return x.key && map[x.key] && !used[x.key]; });
+      if (!hits.length) return;
+      var pick = hits[Math.floor(Math.random() * hits.length)];
+      used[pick.key] = 1;
+      var disp = pick.tok.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, '');
+      var opts = shuffle([pick.key].concat(shuffle(Object.keys(map).filter(function (k) { return k !== pick.key && k.indexOf(' ') < 0; })).slice(0, 3)));
+      out.push({ before: toks.slice(0, pick.i).join(' '), after: toks.slice(pick.i + 1).join(' '), word: pick.key, disp: disp, opts: opts, rec: map[pick.key] });
+    });
+    state = out;
+    paint();
+  }
+
+  function paint() {
+    if (!state.length) { p.innerHTML = '<div class="sn">No practice could be built from this text.</div>'; p.classList.add('on'); return; }
+    var h = '';
+    state.forEach(function (q, n) {
+      h += '<div class="it" data-n="' + n + '"><div class="sn">' + esc(q.before) + ' <b>____</b> ' + esc(q.after) + '</div>'
+        + '<div class="ops">';
+      q.opts.forEach(function (o) { h += '<button type="button" data-w="' + esc(o) + '">' + esc(o) + '</button>'; });
+      h += '</div><div class="fb"></div></div>';
+    });
+    h += '<div class="tot" id="gftot">0 of ' + state.length + ' right</div>'
+      + '<div class="ops" style="margin-top:12px"><button type="button" id="gfnew">New set</button></div>';
+    p.innerHTML = h;
+    p.classList.add('on');
+    var got = 0, answeredN = 0;
+    Array.prototype.forEach.call(p.querySelectorAll('.it'), function (it) {
+      var n = +it.getAttribute('data-n'), q = state[n], done = false;
+      Array.prototype.forEach.call(it.querySelectorAll('.ops button'), function (b) {
+        b.addEventListener('click', function () {
+          if (done) return;
+          done = true; answeredN++;
+          var ok = b.getAttribute('data-w') === q.word;
+          if (ok) { b.className = 'ok'; got++; }
+          else {
+            b.className = 'no';
+            Array.prototype.forEach.call(it.querySelectorAll('.ops button'), function (o2) {
+              if (o2.getAttribute('data-w') === q.word) o2.className = 'ok';
+            });
+          }
+          var f = it.querySelector('.fb');
+          f.textContent = (ok ? 'Right.' : 'The book has: ' + q.disp + '.')
+            + (q.rec && q.rec.a ? ' \u00b7 ' + q.rec.a : '');
+          p.querySelector('#gftot').textContent = got + ' of ' + state.length + ' right';
+        });
+      });
+    });
+    p.querySelector('#gfnew').addEventListener('click', build);
+  }
+
+  btn.addEventListener('click', function () {
+    if (map) { build(); return; }
+    btn.textContent = 'Building\u2026';
+    fetch('vocab.html').then(function (r) { return r.text(); }).then(function (html) {
+      var d = document.createElement('div');
+      d.innerHTML = html;
+      map = {};
+      Array.prototype.forEach.call(d.querySelectorAll('.vw[data-w]'), function (c) {
+        var w = norm(c.getAttribute('data-w') || '');
+        if (!w) return;
+        var q = function (s) { var e = c.querySelector(s); return e ? (e.textContent || '').trim() : ''; };
+        map[w] = { d: q('.dfn'), a: q('.arv') };
+      });
+      btn.textContent = 'Gap-fill practice';
+      build();
+      p.scrollIntoView({ block: 'start' });
+    }).catch(function () { btn.textContent = 'Gap-fill practice'; });
+  });
+  document.head.appendChild(st);
+})();
