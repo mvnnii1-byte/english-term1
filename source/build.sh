@@ -104,6 +104,7 @@ python3 l2match.py             # L2 p24 seven-word match as tappable questions
 python3 l15printed.py          # L15: original Questions Book vocabulary exercises
 python3 openconvert.py         # restore reviewed items to the book's open-ended form
 python3 l15lesson.py           # L15 verified bilingual, non-audio lesson tasks
+python3 l15review.py           # preserve the printed review guide and word-count task
 python3 writtenq.py            # written answers count as questions, never scored
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
 rm -f out/lesson1.html

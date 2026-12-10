@@ -8,11 +8,13 @@ Two groups: word meaning (29 book words, the ten the Ministry exercises test
 leading) and synonyms/antonyms straight off the p301 table.
 """
 import os
+import json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 PAGE = os.path.join(OUT, "l15", "vocab.html")
 MARK = 'data-l15quiz'
+NOTES = json.load(open(os.path.join(HERE, 'l15-extra-notes.json'), encoding='utf-8'))
 
 # ---- group A: the book's own definitions, core ten first ------------------
 # (stem, correct option, [distractors], page, note)
@@ -142,7 +144,7 @@ def esc(t):
     return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
-def item(qid, no, stem, correct, distractors, page, note, label):
+def item(qid, no, stem, correct, distractors, page, note, label, arabic, why):
     # rotate the correct answer through the positions so it is not always first
     pos = (no - 1) % 4
     opts = list(distractors)
@@ -155,17 +157,19 @@ def item(qid, no, stem, correct, distractors, page, note, label):
             '<div class="meta"><span class="ins" dir="ltr">Q%02d</span>'
             '<span class="ins">%s</span></div>'
             '<p class="stem">%s</p>'
+            '<p class="bp" dir="rtl" lang="ar">%s<br><small dir="ltr">Our Arabic</small></p>'
             '<div class="opts">%s</div>'
             '<div class="ans" data-panel="%s">'
             '<div class="bar" dir="ltr"><span><b>%s</b></span>'
             '<span class="verdict" data-verdict="%s"></span></div>'
             '<div class="rule1">Answer from the book\u2019s word table, <span dir="ltr">%s</span>.</div>'
+            '<p class="bp"><small>Our note · Why</small><br>%s</p>'
             '<div class="more"><div class="ins">Extra \u00b7 not from the book</div>'
             '<div class="where">Our question \u00b7 %s \u00b7 %s</div></div>'
             '<button class="btn-step" data-more="%s">Steps</button>'
             '</div></article>'
-            % (qid, esc(correct), al, qid, no, label, esc(stem), o, qid,
-               esc(correct), qid, page, note, page, qid))
+            % (qid, esc(correct), al, qid, no, label, esc(stem), esc(arabic), o, qid,
+               esc(correct), qid, page, esc(why), note, page, qid))
 
 
 def build():
@@ -180,7 +184,7 @@ def build():
     for stem, correct, dis, page, note in A:
         n += 1
         out.append(item("15.vq.%d" % n, n, stem, correct, dis, page, note,
-                        "Extra \u00b7 our question"))
+                        "Extra \u00b7 our question", *NOTES[n-1]))
     out.append('</div>')
 
     b = group_b()
@@ -198,7 +202,9 @@ def build():
                 else "Which word is an antonym of <b>%s</b>?" % esc(word))
         out.append(item("15.vq.%d" % (n + m), m, stem, correct, dis, page,
                         "the book\u2019s %s for %s" % (kind, word),
-                        "Extra \u00b7 our question"))
+                        "Extra \u00b7 our question",
+                        f'اختر الكلمة {"الأقرب إلى معنى" if kind=="synonym" else "المضادة لكلمة"} «{word}».',
+                        f'The table puts “{correct}” in the {kind} column for “{word}”.'))
     out.append('</div>')
     return "".join(out)
 
