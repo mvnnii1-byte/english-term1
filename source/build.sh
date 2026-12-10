@@ -82,4 +82,6 @@ python3 checklist.py               # book checklists rendered as real checklists
 rm -f out/lesson1.html
 python3 ministryblocks.py          # ministry presentation and writing blocks (p26, p46, p93, p116)
 rm -f out/lesson1.html
+python3 unit1grammar.py             # unit 1 grammar practice page
+rm -f out/lesson1.html
 echo BUILD_OK

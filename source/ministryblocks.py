@@ -49,6 +49,12 @@ def table(headers, rows):
     b = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % c for c in r) for r in rows)
     return '<table class="tbl"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (h, b)
 
+def reflection(key, rows):
+    body = "".join('<tr><td>%s</td><td><input type="text" data-rk="%s.%d" placeholder="Your reflection"></td></tr>'
+                   % (q, key, i + 1) for i, q in enumerate(rows))
+    return ('<table class="tbl refl"><thead><tr><th>Questions</th><th>Your Reflection</th></tr></thead>'
+            '<tbody>%s</tbody></table>' % body)
+
 def part(title, ref, inner):
     return ('<div class="bpart"><div class="block-h"><span class="ins" dir="ltr">%s</span>'
             '<span class="ins">%s</span></div>%s</div>' % (title, ref, inner))
@@ -177,18 +183,88 @@ BLOCKS["l15/skills.html"] = [
                "I check spelling, punctuation, and grammar."])),
 ]
 
+
+BLOCKS["l1/reading.html"] = [
+   part("Inquiry Question", "Ministry Book · p14",
+        p("What does it mean to live well in a complex world?",
+          "Look at the diagram and answer.",
+          "<b>Living well</b> — the four elements of the diagram: maintaining physical well-being · developing responsible habits · social connection · coping positively with stress.",
+          "<b>Explain</b> — What message does the diagram give about balance?",
+          "<b>Analyze</b> — Which element in the diagram do you think has the greatest impact on overall well-being?",
+          "<b>Evaluate</b> — How far do you agree that all the elements in the diagram are equally important?",
+          "Look at the picture and discuss the question.",
+          "<b>What does having a healthy lifestyle look like?</b>")),
+]
+BLOCKS["l1/skills.html"].extend([
+   part("Speaking — Discussion Questions in groups", "Ministry Book · p20",
+        p("<b>Analyze</b> — How does the writer\\u2019s purpose affect the language choices they make?",
+          "<b>Analyze</b> — Can the same information be presented differently depending on the audience? Give an example.",
+          "<b>Evaluation</b> — To what extent does social media create unrealistic expectations about lifestyle and identity? Justify your position with reasons and examples from your own observations.")),
+   part("Self-Reflection", "Ministry Book · p20",
+        reflection("l1.skills.m20",
+                   ["What new vocabulary did you learn in this section?",
+                    "Which skill (identifying bias, analyzing language, evaluating arguments) do you feel most confident in?",
+                    "Which skill do you need more practice with?",
+                    "How can you apply what you\\u2019ve learned about media literacy to your daily life?",
+                    "What questions do you still have about social media and self-image?",
+                    "How would you know you have improved your media literacy skills?"])),
+])
+BLOCKS["l3/reading.html"] = [
+   part("Section B 1.3 — Whose Responsibility Is It?", "Ministry Book · p28",
+        p("Who is responsible for the way we live?",
+          "People have different opinions about who is responsible for a person\\u2019s lifestyle and well-being. Some believe that individuals should make their own healthy choices and take control of their habits. Others argue that family, society, money, and social media strongly influence people\\u2019s decisions. The article explores different perspectives on responsibility, well-being, and the factors that shape human behavior and identity.")
+        + table(["Personal Choices", "Family & Upbringing", "Society & Media"],
+                [["diet, exercise, sleep, habits", "values, routines, role models", "advertising, culture, peer pressure"]])
+        + p("<b>Inquiry Question:</b> What factors might affect a person\\u2019s ability to live a healthy life?",
+            "<b>Discussion in pairs</b>",
+            "<b>Explain</b> — What does \\u201ctaking responsibility for your life\\u201d mean to you?",
+            "<b>Analyze</b> — Look at the table above. Which factor do you think has the greatest influence over how we live?",
+            "<b>Evaluate</b> — How far do personal choices shape human behavior and identity?")),
+   part("Brainstorming", "Ministry Book · p28 (printed in the margin)",
+        p("<b>Brainstorm : Responsibility</b>",
+          "1. In 2 minutes, write as many words or short ideas as possible about \\u201cresponsibility\\u201d.",
+          "2. Group your ideas in categories (e.g. personal, school ...).",
+          "3. Share with a partner and explain one idea.")),
+]
+BLOCKS["l3/skills.html"] = [
+   part("Speaking — Small-Group Discussion", "Ministry Book · p32",
+        p("To what extent is it fair to hold individuals responsible for their own poor health choices? Consider factors such as access to resources, education, and social influence. Take a position, explain your reasoning, and support your view with examples.")),
+   part("Presentation Task", "Ministry Book · p32",
+        p("Choose ONE perspective on responsibility and create an individual presentation :",
+          "Explain whether you agree that this perspective best explains responsibility for health using (a claim + reason + evidence).",
+          "Include an opposing view and explain how the debate relates to personal or social identity.")),
+   part("Writing Task", "Ministry Book · p32",
+        p("To what extent is personal responsibility important in maintaining a healthy lifestyle?",
+          "Write an analytical paragraph of (150-180) words. Use ideas from the text to support your answer using:",
+          "I believe that ...... . \\u00b7 The text shows that ...... . \\u00b7 Therefore, ...... . \\u00b7 It\\u2019s suggested that ...... . \\u00b7 This is because ...... . \\u00b7 However, ...... . \\u00b7 It\\u2019s argued that ...... .")
+        + '<textarea class="wans" rows="6" placeholder="Write your paragraph here"></textarea>'),
+]
+BLOCKS["l4/grammar.html"] = [
+   part("Grammar in Context", "Ministry Book · p35",
+        p("<b>A. Complete the sentences with \\u201cif\\u201d conditionals.</b>",
+          "1. If teenagers exercise regularly, they ............ .",
+          "2. If schools had offered health support earlier, fewer students ............ stress.",
+          "3. If social media were less popular, teenagers ............ less pressure.")),
+   part("Write THREE sentences", "Ministry Book · p35",
+        p("<b>B. Write THREE sentences about mental health in school life. Use conditional forms.</b>")
+        + '<textarea class="wans" rows="6" placeholder="Write your three sentences here"></textarea>'),
+]
+
 for rel, parts in BLOCKS.items():
     f = os.path.join(OUT, rel)
     s = open(f, encoding="utf-8").read()
-    key = rel.split("/")[0]
-    if 'data-chk="%s.skills.m' % key in s:
-        print("ministryblocks: %s already has its ministry blocks" % rel); continue
     anchor = '<div class="nextbar">'
     if anchor not in s:
         print("ministryblocks: no anchor on", rel); continue
-    html = "".join(parts)
-    s = s.replace(anchor, html + anchor, 1)
-    if ".chkrow{" not in s:
-        s = s.replace("</style>", CSS + "</style>", 1)
-    open(f, "w", encoding="utf-8").write(s)
-    print("ministryblocks: %s -> %d blocks" % (rel, len(parts)))
+    added = 0
+    for html in parts:
+        h = re.search(r'<span class="ins" dir="ltr">(.*?)</span><span class="ins">(.*?)</span>', html, re.S)
+        if h and h.group(0) in s:
+            continue
+        s = s.replace(anchor, html + anchor, 1)
+        added += 1
+    if added:
+        if ".chkrow{" not in s:
+            s = s.replace("</style>", CSS + "</style>", 1)
+        open(f, "w", encoding="utf-8").write(s)
+        print("ministryblocks: %s -> %d new blocks" % (rel, added))
