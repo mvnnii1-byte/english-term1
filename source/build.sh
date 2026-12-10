@@ -74,4 +74,6 @@ python3 unit5form.py             # unit 5: the ministry exercises back in their 
 rm -f out/lesson1.html
 python3 unit5match.py            # unit 5: the vocabulary match restored
 rm -f out/lesson1.html
+python3 drilllabel.py              # 67 site-authored practice sentences labelled
+rm -f out/lesson1.html
 echo BUILD_OK
