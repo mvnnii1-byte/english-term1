@@ -28,6 +28,8 @@ def main():
             found[m[2]] += 1
             printed, cards = int(m[4]), len(set(ARTICLE.findall(piece)))
             label = f'{printed} printed prompts · {cards} online answer ' + ('box' if cards == 1 else 'boxes')
+            if lesson == 'l1' and m[2] == 'Error Correction (Spot the Mistake)':
+                label += ' · 9 self-check cards above'
             parts[i] = piece[:m.start(3)] + ' data-print-online' + m[3] + label + piece[m.start(5):]
             print(f'groupcounts: {lesson} / {m[2]}: {label}')
         if found != Counter(wanted):

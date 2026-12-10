@@ -1309,5 +1309,53 @@
     "exercise": "JRE Essay Questions: Brand Culture - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
     "site": "l14/skills.html",
     "model": "Claim: Brands create our preferences to a large extent. Reason: This is because companies build feelings and ideas, not only products. Evidence: The text says a brand is a set of feelings and ideas, and that companies spend more on emotional storytelling than on describing what their products do. Explanation: This suggests that advertising shapes what we like. Conclusion: Therefore, our preferences are strongly influenced by brands, though personal taste still matters."
+  },
+  "8.skills.1": {
+    "book": "Questions Book",
+    "ref": "Q 2.4.7.1",
+    "page": "160",
+    "exercise": "JRE Essay Questions: Not Exactly a Relaxing Day - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l8/skills.html",
+    "model": "Claim: I largely agree. Reason: This is because effort teaches us what we can really do. Evidence: In the text, the narrator wanted to give up, yet he kept going and felt a strong sense of achievement. Explanation: This suggests that difficulty can turn an ordinary day into a meaningful one. Conclusion: Therefore, we should sometimes push ourselves, as long as it is safe."
+  },
+  "8.skills.2": {
+    "book": "Questions Book",
+    "ref": "Q 2.4.7.2",
+    "page": "160",
+    "exercise": "JRE Essay Questions: Not Exactly a Relaxing Day - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l8/skills.html",
+    "model": "Claim: The narrator kept going because of pride and curiosity. Reason: This is because he did not want to admit defeat and he wanted to know if he could finish. Evidence: The text says it was perhaps pride, and also that he was genuinely curious whether he could finish; step by step, he kept going. Explanation: This suggests that his inner motivation was stronger than his tiredness. Conclusion: Therefore, he continued and discovered that he was more capable than he thought."
+  },
+  "9.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 3.1.7.4",
+    "page": "181",
+    "exercise": "JRE Essay Questions: Sites of Memory - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l9/skills.html",
+    "model": "Claim: Yes, a site of memory should belong to everyone. Reason: This is because it carries the shared identity of a nation. Evidence: The text asks, if a site of memory belongs to everyone, how should it be understood and whose voices should shape the way it is told. Explanation: This suggests that many voices should take part in telling the story. Conclusion: Therefore, sites of memory belong to everyone, and everyone shares the responsibility to protect and explain them."
+  },
+  "13.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 4.1.7.4",
+    "page": "246",
+    "exercise": "JRE Essay Questions: Food Waste - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l13/skills.html",
+    "model": "Claim: Yes, generosity can lead to food waste. Reason: This is because people may prepare more than they need to welcome guests. Evidence: The text says during Ramadan some families prepare a large amount of food to express generosity, and poor planning can lead to more food than needed. Explanation: This suggests that a good tradition needs good planning. Conclusion: Therefore, generosity is valuable, but it should be planned."
+  },
+  "17.skills.4": {
+    "book": "Questions Book",
+    "ref": "Q 5.1.7.4",
+    "page": "308",
+    "exercise": "JRE Essay Questions: The Greenhouse Effect - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l17/skills.html",
+    "model": "Claim: Yes, immediate action is necessary. Reason: This is because the effects are already happening and getting worse. Evidence: The text says scientists predict that without immediate action, sea levels could rise by up to one meter by 2100, making hundreds of millions of people homeless. Explanation: This suggests that waiting makes the damage larger and harder to repair. Conclusion: Therefore, action must start now."
+  },
+  "5.skills.3": {
+    "book": "Questions Book",
+    "ref": "Q 2.1.7.3",
+    "page": "107",
+    "exercise": "JRE Essay Questions: Screen Time and Young People - Answer with JRE: J = Justify (state your opinion), R = Reasoning (explain why), E = Evidence or Example (from the text or from real life).",
+    "site": "l5/skills.html",
+    "model": "Claim: Short breaks in nature help, but they are not enough on their own. Reason: This is because they reduce stress quickly, while deeper problems need a full healthy routine. Evidence: The text says even short periods in nature or physical activity can significantly reduce stress and restore mental focus. Explanation: This suggests that nature is a fast and simple first step toward balance. Conclusion: Therefore, short breaks are very useful, but they work best with other healthy habits."
   }
 }
