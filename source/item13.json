@@ -1,0 +1,2116 @@
+[
+ {
+  "site": "أبدًا",
+  "status": "ok",
+  "pages": [
+   16,
+   200
+  ]
+ },
+ {
+  "site": "أثرًا",
+  "status": "ok",
+  "pages": [
+   182
+  ]
+ },
+ {
+  "site": "أحكامًا",
+  "status": "ok",
+  "pages": [
+   124
+  ]
+ },
+ {
+  "site": "أخيرًا",
+  "status": "ok",
+  "pages": [
+   35,
+   157
+  ]
+ },
+ {
+  "site": "أمرًا",
+  "status": "ok",
+  "pages": [
+   90
+  ]
+ },
+ {
+  "site": "إضافيًا",
+  "status": "ok",
+  "pages": [
+   143
+  ]
+ },
+ {
+  "site": "ابقَ",
+  "status": "diff",
+  "variants": [
+   "ابق"
+  ],
+  "pages": [
+   17,
+   360
+  ]
+ },
+ {
+  "site": "اسمًا",
+  "status": "ok",
+  "pages": [
+   44,
+   78,
+   247,
+   290
+  ]
+ },
+ {
+  "site": "المسلَّم",
+  "status": "diff",
+  "variants": [
+   "المسلّم"
+  ],
+  "pages": [
+   258,
+   260
+  ]
+ },
+ {
+  "site": "المسّلم",
+  "status": "ok",
+  "pages": [
+   258,
+   260
+  ]
+ },
+ {
+  "site": "المقدّمة",
+  "status": "ok",
+  "pages": [
+   247
+  ]
+ },
+ {
+  "site": "باقيًا",
+  "status": "ok",
+  "pages": [
+   182
+  ]
+ },
+ {
+  "site": "بحتًا",
+  "status": "ok",
+  "pages": [
+   258,
+   260
+  ]
+ },
+ {
+  "site": "بحًتا",
+  "status": "ok",
+  "pages": [
+   258,
+   260
+  ]
+ },
+ {
+  "site": "بدلًا",
+  "status": "ok",
+  "pages": [
+   44,
+   57
+  ]
+ },
+ {
+  "site": "بعيدًا",
+  "status": "ok",
+  "pages": [
+   12,
+   245
+  ]
+ },
+ {
+  "site": "بلاغًا",
+  "status": "notfound"
+ },
+ {
+  "site": "تأمّل",
+  "status": "ok",
+  "pages": [
+   33,
+   157
+  ]
+ },
+ {
+  "site": "تبنّي",
+  "status": "ok",
+  "pages": [
+   330
+  ]
+ },
+ {
+  "site": "تجمّع",
+  "status": "notfound"
+ },
+ {
+  "site": "تحدٍّ",
+  "status": "ok",
+  "pages": [
+   9,
+   59,
+   83,
+   86
+  ]
+ },
+ {
+  "site": "تحمّض",
+  "status": "ok",
+  "pages": [
+   312,
+   313
+  ]
+ },
+ {
+  "site": "تحوّط",
+  "status": "ok",
+  "pages": [
+   3
+  ]
+ },
+ {
+  "site": "تحيُّز",
+  "status": "diff",
+  "variants": [
+   "تحيز",
+   "تحيّز"
+  ],
+  "pages": [
+   3,
+   8
+  ]
+ },
+ {
+  "site": "تحيّز",
+  "status": "ok",
+  "pages": [
+   3,
+   8
+  ]
+ },
+ {
+  "site": "تحٍّد",
+  "status": "diff",
+  "variants": [
+   "تحد",
+   "تحدٍّ",
+   "تحدّ"
+  ],
+  "pages": [
+   9,
+   59,
+   83,
+   86
+  ]
+ },
+ {
+  "site": "تصوّر",
+  "status": "ok",
+  "pages": [
+   4,
+   33,
+   109
+  ]
+ },
+ {
+  "site": "تضررًا",
+  "status": "ok",
+  "pages": [
+   317
+  ]
+ },
+ {
+  "site": "تفانٍ",
+  "status": "notfound"
+ },
+ {
+  "site": "تفّوت",
+  "status": "ok",
+  "pages": [
+   290
+  ]
+ },
+ {
+  "site": "تقريبًا",
+  "status": "ok",
+  "pages": [
+   330
+  ]
+ },
+ {
+  "site": "تكيّف",
+  "status": "ok",
+  "pages": [
+   81,
+   82,
+   83,
+   314
+  ]
+ },
+ {
+  "site": "تكّش",
+  "status": "ok",
+  "pages": [
+   123,
+   209,
+   212,
+   214
+  ]
+ },
+ {
+  "site": "تماماً",
+  "status": "ok",
+  "pages": [
+   5,
+   12,
+   108,
+   158
+  ]
+ },
+ {
+  "site": "تمامًا",
+  "status": "ok",
+  "pages": [
+   5,
+   12,
+   108,
+   158
+  ]
+ },
+ {
+  "site": "توقّع",
+  "status": "ok",
+  "pages": [
+   4,
+   78,
+   153,
+   156
+  ]
+ },
+ {
+  "site": "تُحفظ",
+  "status": "ok",
+  "pages": [
+   12,
+   193,
+   209,
+   211
+  ]
+ },
+ {
+  "site": "تُستخدم",
+  "status": "ok",
+  "pages": [
+   45,
+   319
+  ]
+ },
+ {
+  "site": "تُلزم",
+  "status": "notfound"
+ },
+ {
+  "site": "جدًا",
+  "status": "ok",
+  "pages": [
+   158,
+   195
+  ]
+ },
+ {
+  "site": "جدّ",
+  "status": "diff",
+  "variants": [
+   "جد",
+   "جدً"
+  ],
+  "pages": [
+   20,
+   36,
+   61,
+   63
+  ]
+ },
+ {
+  "site": "جذريًّا",
+  "status": "diff",
+  "variants": [
+   "جذريًا"
+  ],
+  "pages": [
+   226
+  ]
+ },
+ {
+  "site": "جنًبا",
+  "status": "ok",
+  "pages": [
+   33,
+   223,
+   224
+  ]
+ },
+ {
+  "site": "جهدًا",
+  "status": "ok",
+  "pages": [
+   143
+  ]
+ },
+ {
+  "site": "جيدًا",
+  "status": "ok",
+  "pages": [
+   34,
+   40,
+   68
+  ]
+ },
+ {
+  "site": "حاليًا",
+  "status": "ok",
+  "pages": [
+   330
+  ]
+ },
+ {
+  "site": "حامٍ",
+  "status": "notfound"
+ },
+ {
+  "site": "حرفيًا",
+  "status": "ok",
+  "pages": [
+   124
+  ]
+ },
+ {
+  "site": "حسّاس",
+  "status": "diff",
+  "variants": [
+   "حساس"
+  ],
+  "pages": [
+   2,
+   7,
+   40,
+   154
+  ]
+ },
+ {
+  "site": "حقيقيًا",
+  "status": "ok",
+  "pages": [
+   294
+  ]
+ },
+ {
+  "site": "حقًا",
+  "status": "ok",
+  "pages": [
+   60,
+   90,
+   140,
+   279
+  ]
+ },
+ {
+  "site": "حيًّا",
+  "status": "ok",
+  "pages": [
+   12,
+   33,
+   65,
+   68
+  ]
+ },
+ {
+  "site": "حيّ",
+  "status": "ok",
+  "pages": [
+   3,
+   4,
+   6,
+   8
+  ]
+ },
+ {
+  "site": "حُكمي",
+  "status": "notfound"
+ },
+ {
+  "site": "حّول",
+  "status": "ok",
+  "pages": [
+   5,
+   12,
+   34,
+   64
+  ]
+ },
+ {
+  "site": "خاصّة",
+  "status": "diff",
+  "variants": [
+   "خاصة"
+  ],
+  "pages": [
+   47
+  ]
+ },
+ {
+  "site": "خاليًا",
+  "status": "ok",
+  "pages": [
+   279
+  ]
+ },
+ {
+  "site": "خصيصًا",
+  "status": "notfound"
+ },
+ {
+  "site": "خَجِل",
+  "status": "notfound"
+ },
+ {
+  "site": "دائمًا",
+  "status": "ok",
+  "pages": [
+   12,
+   41,
+   111,
+   128
+  ]
+ },
+ {
+  "site": "دورًا",
+  "status": "ok",
+  "pages": [
+   68
+  ]
+ },
+ {
+  "site": "دَين",
+  "status": "diff",
+  "variants": [
+   "دين",
+   "دينُ"
+  ],
+  "pages": [
+   12,
+   86,
+   180,
+   196
+  ]
+ },
+ {
+  "site": "ذهبًا",
+  "status": "ok",
+  "pages": [
+   12
+  ]
+ },
+ {
+  "site": "رئيسيًا",
+  "status": "ok",
+  "pages": [
+   68
+  ]
+ },
+ {
+  "site": "راضٍ",
+  "status": "diff",
+  "variants": [
+   "راض"
+  ],
+  "pages": [
+   2,
+   30,
+   315,
+   331
+  ]
+ },
+ {
+  "site": "ردُّه",
+  "status": "diff",
+  "variants": [
+   "رده"
+  ],
+  "pages": [
+   125
+  ]
+ },
+ {
+  "site": "رسميًا",
+  "status": "ok",
+  "pages": [
+   95,
+   109,
+   226
+  ]
+ },
+ {
+  "site": "شرحًا",
+  "status": "ok",
+  "pages": [
+   359
+  ]
+ },
+ {
+  "site": "صحيحًا",
+  "status": "ok",
+  "pages": [
+   364
+  ]
+ },
+ {
+  "site": "صُمِّم",
+  "status": "diff",
+  "variants": [
+   "صمم",
+   "صُمم"
+  ],
+  "pages": [
+   63,
+   125,
+   155,
+   159
+  ]
+ },
+ {
+  "site": "ظرفًا",
+  "status": "ok",
+  "pages": [
+   349
+  ]
+ },
+ {
+  "site": "عالميًا",
+  "status": "ok",
+  "pages": [
+   81,
+   330,
+   347
+  ]
+ },
+ {
+  "site": "عيّنة",
+  "status": "ok",
+  "pages": [
+   81
+  ]
+ },
+ {
+  "site": "عَرَض",
+  "status": "ok",
+  "pages": [
+   5,
+   7,
+   8,
+   13
+  ]
+ },
+ {
+  "site": "عُرِّف",
+  "status": "diff",
+  "variants": [
+   "عرف",
+   "عرَّف",
+   "عرّف"
+  ],
+  "pages": [
+   4,
+   65,
+   80,
+   81
+  ]
+ },
+ {
+  "site": "فاعلًا",
+  "status": "ok",
+  "pages": [
+   18,
+   20,
+   44,
+   47
+  ]
+ },
+ {
+  "site": "فرقًا",
+  "status": "ok",
+  "pages": [
+   297,
+   347,
+   361
+  ]
+ },
+ {
+  "site": "فعّال",
+  "status": "ok",
+  "pages": [
+   82,
+   128,
+   138,
+   140
+  ]
+ },
+ {
+  "site": "فكّر",
+  "status": "ok",
+  "pages": [
+   157,
+   200,
+   224,
+   347
+  ]
+ },
+ {
+  "site": "فورًا",
+  "status": "ok",
+  "pages": [
+   290,
+   291,
+   292
+  ]
+ },
+ {
+  "site": "قليلًا",
+  "status": "ok",
+  "pages": [
+   30,
+   31,
+   32,
+   41
+  ]
+ },
+ {
+  "site": "قلِق",
+  "status": "diff",
+  "variants": [
+   "قلق"
+  ],
+  "pages": [
+   9,
+   31,
+   83,
+   86
+  ]
+ },
+ {
+  "site": "قيّم",
+  "status": "ok",
+  "pages": [
+   8,
+   63,
+   67,
+   81
+  ]
+ },
+ {
+  "site": "قّيم",
+  "status": "ok",
+  "pages": [
+   8,
+   63,
+   67,
+   81
+  ]
+ },
+ {
+  "site": "كافٍ",
+  "status": "diff",
+  "variants": [
+   "كاف"
+  ],
+  "pages": [
+   32,
+   34,
+   36,
+   61
+  ]
+ },
+ {
+  "site": "كثيرًا",
+  "status": "ok",
+  "pages": [
+   143
+  ]
+ },
+ {
+  "site": "كشّاف",
+  "status": "diff",
+  "variants": [
+   "كشاف"
+  ],
+  "pages": [
+   123
+  ]
+ },
+ {
+  "site": "كليًا",
+  "status": "ok",
+  "pages": [
+   82,
+   108
+  ]
+ },
+ {
+  "site": "مؤثِّر",
+  "status": "diff",
+  "variants": [
+   "مؤثر"
+  ],
+  "pages": [
+   2,
+   4,
+   6,
+   65
+  ]
+ },
+ {
+  "site": "مؤجَّل",
+  "status": "notfound"
+ },
+ {
+  "site": "ماضٍ",
+  "status": "diff",
+  "variants": [
+   "ماض",
+   "مًاض"
+  ],
+  "pages": [
+   91,
+   108,
+   160,
+   182
+  ]
+ },
+ {
+  "site": "ماليًا",
+  "status": "ok",
+  "pages": [
+   64,
+   314
+  ]
+ },
+ {
+  "site": "متحيِّز",
+  "status": "diff",
+  "variants": [
+   "متحيز",
+   "متحيّز"
+  ],
+  "pages": [
+   3,
+   8
+  ]
+ },
+ {
+  "site": "متحيّز",
+  "status": "ok",
+  "pages": [
+   3,
+   8
+  ]
+ },
+ {
+  "site": "متحيّزة",
+  "status": "ok",
+  "pages": [
+   3,
+   8
+  ]
+ },
+ {
+  "site": "متشكّك",
+  "status": "notfound"
+ },
+ {
+  "site": "متعمَّد",
+  "status": "diff",
+  "variants": [
+   "متعمد",
+   "متعمّد"
+  ],
+  "pages": [
+   32,
+   209,
+   211
+  ]
+ },
+ {
+  "site": "متغيّر",
+  "status": "ok",
+  "pages": [
+   79
+  ]
+ },
+ {
+  "site": "متوعّك",
+  "status": "diff",
+  "variants": [
+   "متوعك"
+  ],
+  "pages": [
+   41
+  ]
+ },
+ {
+  "site": "مثالًا",
+  "status": "ok",
+  "pages": [
+   68
+  ]
+ },
+ {
+  "site": "مجانيًا",
+  "status": "ok",
+  "pages": [
+   279
+  ]
+ },
+ {
+  "site": "مجمَّع",
+  "status": "ok",
+  "pages": [
+   178,
+   179
+  ]
+ },
+ {
+  "site": "محليًا",
+  "status": "ok",
+  "pages": [
+   347
+  ]
+ },
+ {
+  "site": "مدبَّب",
+  "status": "notfound"
+ },
+ {
+  "site": "مربٍّ",
+  "status": "ok",
+  "pages": [
+   62,
+   140,
+   155,
+   258
+  ]
+ },
+ {
+  "site": "مرمَّز",
+  "status": "ok",
+  "pages": [
+   178
+  ]
+ },
+ {
+  "site": "مريحًا",
+  "status": "ok",
+  "pages": [
+   158
+  ]
+ },
+ {
+  "site": "مسبقًا",
+  "status": "ok",
+  "pages": [
+   294
+  ]
+ },
+ {
+  "site": "مستمرًّا",
+  "status": "diff",
+  "variants": [
+   "مستمرًا"
+  ],
+  "pages": [
+   297
+  ]
+ },
+ {
+  "site": "مستوٍ",
+  "status": "diff",
+  "variants": [
+   "مستو"
+  ],
+  "pages": [
+   40,
+   78,
+   80,
+   86
+  ]
+ },
+ {
+  "site": "مشجَّع",
+  "status": "ok",
+  "pages": [
+   179
+  ]
+ },
+ {
+  "site": "مشفَّر",
+  "status": "ok",
+  "pages": [
+   177,
+   178
+  ]
+ },
+ {
+  "site": "مشّفر",
+  "status": "ok",
+  "pages": [
+   177,
+   178
+  ]
+ },
+ {
+  "site": "معدَّل",
+  "status": "diff",
+  "variants": [
+   "معدل",
+   "مُعدَّل"
+  ],
+  "pages": [
+   4,
+   38,
+   312,
+   313
+  ]
+ },
+ {
+  "site": "معروفًا",
+  "status": "ok",
+  "pages": [
+   230
+  ]
+ },
+ {
+  "site": "معرّض",
+  "status": "ok",
+  "pages": [
+   194,
+   196,
+   243,
+   317
+  ]
+ },
+ {
+  "site": "معيّن",
+  "status": "diff",
+  "variants": [
+   "معين"
+  ],
+  "pages": [
+   182
+  ]
+ },
+ {
+  "site": "معًا",
+  "status": "ok",
+  "pages": [
+   16,
+   17,
+   36,
+   37
+  ]
+ },
+ {
+  "site": "مغذٍّ",
+  "status": "ok",
+  "pages": [
+   12,
+   32,
+   38,
+   62
+  ]
+ },
+ {
+  "site": "مفصَّل",
+  "status": "notfound"
+ },
+ {
+  "site": "مفعولًا",
+  "status": "ok",
+  "pages": [
+   17,
+   18,
+   281
+  ]
+ },
+ {
+  "site": "مقدمًا",
+  "status": "ok",
+  "pages": [
+   290,
+   292
+  ]
+ },
+ {
+  "site": "مقدًما",
+  "status": "ok",
+  "pages": [
+   290,
+   292
+  ]
+ },
+ {
+  "site": "مقّيد",
+  "status": "ok",
+  "pages": [
+   209,
+   211
+  ]
+ },
+ {
+  "site": "ملوَّن",
+  "status": "ok",
+  "pages": [
+   91,
+   209,
+   210,
+   294
+  ]
+ },
+ {
+  "site": "ملّونة",
+  "status": "ok",
+  "pages": [
+   209
+  ]
+ },
+ {
+  "site": "مهمًا",
+  "status": "ok",
+  "pages": [
+   45,
+   230
+  ]
+ },
+ {
+  "site": "موثَّق",
+  "status": "ok",
+  "pages": [
+   34,
+   40,
+   224
+  ]
+ },
+ {
+  "site": "موجّه",
+  "status": "ok",
+  "pages": [
+   79
+  ]
+ },
+ {
+  "site": "مُثقل",
+  "status": "ok",
+  "pages": [
+   82
+  ]
+ },
+ {
+  "site": "مُحرَّف",
+  "status": "diff",
+  "variants": [
+   "محرف"
+  ],
+  "pages": [
+   125,
+   183
+  ]
+ },
+ {
+  "site": "مُحفّز",
+  "status": "ok",
+  "pages": [
+   83
+  ]
+ },
+ {
+  "site": "مُرضٍ",
+  "status": "notfound"
+ },
+ {
+  "site": "مُساءَل",
+  "status": "ok",
+  "pages": [
+   64
+  ]
+ },
+ {
+  "site": "مُستجيب",
+  "status": "notfound"
+ },
+ {
+  "site": "مُستهان",
+  "status": "ok",
+  "pages": [
+   31
+  ]
+ },
+ {
+  "site": "مُشبع",
+  "status": "diff",
+  "variants": [
+   "مشبع",
+   "مٍُشبع"
+  ],
+  "pages": [
+   107,
+   109
+  ]
+ },
+ {
+  "site": "مُصنَّع",
+  "status": "ok",
+  "pages": [
+   31
+  ]
+ },
+ {
+  "site": "مُضعِف",
+  "status": "ok",
+  "pages": [
+   58
+  ]
+ },
+ {
+  "site": "مُعدَّل",
+  "status": "ok",
+  "pages": [
+   4,
+   38,
+   312,
+   313
+  ]
+ },
+ {
+  "site": "مُغلوب",
+  "status": "notfound"
+ },
+ {
+  "site": "مُفلتَر",
+  "status": "notfound"
+ },
+ {
+  "site": "مُلحّ",
+  "status": "diff",
+  "variants": [
+   "ملح"
+  ],
+  "pages": [
+   91,
+   109,
+   141,
+   180
+  ]
+ },
+ {
+  "site": "مُنتقاة",
+  "status": "ok",
+  "pages": [
+   12
+  ]
+ },
+ {
+  "site": "مُنهك",
+  "status": "ok",
+  "pages": [
+   36,
+   153,
+   155
+  ]
+ },
+ {
+  "site": "مُنهِك",
+  "status": "diff",
+  "variants": [
+   "منهك",
+   "مُنهك"
+  ],
+  "pages": [
+   36,
+   153,
+   155
+  ]
+ },
+ {
+  "site": "نادرًا",
+  "status": "ok",
+  "pages": [
+   158
+  ]
+ },
+ {
+  "site": "نغيّر",
+  "status": "ok",
+  "pages": [
+   145,
+   297,
+   363,
+   364
+  ]
+ },
+ {
+  "site": "نفسيًا",
+  "status": "ok",
+  "pages": [
+   86
+  ]
+ },
+ {
+  "site": "نفسّر",
+  "status": "diff",
+  "variants": [
+   "نفسر"
+  ],
+  "pages": [
+   33
+  ]
+ },
+ {
+  "site": "نُصب",
+  "status": "ok",
+  "pages": [
+   179
+  ]
+ },
+ {
+  "site": "واحدًا",
+  "status": "ok",
+  "pages": [
+   44,
+   47,
+   213
+  ]
+ },
+ {
+  "site": "واعٍ",
+  "status": "diff",
+  "variants": [
+   "واع"
+  ],
+  "pages": [
+   40,
+   247,
+   260,
+   328
+  ]
+ },
+ {
+  "site": "وتصرّف",
+  "status": "ok",
+  "pages": [
+   347
+  ]
+ },
+ {
+  "site": "وتكوّن",
+  "status": "ok",
+  "pages": [
+   334
+  ]
+ },
+ {
+  "site": "وسمًا",
+  "status": "ok",
+  "pages": [
+   228
+  ]
+ },
+ {
+  "site": "وضوحًا",
+  "status": "ok",
+  "pages": [
+   45
+  ]
+ },
+ {
+  "site": "وقتًا",
+  "status": "ok",
+  "pages": [
+   9,
+   35,
+   38,
+   109
+  ]
+ },
+ {
+  "site": "ونغيّر",
+  "status": "ok",
+  "pages": [
+   363
+  ]
+ },
+ {
+  "site": "ونقدّم",
+  "status": "ok",
+  "pages": [
+   95
+  ]
+ },
+ {
+  "site": "يبدّل",
+  "status": "ok",
+  "pages": [
+   45,
+   57
+  ]
+ },
+ {
+  "site": "يبلّغ",
+  "status": "ok",
+  "pages": [
+   81,
+   108
+  ]
+ },
+ {
+  "site": "يتبنّى",
+  "status": "ok",
+  "pages": [
+   10,
+   80
+  ]
+ },
+ {
+  "site": "يتطوّع",
+  "status": "diff",
+  "variants": [
+   "يتطوع"
+  ],
+  "pages": [
+   38,
+   64,
+   124,
+   127
+  ]
+ },
+ {
+  "site": "يحدِّد",
+  "status": "diff",
+  "variants": [
+   "يحدد",
+   "يحدّد"
+  ],
+  "pages": [
+   59,
+   80,
+   90,
+   145
+  ]
+ },
+ {
+  "site": "يحدّث",
+  "status": "ok",
+  "pages": [
+   9,
+   248,
+   282,
+   315
+  ]
+ },
+ {
+  "site": "يحذّر",
+  "status": "ok",
+  "pages": [
+   362
+  ]
+ },
+ {
+  "site": "يحرِّف",
+  "status": "diff",
+  "variants": [
+   "يحرّف"
+  ],
+  "pages": [
+   211
+  ]
+ },
+ {
+  "site": "يحوِّل",
+  "status": "diff",
+  "variants": [
+   "يحوّل"
+  ],
+  "pages": [
+   5,
+   223,
+   226,
+   228
+  ]
+ },
+ {
+  "site": "يحوّل",
+  "status": "ok",
+  "pages": [
+   5,
+   223,
+   226,
+   228
+  ]
+ },
+ {
+  "site": "يدّعي",
+  "status": "ok",
+  "pages": [
+   7,
+   210
+  ]
+ },
+ {
+  "site": "يرتّب",
+  "status": "ok",
+  "pages": [
+   79,
+   124,
+   198,
+   263
+  ]
+ },
+ {
+  "site": "يردّ",
+  "status": "diff",
+  "variants": [
+   "يرد"
+  ],
+  "pages": [
+   345
+  ]
+ },
+ {
+  "site": "يركّب",
+  "status": "ok",
+  "pages": [
+   360
+  ]
+ },
+ {
+  "site": "يرمِّم",
+  "status": "diff",
+  "variants": [
+   "يرمّم"
+  ],
+  "pages": [
+   193,
+   196
+  ]
+ },
+ {
+  "site": "يروِّج",
+  "status": "diff",
+  "variants": [
+   "يروّج"
+  ],
+  "pages": [
+   62,
+   209,
+   211
+  ]
+ },
+ {
+  "site": "يروّج",
+  "status": "ok",
+  "pages": [
+   62,
+   209,
+   211
+  ]
+ },
+ {
+  "site": "يرّمم",
+  "status": "ok",
+  "pages": [
+   193,
+   196
+  ]
+ },
+ {
+  "site": "يرّوج",
+  "status": "ok",
+  "pages": [
+   62,
+   209,
+   211
+  ]
+ },
+ {
+  "site": "يسخّر",
+  "status": "ok",
+  "pages": [
+   331
+  ]
+ },
+ {
+  "site": "يشجّع",
+  "status": "ok",
+  "pages": [
+   62,
+   83,
+   362
+  ]
+ },
+ {
+  "site": "يشغّل",
+  "status": "ok",
+  "pages": [
+   277,
+   279,
+   331
+  ]
+ },
+ {
+  "site": "يشفِّر",
+  "status": "diff",
+  "variants": [
+   "يشفّر"
+  ],
+  "pages": [
+   180
+  ]
+ },
+ {
+  "site": "يشكّل",
+  "status": "ok",
+  "pages": [
+   64,
+   361
+  ]
+ },
+ {
+  "site": "يشوِّه",
+  "status": "diff",
+  "variants": [
+   "يشوّه"
+  ],
+  "pages": [
+   211
+  ]
+ },
+ {
+  "site": "يصفّي",
+  "status": "ok",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "site": "يصنّف",
+  "status": "ok",
+  "pages": [
+   79,
+   124
+  ]
+ },
+ {
+  "site": "يضمّن",
+  "status": "ok",
+  "pages": [
+   68,
+   179,
+   195
+  ]
+ },
+ {
+  "site": "يضيّق",
+  "status": "ok",
+  "pages": [
+   315
+  ]
+ },
+ {
+  "site": "يطوّر",
+  "status": "ok",
+  "pages": [
+   109,
+   195
+  ]
+ },
+ {
+  "site": "يعبّر",
+  "status": "ok",
+  "pages": [
+   6
+  ]
+ },
+ {
+  "site": "يعدّل",
+  "status": "ok",
+  "pages": [
+   10
+  ]
+ },
+ {
+  "site": "يعرّف",
+  "status": "ok",
+  "pages": [
+   81
+  ]
+ },
+ {
+  "site": "يعزّز",
+  "status": "ok",
+  "pages": [
+   8,
+   32,
+   211
+  ]
+ },
+ {
+  "site": "يعطّل",
+  "status": "notfound"
+ },
+ {
+  "site": "يعلّق",
+  "status": "ok",
+  "pages": [
+   9,
+   359
+  ]
+ },
+ {
+  "site": "يعلّم",
+  "status": "ok",
+  "pages": [
+   30,
+   61,
+   127
+  ]
+ },
+ {
+  "site": "يعوّض",
+  "status": "diff",
+  "variants": [
+   "يعوض"
+  ],
+  "pages": [
+   84
+  ]
+ },
+ {
+  "site": "يغيِّر",
+  "status": "diff",
+  "variants": [
+   "يغير",
+   "يغيّر"
+  ],
+  "pages": [
+   5,
+   57,
+   62,
+   109
+  ]
+ },
+ {
+  "site": "يفرّغ",
+  "status": "ok",
+  "pages": [
+   82
+  ]
+ },
+ {
+  "site": "يفسِّر",
+  "status": "notfound"
+ },
+ {
+  "site": "يقدّر",
+  "status": "ok",
+  "pages": [
+   177,
+   179
+  ]
+ },
+ {
+  "site": "يقدّم",
+  "status": "ok",
+  "pages": [
+   12,
+   82,
+   182,
+   243
+  ]
+ },
+ {
+  "site": "يقصّر",
+  "status": "notfound"
+ },
+ {
+  "site": "يقلّل",
+  "status": "ok",
+  "pages": [
+   33,
+   41,
+   84,
+   109
+  ]
+ },
+ {
+  "site": "يقّدر",
+  "status": "ok",
+  "pages": [
+   177,
+   179
+  ]
+ },
+ {
+  "site": "يكرِّس",
+  "status": "diff",
+  "variants": [
+   "يكرّس"
+  ],
+  "pages": [
+   180
+  ]
+ },
+ {
+  "site": "يكيّف",
+  "status": "ok",
+  "pages": [
+   35
+  ]
+ },
+ {
+  "site": "يمثِّل",
+  "status": "diff",
+  "variants": [
+   "يمثل",
+   "يمثّل"
+  ],
+  "pages": [
+   180,
+   215
+  ]
+ },
+ {
+  "site": "يمكّن",
+  "status": "ok",
+  "pages": [
+   16,
+   18,
+   37,
+   47
+  ]
+ },
+ {
+  "site": "يموّل",
+  "status": "ok",
+  "pages": [
+   64
+  ]
+ },
+ {
+  "site": "يميّز",
+  "status": "ok",
+  "pages": [
+   209,
+   211,
+   214
+  ]
+ },
+ {
+  "site": "يمّيز",
+  "status": "ok",
+  "pages": [
+   209,
+   211,
+   214
+  ]
+ },
+ {
+  "site": "ينشّط",
+  "status": "ok",
+  "pages": [
+   124
+  ]
+ },
+ {
+  "site": "ينظّم",
+  "status": "diff",
+  "variants": [
+   "ينظم"
+  ],
+  "pages": [
+   8
+  ]
+ },
+ {
+  "site": "يهدّئ",
+  "status": "ok",
+  "pages": [
+   38
+  ]
+ },
+ {
+  "site": "يوجّه",
+  "status": "ok",
+  "pages": [
+   155
+  ]
+ },
+ {
+  "site": "يوسّع",
+  "status": "ok",
+  "pages": [
+   138,
+   140
+  ]
+ },
+ {
+  "site": "يولّد",
+  "status": "ok",
+  "pages": [
+   330
+  ]
+ },
+ {
+  "site": "يومًا",
+  "status": "ok",
+  "pages": [
+   86
+  ]
+ },
+ {
+  "site": "يُبلغ",
+  "status": "ok",
+  "pages": [
+   81,
+   108
+  ]
+ },
+ {
+  "site": "يُثبت",
+  "status": "ok",
+  "pages": [
+   59
+  ]
+ },
+ {
+  "site": "يُجبر",
+  "status": "ok",
+  "pages": [
+   141,
+   143,
+   292
+  ]
+ },
+ {
+  "site": "يُحدث",
+  "status": "ok",
+  "pages": [
+   9,
+   248,
+   282,
+   315
+  ]
+ },
+ {
+  "site": "يُحصى",
+  "status": "diff",
+  "variants": [
+   "يحصى"
+  ],
+  "pages": [
+   314
+  ]
+ },
+ {
+  "site": "يُدخل",
+  "status": "ok",
+  "pages": [
+   60,
+   317
+  ]
+ },
+ {
+  "site": "يُرتَّب",
+  "status": "ok",
+  "pages": [
+   79,
+   124,
+   198,
+   263
+  ]
+ },
+ {
+  "site": "يُستخدم",
+  "status": "ok",
+  "pages": [
+   44
+  ]
+ },
+ {
+  "site": "يُستمد",
+  "status": "diff",
+  "variants": [
+   "يستمد"
+  ],
+  "pages": [
+   80
+  ]
+ },
+ {
+  "site": "يُسهم",
+  "status": "notfound"
+ },
+ {
+  "site": "يُصرّ",
+  "status": "notfound"
+ },
+ {
+  "site": "يُطلب",
+  "status": "ok",
+  "pages": [
+   81,
+   83,
+   86,
+   246
+  ]
+ },
+ {
+  "site": "يُطلق",
+  "status": "ok",
+  "pages": [
+   30,
+   33,
+   315
+  ]
+ },
+ {
+  "site": "يُظهر",
+  "status": "ok",
+  "pages": [
+   59,
+   198
+  ]
+ },
+ {
+  "site": "يُغيّر",
+  "status": "diff",
+  "variants": [
+   "يغير",
+   "يغيّر"
+  ],
+  "pages": [
+   5,
+   57,
+   62,
+   109
+  ]
+ },
+ {
+  "site": "يُقاس",
+  "status": "ok",
+  "pages": [
+   141
+  ]
+ },
+ {
+  "site": "يُقيِّد",
+  "status": "diff",
+  "variants": [
+   "يقيّد"
+  ],
+  "pages": [
+   61
+  ]
+ },
+ {
+  "site": "يُقيّم",
+  "status": "diff",
+  "variants": [
+   "يقيم",
+   "يقيّم"
+  ],
+  "pages": [
+   8,
+   63,
+   67,
+   122
+  ]
+ },
+ {
+  "site": "يُلهم",
+  "status": "ok",
+  "pages": [
+   5
+  ]
+ },
+ {
+  "site": "يُنجز",
+  "status": "ok",
+  "pages": [
+   126
+  ]
+ },
+ {
+  "site": "يُنسى",
+  "status": "ok",
+  "pages": [
+   193,
+   195,
+   277,
+   358
+  ]
+ },
+ {
+  "site": "يُنقذ",
+  "status": "diff",
+  "variants": [
+   "ينقذ"
+  ],
+  "pages": [
+   292,
+   294
+  ]
+ },
+ {
+  "site": "ُكشف",
+  "status": "ok",
+  "pages": [
+   34,
+   209,
+   212,
+   214
+  ]
+ },
+ {
+  "site": "ُمتعَّر",
+  "status": "diff",
+  "variants": [
+   "مُتعرَّ"
+  ],
+  "pages": [
+   258
+  ]
+ },
+ {
+  "site": "ُمرّكب",
+  "status": "ok",
+  "pages": [
+   358
+  ]
+ },
+ {
+  "site": "ُنشر",
+  "status": "ok",
+  "pages": [
+   4,
+   9,
+   212,
+   223
+  ]
+ }
+]

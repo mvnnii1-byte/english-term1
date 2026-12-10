@@ -1,0 +1,1993 @@
+{
+ "blocks": [
+  {
+   "lesson": "Lesson 1: Leisure Time",
+   "block": "Class Performance",
+   "page": 87,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Leila has decided not to use a phone during meals or before bed. These rules are screen-time ..........",
+     "opts": [
+      [
+       "a",
+       "rehearsals"
+      ],
+      [
+       "b",
+       "boundaries"
+      ],
+      [
+       "c",
+       "comparisons"
+      ],
+      [
+       "d",
+       "achievements"
+      ]
+     ],
+     "ans": "b. boundaries",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "A game that creates a very strong need to continue playing may be described as ..........",
+     "opts": [
+      [
+       "a",
+       "addictive"
+      ],
+      [
+       "b",
+       "mindful"
+      ],
+      [
+       "c",
+       "fulfilling"
+      ],
+      [
+       "d",
+       "authentic"
+      ]
+     ],
+     "ans": "a. addictive",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "Which sentence is the most neutral?",
+     "opts": [
+      [
+       "a",
+       "Screens always destroy teenagers’ social lives."
+      ],
+      [
+       "b",
+       "Every young person must completely avoid gaming for good."
+      ],
+      [
+       "c",
+       "A teenager may benefit from setting regular screen breaks."
+      ],
+      [
+       "d",
+       "Only irresponsible students spend time online chatting carelessly."
+      ]
+     ],
+     "ans": "c. A teenager may benefit from setting regular screen breaks.",
+     "how": "options",
+     "al": "c"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "Which persuasive technique is used in “Do we really want screens to replace every face-to-face experience?”",
+     "opts": [
+      [
+       "a",
+       "An intensifier"
+      ],
+      [
+       "b",
+       "A rhetorical question"
+      ],
+      [
+       "c",
+       "A hedging word"
+      ],
+      [
+       "d",
+       "A word family"
+      ]
+     ],
+     "ans": "b. A rhetorical question",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "5",
+     "grp": 1,
+     "stem": "“A mindful student thinks before sharing photos online.” The word “mindful” has an antonymous meaning to ..........",
+     "opts": [
+      [
+       "a",
+       "attentive"
+      ],
+      [
+       "b",
+       "aware"
+      ],
+      [
+       "c",
+       "thoughtful"
+      ],
+      [
+       "d",
+       "careless"
+      ]
+     ],
+     "ans": "d. careless",
+     "how": "stem",
+     "al": "d"
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "fulfilling: _______",
+     "opts": [],
+     "ans": "“gives people a real sense of achievement”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "mindful: _______",
+     "opts": [],
+     "ans": "“being fully aware of this effect”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "withdraw: _______",
+     "opts": [],
+     "ans": "“take a break from it for a while”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "addictive: _______",
+     "opts": [],
+     "ans": "“hard to stop using”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 2,
+     "stem": "boundary: _______",
+     "opts": [],
+     "ans": "“a clear limit”",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "rules are screen-time ............",
+    "a. rehearsals b. boundaries c. comparisons",
+    "d. achievements",
+    "described as ............",
+    "a. addictive b. mindful c. fulfilling d. authentic",
+    "a. Screens always destroy teenagers’ social lives.",
+    "b. Every young person must completely avoid gaming for good.",
+    "c. A teenager may benefit from setting regular screen breaks.",
+    "d. Only irresponsible students spend time online chatting carelessly.",
+    "replace every face-to-face experience?”",
+    "a. An intensifier b. A rhetorical question c. A hedging word",
+    "d. A word family",
+    "“mindful”",
+    "has an antonymous meaning to ............",
+    "a. attentive b. aware c. thoughtful d. careless",
+    "the words below.",
+    "Some online games are hard to stop using, especially when they reward",
+    "players continuously. Being fully aware of this effect can help people make",
+    "deliberate choices. A clear limit, such as putting a phone outside the",
+    "bedroom, can protect sleep and family time. Leisure time is most valuable",
+    "when it feels rewarding and gives people a real sense of achievement.",
+    "When a digital activity begins to affect sleep or relationships, it may be",
+    "sensible to take a break from it for a while."
+   ]
+  },
+  {
+   "lesson": "Lesson 1: Leisure Time",
+   "block": "Home Assessment",
+   "page": 88,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Read the information, then decide whether the statement is True (T) or False (F). Justify your answer.",
+     "opts": [],
+     "ans": "A. This research report explores how screen time affects teenagers’ mental health, self- image, and daily life. It examines the benefits of taking breaks from screens and finding a healthy balance between online and offline activities. The research report concludes that screens have zero impact on adolescent mental health or daily life. True: _______ False: Justification: The report explores how screen time affects teenagers’ mental health, self- image, and daily life — meaning it recognizes real effects, not zero impact. B. Research consistently shows that taking regular breaks from screens can improve mood, concentration, and sleep quality. Outdoor activities and creative hobbies offer additional wellness benefits. Taking regular breaks from screens leads to decreased concentration and poorer sleep quality. True: _______ False: Justification: Research shows the opposite — that regular breaks from screens can improve mood, concentration, and sleep quality.",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Read the information, then decide whether the statement is True (T) or",
+    "False (F). Justify your answer.",
+    "A. This research report explores how screen time affects teenagers’",
+    "mental health, self-image, and daily life. It examines the benefits of taking",
+    "breaks from screens and finding a healthy balance between online and",
+    "offline activities.",
+    "The research report concludes that screens have zero impact on",
+    "adolescent mental health or daily life.",
+    "True: _______ False: _______ Justification: _______",
+    "B. Research consistently shows that taking regular breaks from screens",
+    "can improve mood, concentration, and sleep quality. Outdoor activities and",
+    "creative hobbies offer additional wellness benefits.",
+    "Taking regular breaks from screens leads to decreased concentration and",
+    "poorer sleep quality.",
+    "True: _______ False: _______ Justification: _______",
+    "Activities"
+   ]
+  },
+  {
+   "lesson": "Lesson 2: Creative Arts as Leisure",
+   "block": "Class Performance",
+   "page": 89,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Ali has become completely absorbed in chess. This means Ali ..........",
+     "opts": [
+      [
+       "a",
+       "is ignoring chess to focus on tennis"
+      ],
+      [
+       "b",
+       "is giving all his attention to chess"
+      ],
+      [
+       "c",
+       "is forced to play chess"
+      ],
+      [
+       "d",
+       "rarely plays chess"
+      ]
+     ],
+     "ans": "b. is giving all his attention to chess",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A practice session held before a public performance is called a ..........",
+     "opts": [
+      [
+       "a",
+       "rehearsal"
+      ],
+      [
+       "b",
+       "boundary"
+      ],
+      [
+       "c",
+       "pedal stroke"
+      ],
+      [
+       "d",
+       "comparison"
+      ]
+     ],
+     "ans": "a. rehearsal",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "The restaurant is known for its authentic Egyptian dishes, prepared from recipes that have been used by the same family for generations. Which meaning best matches “authentic” as used here?",
+     "opts": [
+      [
+       "a",
+       "genuine and true to its original character or source"
+      ],
+      [
+       "b",
+       "modern and changed to suit current popular tastes"
+      ],
+      [
+       "c",
+       "unusual and difficult for most people to recognize"
+      ],
+      [
+       "d",
+       "valuable mainly because it is expensive or difficult to find"
+      ]
+     ],
+     "ans": "a. genuine and true to its original character or source",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "The ability to adjust ideas and try different solutions is called ..........",
+     "opts": [
+      [
+       "a",
+       "cognitive flexibility"
+      ],
+      [
+       "b",
+       "social comparison"
+      ],
+      [
+       "c",
+       "withdrawal"
+      ],
+      [
+       "d",
+       "screen dependence"
+      ]
+     ],
+     "ans": "a. cognitive flexibility",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer. (1)",
+     "opts": [
+      [
+       "a",
+       "Students enjoy to create art in their free time."
+      ],
+      [
+       "b",
+       "Students enjoy creating art in their free time."
+      ],
+      [
+       "c",
+       "Students enjoy create art in their free time."
+      ],
+      [
+       "d",
+       "Students enjoying art in their free time."
+      ]
+     ],
+     "ans": "b. Students enjoy creating art in their free time.",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer. (2)",
+     "opts": [
+      [
+       "a",
+       "Nour decided joining the school orchestra."
+      ],
+      [
+       "b",
+       "Nour decided to join the school orchestra."
+      ],
+      [
+       "c",
+       "Nour decided join the school orchestra."
+      ],
+      [
+       "d",
+       "Nour decided to joining the school orchestra."
+      ]
+     ],
+     "ans": "b. Nour decided to join the school orchestra.",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer. (3)",
+     "opts": [
+      [
+       "a",
+       "Lina remembered bringing her violin to the rehearsal."
+      ],
+      [
+       "b",
+       "Lina remembered to bring her violin to the rehearsal."
+      ],
+      [
+       "c",
+       "Lina remembered bring her violin to the rehearsal."
+      ],
+      [
+       "d",
+       "Lina remembered to bringing her violin to the rehearsal."
+      ]
+     ],
+     "ans": "b. Lina remembered to bring her violin to the rehearsal.",
+     "how": "options",
+     "al": "b"
+    }
+   ],
+   "_txt": [
+    "1 Choose the correct answer from a, b, c, or d.",
+    "a. is ignoring chess to focus on tennis",
+    "b. is giving all his attention to chess c. is forced to play chess",
+    "d. rarely plays chess",
+    "a. rehearsal b. boundary c. pedal stroke d. comparison",
+    "recipes that have been used by the same family for generations. Which",
+    "meaning best matches “authentic” as used here?",
+    "a. genuine and true to its original character or source",
+    "b. modern and changed to suit current popular tastes",
+    "c. unusual and difficult for most people to recognize",
+    "d. valuable mainly because it is expensive or difficult to find",
+    "a. cognitive flexibility b. social comparison c. withdrawal",
+    "d. screen dependence",
+    "correct answer.",
+    "a. Students enjoy to create art in their free time.",
+    "b. Students enjoy creating art in their free time.",
+    "c. Students enjoy create art in their free time.",
+    "d. Students enjoying art in their free time.",
+    "a. Nour decided joining the school orchestra.",
+    "b. Nour decided to join the school orchestra.",
+    "c. Nour decided join the school orchestra.",
+    "d. Nour decided to joining the school orchestra.",
+    "a. Lina remembered bringing her violin to the rehearsal.",
+    "b. Lina remembered to bring her violin to the rehearsal.",
+    "c. Lina remembered bring her violin to the rehearsal.",
+    "d. Lina remembered to bringing her violin to the rehearsal."
+   ]
+  },
+  {
+   "lesson": "Lesson 2: Creative Arts as Leisure",
+   "block": "Home Assessment",
+   "page": 89,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Identify two habits that support Maya’s creative development and explain how each one may help her.",
+     "opts": [],
+     "ans": "Two habits that support Maya’s creative development: (1) sketching for an hour or two several evenings a week, which builds regular practice and technical skill; (2) attending weekly drama rehearsals, which develops performance confidence and teamwork through consistent, structured practice.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Which of Maya’s habits is most likely to help her enter a state of flow?",
+     "opts": [],
+     "ans": "Explain using one detail. Sketching (or drama rehearsal) is most likely to help her enter a state of flow, because she “often becomes completely absorbed” in it — this deep, effortless concentration is the defining feature of flow. A.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Read the post, then answer the questions.",
+    "Maya sketches for an hour or two on several evenings each week and",
+    "attends a school drama rehearsal every Thursday. She often becomes",
+    "completely absorbed in both activities. She also enjoys writing short stories,",
+    "but she frequently compares her work with other students’ work and",
+    "sometimes gives up when her first idea is not successful.",
+    "explain how each one may help her.",
+    "Explain using one detail."
+   ]
+  },
+  {
+   "lesson": "Lesson 2: Creative Arts as Leisure",
+   "block": "Weekly Assessment",
+   "page": 90,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A clear limit on device use is a ...........",
+     "opts": [
+      [
+       "a",
+       "boundary"
+      ],
+      [
+       "b",
+       "rehearsal"
+      ],
+      [
+       "c",
+       "achievement"
+      ],
+      [
+       "d",
+       "comparison"
+      ]
+     ],
+     "ans": "a. boundary",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "A game that creates a strong need to keep playing may be ...........",
+     "opts": [
+      [
+       "a",
+       "addictive"
+      ],
+      [
+       "b",
+       "authentic"
+      ],
+      [
+       "c",
+       "mindful"
+      ],
+      [
+       "d",
+       "fulfilling"
+      ]
+     ],
+     "ans": "a. addictive",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "A practice before a performance is a ...........",
+     "opts": [
+      [
+       "a",
+       "rehearsal"
+      ],
+      [
+       "b",
+       "boundary"
+      ],
+      [
+       "c",
+       "comparison"
+      ],
+      [
+       "d",
+       "withdrawal"
+      ]
+     ],
+     "ans": "a. rehearsal",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Identify two habits that support Maya’s creative development and explain how each one may help her.",
+     "opts": [],
+     "ans": "(same passage as above) Two supporting habits: sketching regularly (builds steady technical skill) and attending weekly drama rehearsal (builds structured, absorbing practice) — both give Maya regular, focused creative engagement that develops her abilities over time. A.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Being fully aware and deliberate is ...........",
+     "opts": [
+      [
+       "a",
+       "mindful"
+      ],
+      [
+       "b",
+       "addictive"
+      ],
+      [
+       "c",
+       "careless"
+      ],
+      [
+       "d",
+       "passive"
+      ]
+     ],
+     "ans": "a. mindful",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "The ability to adjust ideas and try new solutions is ...........",
+     "opts": [
+      [
+       "a",
+       "cognitive flexibility"
+      ],
+      [
+       "b",
+       "screen dependence"
+      ],
+      [
+       "c",
+       "withdrawal"
+      ],
+      [
+       "d",
+       "comparison"
+      ]
+     ],
+     "ans": "a. cognitive flexibility",
+     "how": "stem",
+     "al": "a"
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer",
+    "comparison).",
+    "screen dependence / boundary).",
+    "B. Karim plays an online game every evening. He has started setting a",
+    "one-hour limit and spends the rest of his leisure time learning guitar.",
+    "Explain how the limit may help him and why learning guitar could be a",
+    "fulfilling activity.",
+    "Group B",
+    "A. Choose the correct answer",
+    "authentic / mindful / fulfilling).",
+    "/ withdrawal).",
+    "B. Read the post, then answer the questions.",
+    "Maya sketches for an hour or two on several evenings each week and",
+    "attends a school drama rehearsal every Thursday. She often becomes",
+    "completely absorbed in both activities. She also enjoys writing short stories,",
+    "but she frequently compares her work with other students’ work and",
+    "sometimes gives up when her first idea is not successful.",
+    "explain how each one may help her.",
+    "Group C",
+    "A. Choose the correct answer",
+    "passive).",
+    "screen dependence / withdrawal / comparison).",
+    "B. Read and answer.",
+    "Mariam writes stories and attends drama rehearsals, but she often",
+    "compares her work with classmates and gives up after mistakes. Identify",
+    "two strengths and recommend one change, using evidence from the profile.",
+    "Leisure"
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Sport and Physical Activity as",
+   "block": "Class Performance",
+   "page": 91,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "access: _______",
+     "opts": [],
+     "ans": "“the right to enter safe places to walk and do affordable activities”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "enjoyment: _______",
+     "opts": [],
+     "ans": "“pleasure”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "inactive: _______",
+     "opts": [],
+     "ans": "“a sedentary routine”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "life skills: _______",
+     "opts": [],
+     "ans": "“planning, cooperating, and solving small problems”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 1,
+     "stem": "psychological benefits: _______",
+     "opts": [],
+     "ans": "“mental-health benefits”",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "the words below.",
+    "At the end of the day, family members may play cards, prepare dinner",
+    "together, or take a short walk. These activities provide a break from a",
+    "sedentary routine.",
+    "They can bring mental-health benefits, especially after a stressful day.",
+    "Sharing tasks also develops practical skills, such as planning, cooperating,",
+    "and solving small problems. However, the right to enter safe places to walk",
+    "and do affordable activities is unequal across areas. For many families,",
+    "pleasure is the most important reason for spending this time together.",
+    "False (F). Justify your answer.",
+    "A. Sport is one of the most beneficial leisure activities for young people. It",
+    "improves physical health and mental well-being while building lifelong",
+    "habits.",
+    "Sport has zero impact on physical health or mental well-being.",
+    "True: _______ False: _______ Justification: _______",
+    "B. Many teenagers today become less active due to excessive screen",
+    "time and rising academic pressures, creating a modern movement crisis.",
+    "Screen time and academic pressures encourage teenagers to become",
+    "much more physically active.",
+    "True: _______ False: _______ Justification: _______"
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Sport and Physical Activity as",
+   "block": "Home Assessment",
+   "page": 91,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A teenager who spends most of the day sitting and does very little exercise is described as ..........",
+     "opts": [
+      [
+       "a",
+       "inactive"
+      ],
+      [
+       "b",
+       "flexible"
+      ],
+      [
+       "c",
+       "fulfilling"
+      ],
+      [
+       "d",
+       "competitive"
+      ]
+     ],
+     "ans": "a. inactive",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "“Many people now have access to computers and the internet.” What does “access” mean in this context?",
+     "opts": [
+      [
+       "a",
+       "the opportunity or right to use something"
+      ],
+      [
+       "b",
+       "the responsibility for taking care of something"
+      ],
+      [
+       "c",
+       "the ability to repair or improve something"
+      ],
+      [
+       "d",
+       "the ownership or possession of something"
+      ]
+     ],
+     "ans": "a. the opportunity or right to use something",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Which situation is an access barrier to sport?",
+     "opts": [
+      [
+       "a",
+       "A student prefers swimming to basketball."
+      ],
+      [
+       "b",
+       "A student prefers exercising at a different time."
+      ],
+      [
+       "c",
+       "A student cannot afford the club fee and has no safe transport to the sports centre."
+      ],
+      [
+       "d",
+       "A family encourages regular movement."
+      ]
+     ],
+     "ans": "c. A student cannot afford the club fee and has no safe transport to the sports centre.",
+     "how": "options",
+     "al": "c"
+    },
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Regular exercise has a ..........(significance) effect on teenagers’ mental health.",
+     "opts": [],
+     "ans": "...... (significance) effect on teenagers’ mental health. significant",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "Schools should encourage every student to ..........(participation) in physical activity.",
+     "opts": [],
+     "ans": "...... (participation) in physical activity. participate",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "The final match was highly ..........(compete) until the final whistle.",
+     "opts": [],
+     "ans": "...... (compete) until the final whistle. competitive",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Choose the correct answer from a, b, c, or d.",
+    "exercise is described as ............",
+    "a. inactive b. flexible c. fulfilling d. competitive",
+    "does “access” mean in this context?",
+    "a. the opportunity or right to use something",
+    "b. the responsibility for taking care of something",
+    "c. the ability to repair or improve something",
+    "d. the ownership or possession of something",
+    "a. A student prefers swimming to basketball.",
+    "b. A student prefers exercising at a different time.",
+    "c. A student cannot afford the club fee and has no safe transport to",
+    "the sports",
+    "centre.",
+    "d. A family encourages regular movement.",
+    "mental health.",
+    "physical activity.",
+    "whistle."
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Not Exactly a Relaxing Day",
+   "block": "Class Performance",
+   "page": 93,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "In the phrase “as the morning wore on”, the words “wore on” mean ..........",
+     "opts": [
+      [
+       "a",
+       "became more enjoyable"
+      ],
+      [
+       "b",
+       "passed gradually"
+      ],
+      [
+       "c",
+       "ended suddenly"
+      ],
+      [
+       "d",
+       "shone brightly"
+      ]
+     ],
+     "ans": "b. passed gradually",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "At sunset, the river shimmered as the breeze moved across the water. Which situation best illustrates the same effect?",
+     "opts": [
+      [
+       "a",
+       "A glass bowl stayed completely clear under the kitchen light."
+      ],
+      [
+       "b",
+       "Silver threads in a curtain seemed to brighten and fade as the fabric moved in the breeze."
+      ],
+      [
+       "c",
+       "A torch sent one steady beam across the wall throughout the night."
+      ],
+      [
+       "d",
+       "A painted plate looked exactly the same when it was turned"
+      ]
+     ],
+     "ans": "b. Silver threads in a curtain seemed to brighten and fade as the fabric moved in the breeze.",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "“With each pedal stroke, Hady pushed the bicycle farther up the steep road.” What does “pedal stroke” mean in this context?",
+     "opts": [
+      [
+       "a",
+       "a sudden turn of the bicycle handlebars"
+      ],
+      [
+       "b",
+       "a quick use of the bicycle brake"
+      ],
+      [
+       "c",
+       "a complete journey made on a bicycle"
+      ],
+      [
+       "d",
+       "a single push of a bicycle pedal"
+      ]
+     ],
+     "ans": "d. a single push of a bicycle pedal",
+     "how": "options",
+     "al": "d"
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "Which feature is most appropriate in a diary entry about a difficult leisure experience?",
+     "opts": [
+      [
+       "a",
+       "A personal reflection on what the writer learned"
+      ],
+      [
+       "b",
+       "A list of sources and references"
+      ],
+      [
+       "c",
+       "Instructions written in the passive voice"
+      ],
+      [
+       "d",
+       "Only factual information with no feelings"
+      ]
+     ],
+     "ans": "a. A personal reflection on what the writer learned",
+     "how": "options",
+     "al": "a"
+    }
+   ],
+   "_txt": [
+    "Choose the correct answer from a, b, c, or d.",
+    "............",
+    "a. became more enjoyable b. passed gradually",
+    "c. ended suddenly d. shone brightly",
+    "Which situation best illustrates the same effect?",
+    "a. A glass bowl stayed completely clear under the kitchen light.",
+    "b. Silver threads in a curtain seemed to brighten and fade as the",
+    "fabric moved",
+    "in the breeze.",
+    "c. A torch sent one steady beam across the wall throughout the night.",
+    "d. A painted plate looked exactly the same when it was turned",
+    "towards the",
+    "window.",
+    "road.”",
+    "What does “pedal stroke” mean in this context?",
+    "a. a sudden turn of the bicycle handlebars",
+    "b. a quick use of the bicycle brake",
+    "c. a complete journey made on a bicycle",
+    "d. a single push of a bicycle pedal",
+    "leisure experience?",
+    "a. A personal reflection on what the writer learned",
+    "b. A list of sources and references",
+    "c. Instructions written in the passive voice",
+    "d. Only factual information with no feelings",
+    "Complete the text with the correct form of the verbs in brackets.",
+    "Last Saturday, Mariam went on a long cycling trip. By the time she (1)",
+    "_______ (reach) the river, the sun (2) _______ (rise). While she (3)",
+    "_______ (cycle)",
+    "beside the Nile, the heat grew stronger and she began to feel exhausted.",
+    "She almost stopped, but her friend (4) _______ (encourage) her to",
+    "continue. After she (5)",
+    "_______ (finish) the trip, she felt a powerful sense of achievement."
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Not Exactly a Relaxing Day",
+   "block": "Home Assessment",
+   "page": 93,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Your school plans to introduce one project to encourage physical activity. Possible projects include free after-school sports clubs, activity sessions during breaks, a school fitness challenge, or comfortable walking and cycling routes. Write an analytical essay of (150 -180) words explaining which project should be chosen and who should be responsible for making it successful.",
+     "opts": [],
+     "ans": "Analytical essay (150–180 words): which project (free after-school sports clubs / activity sessions during breaks / a school fitness challenge / comfortable walking and cycling routes) should be chosen, and who should be responsible? Of the four options, free after-school sports clubs would be the most effective project for encouraging physical activity among students. Unlike short activity sessions during breaks, clubs give students sustained, regular practice in a sport they enjoy, which builds the sense of absorption and achievement that keeps people engaged in the long term. Because the clubs are free, they also remove the access barrier of cost that stops many students from joining sports outside school, making participation possible for everyone regardless of family income. Responsibility for the project’s success should be shared between the school administration and the PE department. The school must provide funding, safe facilities, and a reliable weekly schedule, while PE teachers should organize and supervise the sessions to keep students motivated and safe. Students themselves also share responsibility by attending consistently and encouraging their friends to join. When institutional support and personal commitment work together, a free sports club can genuinely help students build lifelong habits of physical activity and improved well-being. (≈180 words) A. Choose the correct answer",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Your school plans to introduce one project to encourage physical activity.",
+    "Possible projects include free after-school sports clubs, activity sessions",
+    "during breaks, a school fitness challenge, or comfortable walking and",
+    "cycling routes. Write an analytical essay of (150 -180) words explaining",
+    "which project should be chosen and who should be responsible for making",
+    "it successful."
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Not Exactly a Relaxing Day",
+   "block": "Weekly Assessment",
+   "page": 94,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "The opportunity or right to use a facility is ...........",
+     "opts": [
+      [
+       "a",
+       "access"
+      ],
+      [
+       "b",
+       "enjoyment"
+      ],
+      [
+       "c",
+       "flow"
+      ],
+      [
+       "d",
+       "withdrawal"
+      ]
+     ],
+     "ans": "a. access",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "“Wore on” means ...........",
+     "opts": [
+      [
+       "a",
+       "passed gradually"
+      ],
+      [
+       "b",
+       "ended suddenly"
+      ],
+      [
+       "c",
+       "shone brightly"
+      ],
+      [
+       "d",
+       "became easier"
+      ]
+     ],
+     "ans": "passed gradually",
+     "how": "",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Regular activity has a _______ effect on health. (significance)",
+     "opts": [],
+     "ans": "Regular activity has a significant effect on health.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "By the time Hady reached the river, the sun _______. (rise)",
+     "opts": [],
+     "ans": "had risen",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "“Psychological” is closest in meaning to ...........",
+     "opts": [
+      [
+       "a",
+       "mental"
+      ],
+      [
+       "b",
+       "physical"
+      ],
+      [
+       "c",
+       "material"
+      ],
+      [
+       "d",
+       "bodily"
+      ]
+     ],
+     "ans": "a. mental",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A single push of a bicycle pedal is a ...........",
+     "opts": [
+      [
+       "a",
+       "pedal stroke"
+      ],
+      [
+       "b",
+       "rehearsal"
+      ],
+      [
+       "c",
+       "boundary"
+      ],
+      [
+       "d",
+       "comparison"
+      ]
+     ],
+     "ans": "a. pedal stroke",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Schools should encourage students to _______ in physical activity. (participation)",
+     "opts": [],
+     "ans": "Schools should encourage students to participate in physical activity.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "While Mariam _______ beside the Nile, the heat grew stronger. (cycle)",
+     "opts": [],
+     "ans": "While Mariam ................ beside the Nile, the heat grew stronger. (cycle) was cycling C. Read and answer. Nour enjoys cycling, but there are no safe routes near her home. Her school offers a free after- school walking club. Explain the structural access problem and how the school program may help. The structural access problem is the lack of safe cycling routes near Nour’s home. The free after-school walking club may help because it gives her a supervised, safe alternative way to be physically active despite the missing infrastructure. D. JRE. Should schools invest in making physical leisure activities more accessible? Give judgment, reasoning, and evidence/example. Judgment: Yes, schools should invest in this. Reasoning: Many students face access barriers such as cost or distance that have nothing to do with motivation, so school investment directly removes these obstacles for everyone. Evidence: For example, a free after-school walking club can give a student like Nour, who has no safe cycling route nearby, a genuine, accessible way to stay active. A. Choose the correct answer",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A person who does very little exercise is ...........",
+     "opts": [
+      [
+       "a",
+       "inactive"
+      ],
+      [
+       "b",
+       "competitive"
+      ],
+      [
+       "c",
+       "fulfilling"
+      ],
+      [
+       "d",
+       "flexible"
+      ]
+     ],
+     "ans": "a. inactive",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A diary about a difficult leisure experience should include ...........",
+     "opts": [
+      [
+       "a",
+       "personal reflection"
+      ],
+      [
+       "b",
+       "only facts"
+      ],
+      [
+       "c",
+       "references"
+      ],
+      [
+       "d",
+       "passive"
+      ]
+     ],
+     "ans": "a. personal reflection",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "The teams played _______ until the final whistle. (competitive)",
+     "opts": [],
+     "ans": "The teams played competitively until the final whistle.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "After Mariam _______ the trip, she felt a sense of achievement. (finish)",
+     "opts": [],
+     "ans": "After Mariam ................ the trip, she felt a sense of achievement. (finish) had finished C. Omar joins a free football club but dislikes constant competition. He enjoys walking with friends much more and does it regularly. What does this suggest about enjoyment and long-term participation? This suggests that enjoyment, not competition, is the stronger driver of long-term participation — Omar keeps up the activity he genuinely enjoys (walking) rather than the competitive one he dislikes (football), even though the football club is free. D. JRE. Can a difficult physical leisure experience still be meaningful? Give judgment, reasoning, and one relevant example. Judgment: Yes, it can. Reasoning: Overcoming a physical challenge often brings a strong sense of achievement and personal growth, even if the experience itself was uncomfortable at the time. Evidence: For example, Mariam’s exhausting cycling trip beside the Nile left her with “a powerful sense of achievement” once she finished, showing that difficulty and meaning can go together.",
+     "how": "after",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer",
+    "withdrawal).",
+    "became easier).",
+    "B. Complete the following sentences with the correct form",
+    "C. Read and answer. A student wants to join a sports club, but it is",
+    "expensive and far from home. He starts using a safe walking route near",
+    "school instead.",
+    "Identify the access barrier and explain why the alternative may support",
+    "long- term participation.",
+    "D. JRE. Is enjoyment more important than competition for keeping",
+    "teenagers physically active? Give judgment, reasoning, and one example.",
+    "Group B",
+    "A. Choose the correct answer",
+    "bodily).",
+    "/ comparison).",
+    "B. Word formation / Grammar:",
+    "(participation)",
+    "C. Read and answer.",
+    "Nour enjoys cycling, but there are no safe routes near her home. Her",
+    "school offers a free after-school walking club. Explain the structural access",
+    "problem and how the school program may help.",
+    "D. JRE. Should schools invest in making physical leisure activities more",
+    "accessible? Give judgment, reasoning, and evidence/example.",
+    "Group C",
+    "A. Choose the correct answer",
+    "/ flexible).",
+    "reflection / only facts / references / passive instructions).",
+    "B. Complete the following sentences with the correct form",
+    "C. Omar joins a free football club but dislikes constant competition. He",
+    "enjoys walking with friends much more and does it regularly. What does",
+    "this suggest about enjoyment and long-term participation?",
+    "D. JRE. Can a difficult physical leisure experience still be meaningful?",
+    "Give judgment, reasoning, and one relevant example.",
+    "Chapter 2, Professor Challenger’s Secret (Part 1)"
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Class Performance",
+   "page": 96,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Why does Challenger invite Malone back into the house after their fight?",
+     "opts": [],
+     "ans": "Challenger is impressed by Malone’s courage and refusal to run away or report him to the police after the physical fight, and this earns Challenger’s respect, making him willing to show Malone his evidence.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Explain how Maple White’s sketchbook, the damaged photograph, and the wing fragment support Challenger’s claim.",
+     "opts": [],
+     "ans": "Each piece of evidence independently suggests the existence of prehistoric creatures on the plateau (a sketch of a strange animal, a blurred photo, and a physical wing sample); together they corroborate one another, making it far harder to dismiss the claim as a single fake or mistake.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Explain Challenger’s theory about how prehistoric animals could survive on the isolated plateau.",
+     "opts": [],
+     "ans": "Challenger theorizes that the plateau’s extreme isolation — cut off by steep, inaccessible cliffs — protected it from outside change for millions of years, allowing ancient species to survive there undisturbed while they died out everywhere else in the world.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "Analyze how Challenger’s difficult personality may make people doubt a story that may actually be true.",
+     "opts": [],
+     "ans": "Because Challenger is rude, aggressive, and defensive, people naturally distrust him personally, and this personal dislike leads them to dismiss his claims without fairly evaluating the evidence itself — his manner overshadows the substance of his findings. JRE (Justify, Reasoning & Evidence) Is Malone justified in believing Challenger by the end of the chapter? Justify: State your judgment. Yes, Malone becomes reasonably justified in believing him. Reasoning: Explain why the evidence changes, or fails to change, Malone’s view. Although his first impression of Challenger was negative, the accumulation of specific, tangible evidence gradually outweighs his initial skepticism. Evidence: Use specific evidence Challenger shows Malone. Challenger shows Malone Maple White’s sketchbook, a damaged photograph, and a physical wing fragment — three independent forms of evidence that together are far more convincing than Challenger’s word alone.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "the wing fragment support Challenger’s claim.",
+    "on the isolated plateau.",
+    "story that may actually be true."
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Home Assessment",
+   "page": 96,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "JRE (Justify, Reasoning & Evidence) Is Malone justified in believing Challenger by the end of the chapter?",
+     "opts": [],
+     "ans": "Justify: State your judgment. Yes, Malone becomes reasonably justified in believing him. Reasoning: Explain why the evidence changes, or fails to change, Malone’s view. Although his first impression of Challenger was negative, the accumulation of specific, tangible evidence gradually outweighs his initial skepticism. Evidence: Use specific evidence Challenger shows Malone. Challenger shows Malone Maple White’s sketchbook, a damaged photograph, and a physical wing fragment — three independent forms of evidence that together are far more convincing than Challenger’s word alone.",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "JRE (Justify, Reasoning & Evidence)",
+    "Is Malone justified in believing Challenger by the end of the chapter?",
+    "Justify: State your judgment.",
+    "Reasoning: Explain why the evidence changes, or fails to change, Malone’s",
+    "view.",
+    "Evidence: Use specific evidence Challenger shows Malone."
+   ]
+  },
+  {
+   "lesson": "Story: Chapter 2, Professor Challenger’s Secret (Part 2)",
+   "block": "Class Performance",
+   "page": 97,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Analyze how Malone’s attitude changes from skepticism to growing belief during the chapter.",
+     "opts": [],
+     "ans": "Malone begins doubting Challenger as an eccentric, possibly dishonest man, but as Challenger methodically presents each piece of physical evidence, Malone’s doubt gradually gives way to genuine curiosity and belief, showing that solid evidence can overcome a poor first impression.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Why are the different pieces of evidence more convincing together than any one piece would be alone?",
+     "opts": [],
+     "ans": "A single piece of evidence, such as one sketch, could be dismissed as a mistake or a fake; but when a sketchbook, a photograph, and a physical wing fragment all point to the same conclusion independently, it becomes far more difficult to explain them all away as coincidence.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Evaluate Challenger’s decision to keep the exact location of the plateau secret. Was he justified?",
+     "opts": [],
+     "ans": "Give reasons. His decision is understandable, since revealing the location could let rivals steal credit for the discovery or let unprepared people endanger themselves; however, it is not fully justified because the secrecy also prevents proper scientific verification, which is part of why people doubt him.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "Evaluate the effect of Challenger’s violent behavior on his scientific credibility. Does it weaken his case?",
+     "opts": [],
+     "ans": "Explain. Yes, it weakens his case in the eyes of the public and scientific community, because people tend to judge a scientist’s credibility partly on his conduct; however, it should not logically weaken the objective evidence itself, since personality and evidence are two separate things. JRE (Justify, Reasoning & Evidence) Can Challenger be considered a trustworthy scientist despite his rude and aggressive behavior? Justify: State your judgment. Yes, his scientific credibility can be considered separately from his personal conduct. Reasoning: Separate his personality from the quality of his evidence. A scientist’s evidence should be judged on its own merit, not on his manners; Challenger’s aggressive personality is a character flaw, but it does not logically disprove his findings. Evidence: Support your answer with at least two details from the chapter. A scientist’s evidence should be judged on its own merit, not on his manners; Challenger’s aggressive personality is a character flaw, but it does not logically disprove his findings. A.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "belief during the chapter.",
+    "any one piece would be alone?",
+    "secret.",
+    "Was he justified? Give reasons.",
+    "credibility.",
+    "Does it weaken his case? Explain."
+   ]
+  },
+  {
+   "lesson": "Story: Chapter 2, Professor Challenger’s Secret (Part 2)",
+   "block": "Home Assessment",
+   "page": 97,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "JRE (Justify, Reasoning & Evidence) Can Challenger be considered a trustworthy scientist despite his rude and aggressive behavior?",
+     "opts": [],
+     "ans": "Justify: State your judgment. Yes, his scientific credibility can be considered separately from his personal conduct. Reasoning: Separate his personality from the quality of his evidence. A scientist’s evidence should be judged on its own merit, not on his manners; Challenger’s aggressive personality is a character flaw, but it does not logically disprove his findings. Evidence: Support your answer with at least two details from the chapter. A scientist’s evidence should be judged on its own merit, not on his manners; Challenger’s aggressive personality is a character flaw, but it does not logically disprove his findings. A. Choose the correct answer",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "JRE (Justify, Reasoning & Evidence)",
+    "Can Challenger be considered a trustworthy scientist despite his rude and",
+    "aggressive behavior?",
+    "Justify: State your judgment.",
+    "Reasoning: Separate his personality from the quality of his evidence.",
+    "Evidence: Support your answer with at least two details from the chapter."
+   ]
+  },
+  {
+   "lesson": "Story: Chapter 2, Professor Challenger’s Secret (Part 2)",
+   "block": "Weekly Assessment · Group A",
+   "page": 97,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A state of deep absorption and loss of awareness of time is ...........",
+     "opts": [
+      [
+       "a",
+       "flow"
+      ],
+      [
+       "b",
+       "access"
+      ],
+      [
+       "c",
+       "withdrawal"
+      ],
+      [
+       "d",
+       "boundary"
+      ]
+     ],
+     "ans": "a. flow",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Challenger’s evidence includes a sketchbook, a damaged photograph, and ...........",
+     "opts": [
+      [
+       "a",
+       "a wing fragment"
+      ],
+      [
+       "b",
+       "a newspaper"
+      ],
+      [
+       "c",
+       "a map of London"
+      ],
+      [
+       "d",
+       "a fossil collection from a museum"
+      ]
+     ],
+     "ans": "a. a wing fragment",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Young people can build balanced leisure habits. They may enjoy _______ screens, but should avoid _______ online activities to replace all offline experiences. (use / allow)",
+     "opts": [],
+     "ans": "Young people can build balanced leisure habits. They may enjoy ................ screens, but should avoid ................ online activities to replace all offline experiences. (use / allow) using / allowing",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "By the time Challenger showed the evidence, Malone _______ more willing to listen. (become)",
+     "opts": [],
+     "ans": "By the time Challenger showed the evidence, Malone ................ more willing to listen. (become) had become C. Why does Challenger respect Malone after the fight? Explain why the sketchbook, photograph, and wing fragment are stronger together than separately. Challenger respects Malone after the fight because Malone stood his ground bravely instead of running away or going to the police. The sketchbook, photograph, and wing fragment are stronger together because each independently supports the same conclusion, making coincidence or fraud far less likely than if there were only one piece of evidence. D. JRE. Was Challenger justified in keeping the exact location of Judgment: Partially justified. Reasoning: Protecting a major discovery from being stolen or exploited is reasonable, but excessive secrecy undermines scientific credibility because it prevents independent verification. Evidence: Challenger’s refusal to reveal the location is part of why other scientists and the public remain skeptical of his claims, even though his physical evidence is compelling. A. Choose the correct answer",
+     "how": "stem",
+     "al": ""
+    }
+   ]
+  },
+  {
+   "lesson": "Story: Chapter 2, Professor Challenger’s Secret (Part 2)",
+   "block": "Weekly Assessment · Group B",
+   "page": 98,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "The ability to adjust ideas and try different solutions is ...........",
+     "opts": [
+      [
+       "a",
+       "cognitive flexibility"
+      ],
+      [
+       "b",
+       "screen dependence"
+      ],
+      [
+       "c",
+       "access"
+      ],
+      [
+       "d",
+       "competition"
+      ]
+     ],
+     "ans": "a. cognitive flexibility",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Maple White’s drawing resembles a prehistoric ...........",
+     "opts": [
+      [
+       "a",
+       "stegosaurus"
+      ],
+      [
+       "b",
+       "bird"
+      ],
+      [
+       "c",
+       "bat"
+      ],
+      [
+       "d",
+       "fish"
+      ]
+     ],
+     "ans": "b. bird",
+     "how": "stem",
+     "al": "b"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Students should remember _______ clear boundaries. (set)",
+     "opts": [],
+     "ans": "Students should remember ................ clear boundaries. (set) to set",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Challenger said the plateau _______ isolated for a very long time. (remain)",
+     "opts": [],
+     "ans": "Challenger said the plateau ................ isolated for a very long time. (remain) 1 had remained C. How does Malone’s attitude change during the chapter? Give two details Challenger shows him that contribute to this change. Malone’s attitude changes from doubt to growing belief as Challenger presents evidence. Two details that contribute: the sketchbook showing an unfamiliar prehistoric- looking creature, and the physical wing fragment that Malone cannot easily explain away. D. JRE. Can Challenger be a trustworthy scientist despite his aggressive behavior? Give judgment, reasoning, and evidence from the chapter. Judgment: Yes. Reasoning: Trustworthiness in science should rest on the quality and consistency of evidence, not on personal temperament. Evidence: Despite his aggression toward Malone, Challenger produces three independent, mutually supporting pieces of physical evidence, which is the hallmark of a credible scientific claim. A. Choose the correct answer",
+     "how": "stem",
+     "al": ""
+    }
+   ]
+  },
+  {
+   "lesson": "Story: Chapter 2, Professor Challenger’s Secret (Part 2)",
+   "block": "Weekly Assessment · Group C",
+   "page": 98,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Personal pleasure is an important predictor of long-term sports ...........",
+     "opts": [
+      [
+       "a",
+       "participation"
+      ],
+      [
+       "b",
+       "isolation"
+      ],
+      [
+       "c",
+       "withdrawal"
+      ],
+      [
+       "d",
+       "screen dependence"
+      ]
+     ],
+     "ans": "a. participation",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Challenger believes prehistoric animals survived because the plateau was ...........",
+     "opts": [
+      [
+       "a",
+       "isolated"
+      ],
+      [
+       "b",
+       "crowded"
+      ],
+      [
+       "c",
+       "underwater"
+      ],
+      [
+       "d",
+       "recently formed"
+      ]
+     ],
+     "ans": "a. isolated",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Teenagers may stop _______ their leisure choices with others. (compare)",
+     "opts": [],
+     "ans": "Teenagers may stop comparing their leisure choices with others.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "If one piece of evidence were considered alone, it _______ easier to dismiss. (be)",
+     "opts": [],
+     "ans": "If one piece of evidence were considered alone, it ................ easier to dismiss. (be) would be C. How does Challenger’s secrecy affect the way other scientists evaluate his evidence? Challenger’s secrecy makes other scientists more skeptical, because without the exact location, they cannot travel to verify his claims for themselves, so they must rely solely on the evidence he chooses to present. D. JRE. Was Challenger justified in keeping the location secret? Give judgment, reasoning, and one supporting detail from Chapter",
+     "how": "stem",
+     "al": ""
+    }
+   ]
+  },
+  {
+   "lesson": "",
+   "block": "Review 1 – Units 1 & 2",
+   "page": 98,
+   "items": [
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "A structural barrier may limit a young person’s choices even when that person is highly motivated to live healthily. . الصحية المشكالت جميع على بسهولة التغلب على الشباب القوي الحافز يساعد قد واالجتماعية .a يحــد قــد ، نمــط التبــاع قــوي دافــع لديهــم يكــون عندمــا حتــى الشــباب اختيــارات مــن هيكلــي عائــق .b . الدافع قلة تمنع قد . صحــي حيــاة المهني بمستقبلهم تتعلق قرارات أي اتخاذ من الشباب .c . العوائق تمنح قد صحة أكثر حياة أسلوب التباع الخيارات من دا مزيً الشباب االجتماعية .d",
+     "opts": [],
+     "ans": "” — choose the correct Arabic translation:              a .                   b .              c .                d",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "A school places free water stations beside entrances while keeping other drinks available. This is best described as ..........",
+     "opts": [
+      [
+       "a",
+       "a structural barrier"
+      ],
+      [
+       "b",
+       "a nudge"
+      ],
+      [
+       "c",
+       "social comparison"
+      ],
+      [
+       "d",
+       "withdrawal"
+      ]
+     ],
+     "ans": "b. a nudge",
+     "how": "options",
+     "al": "b",
+     "page": 99
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "Which statement is the most defensible analytical claim?",
+     "opts": [
+      [
+       "a",
+       "Exercise solves every mental-health problem."
+      ],
+      [
+       "b",
+       "No teenager can manage screen time independently."
+      ],
+      [
+       "c",
+       "Regular physical activity can support well-being, although access and personal circumstances also matter."
+      ],
+      [
+       "d",
+       "Creative hobbies are always better than digital leisure."
+      ]
+     ],
+     "ans": "c. Regular physical activity can support well-being, although access and personal circumstances also matter.",
+     "how": "options",
+     "al": "c",
+     "page": 99
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "A student wants to join a sports club, but membership is expensive and there is no safe route from home. The strongest interpretation is that ..........",
+     "opts": [
+      [
+       "a",
+       "the student lacks resilience"
+      ],
+      [
+       "b",
+       "the student faces structural barriers to participation"
+      ],
+      [
+       "c",
+       "the student should simply become more competitive"
+      ],
+      [
+       "d",
+       "the student is experiencing the highlight-reel effect"
+      ]
+     ],
+     "ans": "b. the student faces structural barriers to participation",
+     "how": "options",
+     "al": "b",
+     "page": 99
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "Which evidence would most weaken the claim “all teenagers benefit equally from one fixed morning routine”?",
+     "opts": [
+      [
+       "a",
+       "A large survey showing different sleep needs and family schedules"
+      ],
+      [
+       "b",
+       "One influencer repeating the routine online"
+      ],
+      [
+       "c",
+       "A photograph of a tidy desk"
+      ],
+      [
+       "d",
+       "A slogan describing discipline as important"
+      ]
+     ],
+     "ans": "a. A large survey showing different sleep needs and family schedules",
+     "how": "options",
+     "al": "a",
+     "page": 99
+    },
+    {
+     "n": "5",
+     "grp": 2,
+     "stem": "A teenager loses track of time while painting, feels challenged but capable, and finishes feeling satisfied. This most clearly illustrates ..........",
+     "opts": [
+      [
+       "a",
+       "flow"
+      ],
+      [
+       "b",
+       "withdrawal"
+      ],
+      [
+       "c",
+       "bias"
+      ],
+      [
+       "d",
+       "sedentary behavior"
+      ]
+     ],
+     "ans": "a. flow",
+     "how": "options",
+     "al": "a",
+     "page": 99
+    },
+    {
+     "n": "1",
+     "grp": 3,
+     "stem": "belief in one’s ability to succeed:",
+     "opts": [],
+     "ans": "“the confidence to change a habit” (self-efficacy)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 3,
+     "stem": "ability to choose and act independently:",
+     "opts": [],
+     "ans": "“the power to make independent decisions” (agency)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 3,
+     "stem": "barriers created by surrounding conditions:",
+     "opts": [],
+     "ans": "“obstacles created by cost, distance, or unsafe facilities” (structural barriers)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 3,
+     "stem": "a gentle change that encourages a choice:",
+     "opts": [],
+     "ans": "“small changes in the environment can gently encourage healthier choices” (a nudge)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 3,
+     "stem": "completely absorbing and rewarding:",
+     "opts": [],
+     "ans": "“an activity that is deeply rewarding can hold a person’s full attention” (flow)",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 4,
+     "stem": "Support from family and friends can strengthen a teenager’s _______ after setbacks. (resilient)",
+     "opts": [],
+     "ans": "Support from family and friends can strengthen a teenager’s accessibility after setbacks. (resilient) resilience.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 4,
+     "stem": "Affordable facilities improve the _______ of physical activity for young people. (accessible)",
+     "opts": [],
+     "ans": "Affordable facilities improve the accessibility of physical activity for young people.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 4,
+     "stem": "A school art club can be highly _______ when students develop skills and confidence. (fulfil)",
+     "opts": [],
+     "ans": "A school art club can be highly ................ when students develop skills and confidence. (fulfil) 1 fulfilling",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 4,
+     "stem": "Clear information can _______ students to make more independent health choices. (power)",
+     "opts": [],
+     "ans": "Clear information can ................ students to make more independent health choices. (power) empower",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "1",
+     "grp": 5,
+     "stem": "Social-media posts often show selected moments rather than a complete picture. Repeated exposure may encourage viewers to compare ordinary life with idealized images. Statement: A curated account can affect self-image even if every individual post is factually true. True: _______ False: _______ Justification: _______",
+     "opts": [],
+     "ans": "False: Justification: Even factually true posts show only selected, idealized moments rather than a complete picture, and repeated exposure to such curated content can still encourage unhealthy comparison and affect self-image.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 5,
+     "stem": "Enjoyment is described as an important predictor of long-term participation in physical activity. Access, cost, and safe facilities can also influence whether teenagers remain active. Statement: If a teenager stops attending an expensive sports club, the only reasonable explanation is lack of motivation. True: _______ False: _______ Justification: _______",
+     "opts": [],
+     "ans": "False Justification: Cost and access to safe facilities can also affect participation, so lack of motivation is not the only possible explanation — a structural barrier such as expense could equally be the cause.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "6",
+     "grp": 5,
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer.",
+     "opts": [],
+     "ans": "1. c. He has written a report for the manager.  2. b. The local library has received many new books this week.  3. d. The science project has been signed by the teacher.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 5,
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer. (2)",
+     "opts": [
+      [
+       "a",
+       "Choosing a fulfilling activity, teenagers may develop confidence and resilience."
+      ],
+      [
+       "b",
+       "Chosen a fulfilling activity, teenagers may develop confidence and resilience."
+      ],
+      [
+       "c",
+       "Teenagers choosing a fulfilling activity, they may develops confidence."
+      ],
+      [
+       "d",
+       "Choosing a fulfilling activity, confidence may develop teenagers."
+      ]
+     ],
+     "ans": "a. Choosing a fulfilling activity, teenagers may develop confidence and resilience.",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 5,
+     "stem": "Analyze how Gladys’s definition of courage influences Malone’s decision to seek danger. Does her influence encourage genuine growth, reckless behavior, or both?",
+     "opts": [],
+     "ans": "Gladys’s idea that true courage comes from character rather than a wish to impress others pushes Malone to abandon his safe routine and seek real risk; this influence is both — it encourages genuine personal growth by motivating him toward meaningful action, but it also encourages reckless behavior since Malone pursues danger somewhat blindly, without full regard for the consequences.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 5,
+     "stem": "Why is Malone’s deception in his letter to Challenger more than a simple lie?",
+     "opts": [],
+     "ans": "Explain how it reveals both resourcefulness and risk-taking. It is more than a simple lie because Malone carefully constructs a false identity as a science student specifically to overcome Challenger’s known hostility toward journalists — this shows resourcefulness in solving a real problem, but also serious risk-taking, since deceiving a man known for violent reactions could easily backfire, as it nearly does.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 5,
+     "stem": "Challenger’s personality is aggressive, but his evidence becomes increasingly persuasive. Explain why a reader should separate the scientist’s behavior from the quality of his evidence. JRE - Justify, Reasoning & Evidence By the end of Chapter 2, is Malone justified in believing Challenger?",
+     "opts": [],
+     "ans": "A person’s manners and their factual claims are logically independent — being rude does not make someone’s evidence false, just as being polite does not make evidence true. Readers should evaluate the sketchbook, photograph, and wing fragment on their own merits rather than dismissing them simply because Challenger is unpleasant, or they risk making an unfair, illogical judgment. JRE - Justify, Reasoning & Evidence By the end of Chapter 2, is Malone justified in believing Challenger? State your judgment, explain your reasoning, and support it with at least TWO specific pieces of evidence from the story. Justify: Yes, Malone is justified in believing him. Reasoning: Malone starts from a position of professional skepticism, but changes his mind only after being shown multiple, independent, physical pieces of evidence — a reasonable and logical basis for belief, not blind trust. Evidence: (1) Maple White’s sketchbook contains detailed drawings of an unfamiliar prehistoric-looking creature; (2) the damaged photograph and physical wing fragment provide separate, tangible confirmation that corroborates the sketchbook rather than merely repeating the same claim. 8 . Write a 150–180-word analytical essay answering the following question”: “To what extent should schools and families help teenagers build healthy digital and leisure habits?” Discuss personal responsibility as well as structural support. Use relevant ideas from Units 1 and 2 and include a clear judgment. Schools and families should play a significant, though not exclusive, role in helping teenagers build healthy digital and leisure habits. Teenagers do have personal responsibility: setting their own screen-time boundaries, choosing fulfilling hobbies such as art or sport, and practicing mindful, deliberate use of technology all depend on individual decisions and self- efficacy. However, personal responsibility alone is not enough, because structural conditions often limit what teenagers can realistically choose. Families can support healthy habits through simple boundaries, such as removing phones at bedtime, while schools can offer structural support like affordable clubs, safe leisure spaces, and guidance on mindful media use — nudges that make the healthy choice the easy choice. Without this support, teenagers facing barriers such as expensive facilities or constant digital pressure may struggle no matter how motivated they are. In conclusion, healthy habits are best built through a partnership: teenagers must exercise personal agency, while schools and families provide the structural support and gentle nudges that make sustainable, balanced choices genuinely achievable for everyone. (≈175 words) Exam Questions Book · Unit 3 Echoes of the Past. For each lesson: the passage or listening script, then the exam questions in their printed order. Answers are collected at the end of the unit.",
+     "how": "stem",
+     "al": ""
+    }
+   ]
+  }
+ ],
+ "tasks": 98,
+ "copy": 104
+}

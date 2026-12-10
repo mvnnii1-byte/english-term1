@@ -1,0 +1,1589 @@
+{
+ "unit": 1,
+ "source": "Exam Questions Book · Assessments Unit 1 (printed pages 33-56)",
+ "blocks": [
+  {
+   "lesson": "Lesson 1 · Social Media and Self-Image",
+   "block": "Class Performance",
+   "page": 33,
+   "items": [
+    {
+     "n": "1",
+     "stem": "A lifestyle account shows only carefully selected achievements and removes ordinary moments. The account is best described as ............",
+     "opts": [
+      [
+       "a",
+       "balanced"
+      ],
+      [
+       "b",
+       "curated"
+      ],
+      [
+       "c",
+       "private"
+      ],
+      [
+       "d",
+       "unrelated"
+      ]
+     ],
+     "al": "b",
+     "ans": "curated"
+    },
+    {
+     "n": "2",
+     "stem": "Hind begins to judge her ordinary school day against influencers' holiday photographs. This is an example of ............",
+     "opts": [
+      [
+       "a",
+       "social comparison"
+      ],
+      [
+       "b",
+       "mindful consumption"
+      ],
+      [
+       "c",
+       "structural support"
+      ],
+      [
+       "d",
+       "personal agency"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. social comparison"
+    },
+    {
+     "n": "3",
+     "stem": "Which sentence is the most neutral?",
+     "opts": [
+      [
+       "a",
+       "Anyone who rests is lazy."
+      ],
+      [
+       "b",
+       "This routine is absolutely perfect for everyone."
+      ],
+      [
+       "c",
+       "Some students may find an early routine helpful."
+      ],
+      [
+       "d",
+       "Only unsuccessful people miss a workout."
+      ]
+     ],
+     "al": "c",
+     "ans": "c. Some students may find an early routine helpful."
+    },
+    {
+     "n": "4",
+     "stem": "Which persuasive technique is used in “Can any teenager realistically maintain this routine every day?”",
+     "opts": [
+      [
+       "a",
+       "An intensifier"
+      ],
+      [
+       "b",
+       "A rhetorical question"
+      ],
+      [
+       "c",
+       "An absolute word"
+      ],
+      [
+       "d",
+       "A relative clause"
+      ]
+     ],
+     "al": "b",
+     "ans": "A rhetorical question"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 1 · Social Media and Self-Image",
+   "block": "Class Performance · 2- Find the words or phrases that could meaningfully replace the words below",
+   "page": 33,
+   "passage": "Many users share carefully selected photographs that present only their happiest moments. This may create a tendency to show only the best moments, causing viewers to compare their ordinary lives with selected online experiences. Some posts also contain one-sidedness, using language that strongly supports one point of view. Writers may use an emphasis word, such as “extremely,” to make an opinion sound stronger. They may also ask a question for effect rather than an answer to influence readers without expecting a direct answer.",
+   "items": [
+    {
+     "n": "1",
+     "stem": "rhetorical question",
+     "ans": "“ask a question for effect rather than an answer”"
+    },
+    {
+     "n": "2",
+     "stem": "bias",
+     "ans": "“one-sidedness, using language that strongly supports one point of view”"
+    },
+    {
+     "n": "3",
+     "stem": "curated",
+     "ans": "“carefully selected (photographs)”"
+    },
+    {
+     "n": "4",
+     "stem": "the highlight-reel effect",
+     "ans": "“a tendency to show only the best moments”"
+    },
+    {
+     "n": "5",
+     "stem": "intensifier",
+     "ans": "“an emphasis word, such as ‘extremely’”"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 1 · Social Media and Self-Image",
+   "block": "Home Assessment",
+   "page": 34,
+   "items": [
+    {
+     "n": "A",
+     "stem": "In today's fast-changing world, social media plays a major role in shaping how teenagers think, feel, and see themselves, while creating unrealistic expectations and pressure. — Social media platforms have no impact on how teenagers view themselves or handle daily pressures.",
+     "opts": [
+      [
+       "t",
+       "True"
+      ],
+      [
+       "f",
+       "False"
+      ]
+     ],
+     "al": "f",
+     "ans": "False. Justification: The passage states social media plays a major role in shaping how teenagers think, feel, and see themselves, so it clearly does have an impact."
+    },
+    {
+     "n": "B",
+     "stem": "Excessive use of addictive social media applications often leads to passive scrolling, reduced attention spans, and increased feelings of social isolation among users. — Addictive social media applications actively enhance user attention spans and eliminate feelings of isolation.",
+     "opts": [
+      [
+       "t",
+       "True"
+      ],
+      [
+       "f",
+       "False"
+      ]
+     ],
+     "al": "f",
+     "ans": "False. Justification: The passage says excessive use leads to reduced attention spans and increased feelings of isolation — the opposite of what the statement claims."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 2 · Exploring Modern Lifestyles",
+   "block": "Class Performance",
+   "page": 35,
+   "items": [
+    {
+     "n": "1",
+     "stem": "Doctors recommend regular exercise to counter the effects of a/an ............ routine.",
+     "opts": [
+      [
+       "a",
+       "active"
+      ],
+      [
+       "b",
+       "energetic"
+      ],
+      [
+       "c",
+       "sedentary"
+      ],
+      [
+       "d",
+       "mindful"
+      ]
+     ],
+     "al": "c",
+     "ans": "c. sedentary"
+    },
+    {
+     "n": "2",
+     "stem": "Health experts recommend combining a/an ............ lifestyle with physical activity to combat the risks of a sedentary routine.",
+     "opts": [
+      [
+       "a",
+       "biased"
+      ],
+      [
+       "b",
+       "underestimated"
+      ],
+      [
+       "c",
+       "balanced"
+      ],
+      [
+       "d",
+       "mindless"
+      ]
+     ],
+     "al": "c",
+     "ans": "c. balanced"
+    },
+    {
+     "n": "3",
+     "stem": "Mindful consumption includes being aware of ............",
+     "opts": [
+      [
+       "a",
+       "only the amount of food on a plate"
+      ],
+      [
+       "b",
+       "food, media, products, and information we take in"
+      ],
+      [
+       "c",
+       "only the number of hours spent studying"
+      ],
+      [
+       "d",
+       "competitive sports results"
+      ]
+     ],
+     "al": "b",
+     "ans": "b. food, media, products, and information we take in"
+    },
+    {
+     "n": "4",
+     "stem": "Based on the context, what does “well-being” mean?",
+     "opts": [
+      [
+       "a",
+       "The ability to succeed in difficult tasks"
+      ],
+      [
+       "b",
+       "A state of being healthy, comfortable, and happy"
+      ],
+      [
+       "c",
+       "The habit of following a strict daily routine"
+      ],
+      [
+       "d",
+       "A feeling of excitement caused by achievement"
+      ]
+     ],
+     "al": "b",
+     "ans": "b. A state of being healthy, comfortable, and happy"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 2 · Exploring Modern Lifestyles",
+   "block": "Home Assessment · Complete the text with the appropriate structure",
+   "page": 36,
+   "passage": "Teenagers (1) _______ (follow) regular sleep routines often concentrate better. (2) _______ (choose) balanced meals, they support steady energy throughout the day. Students (3) _______ (encourage) by their families may maintain healthier habits. A bedtime routine (4) _______ (reduce) late-night screen use can improve sleep quality. People (5) _______ (practice) mindfulness often manage stress more effectively.",
+   "items": [
+    {
+     "n": "1–5",
+     "stem": "Write the correct form for blanks 1 to 5",
+     "ans": "1. who follow  2. Choosing  3. encouraged  4. that reduces / reducing  5. who practice"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 2 · Exploring Modern Lifestyles",
+   "block": "Weekly Assessment · Group A",
+   "page": 36,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "A post showing only perfect moments is (curated / sedentary / structural / measurable).",
+     "opts": [
+      [
+       "a",
+       "curated"
+      ],
+      [
+       "b",
+       "sedentary"
+      ],
+      [
+       "c",
+       "structural"
+      ],
+      [
+       "d",
+       "measurable"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. curated"
+    },
+    {
+     "n": "A2",
+     "stem": "Comparing ordinary life with influencers' best moments is (social comparison / mindfulness / agency / nutrition).",
+     "opts": [
+      [
+       "a",
+       "social comparison"
+      ],
+      [
+       "b",
+       "mindfulness"
+      ],
+      [
+       "c",
+       "agency"
+      ],
+      [
+       "d",
+       "nutrition"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. social comparison"
+    },
+    {
+     "n": "B1",
+     "stem": "Students _______ regularly often concentrate better. (sleep / sleeping / slept / sleeps)",
+     "opts": [
+      [
+       "a",
+       "sleep"
+      ],
+      [
+       "b",
+       "sleeping"
+      ],
+      [
+       "c",
+       "slept"
+      ],
+      [
+       "d",
+       "sleeps"
+      ]
+     ],
+     "al": "b",
+     "ans": "b. sleeping"
+    },
+    {
+     "n": "B2",
+     "stem": "_______ balanced meals, teenagers can support steady energy. (Choosing / Chosen / Choose / Chose)",
+     "opts": [
+      [
+       "a",
+       "Choosing"
+      ],
+      [
+       "b",
+       "Chosen"
+      ],
+      [
+       "c",
+       "Choose"
+      ],
+      [
+       "d",
+       "Chose"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. Choosing"
+    },
+    {
+     "n": "C",
+     "stem": "Read and answer. Mona follows accounts that show perfect routines. She now limits screen time and reminds herself that posts show selected moments. Why might these accounts affect her self-image? What shows that she is becoming a mindful user?",
+     "ans": "These accounts might affect Mona's self-image because they show only perfect, carefully curated routines, which can make her compare her real life unfavourably with an unrealistic standard (social comparison / the highlight-reel effect). - She is becoming a mindful user because she now limits her screen time and consciously reminds herself that the posts show only selected, not complete, moments — a sign of self-awareness and critical thinking about media content."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Should teenagers be fully responsible for protecting their own well-being online? State a judgment, give a reason, and support it with one relevant detail.",
+     "ans": "Judgment: No, teenagers should not be fully responsible on their own. Reasoning: Teenagers are still developing judgment and self-control, and online platforms are deliberately designed to be engaging, so families, schools, and platforms should share responsibility for guiding safe use. Evidence: For example, a family that reminds a teenager to limit late-night screen use, or a school programme that teaches media literacy, helps a teenager build the mindful habits described in the text, such as recognizing curated content and bias."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 2 · Exploring Modern Lifestyles",
+   "block": "Weekly Assessment · Group B",
+   "page": 36,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "Paying careful attention to the present moment is (mindfulness / bias / agency / pressure).",
+     "opts": [
+      [
+       "a",
+       "mindfulness"
+      ],
+      [
+       "b",
+       "bias"
+      ],
+      [
+       "c",
+       "agency"
+      ],
+      [
+       "d",
+       "pressure"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. mindfulness"
+    },
+    {
+     "n": "A2",
+     "stem": "A lifestyle with very little movement is (sedentary / curated / mindful / balanced).",
+     "opts": [
+      [
+       "a",
+       "sedentary"
+      ],
+      [
+       "b",
+       "curated"
+      ],
+      [
+       "c",
+       "mindful"
+      ],
+      [
+       "d",
+       "balanced"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. sedentary"
+    },
+    {
+     "n": "B1",
+     "stem": "Teenagers _______ by supportive families may maintain healthier habits. (encouraged / encouraging / encourage / encourages)",
+     "opts": [
+      [
+       "a",
+       "encouraged"
+      ],
+      [
+       "b",
+       "encouraging"
+      ],
+      [
+       "c",
+       "encourage"
+      ],
+      [
+       "d",
+       "encourages"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. encouraged"
+    },
+    {
+     "n": "B2",
+     "stem": "The habits _______ reduce stress can be practiced daily. (which / where / when / whose)",
+     "opts": [
+      [
+       "a",
+       "which"
+      ],
+      [
+       "b",
+       "where"
+      ],
+      [
+       "c",
+       "when"
+      ],
+      [
+       "d",
+       "whose"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. which"
+    },
+    {
+     "n": "C",
+     "stem": "Read and answer. Omar sleeps five hours because he stays online late, but he walks to school and plays football twice a week. Identify one harmful habit and one positive habit. Explain one likely effect of each.",
+     "ans": "Harmful habit: sleeping only five hours because he stays online late — this can affect his concentration, mood, and overall health. Positive habit: walking to school and playing football twice a week — regular physical activity that supports fitness and reduces the risks of a sedentary lifestyle."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Which is more important for everyday well-being: balanced habits or online self-control? State a judgment, reason, and evidence/example.",
+     "ans": "Judgment: Balanced habits are more important overall. Reasoning: Balanced habits (sleep, nutrition, exercise) form the foundation of physical and mental health, and online self-control is really just one part of maintaining that balance. Evidence: For instance, a teenager who exercises and sleeps well, like Omar with football, is better equipped to handle the pressures of social media even without perfect online self-control."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 2 · Exploring Modern Lifestyles",
+   "block": "Weekly Assessment · Group C",
+   "page": 37,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "Language that strongly favors one side shows (bias / resilience / mindfulness / nutrition).",
+     "opts": [
+      [
+       "a",
+       "bias"
+      ],
+      [
+       "b",
+       "resilience"
+      ],
+      [
+       "c",
+       "mindfulness"
+      ],
+      [
+       "d",
+       "nutrition"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. bias"
+    },
+    {
+     "n": "A2",
+     "stem": "Food that provides the body with what it needs supports good (nutrition / comparison / advertising / isolation).",
+     "opts": [
+      [
+       "a",
+       "nutrition"
+      ],
+      [
+       "b",
+       "comparison"
+      ],
+      [
+       "c",
+       "advertising"
+      ],
+      [
+       "d",
+       "isolation"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. nutrition"
+    },
+    {
+     "n": "B1",
+     "stem": "People _______ regularly may improve physical and mental well-being. (exercising / exercised / exercise / exercises)",
+     "opts": [
+      [
+       "a",
+       "exercising"
+      ],
+      [
+       "b",
+       "exercised"
+      ],
+      [
+       "c",
+       "exercise"
+      ],
+      [
+       "d",
+       "exercises"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. exercising"
+    },
+    {
+     "n": "B2",
+     "stem": "_______ by family members, many teenagers maintain healthier routines. (Supported / Supporting / Support / Supports)",
+     "opts": [
+      [
+       "a",
+       "Supported"
+      ],
+      [
+       "b",
+       "Supporting"
+      ],
+      [
+       "c",
+       "Support"
+      ],
+      [
+       "d",
+       "Supports"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. Supported"
+    },
+    {
+     "n": "C",
+     "stem": "Read and answer. Salma prepares healthy snacks and practices ten minutes of slow breathing before tests. She also spends late nights checking messages. Identify two supportive habits and one habit she should change. Explain briefly.",
+     "ans": "Supportive habits: preparing healthy snacks, and practicing ten minutes of slow breathing before tests — these support good nutrition and stress management. Habit to change: spending late nights checking messages, which can reduce sleep quality and increase screen-related stress."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Can social media support well-being and also create pressure at the same time? State a judgment, reasoning, and one supporting example.",
+     "ans": "Judgment: Yes, it can do both simultaneously. Reasoning: Social media can offer connection, information, and support, but the same features (constant comparison, curated content) can create pressure and unrealistic expectations. Evidence: For example, a fitness account might motivate healthy habits (support) while also making a teenager compare their body or routine unfavourably to others (pressure)."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 2 · Exploring Modern Lifestyles",
+   "block": "Class Performance · 2- Only one sentence in each group is grammatically correct",
+   "page": 35,
+   "items": [
+    {
+     "n": "1",
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer.",
+     "ans": "a. Students who sleep regularly often concentrate more effectively.",
+     "opts": [
+      [
+       "a",
+       "Students who sleep regularly often concentrate more effectively."
+      ],
+      [
+       "b",
+       "Students slept regularly often concentrate more effectively."
+      ],
+      [
+       "c",
+       "Students sleeping regularly often concentrate more effectively."
+      ],
+      [
+       "d",
+       "Sleeping regularly, concentration improves the students."
+      ]
+     ],
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer.",
+     "ans": "a. Choosing balanced meals, teenagers can support steady energy levels.",
+     "opts": [
+      [
+       "a",
+       "Choosing balanced meals, teenagers can support steady energy levels."
+      ],
+      [
+       "b",
+       "Chosen balanced meals, teenagers can support steady energy levels."
+      ],
+      [
+       "c",
+       "Teenagers choosing balanced meals, they can support steady energy levels."
+      ],
+      [
+       "d",
+       "Choosing balanced meals, steady energy supports teenagers."
+      ]
+     ],
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer.",
+     "ans": "b. The habits which reduce stress can be practiced daily.",
+     "opts": [
+      [
+       "a",
+       "The habits, that reduce stress are different for each person."
+      ],
+      [
+       "b",
+       "The habits which reduce stress can be practiced daily."
+      ],
+      [
+       "c",
+       "The habits reducing stress, they can be practiced daily."
+      ],
+      [
+       "d",
+       "The habits which reducing stress can be practiced daily."
+      ]
+     ],
+     "al": "b"
+    },
+    {
+     "n": "4",
+     "stem": "Only one sentence in each group is grammatically correct. Choose the correct answer.",
+     "ans": "a. Supported by family members, many teenagers maintain healthier routines.",
+     "opts": [
+      [
+       "a",
+       "Supported by family members, many teenagers maintain healthier routines."
+      ],
+      [
+       "b",
+       "Supporting by family members, many teenagers maintain healthier routines."
+      ],
+      [
+       "c",
+       "Supported family members, many teenagers, maintain healthier routines."
+      ],
+      [
+       "d",
+       "Many teenagers supported by family members, they maintain healthier routines."
+      ]
+     ],
+     "al": "a"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Whose Responsibility Is It?",
+   "block": "Class Performance · 1 - Find the word or phrase from the text that could meaningfully replace the words below",
+   "page": 38,
+   "passage": "People's health is influenced by both personal choices and their surroundings. The ability to make one's own decisions and take action helps individuals improve their lives. People with confidence in their ability to succeed believe that they can achieve their goals and make positive changes. However, obstacles in their environment, such as expensive sports facilities or unsafe neighborhoods, may limit their choices. Facing such difficulties can help people develop the ability to recover and adapt. Governments and schools may also introduce a gentle push, such as placing healthy food in easy-to-see places, to encourage better choices without removing freedom.",
+   "items": [
+    {
+     "n": "1",
+     "stem": "agency",
+     "ans": "“the ability to make one's own decisions and take action”"
+    },
+    {
+     "n": "2",
+     "stem": "nudge",
+     "ans": "“a gentle push”"
+    },
+    {
+     "n": "3",
+     "stem": "resilience",
+     "ans": "“the ability to recover and adapt”"
+    },
+    {
+     "n": "4",
+     "stem": "self-efficacy",
+     "ans": "“confidence in their ability to succeed”"
+    },
+    {
+     "n": "5",
+     "stem": "structural barriers",
+     "ans": "“obstacles in their environment, such as expensive sports facilities or unsafe neighborhoods”"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Whose Responsibility Is It?",
+   "block": "Class Performance · 2- Choose the correct answer from a, b, c, or d",
+   "page": 38,
+   "items": [
+    {
+     "n": "1",
+     "stem": "“Actions can improve health, even if change takes time.” This belief best shows",
+     "opts": [
+      [
+       "a",
+       "self-efficacy"
+      ],
+      [
+       "b",
+       "social comparison"
+      ],
+      [
+       "c",
+       "highlight-reel effect"
+      ],
+      [
+       "d",
+       "sedentary behavior"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. self-efficacy"
+    },
+    {
+     "n": "2",
+     "stem": "Which situation is a structural barrier?",
+     "opts": [
+      [
+       "a",
+       "A student chooses not to bring sneakers."
+      ],
+      [
+       "b",
+       "A neighborhood has no safe pavement or affordable sports facility."
+      ],
+      [
+       "c",
+       "A teenager prefers reading to football."
+      ],
+      [
+       "d",
+       "A family reminds a child to sleep earlier."
+      ]
+     ],
+     "al": "b",
+     "ans": "b. A neighborhood has no safe pavement or affordable sports facility."
+    },
+    {
+     "n": "3",
+     "stem": "Which example is a nudge?",
+     "opts": [
+      [
+       "a",
+       "Banning every drink except water."
+      ],
+      [
+       "b",
+       "Placing free water stations beside school entrances."
+      ],
+      [
+       "c",
+       "Punishing students who buy snacks."
+      ],
+      [
+       "d",
+       "Removing all choice from the cafeteria."
+      ]
+     ],
+     "al": "b",
+     "ans": "b. Placing free water stations beside school entrances."
+    },
+    {
+     "n": "4",
+     "stem": "Agency refers to a person's ability to ............",
+     "opts": [
+      [
+       "a",
+       "make choices and take independent action"
+      ],
+      [
+       "b",
+       "copy the behavior of influencers"
+      ],
+      [
+       "c",
+       "avoid all social expectations"
+      ],
+      [
+       "d",
+       "control other people's decisions"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. make choices and take independent action"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 3: Whose Responsibility Is It?",
+   "block": "Home Assessment · Analytical essay (150–180 words)",
+   "page": 38,
+   "items": [
+    {
+     "n": "essay",
+     "stem": "Your local community plans to introduce one project that will make healthy choices easier for young people. Possible projects include opening school playgrounds after classes, providing affordable healthy meals, or creating safe walking and cycling areas. Write a 150–180 word analytical essay explaining which project should be chosen and who should be responsible for making it successful.",
+     "ans": "Among the three proposed projects, creating safe walking and cycling areas would have the greatest impact on young people's health. Unlike opening playgrounds after classes or providing affordable meals, safe streets remove a structural barrier that affects every teenager every day, not only those who already choose to be active. Many young people would like to walk or cycle to school, but unsafe pavements and heavy traffic discourage them, forcing a sedentary routine on them regardless of their personal motivation. Building safe, well-lit paths acts as a nudge: it makes the healthy choice the easy choice without removing anyone's freedom to decide. Responsibility for the project's success should be shared. Local government must provide funding and proper infrastructure, such as pavements, cycle lanes, and crossings. Schools can support the change by encouraging students and organizing walking groups, while families can reinforce the habit at home. When structural support, institutional encouragement, and personal agency work together, teenagers are far more likely to build lasting, healthy routines that improve both physical fitness and overall well-being. (≈180 words)"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Understanding Mental Health",
+   "block": "Class Performance · 1- Choose the correct answer from a, b, c, or d",
+   "page": 39,
+   "items": [
+    {
+     "n": "1",
+     "stem": "Which factor is most likely to weaken a claim based on a school survey?",
+     "opts": [
+      [
+       "a",
+       "A clearly described sample"
+      ],
+      [
+       "b",
+       "A very small or unrepresentative sample"
+      ],
+      [
+       "c",
+       "A question about stress"
+      ],
+      [
+       "d",
+       "A table showing percentages"
+      ]
+     ],
+     "al": "b",
+     "ans": "b. A very small or unrepresentative sample"
+    },
+    {
+     "n": "2",
+     "stem": "Why might access to counselling affect mental health outcomes?",
+     "opts": [
+      [
+       "a",
+       "Support is useful only for top-performing students."
+      ],
+      [
+       "b",
+       "Students cannot manage stress in any other way."
+      ],
+      [
+       "c",
+       "Students need a realistic opportunity to seek guidance when problems arise."
+      ],
+      [
+       "d",
+       "Counselling removes all academic demands."
+      ]
+     ],
+     "al": "c",
+     "ans": "c. Students need a realistic opportunity to seek guidance when problems arise."
+    },
+    {
+     "n": "3",
+     "stem": "A sedentary lifestyle with little physical movement can harm health. The word “sedentary” means “............”.",
+     "opts": [
+      [
+       "a",
+       "energetic"
+      ],
+      [
+       "b",
+       "active"
+      ],
+      [
+       "c",
+       "inactive"
+      ],
+      [
+       "d",
+       "mindful"
+      ]
+     ],
+     "al": "c",
+     "ans": "c. inactive"
+    },
+    {
+     "n": "4",
+     "stem": "A _______ is a health expert who gives advice on diet and nutrition.",
+     "opts": [
+      [
+       "a",
+       "nutritionist"
+      ],
+      [
+       "b",
+       "curator"
+      ],
+      [
+       "c",
+       "representative"
+      ],
+      [
+       "d",
+       "psychologist"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. nutritionist"
+    },
+    {
+     "n": "5",
+     "stem": "The workshop aims to _______ students to take control of their financial future.",
+     "opts": [
+      [
+       "a",
+       "weaken"
+      ],
+      [
+       "b",
+       "empower"
+      ],
+      [
+       "c",
+       "restrain"
+      ],
+      [
+       "d",
+       "deprive"
+      ]
+     ],
+     "al": "b",
+     "ans": "b. empower"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Understanding Mental Health",
+   "block": "Class Performance · 2- Read the information, then decide whether the statement is True (T) or False (F). Justify your answer",
+   "page": 39,
+   "items": [
+    {
+     "n": "A",
+     "stem": "Modern teenagers are experiencing pressure from multiple aspects of daily life. Academic demands, social expectations, and consistent exposure to digital media significantly affect how teenagers think, feel, and behave. — Teenagers experience zero stress from academic demands or social expectations.",
+     "opts": [
+      [
+       "t",
+       "True"
+      ],
+      [
+       "f",
+       "False"
+      ]
+     ],
+     "al": "f",
+     "ans": "False. Justification: The passage states that academic demands, social expectations, and digital media significantly affect how teenagers think, feel, and behave — meaning they clearly do experience stress from these sources."
+    },
+    {
+     "n": "B",
+     "stem": "The school health survey data reveals critical insights into adolescent well-being. The findings indicate that academic exam periods are primary triggers for high stress levels reported among teenagers. — Exam periods have no impact on the stress levels reported by students in the survey.",
+     "opts": [
+      [
+       "t",
+       "True"
+      ],
+      [
+       "f",
+       "False"
+      ]
+     ],
+     "al": "f",
+     "ans": "False. Justification: The survey findings indicate that academic exam periods are primary triggers for high stress levels reported among teenagers, so exam periods clearly do have an impact."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Understanding Mental Health",
+   "block": "Home Assessment · Complete the text with the correct form of the verbs in brackets",
+   "page": 39,
+   "passage": "Our school is considering a peer-support program. If trained students (1) _______ (meet) younger students weekly, some learners may feel less isolated. If the school (2) _______ (provide) a private room, more students would probably ask for help. Last year, several students struggled alone; if support (3) _______ (be) available earlier, they might have managed the pressure more effectively. If the program begins next month, teachers (4) _______ (collect) anonymous feedback. The results would be more reliable if a larger number of students (5) _______ (take) part.",
+   "items": [
+    {
+     "n": "1–5",
+     "stem": "Write the correct form of the verbs for blanks 1 to 5",
+     "ans": "1. met  2. provided  3. had been  4. will collect  5. took"
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Understanding Mental Health",
+   "block": "Weekly Assessment · Group A",
+   "page": 40,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "The power to make choices and act independently is (agency / bias / nutrition / isolation).",
+     "opts": [
+      [
+       "a",
+       "agency"
+      ],
+      [
+       "b",
+       "bias"
+      ],
+      [
+       "c",
+       "nutrition"
+      ],
+      [
+       "d",
+       "isolation"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. agency"
+    },
+    {
+     "n": "A2",
+     "stem": "A barrier in the environment that limits genuine choice is a (structural barrier / highlight reel / rhetorical question / intensifier).",
+     "opts": [
+      [
+       "a",
+       "structural barrier"
+      ],
+      [
+       "b",
+       "highlight reel"
+      ],
+      [
+       "c",
+       "rhetorical question"
+      ],
+      [
+       "d",
+       "intensifier"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. structural barrier"
+    },
+    {
+     "n": "B1",
+     "stem": "If schools _______ counselling, more students may ask for help. (offer)",
+     "ans": "offer"
+    },
+    {
+     "n": "B2",
+     "stem": "If support had been available earlier, some students _______ pressure better. (manage)",
+     "ans": "would have managed"
+    },
+    {
+     "n": "C",
+     "stem": "A school survey on stress questioned only twelve students from one class, then claimed all teenagers experience the same level of stress. Identify the weakness and explain why the conclusion should be treated cautiously.",
+     "ans": "The weakness is an unrepresentative, very small sample size (only twelve students from one class). Because the sample is so small and not diverse, the conclusion that “all teenagers experience the same level of stress” cannot be generalized reliably to the wider teenage population, so it should be treated cautiously."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Should schools share responsibility for students' mental well-being? Give judgment, reasoning, and evidence/example.",
+     "ans": "Judgment: Yes, schools should share this responsibility. Reasoning: Schools are where much of the academic and social pressure originates, and they are well placed to offer structured, accessible support such as counselling. Evidence: For example, a school peer-support program that lets trained students meet younger learners weekly could help reduce feelings of isolation, as described in the passage."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Understanding Mental Health",
+   "block": "Weekly Assessment · Group B",
+   "page": 40,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "Belief in one's ability to succeed is (self-efficacy / social comparison / sedentary behavior / bias).",
+     "opts": [
+      [
+       "a",
+       "self-efficacy"
+      ],
+      [
+       "b",
+       "social comparison"
+      ],
+      [
+       "c",
+       "sedentary behavior"
+      ],
+      [
+       "d",
+       "bias"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. self-efficacy"
+    },
+    {
+     "n": "A2",
+     "stem": "The ability to recover after difficulty is (resilience / curation / nutrition / pressure).",
+     "opts": [
+      [
+       "a",
+       "resilience"
+      ],
+      [
+       "b",
+       "curation"
+      ],
+      [
+       "c",
+       "nutrition"
+      ],
+      [
+       "d",
+       "pressure"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. resilience"
+    },
+    {
+     "n": "B1",
+     "stem": "If teenagers exercise regularly, they _______ less stressed. (feel)",
+     "ans": "feel"
+    },
+    {
+     "n": "B2",
+     "stem": "If the survey _______ a larger sample, its results would be more reliable. (include)",
+     "ans": "included"
+    },
+    {
+     "n": "C",
+     "stem": "Nour wants fresh food, but shops near her home mainly sell processed products. Her school has started offering healthier lunches. Identify the structural barrier and explain how the school action increases genuine choice.",
+     "ans": "The structural barrier is the lack of fresh food near Nour's home (shops mainly sell processed products). The school's action of offering healthier lunches increases genuine choice because it removes an environmental obstacle, giving Nour access to a healthy option she could not easily get otherwise."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Are healthy outcomes determined only by personal responsibility? Give judgment, reasoning, and one relevant example.",
+     "ans": "Judgment: No, healthy outcomes are not determined only by personal responsibility. Reasoning: Structural barriers, such as a lack of safe spaces or affordable healthy food, can limit people's choices no matter how motivated they are. Evidence: For example, Nour wants fresh food but only processed food is sold nearby — her personal wish alone cannot overcome this barrier until the school or community provides better options."
+    }
+   ]
+  },
+  {
+   "lesson": "Lesson 4: Understanding Mental Health",
+   "block": "Weekly Assessment · Group C",
+   "page": 41,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "A gentle policy that encourages a choice without forcing it is a (nudge / bias / comparison / claim).",
+     "opts": [
+      [
+       "a",
+       "nudge"
+      ],
+      [
+       "b",
+       "bias"
+      ],
+      [
+       "c",
+       "comparison"
+      ],
+      [
+       "d",
+       "claim"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. nudge"
+    },
+    {
+     "n": "A2",
+     "stem": "A health expert who advises about diet is a (nutritionist / curator / representative / journalist).",
+     "opts": [
+      [
+       "a",
+       "nutritionist"
+      ],
+      [
+       "b",
+       "curator"
+      ],
+      [
+       "c",
+       "representative"
+      ],
+      [
+       "d",
+       "journalist"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. nutritionist"
+    },
+    {
+     "n": "B1",
+     "stem": "If students _______ access to guidance, they may seek help earlier. (have)",
+     "ans": "have"
+    },
+    {
+     "n": "B2",
+     "stem": "If more students had taken part, the findings _______ more convincing. (be)",
+     "ans": "would have been"
+    },
+    {
+     "n": "C",
+     "stem": "A school reports that counselling reduced stress, but gives no information about the number of students surveyed or how they were selected. What evidence is missing, and how does this affect the claim?",
+     "ans": "Missing evidence: the number of students surveyed and how they were selected (sample size and sampling method). Without this information, it is impossible to judge whether the claim that “counselling reduced stress” is reliable or representative, which weakens the claim's credibility."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Which is more effective for student well-being: personal coping habits or school support? Justify with reasoning and one example.",
+     "ans": "Judgment: A combination is most effective, though personal coping habits provide the everyday foundation. Reasoning: Personal habits like exercise and mindfulness give students constant, immediate tools to manage stress, while school support provides structured help for problems students cannot solve alone. Evidence: For example, a student who exercises regularly may already feel less stressed, but if problems become serious, school counselling offers the guidance that personal habits alone cannot provide."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Class Performance · Part 1",
+   "page": 42,
+   "items": [
+    {
+     "n": "1",
+     "stem": "Explain how Gladys's idea of courage changes Malone's plans for his future.",
+     "ans": "Gladys tells Malone that true courage should come from character, not from a wish to impress others — this makes Malone feel that his current, safe journalism is not enough to prove himself, so he decides to seek a genuinely dangerous assignment to show real courage and win her admiration."
+    },
+    {
+     "n": "2",
+     "stem": "Why does Malone ask Mr McArdle to give him a dangerous assignment?",
+     "ans": "He wants to prove his courage and prove himself worthy of Gladys, who values real bravery; an ordinary, safe reporting job will not satisfy this desire for adventure and self-proof."
+    },
+    {
+     "n": "3",
+     "stem": "Explain why Malone writes to Professor Challenger as if he understands Challenger's scientific work.",
+     "ans": "Malone knows that Challenger is hostile to journalists and has attacked reporters before, so he pretends to be a genuine student of science in order to gain Challenger's trust and secure an interview he could not get by admitting he is a journalist."
+    },
+    {
+     "n": "4",
+     "stem": "Analyze what Mr McArdle's reaction to Malone's request reveals about Malone's attitude to danger.",
+     "ans": "McArdle's surprised, almost amused reaction shows that Malone's eagerness for a dangerous assignment is unusual and reckless even by a newspaper editor's standards — it reveals that Malone is impulsive and driven more by a desire for adventure and impression than by caution."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Home Assessment · JRE",
+   "page": 42,
+   "items": [
+    {
+     "n": "JRE",
+     "stem": "Which part of Gladys's definition of courage most strongly shapes Malone's decision, and why? Reasoning: Explain how. Evidence: Support your answer with at least two details from the chapter.",
+     "ans": "Justify: The idea that true courage comes from character, not from a desire to impress others, most strongly shapes Malone's decision. This definition makes Malone feel that his ordinary reporting work does not reflect genuine bravery, pushing him to seek real danger to prove his character rather than simply to look impressive. Evidence: Malone asks McArdle for a dangerous assignment immediately after this conversation, and he goes on to deceive Challenger to get his story — both actions show he is chasing proof of character, inspired directly by Gladys's words."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Class Performance · Part 2",
+   "page": 43,
+   "items": [
+    {
+     "n": "1",
+     "stem": "How do Mrs Challenger's warning and Challenger's first appearance build suspense at the end of the chapter?",
+     "ans": "Mrs Challenger's warning that her husband is dangerous when provoked creates tension and makes the reader expect trouble, and Challenger's sudden, physically imposing, and aggressive appearance immediately confirms that danger, building suspense about what will happen next between him and Malone."
+    },
+    {
+     "n": "2",
+     "stem": "Evaluate Malone's decision to use deception in order to get an interview with Challenger. Was his method acceptable? Give reasons.",
+     "ans": "Malone's deception was understandable but not fully acceptable: Challenger had a genuine reason to distrust journalists, and Malone's dishonesty risked provoking exactly the violent reaction it caused. While his motive (getting the story) is understandable for a journalist, deceiving a source is ethically questionable and shows Malone valuing ambition over honesty."
+    },
+    {
+     "n": "3",
+     "stem": "Evaluate Malone's desire for adventure at this stage. Does it show maturity, impulsiveness, or both? Explain.",
+     "ans": "It shows both. His willingness to face a known risk (Challenger's temper) for a story shows a certain courage and determination, which could be seen as maturing ambition; but his reckless use of deception without considering the consequences shows impulsiveness and a lack of full maturity."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Home Assessment · JRE",
+   "page": 43,
+   "items": [
+    {
+     "n": "JRE",
+     "stem": "Is Malone truly ready for the kind of adventure he is seeking by the end of this chapter? Justify: State your judgment. Reasoning: Explain what his actions reveal about his readiness. Evidence: Use evidence from his behavior with McArdle, Tarp Henry, or Challenger.",
+     "ans": "No, Malone is not yet fully ready for real adventure. His actions so far show enthusiasm and courage, but also impulsiveness and a tendency to act without thinking through consequences, which are dangerous traits for the serious expedition he hopes to join. His willingness to challenge McArdle for a dangerous assignment, and his risky decision to deceive Challenger (which nearly leads to violence), both show that his eagerness currently outweighs his judgment."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Weekly Assessment · Group A",
+   "page": 43,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "The phrase “highlight-reel effect” is closest in meaning to (curated reality / complete picture / honest presentation / real image).",
+     "opts": [
+      [
+       "a",
+       "curated reality"
+      ],
+      [
+       "b",
+       "complete picture"
+      ],
+      [
+       "c",
+       "honest presentation"
+      ],
+      [
+       "d",
+       "real image"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. curated reality"
+    },
+    {
+     "n": "A2",
+     "stem": "Malone asks McArdle for a dangerous assignment mainly because he wants (a real challenge / a quiet job / to avoid reporting / to study zoology).",
+     "opts": [
+      [
+       "a",
+       "a real challenge"
+      ],
+      [
+       "b",
+       "a quiet job"
+      ],
+      [
+       "c",
+       "to avoid reporting"
+      ],
+      [
+       "d",
+       "to study zoology"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. a real challenge"
+    },
+    {
+     "n": "B1",
+     "stem": "Supportive relationships can strengthen a young person's ...................... (resilient)",
+     "ans": "resilience"
+    },
+    {
+     "n": "B2",
+     "stem": "The new ramp improved the ............................. (accessible) of the community sports center.",
+     "ans": "accessibility"
+    },
+    {
+     "n": "C",
+     "stem": "Story evidence. Give one detail showing that Malone is willing to take risks. Why does he pretend to be a science student when writing to Challenger?",
+     "ans": "Story evidence: Malone shows he is willing to take risks by directly asking McArdle for a dangerous assignment instead of an ordinary safe one. He pretends to be a science student when writing to Challenger because he knows Challenger despises journalists and would refuse to see one, so deception is his only way to secure the interview."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Is Malone's desire for adventure mature, impulsive, or both? Give judgment, reasoning, and one detail from Chapter 1.",
+     "ans": "Judgment: Both. Reasoning: His determination to seek a real challenge shows maturing courage, but his willingness to deceive Challenger without considering the danger shows impulsiveness. Evidence: Asking McArdle for a dangerous assignment despite having no experience of real danger is a clear detail of his impulsive, adventure-seeking nature from Chapter 1."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Weekly Assessment · Group B",
+   "page": 43,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "A person confident in the ability to succeed has high (self-efficacy / bias / social comparison / curation).",
+     "opts": [
+      [
+       "a",
+       "self-efficacy"
+      ],
+      [
+       "b",
+       "bias"
+      ],
+      [
+       "c",
+       "social comparison"
+      ],
+      [
+       "d",
+       "curation"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. self-efficacy"
+    },
+    {
+     "n": "A2",
+     "stem": "Gladys says true courage should come from (character / a wish to impress others / fear / social status).",
+     "opts": [
+      [
+       "a",
+       "character"
+      ],
+      [
+       "b",
+       "a wish to impress others"
+      ],
+      [
+       "c",
+       "fear"
+      ],
+      [
+       "d",
+       "social status"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. character"
+    },
+    {
+     "n": "B1",
+     "stem": "If teenagers _______ regularly, they may feel less stressed. (exercise)",
+     "ans": "exercise"
+    },
+    {
+     "n": "B2",
+     "stem": "Students _______ by supportive families may maintain healthier habits. (encourage)",
+     "ans": "encouraged"
+    },
+    {
+     "n": "C",
+     "stem": "Story evidence. What does McArdle's reaction suggest about Malone's attitude to danger? Why is Malone's letter to Challenger a risky plan?",
+     "ans": "McArdle's surprised reaction suggests that Malone's request is unusually bold and reckless, showing Malone has a fearless, even careless, attitude to danger. Malone's letter to Challenger is a risky plan because Challenger is known to be violent toward journalists, so pretending to be a student could provoke a dangerous reaction once discovered."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Is Gladys a positive influence on Malone at the beginning of the story? Give judgment, reasoning, and one supporting detail.",
+     "ans": "Judgment: She is a mixed influence — mostly positive in intention but risky in effect. Reasoning: She inspires Malone to seek meaning and courage rather than settle for an ordinary life, which is positive, but her idealized definition of courage pushes him toward reckless risk-taking. Evidence: Malone's immediate decision to seek a dangerous assignment right after speaking with her shows how strongly, and perhaps unwisely, her words motivate his actions."
+    }
+   ]
+  },
+  {
+   "lesson": "Story · Chapter 1, A Dream of Adventure",
+   "block": "Weekly Assessment · Group C",
+   "page": 44,
+   "items": [
+    {
+     "n": "A1",
+     "stem": "The ability to recover after difficulty is (resilience / bias / nutrition / agency).",
+     "opts": [
+      [
+       "a",
+       "resilience"
+      ],
+      [
+       "b",
+       "bias"
+      ],
+      [
+       "c",
+       "nutrition"
+      ],
+      [
+       "d",
+       "agency"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. resilience"
+    },
+    {
+     "n": "A2",
+     "stem": "Challenger is known as brilliant but extremely (difficult / shy / careless / ordinary).",
+     "opts": [
+      [
+       "a",
+       "difficult"
+      ],
+      [
+       "b",
+       "shy"
+      ],
+      [
+       "c",
+       "careless"
+      ],
+      [
+       "d",
+       "ordinary"
+      ]
+     ],
+     "al": "a",
+     "ans": "a. difficult"
+    },
+    {
+     "n": "B1",
+     "stem": "............ (choose) balanced meals, students support steady energy throughout the day.",
+     "ans": "Choosing"
+    },
+    {
+     "n": "B2",
+     "stem": "The habits _______ reduce stress can be practiced daily. (which)",
+     "ans": "which"
+    },
+    {
+     "n": "C",
+     "stem": "Story evidence. Why does Malone want to get inside Challenger's study? Give one detail that makes Challenger seem intimidating when Malone first sees him.",
+     "ans": "Malone wants to get inside Challenger's study because he hopes to uncover proof of Challenger's secret scientific discoveries for his story. One detail that makes Challenger seem intimidating is his large, powerfully built appearance and aggressive manner when he first confronts Malone."
+    },
+    {
+     "n": "D",
+     "stem": "JRE. Was Malone justified in using deception to obtain the interview? Give judgment, reasoning, and one supporting detail from the chapter.",
+     "ans": "Judgment: No, not fully justified. Reasoning: Although journalists sometimes take risks to get a story, deceiving a source about his identity is dishonest and shows disrespect for Challenger's right to know who he is speaking to. Evidence: Challenger's furious reaction when the deception is revealed shows the real harm this dishonesty causes and how it nearly turns the interview violent."
+    }
+   ]
+  }
+ ]
+}

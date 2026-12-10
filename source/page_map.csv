@@ -1,0 +1,603 @@
+lesson,file,where,old_374,new_402,certainty
+1,l1/grammar.html,"item: Tricky Points: when, where, which and that · p7",7,10,exact
+1,l1/grammar.html,item: Getting Started · p8,8,11,exact
+1,l1/grammar.html,"item: Tricky Points: when, where, which and that · p8",8,11,exact
+1,l1/grammar.html,item: Getting Started · p9,9,12,exact
+1,l1/grammar.html,item: Special Cases · p9,9,12,exact
+1,l1/grammar.html,item: Special Cases · p10,10,13,exact
+1,l1/grammar.html,item: Check Your Understanding · p10,10,13,exact
+1,l1/grammar.html,item: Text A: Relative clauses · p11,11,14,exact
+1,l1/grammar.html,item: Text B: Relative clauses · p11,11,14,exact
+1,l1/grammar.html,item: Text C: Relative clauses and reduced clauses · p11,11,14,exact
+1,l1/grammar.html,item: Only One Sentence Is Correct · p12,12,15,interp(11→14..13→16)
+1,l1/grammar.html,item: Text C: Relative clauses and reduced clauses · p12,12,15,interp(11→14..13→16)
+1,l1/grammar.html,"item: who, whom and whose (people) · p13",13,16,exact
+1,l1/grammar.html,item: Only One Sentence Is Correct · p13,13,16,exact
+1,l1/grammar.html,"item: who, whom and whose (people) · p14",14,17,interp(13→16..15→18)
+1,l1/grammar.html,item: which and that (things) · p14,14,17,interp(13→16..15→18)
+1,l1/grammar.html,"item: when, where and why · p14",14,17,interp(13→16..15→18)
+1,l1/grammar.html,"item: when, where and why · p15",15,18,exact
+1,l1/grammar.html,item: Prepositions with Relative Pronouns · p15,15,18,exact
+1,l1/grammar.html,Explanation Book header,16,19,exact
+1,l1/grammar.html,item: Only One Sentence Is Correct (Practice) · p16,16,19,exact
+1,l1/grammar.html,Explanation Book header,17,20,exact
+1,l1/grammar.html,item: Sentence Rewriting · p17,17,20,exact
+1,l1/grammar.html,Explanation Book header,18,21,exact
+1,l1/grammar.html,item: Sentence Rewriting · p18,18,21,exact
+1,l1/grammar.html,Explanation Book header,19,22,exact
+1,l1/grammar.html,Explanation Book header,20,23,exact
+1,l1/grammar.html,Explanation Book header,21,24,exact
+1,l1/grammar.html,Explanation Book header,22,25,exact
+1,l1/listening.html,item: Listening and Reading: Social Media and Self-Image · p19,19,22,exact
+1,l1/listening.html,item: Listening · L.5-L.8 · p20,20,23,exact
+1,l1/reading.html,Explanation Book header,2,2,before
+1,l1/reading.html,item: Antonyms: find in the text · p6,6,9,exact
+1,l1/reading.html,"item: True or False, and Justify · p20",20,23,exact
+1,l1/skills.html,Explanation Book header,3,6,exact
+1,l1/skills.html,"item: Writing: Neutral, Biased and Hedging Language · p21",21,24,exact
+1,l1/skills.html,"item: Read, then Answer · p21",21,24,exact
+1,l1/skills.html,Explanation Book header,22,25,exact
+1,l1/skills.html,"item: Writing: Neutral, Biased and Hedging Language · p22",22,25,exact
+1,l1/skills.html,Explanation Book header,23,26,exact
+1,l1/skills.html,"item: Writing: Neutral, Biased and Hedging Language · p23",23,26,exact
+1,l1/skills.html,"item: Writing: Neutral, Biased and Hedging Language · p24",24,27,exact
+1,l1/skills.html,item: JRE Essay Questions: Social Media and Self-Image · p25,25,28,exact
+1,l1/skills.html,item: JRE Essay Questions: Social Media and Self-Image · p26,26,29,exact
+1,l1/skills.html,item: JRE Essay Questions: Social Media and Self-Image · p27,27,30,exact
+1,l1/vocab.html,item: Key and Important Vocabulary in Context · p1,1,1,before
+1,l1/vocab.html,item: Key and Important Vocabulary in Context · p2,2,2,before
+1,l1/vocab.html,item: Key and Important Vocabulary in Context · p3,3,6,exact
+1,l1/vocab.html,item: Definitions · p3,3,6,exact
+1,l1/vocab.html,item: Definitions · p4,4,7,exact
+1,l1/vocab.html,item: Definitions · p5,5,8,exact
+1,l1/vocab.html,item: Synonyms · p5,5,8,exact
+1,l1/vocab.html,item: Antonyms · p5,5,8,exact
+1,l1/vocab.html,item: Antonyms · p6,6,9,exact
+1,l1/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p6",6,9,exact
+1,l1/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p7",7,10,exact
+1,l1/vocab.html,item: Word Family · p7,7,10,exact
+1,l1/vocab.html,Explanation Book header,12,15,interp(11→14..13→16)
+1,l1/vocab.html,Explanation Book header,13,16,exact
+1,l1/vocab.html,Explanation Book header,15,18,exact
+2,l2/grammar.html,item: Getting Started · p34,34,38,exact
+2,l2/grammar.html,item: Getting Started · p35,35,39,exact
+2,l2/grammar.html,item: Special Cases · p35,35,39,exact
+2,l2/grammar.html,item: Check Your Understanding · p35,35,39,exact
+2,l2/grammar.html,item: Check Your Understanding · p36,36,40,exact
+2,l2/grammar.html,item: Check Your Understanding · p37,37,41,exact
+2,l2/grammar.html,item: Advanced · p37,37,41,exact
+2,l2/grammar.html,item: Text A: Participial phrases · p38,38,42,exact
+2,l2/grammar.html,item: Text B: Participial phrases · p38,38,42,exact
+2,l2/grammar.html,item: Only One Sentence Is Correct · p38,38,42,exact
+2,l2/grammar.html,item: Only One Sentence Is Correct · p39,39,43,exact
+2,l2/grammar.html,item: Active and Passive Participles · p39,39,43,exact
+2,l2/grammar.html,item: Active and Passive Participles · p40,40,44,interp(39→43..41→45)
+2,l2/grammar.html,item: Only One Sentence Is Correct (Practice) · p40,40,44,interp(39→43..41→45)
+2,l2/grammar.html,item: Error Correction (Spot the Mistake) · p40,40,44,interp(39→43..41→45)
+2,l2/grammar.html,item: Error Correction (Spot the Mistake) · p41,41,45,exact
+2,l2/grammar.html,item: Sentence Rewriting · p41,41,45,exact
+2,l2/grammar.html,item: Sentence Rewriting · p42,42,46,interp(41→45..43→47)
+2,l2/grammar.html,Explanation Book header,45,49,exact
+2,l2/grammar.html,Explanation Book header,46,50,exact
+2,l2/grammar.html,Explanation Book header,47,51,exact
+2,l2/grammar.html,Explanation Book header,48,52,exact
+2,l2/index.html,Explanation Book header,30,34,interp(28→31..31→35)
+2,l2/listening.html,Explanation Book header,30,34,interp(28→31..31→35)
+2,l2/listening.html,item: Listening and Reading: Exploring Modern Lifestyles · p43,43,47,exact
+2,l2/listening.html,item: Listening and Reading: Exploring Modern Lifestyles · p44,44,48,exact
+2,l2/reading.html,Explanation Book header,30,34,interp(28→31..31→35)
+2,l2/reading.html,item: Synonyms: find in the text · p32,32,36,exact
+2,l2/reading.html,item: Antonyms: find in the text · p32,32,36,exact
+2,l2/reading.html,item: Antonyms: find in the text · p33,33,37,exact
+2,l2/reading.html,"item: True or False, and Justify · p45",45,49,exact
+2,l2/skills.html,Explanation Book header,31,35,exact
+2,l2/skills.html,item: Writing an Analytical Paragraph · p45,45,49,exact
+2,l2/skills.html,item: Writing an Analytical Paragraph · p46,46,50,exact
+2,l2/skills.html,item: Writing an Analytical Paragraph · p47,47,51,exact
+2,l2/skills.html,item: JRE Essay Questions: Exploring Modern Lifestyles · p47,47,51,exact
+2,l2/skills.html,item: JRE Essay Questions: Exploring Modern Lifestyles · p48,48,52,exact
+2,l2/skills.html,Explanation Book header,49,53,exact
+2,l2/skills.html,item: JRE Essay Questions: Exploring Modern Lifestyles · p49,49,53,exact
+2,l2/skills.html,Explanation Book header,50,54,exact
+2,l2/vocab.html,item: Key and Important Vocabulary in Context · p27,27,30,exact
+2,l2/vocab.html,item: Key and Important Vocabulary in Context · p28,28,31,exact
+2,l2/vocab.html,item: Key and Important Vocabulary in Context · p29,29,32,interp(28→31..31→35)
+2,l2/vocab.html,item: Key and Important Vocabulary in Context · p30,30,34,interp(28→31..31→35)
+2,l2/vocab.html,item: Definitions · p30,30,34,interp(28→31..31→35)
+2,l2/vocab.html,item: Definitions · p31,31,35,exact
+2,l2/vocab.html,item: Synonyms · p31,31,35,exact
+2,l2/vocab.html,item: Antonyms · p32,32,36,exact
+2,l2/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p33",33,37,exact
+2,l2/vocab.html,item: Word Family · p33,33,37,exact
+2,l2/vocab.html,Explanation Book header,35,39,exact
+3,l3/index.html,Explanation Book header,57,61,interp(55→59..65→70)
+3,l3/listening.html,Explanation Book header,57,61,interp(55→59..65→70)
+3,l3/listening.html,item: Listening and Reading: Whose Responsibility Is It? · p58,58,62,interp(55→59..65→70)
+3,l3/listening.html,item: Listening and Reading: Whose Responsibility Is It? · p59,59,63,interp(55→59..65→70)
+3,l3/reading.html,item: Synonyms: find in the text · p54,54,58,exact
+3,l3/reading.html,item: Antonyms: find in the text · p55,55,59,exact
+3,l3/reading.html,Explanation Book header,58,62,interp(55→59..65→70)
+3,l3/reading.html,"item: True or False, and Justify · p59",59,63,interp(55→59..65→70)
+3,l3/skills.html,Explanation Book header,59,63,interp(55→59..65→70)
+3,l3/skills.html,item: JRE Essay Questions: Whose Responsibility Is It? · p60,60,64,interp(55→59..65→70)
+3,l3/skills.html,item: JRE Essay Questions: Whose Responsibility Is It? · p61,61,66,interp(55→59..65→70)
+3,l3/skills.html,item: JRE Essay Questions: Whose Responsibility Is It? · p62,62,67,interp(55→59..65→70)
+3,l3/skills.html,Explanation Book header,72,77,exact
+3,l3/vocab.html,item: Key and Important Vocabulary in Context · p49,49,53,exact
+3,l3/vocab.html,item: Key and Important Vocabulary in Context · p50,50,54,exact
+3,l3/vocab.html,item: Key and Important Vocabulary in Context · p51,51,55,exact
+3,l3/vocab.html,item: Key and Important Vocabulary in Context · p52,52,56,exact
+3,l3/vocab.html,item: Definitions · p52,52,56,exact
+3,l3/vocab.html,item: Definitions · p53,53,57,exact
+3,l3/vocab.html,item: Synonyms · p54,54,58,exact
+3,l3/vocab.html,item: Antonyms · p55,55,59,exact
+3,l3/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p55",55,59,exact
+3,l3/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p56",56,60,interp(55→59..65→70)
+3,l3/vocab.html,item: Word Family · p56,56,60,interp(55→59..65→70)
+3,l3/vocab.html,Explanation Book header,64,69,interp(55→59..65→70)
+3,l3/vocab.html,Explanation Book header,68,73,interp(67→72..70→75)
+4,l4/grammar.html,item: Getting Started · p69,69,74,interp(67→72..70→75)
+4,l4/grammar.html,item: Getting Started · p70,70,75,exact
+4,l4/grammar.html,item: Special Cases · p70,70,75,exact
+4,l4/grammar.html,item: Special Cases · p71,71,76,exact
+4,l4/grammar.html,item: Check Your Understanding · p71,71,76,exact
+4,l4/grammar.html,item: Check Your Understanding · p72,72,77,exact
+4,l4/grammar.html,item: Check Your Understanding · p73,73,78,exact
+4,l4/grammar.html,item: Text A: Conditionals · p73,73,78,exact
+4,l4/grammar.html,item: Text B: Conditionals · p73,73,78,exact
+4,l4/grammar.html,item: Text C: Conditionals (inversion) · p74,74,79,exact
+4,l4/grammar.html,item: Only One Sentence Is Correct · p74,74,79,exact
+4,l4/grammar.html,item: Only One Sentence Is Correct · p75,75,80,exact
+4,l4/grammar.html,item: Conditional Types and Special Forms · p75,75,80,exact
+4,l4/grammar.html,item: Conditional Types and Special Forms · p76,76,81,exact
+4,l4/grammar.html,item: Only One Sentence Is Correct (Practice) · p76,76,81,exact
+4,l4/grammar.html,item: Only One Sentence Is Correct (Practice) · p77,77,82,interp(76→81..78→84)
+4,l4/grammar.html,item: Error Correction (Spot the Mistake) · p77,77,82,interp(76→81..78→84)
+4,l4/grammar.html,item: Error Correction (Spot the Mistake) · p78,78,84,exact
+4,l4/grammar.html,item: Sentence Rewriting · p78,78,84,exact
+4,l4/grammar.html,item: Sentence Rewriting · p79,79,85,exact
+4,l4/grammar.html,Explanation Book header,91,97,exact
+4,l4/grammar.html,Explanation Book header,92,98,exact
+4,l4/grammar.html,Explanation Book header,93,99,exact
+4,l4/grammar.html,Explanation Book header,94,100,exact
+4,l4/grammar.html,Explanation Book header,95,101,exact
+4,l4/grammar.html,Explanation Book header,96,102,exact
+4,l4/index.html,Explanation Book header,78,84,exact
+4,l4/listening.html,Explanation Book header,78,84,exact
+4,l4/listening.html,item: Listening and Reading: Understanding Mental Health · p80,80,86,interp(79→85..82→88)
+4,l4/listening.html,item: Listening and Reading: Understanding Mental Health · p81,81,87,interp(79→85..82→88)
+4,l4/reading.html,item: Synonyms: find in the text · p67,67,72,exact
+4,l4/reading.html,item: Antonyms: find in the text · p68,68,73,interp(67→72..70→75)
+4,l4/reading.html,Explanation Book header,78,84,exact
+4,l4/reading.html,"item: True or False, and Justify · p81",81,87,interp(79→85..82→88)
+4,l4/skills.html,Explanation Book header,80,86,interp(79→85..82→88)
+4,l4/skills.html,"item: Read, then Answer · p81",81,87,interp(79→85..82→88)
+4,l4/skills.html,"item: Read, then Answer · p82",82,88,exact
+4,l4/skills.html,item: JRE Essay Questions: Understanding Mental Health · p82,82,88,exact
+4,l4/skills.html,item: JRE Essay Questions: Understanding Mental Health · p83,83,89,exact
+4,l4/skills.html,item: JRE Essay Questions: Understanding Mental Health · p84,84,90,exact
+4,l4/skills.html,Explanation Book header,98,104,exact
+4,l4/vocab.html,item: Key and Important Vocabulary in Context · p62,62,67,interp(55→59..65→70)
+4,l4/vocab.html,item: Key and Important Vocabulary in Context · p63,63,68,interp(55→59..65→70)
+4,l4/vocab.html,item: Key and Important Vocabulary in Context · p64,64,69,interp(55→59..65→70)
+4,l4/vocab.html,item: Key and Important Vocabulary in Context · p65,65,70,exact
+4,l4/vocab.html,item: Definitions · p65,65,70,exact
+4,l4/vocab.html,item: Definitions · p66,66,71,exact
+4,l4/vocab.html,item: Synonyms · p66,66,71,exact
+4,l4/vocab.html,item: Synonyms · p67,67,72,exact
+4,l4/vocab.html,item: Antonyms · p67,67,72,exact
+4,l4/vocab.html,item: Antonyms · p68,68,73,interp(67→72..70→75)
+4,l4/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p68",68,73,interp(67→72..70→75)
+4,l4/vocab.html,"item: Collocations, Expressions, Idioms and Prepositions · p69",69,74,interp(67→72..70→75)
+4,l4/vocab.html,item: Word Family · p69,69,74,interp(67→72..70→75)
+4,l4/vocab.html,Explanation Book header,82,88,exact
+4,l4/vocab.html,Explanation Book header,83,89,exact
+4,l4/vocab.html,Explanation Book header,87,93,exact
+5,l5/index.html,Explanation Book header,106,115,exact
+5,l5/reading.html,item: Reading Comprehension: Screen Time and Young People · p105,105,112,exact
+5,l5/reading.html,Explanation Book header,106,115,exact
+5,l5/reading.html,item: Reading Comprehension: Screen Time and Young People · p106,106,115,exact
+5,l5/skills.html,item: JRE Essay Questions: Screen Time and Young People · p106,106,115,exact
+5,l5/skills.html,item: JRE Essay Questions: Screen Time and Young People · p107,107,116,exact
+5,l5/skills.html,Explanation Book header,108,117,exact
+5,l5/skills.html,Explanation Book header,113,122,interp(110→119..138→149)
+5,l5/skills.html,Explanation Book header,114,123,interp(110→119..138→149)
+5,l5/vocab.html,item: Definitions · p92,92,98,exact
+5,l5/vocab.html,item: Definitions · p93,93,99,exact
+5,l5/vocab.html,item: Definitions · p94,94,100,exact
+5,l5/vocab.html,item: Definitions · p95,95,101,exact
+5,l5/vocab.html,item: Definitions · p96,96,102,exact
+5,l5/vocab.html,item: Definitions · p97,97,103,exact
+5,l5/vocab.html,item: Definitions · p98,98,104,exact
+5,l5/vocab.html,item: Words in Context · p98,98,104,exact
+5,l5/vocab.html,item: Words in Context · p99,99,105,exact
+5,l5/vocab.html,item: Words in Context · p100,100,106,exact
+5,l5/vocab.html,item: Words in Context · p101,101,107,exact
+5,l5/vocab.html,item: Synonyms · p101,101,107,exact
+5,l5/vocab.html,item: Synonyms · p102,102,108,exact
+5,l5/vocab.html,item: Synonyms · p103,103,109,exact
+5,l5/vocab.html,item: Antonyms · p103,103,109,exact
+5,l5/vocab.html,item: Antonyms · p104,104,111,exact
+5,l5/vocab.html,item: Word Family · p104,104,111,exact
+6,l6/grammar.html,Explanation Book header,129,139,interp(110→119..138→149)
+6,l6/grammar.html,Explanation Book header,130,140,interp(110→119..138→149)
+6,l6/grammar.html,Explanation Book header,131,142,interp(110→119..138→149)
+6,l6/grammar.html,Explanation Book header,132,143,interp(110→119..138→149)
+6,l6/index.html,Explanation Book header,121,131,interp(110→119..138→149)
+6,l6/reading.html,Explanation Book header,121,131,interp(110→119..138→149)
+6,l6/reading.html,item: Reading Comprehension: Creative Arts as Leisure · p124,124,134,interp(110→119..138→149)
+6,l6/reading.html,item: Reading Comprehension: Creative Arts as Leisure · p125,125,135,interp(110→119..138→149)
+6,l6/skills.html,Explanation Book header,123,133,interp(110→119..138→149)
+6,l6/skills.html,item: JRE Essay Questions: Creative Arts as Leisure · p125,125,135,interp(110→119..138→149)
+6,l6/skills.html,item: JRE Essay Questions: Creative Arts as Leisure · p126,126,136,interp(110→119..138→149)
+6,l6/skills.html,Explanation Book header,133,144,interp(110→119..138→149)
+6,l6/vocab.html,item: Definitions · p108,108,117,exact
+6,l6/vocab.html,item: Definitions · p109,109,118,exact
+6,l6/vocab.html,item: Definitions · p110,110,119,exact
+6,l6/vocab.html,item: Definitions · p111,111,120,interp(110→119..138→149)
+6,l6/vocab.html,item: Definitions · p112,112,121,interp(110→119..138→149)
+6,l6/vocab.html,item: Definitions · p113,113,122,interp(110→119..138→149)
+6,l6/vocab.html,item: Definitions · p114,114,123,interp(110→119..138→149)
+6,l6/vocab.html,item: Definitions · p115,115,124,interp(110→119..138→149)
+6,l6/vocab.html,item: Definitions · p116,116,125,interp(110→119..138→149)
+6,l6/vocab.html,item: Words in Context · p116,116,125,interp(110→119..138→149)
+6,l6/vocab.html,item: Words in Context · p117,117,126,interp(110→119..138→149)
+6,l6/vocab.html,item: Words in Context · p118,118,128,interp(110→119..138→149)
+6,l6/vocab.html,item: Words in Context · p119,119,129,interp(110→119..138→149)
+6,l6/vocab.html,item: Words in Context · p120,120,130,interp(110→119..138→149)
+6,l6/vocab.html,item: Synonyms · p120,120,130,interp(110→119..138→149)
+6,l6/vocab.html,item: Synonyms · p121,121,131,interp(110→119..138→149)
+6,l6/vocab.html,item: Antonyms · p121,121,131,interp(110→119..138→149)
+6,l6/vocab.html,item: Antonyms · p122,122,132,interp(110→119..138→149)
+6,l6/vocab.html,item: Word Family · p122,122,132,interp(110→119..138→149)
+6,l6/vocab.html,item: Word Family · p123,123,133,interp(110→119..138→149)
+7,l7/grammar.html,Explanation Book header,146,157,interp(143→154..154→166)
+7,l7/grammar.html,Explanation Book header,147,158,interp(143→154..154→166)
+7,l7/index.html,Explanation Book header,138,149,exact
+7,l7/reading.html,Explanation Book header,138,149,exact
+7,l7/reading.html,item: Reading Comprehension: Moving More: Why Sport · p142,142,153,exact
+7,l7/reading.html,item: Reading Comprehension: Moving More: Why Sport · p143,143,154,exact
+7,l7/skills.html,Explanation Book header,139,150,exact
+7,l7/skills.html,item: JRE Essay Questions: Sport and Physical Activity as · p143,143,154,exact
+7,l7/skills.html,item: JRE Essay Questions: Sport and Physical Activity as · p144,144,155,interp(143→154..154→166)
+7,l7/skills.html,Explanation Book header,148,159,interp(143→154..154→166)
+7,l7/vocab.html,item: Definitions · p127,127,137,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p128,128,138,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p129,129,139,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p130,130,140,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p131,131,142,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p132,132,143,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p133,133,144,interp(110→119..138→149)
+7,l7/vocab.html,item: Definitions · p134,134,145,interp(110→119..138→149)
+7,l7/vocab.html,item: Words in Context · p135,135,146,interp(110→119..138→149)
+7,l7/vocab.html,item: Words in Context · p136,136,147,interp(110→119..138→149)
+7,l7/vocab.html,item: Words in Context · p137,137,148,interp(110→119..138→149)
+7,l7/vocab.html,item: Words in Context · p138,138,149,exact
+7,l7/vocab.html,item: Synonyms · p138,138,149,exact
+7,l7/vocab.html,item: Synonyms · p139,139,150,exact
+7,l7/vocab.html,item: Antonyms · p140,140,151,exact
+7,l7/vocab.html,item: Antonyms · p141,141,152,exact
+7,l7/vocab.html,item: Word Family · p141,141,152,exact
+8,l8/grammar.html,Explanation Book header,161,173,exact
+8,l8/grammar.html,Explanation Book header,162,174,exact
+8,l8/index.html,Explanation Book header,153,165,interp(143→154..154→166)
+8,l8/reading.html,item: Reading Comprehension: Not Exactly a Relaxing Day · p159,159,171,interp(158→170..160→172)
+8,l8/reading.html,Explanation Book header,164,176,exact
+8,l8/skills.html,Explanation Book header,155,167,exact
+8,l8/skills.html,item: JRE Essay Questions: Not Exactly a Relaxing Day · p160,160,172,exact
+8,l8/skills.html,Explanation Book header,163,175,exact
+8,l8/vocab.html,item: Definitions · p145,145,156,interp(143→154..154→166)
+8,l8/vocab.html,item: Definitions · p146,146,157,interp(143→154..154→166)
+8,l8/vocab.html,item: Definitions · p147,147,158,interp(143→154..154→166)
+8,l8/vocab.html,item: Definitions · p148,148,159,interp(143→154..154→166)
+8,l8/vocab.html,item: Definitions · p149,149,161,interp(143→154..154→166)
+8,l8/vocab.html,item: Definitions · p150,150,162,interp(143→154..154→166)
+8,l8/vocab.html,item: Definitions · p151,151,163,interp(143→154..154→166)
+8,l8/vocab.html,item: Words in Context · p152,152,164,interp(143→154..154→166)
+8,l8/vocab.html,item: Words in Context · p153,153,165,interp(143→154..154→166)
+8,l8/vocab.html,item: Words in Context · p154,154,166,exact
+8,l8/vocab.html,item: Synonyms · p154,154,166,exact
+8,l8/vocab.html,item: Synonyms · p155,155,167,exact
+8,l8/vocab.html,item: Synonyms · p156,156,168,exact
+8,l8/vocab.html,item: Antonyms · p156,156,168,exact
+8,l8/vocab.html,item: Antonyms · p157,157,169,exact
+8,l8/vocab.html,item: Word Family · p157,157,169,exact
+9,l9/grammar.html,Explanation Book header,184,198,exact
+9,l9/grammar.html,Explanation Book header,185,199,exact
+9,l9/grammar.html,Explanation Book header,186,200,exact
+9,l9/index.html,Explanation Book header,177,191,exact
+9,l9/reading.html,Explanation Book header,177,191,exact
+9,l9/reading.html,item: Reading Comprehension: Sites of Memory · p179,179,193,exact
+9,l9/reading.html,item: Reading Comprehension: Sites of Memory · p180,180,194,exact
+9,l9/skills.html,Explanation Book header,179,193,exact
+9,l9/skills.html,item: JRE Essay Questions: Sites of Memory · p180,180,194,exact
+9,l9/skills.html,item: JRE Essay Questions: Sites of Memory · p181,181,195,exact
+9,l9/skills.html,Explanation Book header,187,201,exact
+9,l9/vocab.html,item: Definitions · p166,166,178,exact
+9,l9/vocab.html,item: Definitions · p167,167,179,exact
+9,l9/vocab.html,item: Definitions · p168,168,180,exact
+9,l9/vocab.html,item: Definitions · p169,169,181,exact
+9,l9/vocab.html,item: Definitions · p170,170,182,exact
+9,l9/vocab.html,item: Definitions · p171,171,183,exact
+9,l9/vocab.html,item: Definitions · p172,172,184,interp(171→183..173→185)
+9,l9/vocab.html,item: Definitions · p173,173,185,exact
+9,l9/vocab.html,item: Words in Context · p173,173,185,exact
+9,l9/vocab.html,item: Words in Context · p174,174,186,exact
+9,l9/vocab.html,item: Words in Context · p175,175,187,exact
+9,l9/vocab.html,item: Synonyms · p175,175,187,exact
+9,l9/vocab.html,item: Synonyms · p176,176,188,exact
+9,l9/vocab.html,item: Synonyms · p177,177,191,exact
+9,l9/vocab.html,item: Antonyms · p177,177,191,exact
+9,l9/vocab.html,item: Antonyms · p178,178,192,exact
+9,l9/vocab.html,item: Word Family · p178,178,192,exact
+10,l10/grammar.html,Explanation Book header,201,217,exact
+10,l10/grammar.html,Explanation Book header,202,218,exact
+10,l10/index.html,Explanation Book header,193,209,exact
+10,l10/reading.html,Explanation Book header,193,209,exact
+10,l10/reading.html,item: Reading Comprehension: A Journey Through Time · p194,194,210,exact
+10,l10/reading.html,item: Reading Comprehension: A Journey Through Time · p195,195,211,exact
+10,l10/skills.html,Explanation Book header,195,211,exact
+10,l10/skills.html,item: JRE Essay Questions: Museums and the Stories They · p195,195,211,exact
+10,l10/skills.html,item: JRE Essay Questions: Museums and the Stories They · p196,196,212,exact
+10,l10/skills.html,Explanation Book header,203,219,exact
+10,l10/vocab.html,item: Definitions · p182,182,196,interp(181→195..183→197)
+10,l10/vocab.html,item: Definitions · p183,183,197,exact
+10,l10/vocab.html,item: Definitions · p184,184,198,exact
+10,l10/vocab.html,item: Definitions · p185,185,199,exact
+10,l10/vocab.html,item: Definitions · p186,186,200,exact
+10,l10/vocab.html,item: Definitions · p187,187,201,exact
+10,l10/vocab.html,item: Definitions · p188,188,202,exact
+10,l10/vocab.html,item: Words in Context · p188,188,202,exact
+10,l10/vocab.html,item: Words in Context · p189,189,203,exact
+10,l10/vocab.html,item: Words in Context · p190,190,204,exact
+10,l10/vocab.html,item: Synonyms · p190,190,204,exact
+10,l10/vocab.html,item: Synonyms · p191,191,205,exact
+10,l10/vocab.html,item: Synonyms · p192,192,206,exact
+10,l10/vocab.html,item: Antonyms · p192,192,206,exact
+10,l10/vocab.html,item: Antonyms · p193,193,209,exact
+10,l10/vocab.html,item: Word Family · p193,193,209,exact
+11,l11/grammar.html,Explanation Book header,216,233,interp(207→223..223→241)
+11,l11/grammar.html,Explanation Book header,217,234,interp(207→223..223→241)
+11,l11/index.html,Explanation Book header,209,225,interp(207→223..223→241)
+11,l11/reading.html,Explanation Book header,209,225,interp(207→223..223→241)
+11,l11/reading.html,item: Reading Comprehension: The Viral Past · p209,209,225,interp(207→223..223→241)
+11,l11/reading.html,item: Reading Comprehension: The Viral Past · p210,210,226,interp(207→223..223→241)
+11,l11/skills.html,Explanation Book header,210,226,interp(207→223..223→241)
+11,l11/skills.html,item: JRE Essay Questions: The Viral Past · p210,210,226,interp(207→223..223→241)
+11,l11/skills.html,item: JRE Essay Questions: The Viral Past · p211,211,228,interp(207→223..223→241)
+11,l11/skills.html,Explanation Book header,218,235,interp(207→223..223→241)
+11,l11/vocab.html,item: Definitions · p197,197,213,exact
+11,l11/vocab.html,item: Definitions · p198,198,214,interp(197→213..199→215)
+11,l11/vocab.html,item: Definitions · p199,199,215,exact
+11,l11/vocab.html,item: Definitions · p200,200,216,exact
+11,l11/vocab.html,item: Definitions · p201,201,217,exact
+11,l11/vocab.html,item: Definitions · p202,202,218,exact
+11,l11/vocab.html,item: Words in Context · p203,203,219,exact
+11,l11/vocab.html,item: Words in Context · p204,204,220,exact
+11,l11/vocab.html,item: Words in Context · p205,205,221,exact
+11,l11/vocab.html,item: Synonyms · p205,205,221,exact
+11,l11/vocab.html,item: Synonyms · p206,206,222,exact
+11,l11/vocab.html,item: Antonyms · p206,206,222,exact
+11,l11/vocab.html,item: Antonyms · p207,207,223,exact
+11,l11/vocab.html,item: Antonyms · p208,208,224,interp(207→223..223→241)
+11,l11/vocab.html,item: Word Family · p208,208,224,interp(207→223..223→241)
+12,l12/grammar.html,Explanation Book header,231,249,exact
+12,l12/index.html,Explanation Book header,223,241,exact
+12,l12/reading.html,Explanation Book header,223,241,exact
+12,l12/reading.html,item: Reading Comprehension: How Social Media Is Bringing · p224,224,242,exact
+12,l12/reading.html,item: Reading Comprehension: How Social Media Is Bringing · p225,225,243,exact
+12,l12/skills.html,Explanation Book header,224,242,exact
+12,l12/skills.html,item: JRE Essay Questions: Social Media and Historical Events · ,226,244,exact
+12,l12/skills.html,item: JRE Essay Questions: Social Media and Historical Events · ,227,245,exact
+12,l12/skills.html,Explanation Book header,232,250,exact
+12,l12/vocab.html,item: Definitions · p211,211,228,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p212,212,229,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p213,213,230,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p214,214,231,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p215,215,232,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p216,216,233,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p217,217,234,interp(207→223..223→241)
+12,l12/vocab.html,item: Definitions · p218,218,235,interp(207→223..223→241)
+12,l12/vocab.html,item: Words in Context · p218,218,235,interp(207→223..223→241)
+12,l12/vocab.html,item: Words in Context · p219,219,236,interp(207→223..223→241)
+12,l12/vocab.html,item: Words in Context · p220,220,238,interp(207→223..223→241)
+12,l12/vocab.html,item: Synonyms · p221,221,239,interp(207→223..223→241)
+12,l12/vocab.html,item: Synonyms · p222,222,240,interp(207→223..223→241)
+12,l12/vocab.html,item: Antonyms · p222,222,240,interp(207→223..223→241)
+12,l12/vocab.html,item: Antonyms · p223,223,241,exact
+12,l12/vocab.html,item: Word Family · p223,223,241,exact
+12,l12/vocab.html,item: Word Family · p224,224,242,exact
+13,l13/grammar.html,Explanation Book header,248,268,exact
+13,l13/grammar.html,Explanation Book header,249,269,exact
+13,l13/index.html,Explanation Book header,241,261,exact
+13,l13/reading.html,Explanation Book header,241,261,exact
+13,l13/reading.html,item: Reading Comprehension: The Causes of Food Waste in · p244,244,264,exact
+13,l13/skills.html,Explanation Book header,243,263,exact
+13,l13/skills.html,item: JRE Essay Questions: Food Waste · p245,245,265,exact
+13,l13/skills.html,item: JRE Essay Questions: Food Waste · p246,246,266,interp(245→265..247→267)
+13,l13/skills.html,Explanation Book header,250,270,exact
+13,l13/vocab.html,item: Definitions · p233,233,251,exact
+13,l13/vocab.html,item: Definitions · p234,234,252,exact
+13,l13/vocab.html,item: Definitions · p235,235,253,exact
+13,l13/vocab.html,item: Definitions · p236,236,254,exact
+13,l13/vocab.html,item: Definitions · p237,237,255,exact
+13,l13/vocab.html,item: Definitions · p238,238,256,exact
+13,l13/vocab.html,item: Words in Context · p238,238,256,exact
+13,l13/vocab.html,item: Words in Context · p239,239,257,interp(238→256..240→258)
+13,l13/vocab.html,item: Words in Context · p240,240,258,exact
+13,l13/vocab.html,item: Synonyms · p240,240,258,exact
+13,l13/vocab.html,item: Synonyms · p241,241,261,exact
+13,l13/vocab.html,item: Antonyms · p241,241,261,exact
+13,l13/vocab.html,item: Antonyms · p242,242,262,exact
+13,l13/vocab.html,item: Word Family · p242,242,262,exact
+13,l13/vocab.html,item: Word Family · p243,243,263,exact
+14,l14/grammar.html,Explanation Book header,265,286,exact
+14,l14/grammar.html,Explanation Book header,266,287,exact
+14,l14/index.html,Explanation Book header,258,279,exact
+14,l14/reading.html,Explanation Book header,258,279,exact
+14,l14/reading.html,item: Reading Comprehension: More Than a Logo: How · p258,258,279,exact
+14,l14/reading.html,item: Reading Comprehension: More Than a Logo: How · p259,259,280,exact
+14,l14/skills.html,item: JRE Essay Questions: Brand Culture · p259,259,280,exact
+14,l14/skills.html,Explanation Book header,260,281,exact
+14,l14/skills.html,item: JRE Essay Questions: Brand Culture · p260,260,281,exact
+14,l14/skills.html,item: JRE Essay Questions: Brand Culture · p261,261,282,exact
+14,l14/skills.html,Explanation Book header,267,288,exact
+14,l14/vocab.html,item: Definitions · p247,247,267,exact
+14,l14/vocab.html,item: Definitions · p248,248,268,exact
+14,l14/vocab.html,item: Definitions · p249,249,269,exact
+14,l14/vocab.html,item: Definitions · p250,250,270,exact
+14,l14/vocab.html,item: Definitions · p251,251,271,exact
+14,l14/vocab.html,item: Words in Context · p252,252,272,exact
+14,l14/vocab.html,item: Words in Context · p253,253,273,exact
+14,l14/vocab.html,item: Words in Context · p254,254,274,exact
+14,l14/vocab.html,item: Synonyms · p254,254,274,exact
+14,l14/vocab.html,item: Synonyms · p255,255,275,exact
+14,l14/vocab.html,item: Antonyms · p255,255,275,exact
+14,l14/vocab.html,item: Antonyms · p256,256,276,exact
+14,l14/vocab.html,item: Word Family · p257,257,278,interp(256→276..258→279)
+15,l15/grammar.html,Explanation Book header,282,304,exact
+15,l15/index.html,Explanation Book header,275,297,exact
+15,l15/reading.html,item: Reading Comprehension: Digital Consumption · p271,271,292,exact
+15,l15/reading.html,item: Reading Comprehension: Digital Consumption · p272,272,293,exact
+15,l15/reading.html,Explanation Book header,275,297,exact
+15,l15/skills.html,item: JRE Essay Questions: Digital Consumption · p272,272,293,exact
+15,l15/skills.html,item: JRE Essay Questions: Digital Consumption · p273,273,294,exact
+15,l15/skills.html,Explanation Book header,277,299,exact
+15,l15/skills.html,Explanation Book header,283,305,exact
+15,l15/vocab.html,item: Definitions · p261,261,282,exact
+15,l15/vocab.html,item: Definitions · p262,262,283,exact
+15,l15/vocab.html,item: Definitions · p263,263,284,interp(262→283..264→285)
+15,l15/vocab.html,item: Definitions · p264,264,285,exact
+15,l15/vocab.html,item: Definitions · p265,265,286,exact
+15,l15/vocab.html,item: Definitions · p266,266,287,exact
+15,l15/vocab.html,item: Words in Context · p266,266,287,exact
+15,l15/vocab.html,item: Words in Context · p267,267,288,exact
+15,l15/vocab.html,item: Synonyms · p268,268,289,exact
+15,l15/vocab.html,item: Synonyms · p269,269,290,exact
+15,l15/vocab.html,item: Antonyms · p269,269,290,exact
+15,l15/vocab.html,item: Antonyms · p270,270,291,exact
+15,l15/vocab.html,item: Word Family · p270,270,291,exact
+15,l15/vocab.html,Explanation Book header,277,299,exact
+16,l16/grammar.html,Explanation Book header,296,319,exact
+16,l16/grammar.html,Explanation Book header,297,320,exact
+16,l16/grammar.html,Explanation Book header,298,321,exact
+16,l16/index.html,Explanation Book header,290,313,exact
+16,l16/reading.html,item: Reading Comprehension: The Psychology of the Sale · p282,282,304,exact
+16,l16/reading.html,item: Reading Comprehension: The Psychology of the Sale · p283,283,305,exact
+16,l16/reading.html,Explanation Book header,290,313,exact
+16,l16/skills.html,item: JRE Essay Questions: Black Friday and Sales Culture · p283,283,305,exact
+16,l16/skills.html,item: JRE Essay Questions: Black Friday and Sales Culture · p284,284,306,exact
+16,l16/skills.html,item: JRE Essay Questions: Black Friday and Sales Culture · p285,285,307,exact
+16,l16/skills.html,Explanation Book header,292,315,exact
+16,l16/skills.html,Explanation Book header,299,322,exact
+16,l16/vocab.html,item: Definitions · p274,274,296,interp(273→294..275→297)
+16,l16/vocab.html,item: Definitions · p275,275,297,exact
+16,l16/vocab.html,item: Definitions · p276,276,298,exact
+16,l16/vocab.html,item: Definitions · p277,277,299,exact
+16,l16/vocab.html,item: Words in Context · p278,278,300,exact
+16,l16/vocab.html,item: Words in Context · p279,279,301,interp(278→300..280→302)
+16,l16/vocab.html,item: Synonyms · p279,279,301,interp(278→300..280→302)
+16,l16/vocab.html,item: Synonyms · p280,280,302,exact
+16,l16/vocab.html,item: Antonyms · p280,280,302,exact
+16,l16/vocab.html,item: Antonyms · p281,281,303,exact
+16,l16/vocab.html,item: Word Family · p281,281,303,exact
+16,l16/vocab.html,item: Word Family · p282,282,304,exact
+17,l17/grammar.html,Explanation Book header,320,345,exact
+17,l17/index.html,Explanation Book header,312,337,exact
+17,l17/reading.html,item: Reading Comprehension: The Climate Crisis · p306,306,329,exact
+17,l17/reading.html,Explanation Book header,312,337,exact
+17,l17/skills.html,item: JRE Essay Questions: The Greenhouse Effect · p307,307,330,exact
+17,l17/skills.html,item: JRE Essay Questions: The Greenhouse Effect · p308,308,331,exact
+17,l17/skills.html,Explanation Book header,314,339,exact
+17,l17/skills.html,Explanation Book header,321,346,exact
+17,l17/skills.html,Explanation Book header,322,347,exact
+17,l17/vocab.html,item: Definitions · p292,292,315,exact
+17,l17/vocab.html,item: Definitions · p293,293,316,exact
+17,l17/vocab.html,item: Definitions · p294,294,317,interp(293→316..295→318)
+17,l17/vocab.html,item: Definitions · p295,295,318,exact
+17,l17/vocab.html,item: Definitions · p296,296,319,exact
+17,l17/vocab.html,item: Definitions · p297,297,320,exact
+17,l17/vocab.html,item: Definitions · p298,298,321,exact
+17,l17/vocab.html,item: Definitions · p299,299,322,exact
+17,l17/vocab.html,item: Words in Context · p299,299,322,exact
+17,l17/vocab.html,item: Words in Context · p300,300,323,exact
+17,l17/vocab.html,item: Words in Context · p301,301,324,exact
+17,l17/vocab.html,item: Words in Context · p302,302,325,exact
+17,l17/vocab.html,item: Synonyms · p302,302,325,exact
+17,l17/vocab.html,item: Synonyms · p303,303,326,exact
+17,l17/vocab.html,item: Antonyms · p303,303,326,exact
+17,l17/vocab.html,item: Antonyms · p304,304,327,exact
+17,l17/vocab.html,item: Word Family · p304,304,327,exact
+18,l18/grammar.html,Explanation Book header,335,361,interp(328→354..344→371)
+18,l18/grammar.html,Explanation Book header,336,362,interp(328→354..344→371)
+18,l18/grammar.html,Explanation Book header,337,364,interp(328→354..344→371)
+18,l18/index.html,Explanation Book header,328,354,exact
+18,l18/reading.html,item: Reading Comprehension: Renewable Energy: Powering a · p321,321,346,exact
+18,l18/reading.html,item: Reading Comprehension: Renewable Energy: Powering a · p322,322,347,exact
+18,l18/reading.html,Explanation Book header,328,354,exact
+18,l18/skills.html,item: JRE Essay Questions: Renewable Energy: Powering a Sustaina,322,347,exact
+18,l18/skills.html,item: JRE Essay Questions: Renewable Energy: Powering a Sustaina,323,348,exact
+18,l18/skills.html,item: JRE Essay Questions: Renewable Energy: Powering a Sustaina,324,349,exact
+18,l18/skills.html,Explanation Book header,330,356,interp(328→354..344→371)
+18,l18/skills.html,Explanation Book header,338,365,interp(328→354..344→371)
+18,l18/vocab.html,item: Definitions · p309,309,332,exact
+18,l18/vocab.html,item: Definitions · p310,310,333,interp(309→332..311→334)
+18,l18/vocab.html,item: Definitions · p311,311,334,exact
+18,l18/vocab.html,item: Definitions · p312,312,337,exact
+18,l18/vocab.html,item: Definitions · p313,313,338,exact
+18,l18/vocab.html,item: Definitions · p314,314,339,exact
+18,l18/vocab.html,item: Definitions · p315,315,340,exact
+18,l18/vocab.html,item: Words in Context · p315,315,340,exact
+18,l18/vocab.html,item: Words in Context · p316,316,341,exact
+18,l18/vocab.html,item: Words in Context · p317,317,342,interp(316→341..318→343)
+18,l18/vocab.html,item: Words in Context · p318,318,343,exact
+18,l18/vocab.html,item: Synonyms · p318,318,343,exact
+18,l18/vocab.html,item: Synonyms · p319,319,344,exact
+18,l18/vocab.html,item: Antonyms · p319,319,344,exact
+18,l18/vocab.html,item: Antonyms · p320,320,345,exact
+18,l18/vocab.html,item: Word Family · p320,320,345,exact
+19,l19/grammar.html,Explanation Book header,350,377,exact
+19,l19/index.html,Explanation Book header,344,371,exact
+19,l19/reading.html,item: Reading Comprehension: Egypt's Journey Towards a · p331,331,357,interp(328→354..344→371)
+19,l19/reading.html,item: Reading Comprehension: Egypt's Journey Towards a · p332,332,358,interp(328→354..344→371)
+19,l19/reading.html,Explanation Book header,344,371,exact
+19,l19/skills.html,item: JRE Essay Questions: Egypt's Journey Towards a · p332,332,358,interp(328→354..344→371)
+19,l19/skills.html,item: JRE Essay Questions: Egypt's Journey Towards a · p333,333,359,interp(328→354..344→371)
+19,l19/skills.html,item: JRE Essay Questions: Egypt's Journey Towards a · p334,334,360,interp(328→354..344→371)
+19,l19/skills.html,Explanation Book header,346,373,exact
+19,l19/skills.html,Explanation Book header,354,381,exact
+19,l19/vocab.html,item: Definitions · p324,324,349,exact
+19,l19/vocab.html,item: Definitions · p325,325,350,exact
+19,l19/vocab.html,item: Definitions · p326,326,351,exact
+19,l19/vocab.html,item: Definitions · p327,327,352,interp(326→351..328→354)
+19,l19/vocab.html,item: Words in Context · p327,327,352,interp(326→351..328→354)
+19,l19/vocab.html,item: Words in Context · p328,328,354,exact
+19,l19/vocab.html,item: Synonyms · p328,328,354,exact
+19,l19/vocab.html,item: Synonyms · p329,329,355,interp(328→354..344→371)
+19,l19/vocab.html,item: Antonyms · p329,329,355,interp(328→354..344→371)
+19,l19/vocab.html,item: Antonyms · p330,330,356,interp(328→354..344→371)
+19,l19/vocab.html,item: Word Family · p330,330,356,interp(328→354..344→371)
+20,l20/grammar.html,Explanation Book header,364,392,exact
+20,l20/grammar.html,Explanation Book header,365,393,exact
+20,l20/index.html,Explanation Book header,358,386,exact
+20,l20/reading.html,item: Reading Comprehension: Young Egyptians Taking Action · p34,343,370,interp(328→354..344→371)
+20,l20/reading.html,item: Reading Comprehension: Young Egyptians Taking Action · p34,344,371,exact
+20,l20/reading.html,Explanation Book header,358,386,exact
+20,l20/skills.html,item: JRE Essay Questions: Young Egyptians Taking Action for Our,344,371,exact
+20,l20/skills.html,item: JRE Essay Questions: Young Egyptians Taking Action for Our,345,372,exact
+20,l20/skills.html,Explanation Book header,359,387,exact
+20,l20/skills.html,Explanation Book header,366,394,exact
+20,l20/skills.html,Explanation Book header,367,395,exact
+20,l20/vocab.html,item: Definitions · p334,334,360,interp(328→354..344→371)
+20,l20/vocab.html,item: Definitions · p335,335,361,interp(328→354..344→371)
+20,l20/vocab.html,item: Definitions · p336,336,362,interp(328→354..344→371)
+20,l20/vocab.html,item: Definitions · p337,337,364,interp(328→354..344→371)
+20,l20/vocab.html,item: Definitions · p338,338,365,interp(328→354..344→371)
+20,l20/vocab.html,item: Words in Context · p338,338,365,interp(328→354..344→371)
+20,l20/vocab.html,item: Words in Context · p339,339,366,interp(328→354..344→371)
+20,l20/vocab.html,item: Words in Context · p340,340,367,interp(328→354..344→371)
+20,l20/vocab.html,item: Synonyms · p340,340,367,interp(328→354..344→371)
+20,l20/vocab.html,item: Synonyms · p341,341,368,interp(328→354..344→371)
+20,l20/vocab.html,item: Antonyms · p341,341,368,interp(328→354..344→371)
+20,l20/vocab.html,item: Antonyms · p342,342,369,interp(328→354..344→371)
+20,l20/vocab.html,item: Word Family · p342,342,369,interp(328→354..344→371)

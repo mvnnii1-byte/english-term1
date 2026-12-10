@@ -1,0 +1,22 @@
+#!/bin/sh
+# Full build in the one order that works: the lesson pages first, then the
+# assessment pages from their override maps, then every post pass, then counters.
+set -e
+cd "$(dirname "$0")"
+sh make.sh
+python3 make_assess.py
+python3 assessbuild.py
+python3 cards_all.py
+python3 titlefix.py
+python3 cleanans.py
+python3 vsrc.py
+python3 dropextra.py
+python3 notesfix.py
+python3 ansstrip.py
+python3 ansfill.py
+python3 vocabfix.py      # the one antonym item we fill ourselves
+python3 wave2.py         # print button, word count, your answer
+python3 counters.py
+python3 pagemap.py       # Explanation Book page labels, 402 edition
+python3 pagefix.py       # l1/grammar block labels straight from the 402 book
+echo BUILD_OK

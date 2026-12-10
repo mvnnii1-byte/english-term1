@@ -1,0 +1,47 @@
+#!/bin/sh
+# Full build in the one order that works: the lesson pages first, then the
+# assessment pages from their override maps, then every post pass, then counters.
+set -e
+cd "$(dirname "$0")"
+sh make.sh
+python3 make_assess.py
+python3 assessbuild.py
+python3 ansfix.py           # exam answers that came out as a stray punctuation mark
+python3 cards_all.py
+python3 titlefix.py
+python3 cleanans.py
+python3 vsrc.py
+python3 dropextra.py
+python3 notesfix.py
+python3 ansstrip.py
+python3 ansfill.py
+python3 vocabfix.py      # the one antonym item we fill ourselves
+python3 l5listen.py       # l5: the recording the listening page plays
+python3 l9listen.py       # l9: the recording and the pp191/203-204 label
+python3 l12listen.py      # l12: the recording and the pp240-242/253-254 label
+python3 l15listen.py      # l15: the recording and the pp296-298/307-309 label
+python3 l18listen.py      # l18: the recording and the pp354-355/366-367 label
+python3 l19listen.py      # l19: the recording and the pp371-372/381-382 label
+python3 l20listen.py      # l20: the recording and the pp386-387/396 label
+python3 wordsearch.py
+python3 wave6.py           # grammar summary, weekly plan, printable word sheet, home links
+python3 gnotes.py          # our example + the difference from the rule above
+python3 resurface.py       # words from earlier lessons that come back in this lesson
+python3 fixit.py           # fix the sentence + five common mistakes, the book's own pairs       # words from earlier lessons that come back in this lesson          # our example + the difference from the rule above           # grammar summary, weekly plan, printable word sheet, home links
+python3 wave2.py         # print button, word count, your answer
+python3 counters.py
+python3 pagemap.py       # Explanation Book page labels, 402 edition
+python3 pagefix.py       # l1/grammar block labels straight from the 402 book
+python3 l3label.py       # l3/grammar block label: printed pp76-77
+python3 zeroq.py         # a section the book prints without questions says so
+python3 vocabfix2.py       # duplicate cards, missing Arabic, source tag, wrong page numbers
+python3 faviconfix.py     # an icon that exists on every page
+python3 nolist.py           # l2/l3 print no listening part in the book
+python3 l1l4listen.py          # l1/l4 listening title and the book page the text is printed on
+python3 ans17.py             # the seventeen exam answers that print one punctuation mark
+python3 collnote.py            # collocation cards: the book prints no Arabic for them
+python3 audiofix.py            # every page with a word-audio button loads the script that plays it
+python3 a5143.py              # A5-14-3: the options the book prints only in Arabic
+python3 ar2.py                 # take up / overcome: the Arabic the book prints
+python3 artrans.py             # items whose options are printed only in Arabic
+echo BUILD_OK

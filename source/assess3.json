@@ -1,0 +1,1774 @@
+{
+ "blocks": [
+  {
+   "lesson": "Lesson 1: Sites of Memory",
+   "block": "Class Performance",
+   "page": 140,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "A historical place that preserves shared experiences and collective identity can be described as a ..........",
+     "opts": [
+      [
+       "a",
+       "digital archive"
+      ],
+      [
+       "b",
+       "site of memory"
+      ],
+      [
+       "c",
+       "viral claim"
+      ],
+      [
+       "d",
+       "news report"
+      ]
+     ],
+     "ans": "b. site of memory",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "The columns in the Hypostyle Hall are massive. What is the antonym of “massive”?",
+     "opts": [
+      [
+       "a",
+       "enormous"
+      ],
+      [
+       "b",
+       "tiny"
+      ],
+      [
+       "c",
+       "impressive"
+      ],
+      [
+       "d",
+       "ancient"
+      ]
+     ],
+     "ans": "b. tiny",
+     "how": "",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "The scientist encoded the research data before sending it to the team. Which situation best reflects the meaning of “encoded”?",
+     "opts": [
+      [
+       "a",
+       "A student copies notes from the board into a notebook."
+      ],
+      [
+       "b",
+       "A computer changes information into a special form that can be stored or read electronically."
+      ],
+      [
+       "c",
+       "A teacher arranges books on a shelf by subject."
+      ],
+      [
+       "d",
+       "A photographer prints several pictures for an exhibition"
+      ]
+     ],
+     "ans": "b. A computer changes information into a special form that can be stored or read electronically.",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "Which sentence uses a prepositional phrase of time correctly?",
+     "opts": [
+      [
+       "a",
+       "Karnak Temple changed at the reigns of several pharaohs."
+      ],
+      [
+       "b",
+       "Karnak Temple changed on the reigns of several pharaohs."
+      ],
+      [
+       "c",
+       "Karnak Temple changed during the reigns of several pharaohs."
+      ],
+      [
+       "d",
+       "Karnak Temple changed along the reigns of several pharaohs."
+      ]
+     ],
+     "ans": "c. Karnak Temple changed during the reigns of several pharaohs.",
+     "how": "stem",
+     "al": "c"
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "Over the years, the continuous ..........(accumulate) of sand completely covered the ancient ruins.",
+     "opts": [],
+     "ans": "...... (accumulate) of sand completely covered the ancient ruins. accumulation",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "The pharaoh’s grand tomb was covered with detailed ..........(inscribe) telling the story of his reign.",
+     "opts": [],
+     "ans": "...... (inscribe) telling the story of his reign. inscriptions",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "Showing absolute ..........(devoted) to his family, Saad works day and night to provide them with everything they need.",
+     "opts": [],
+     "ans": "...... (devoted) to his family, Saad works day and night to provide them with everything they need. devotion",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "The large stone statues are a powerful………… ..........(represent) of the wealth and strength of the ancient kingdom.",
+     "opts": [],
+     "ans": "................ (represent) of the wealth and strength of the ancient kingdom. representation Write a 150–180-word analytical paragraph. Choose an Egyptian historical site. Describe where it is, explain its historical significance and the memory it preserves, and explain why it still matters today. Use at least THREE prepositional phrases of place and time. The Karnak Temple Complex, located on the eastern bank of the Nile near modern-day Luxor, stands as one of Egypt’s most significant sites of memory. Built and expanded during the reigns of several pharaohs, over centuries, its massive Hypostyle Hall of towering columns preserves the collective religious and political identity of ancient Thebes. Inside the temple, detailed inscriptions record royal achievements, allowing archaeologists and visitors today to trace how devotion to the god Amun shaped Egyptian civilization for generations. Karnak still matters today because it connects modern Egyptians and visitors from around the world to a shared historical identity that stretches back thousands of years. Beyond the temple walls, the site continues to attract researchers studying ancient architecture and religion, while within the local community, it remains a powerful symbol of national heritage. As a lasting representation of Egypt’s ancient strength and spirituality, Karnak preserves not just stone and inscriptions, but a living memory of an entire civilization. (≈165 words, contains prepositional phrases of place/time: “on the eastern bank,” “near modern-day Luxor,” “during the reigns,” “for generations,” “within the local community”)",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "identity can be described as a ............ .",
+    "a. digital archive b. site of memory c. viral claim",
+    "d. news report",
+    "“massive”?",
+    "a. enormous b. tiny c. impressive d. ancient",
+    "Which situation best reflects the meaning of “encoded”?",
+    "a. A student copies notes from the board into a notebook.",
+    "b. A computer changes information into a special form that can be",
+    "stored or",
+    "read electronically.",
+    "c. A teacher arranges books on a shelf by subject.",
+    "d. A photographer prints several pictures for an exhibition",
+    "a. Karnak Temple changed at the reigns of several pharaohs.",
+    "b. Karnak Temple changed on the reigns of several pharaohs.",
+    "c. Karnak Temple changed during the reigns of several pharaohs.",
+    "d. Karnak Temple changed along the reigns of several pharaohs.",
+    "completely covered the ancient ruins.",
+    "telling the story of his reign.",
+    "night to provide them with everything they need.",
+    "wealth and strength of the ancient kingdom."
+   ]
+  },
+  {
+   "lesson": "Lesson 1: Sites of Memory",
+   "block": "Home Assessment",
+   "page": 140,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Write a 150–180-word analytical paragraph. Choose an Egyptian historical site. Describe where it is, explain its historical significance and the memory it preserves, and explain why it still matters today. Use at least THREE prepositional phrases of place and time.",
+     "opts": [],
+     "ans": "The Karnak Temple Complex, located on the eastern bank of the Nile near modern-day Luxor, stands as one of Egypt’s most significant sites of memory. Built and expanded during the reigns of several pharaohs, over centuries, its massive Hypostyle Hall of towering columns preserves the collective religious and political identity of ancient Thebes. Inside the temple, detailed inscriptions record royal achievements, allowing archaeologists and visitors today to trace how devotion to the god Amun shaped Egyptian civilization for generations. Karnak still matters today because it connects modern Egyptians and visitors from around the world to a shared historical identity that stretches back thousands of years. Beyond the temple walls, the site continues to attract researchers studying ancient architecture and religion, while within the local community, it remains a powerful symbol of national heritage. As a lasting representation of Egypt’s ancient strength and spirituality, Karnak preserves not just stone and inscriptions, but a living memory of an entire civilization. (≈165 words, contains prepositional phrases of place/time: “on the eastern bank,” “near modern-day Luxor,” “during the reigns,” “for generations,” “within the local community”)",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Write a 150–180-word analytical paragraph.",
+    "Choose an Egyptian historical site. Describe where it is, explain its historical",
+    "significance and the memory it preserves, and explain why it still matters",
+    "today.",
+    "Use at least THREE prepositional phrases of place and time."
+   ]
+  },
+  {
+   "lesson": "Lesson 2: The Museum as a Storyteller",
+   "block": "Class Performance",
+   "page": 141,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "A person who selects, organizes, and explains objects in a museum is a ..........",
+     "opts": [
+      [
+       "a",
+       "representative"
+      ],
+      [
+       "b",
+       "curator"
+      ],
+      [
+       "c",
+       "journalist"
+      ],
+      [
+       "d",
+       "visitor"
+      ]
+     ],
+     "ans": "b. curator",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "Objects arranged according to the order in which events happened are displayed in ..........order.",
+     "opts": [
+      [
+       "a",
+       "selective"
+      ],
+      [
+       "b",
+       "chronological"
+      ],
+      [
+       "c",
+       "remarkable"
+      ],
+      [
+       "d",
+       "accessible"
+      ]
+     ],
+     "ans": "b. chronological",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "Which word describes something that is available in several different languages?",
+     "opts": [
+      [
+       "a",
+       "multilingual"
+      ],
+      [
+       "b",
+       "colossal"
+      ],
+      [
+       "c",
+       "interactive"
+      ],
+      [
+       "d",
+       "breathtaking"
+      ]
+     ],
+     "ans": "a. multilingual",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "Which expression is most suitable for introducing an opposite perspective in a discursive paragraph?",
+     "opts": [
+      [
+       "a",
+       "In my opinion,"
+      ],
+      [
+       "b",
+       "On the other hand,"
+      ],
+      [
+       "c",
+       "In conclusion,"
+      ],
+      [
+       "d",
+       "For example,"
+      ]
+     ],
+     "ans": "b. On the other hand,",
+     "how": "options",
+     "al": "b"
+    }
+   ],
+   "_txt": [
+    "............ .",
+    "a. representative b. curator c. journalist d. visitor",
+    "displayed in ............ order.",
+    "a. selective b. chronological c. remarkable d. accessible",
+    "languages?",
+    "a. multilingual b. colossal c. interactive d. breathtaking",
+    "perspective in a discursive paragraph?",
+    "a. In my opinion, b. On the other hand, c. In conclusion,",
+    "d. For example,",
+    "(1) _______ (Despite) the Grand Egyptian Museum is modern, it presents",
+    "thousands of years of Egyptian history. (2) _______ (But) its enormous",
+    "size, visitors can follow a clear journey through the displays. (3) _______",
+    "(However) one museum cannot tell every story from Egypt’s past, the GEM",
+    "presents a remarkable selection of artifacts. (4) _______ (Although), some",
+    "visitors may prefer smaller museums. (5) _______ (However) the museum",
+    "is still developing, its educational value is already clear."
+   ]
+  },
+  {
+   "lesson": "Lesson 2: The Museum as a Storyteller",
+   "block": "Home Assessment",
+   "page": 141,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "artifact: _______",
+     "opts": [],
+     "ans": "“ancient relics and treasures”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "curator: _______",
+     "opts": [],
+     "ans": "“The keeper of the collection”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "dynasty: _______",
+     "opts": [],
+     "ans": "“successive ruling families”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "conservation: _______",
+     "opts": [],
+     "ans": "“careful safeguarding”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 0,
+     "stem": "accessible: _______",
+     "opts": [],
+     "ans": "“welcoming and easy to use for everyone”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "6",
+     "grp": 0,
+     "stem": "chronological: _______",
+     "opts": [],
+     "ans": "“Time-ordered (displays)” A.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Find the word or phrase in the text that could meaningfully replace the",
+    "words below.",
+    "Every year, thousands of visitors arrive at the museum eager to explore its",
+    "remarkable collection of ancient relics and treasures. The keeper of the",
+    "collection makes careful decisions about which objects to display and how",
+    "to arrange them.",
+    "Time-ordered displays help visitors trace the rise and fall of successive",
+    "ruling families. Captions appear in many languages so the experience is",
+    "welcoming and easy to use for everyone. Thanks to years of careful",
+    "safeguarding, these national treasures will survive for future generations."
+   ]
+  },
+  {
+   "lesson": "Lesson 2: The Museum as a Storyteller",
+   "block": "Weekly Assessment",
+   "page": 142,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A place preserving shared identity is a ...........",
+     "opts": [
+      [
+       "a",
+       "site of memory"
+      ],
+      [
+       "b",
+       "viral claim"
+      ],
+      [
+       "c",
+       "archive post"
+      ],
+      [
+       "d",
+       "report"
+      ]
+     ],
+     "ans": "a. site of memory",
+     "how": "stem",
+     "al": "a",
+     "page": 144
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A person who selects museum objects is a ...........",
+     "opts": [
+      [
+       "a",
+       "curator"
+      ],
+      [
+       "b",
+       "journalist"
+      ],
+      [
+       "c",
+       "visitor"
+      ],
+      [
+       "d",
+       "representative"
+      ]
+     ],
+     "ans": "a. curator",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Karnak changed _______ the reigns of several pharaohs. ..........",
+     "opts": [
+      [
+       "a",
+       "during"
+      ],
+      [
+       "b",
+       "at"
+      ],
+      [
+       "c",
+       "on"
+      ],
+      [
+       "d",
+       "along"
+      ]
+     ],
+     "ans": "a. during",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Objects arranged by time are in .......... order.",
+     "opts": [
+      [
+       "a",
+       "chronological"
+      ],
+      [
+       "b",
+       "selective"
+      ],
+      [
+       "c",
+       "remarkable"
+      ],
+      [
+       "d",
+       "accessible"
+      ]
+     ],
+     "ans": "a. chronological",
+     "how": "stem",
+     "al": "a",
+     "page": 144
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "“Massive” is opposite in meaning to ...........",
+     "opts": [
+      [
+       "a",
+       "tiny"
+      ],
+      [
+       "b",
+       "enormous"
+      ],
+      [
+       "c",
+       "ancient"
+      ],
+      [
+       "d",
+       "impressive"
+      ]
+     ],
+     "ans": "a. tiny",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "_______ its large size, the museum can guide visitors through a clear story.",
+     "opts": [
+      [
+       "a",
+       "Despite"
+      ],
+      [
+       "b",
+       "Although"
+      ],
+      [
+       "c",
+       "But"
+      ],
+      [
+       "d",
+       "However"
+      ]
+     ],
+     "ans": "a. Despite",
+     "how": "after",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Labels in several languages are ...........",
+     "opts": [
+      [
+       "a",
+       "multilingual"
+      ],
+      [
+       "b",
+       "colossal"
+      ],
+      [
+       "c",
+       "selective"
+      ],
+      [
+       "d",
+       "fragile"
+      ]
+     ],
+     "ans": "a. multilingual",
+     "how": "stem",
+     "al": "a",
+     "page": 144
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Safeguarding objects for the future is ...........",
+     "opts": [
+      [
+       "a",
+       "conservation"
+      ],
+      [
+       "b",
+       "accumulation"
+      ],
+      [
+       "c",
+       "framing"
+      ],
+      [
+       "d",
+       "excavation"
+      ]
+     ],
+     "ans": "a. conservation",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "_______ some visitors prefer smaller museums, large museums can offer wider collections.",
+     "opts": [
+      [
+       "a",
+       "Although"
+      ],
+      [
+       "b",
+       "Despite"
+      ],
+      [
+       "c",
+       "But"
+      ],
+      [
+       "d",
+       "However"
+      ]
+     ],
+     "ans": "a. Although",
+     "how": "after",
+     "al": "a"
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer",
+    "archive post / report).",
+    "representative).",
+    "on / along)",
+    "B. Read and answer.",
+    "A museum arranges objects by date, provides labels in several languages,",
+    "and protects fragile pieces in special cases. Identify two features that help",
+    "the museum tell history clearly and explain why.",
+    "C. JRE. Do museums preserve identity as well as objects? Give a",
+    "judgment, reasoning, and one relevant example.",
+    "Group B",
+    "A. Choose the correct answer",
+    "accessible) order.",
+    "impressive).",
+    "story.",
+    "(Despite / Although / But / However)",
+    "B. Read and answer.",
+    "A historical site contains inscriptions from several periods. Guides explain",
+    "how the site changed over centuries and why local people still value it.",
+    "What makes it a site of memory? Give two details.",
+    "C. JRE. Is chronological display the best way for a museum to tell a",
+    "historical story? Give judgment, reasoning, and evidence/example.",
+    "Group C",
+    "A. Choose the correct answer",
+    "fragile).",
+    "framing / excavation).",
+    "offer wider collections. (Although / Despite / But / However)",
+    "B. Read and answer.",
+    "A museum displays ancient objects but gives no dates, explanations, or",
+    "context.",
+    "Explain two ways this could weaken the story visitors understand.",
+    "C. JRE. Should historical sites be treated mainly as tourist attractions or as",
+    "sites of memory? Give judgment, reasoning, and one example."
+   ]
+  },
+  {
+   "lesson": "Lesson 3 : The Viral Past",
+   "block": "Class Performance",
+   "page": 143,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Rahma, don’t trust some viral posts; they may contain false claims even if they are widely liked and shared by thousands. Which meaning best matches “claims” as used here?",
+     "opts": [
+      [
+       "a",
+       "Statements that ask people to accept or support something"
+      ],
+      [
+       "b",
+       "statements that something is true, even without proof"
+      ],
+      [
+       "c",
+       "verified and scientifically proven research facts"
+      ],
+      [
+       "d",
+       "formal job applications submitted to a company"
+      ]
+     ],
+     "ans": "b. statements that something is true, even without proof",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "The new exhibition was a significant addition to the museum. What does “significant” mean in this context?",
+     "opts": [
+      [
+       "a",
+       "small and unimportant"
+      ],
+      [
+       "b",
+       "secret and hidden from view"
+      ],
+      [
+       "c",
+       "great or important enough to be noticed"
+      ],
+      [
+       "d",
+       "temporary and lasting for only a moment"
+      ]
+     ],
+     "ans": "c. great or important enough to be noticed",
+     "how": "options",
+     "al": "c"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "The word “trivial” in this context “The dispute was a trivial matter that didn’t affect our friendship.” means ..........",
+     "opts": [
+      [
+       "a",
+       "the dispute was crucial"
+      ],
+      [
+       "b",
+       "the dispute was serious"
+      ],
+      [
+       "c",
+       "the dispute was not serious or significant"
+      ],
+      [
+       "d",
+       "the dispute was influential"
+      ]
+     ],
+     "ans": "c. the dispute was not serious or significant",
+     "how": "options",
+     "al": "c"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "“The post made a claim that the match will be replayed. Fans waited for an official announcement but in vain.” Based on the sentence above, what does “claim” mean?",
+     "opts": [
+      [
+       "a",
+       "A statement that something is true."
+      ],
+      [
+       "b",
+       "A request for someone to take action."
+      ],
+      [
+       "c",
+       "A warning about a possible problem."
+      ],
+      [
+       "d",
+       "A detailed account of an event."
+      ]
+     ],
+     "ans": "a. A statement that something is true.",
+     "how": "options",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 2,
+     "stem": "claims: _______",
+     "opts": [],
+     "ans": "“historical statements”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 2,
+     "stem": "prioritize: _______",
+     "opts": [],
+     "ans": "“give importance to”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 2,
+     "stem": "literacy: _______",
+     "opts": [],
+     "ans": "“media awareness”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 2,
+     "stem": "verify: _______",
+     "opts": [],
+     "ans": "“confirm details”",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "5",
+     "grp": 2,
+     "stem": "significant: _______",
+     "opts": [],
+     "ans": "“particularly important”",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "if they are widely liked and shared by thousands.",
+    "Which meaning best matches “claims” as used here?",
+    "a. Statements that ask people to accept or support something",
+    "b. statements that something is true, even without proof",
+    "c. verified and scientifically proven research facts",
+    "d. formal job applications submitted to a company",
+    "What does “significant” mean in this context?",
+    "a. small and unimportant b. secret and hidden from view",
+    "c. great or important enough to be noticed",
+    "d. temporary and lasting for only a moment",
+    "didn’t affect our friendship.” means ............ .",
+    "a. the dispute was crucial b. the dispute was serious",
+    "c. the dispute was not serious or significant",
+    "d. the dispute was influential",
+    "an official announcement but in vain.” Based on the sentence above, what",
+    "does “claim” mean?",
+    "a. A statement that something is true.",
+    "b. A request for someone to take action.",
+    "c. A warning about a possible problem.",
+    "d. A detailed account of an event.",
+    "the words below.",
+    "Historical statements can spread rapidly online because social media",
+    "platforms often give importance to engaging content. Emotional content",
+    "often attracts more attention than carefully qualified information. Media",
+    "awareness helps users question sources, confirm details, and compare",
+    "different perspectives. This is particularly important when false stories about",
+    "the past can influence national identity. Reliable researchers work",
+    "consistently and make accuracy one of their main priorities."
+   ]
+  },
+  {
+   "lesson": "Lesson 3 : The Viral Past",
+   "block": "Home Assessment",
+   "page": 143,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Before sharing historical content, students should _______ (verificate) the source and date.",
+     "opts": [],
+     "ans": "Before sharing historical content, students should verify (verificate) the source and date. verify",
+     "how": "stem",
+     "page": 144,
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Strong _______ (literate) helps users recognize emotional or misleading posts.",
+     "opts": [],
+     "ans": "Strong literacy (literate) helps users recognize emotional or misleading posts. literacy",
+     "how": "after",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Reliable researchers work _______ (consistency) when checking historical evidence.",
+     "opts": [],
+     "ans": "Reliable researchers work consistently (consistency) when checking historical evidence. consistently",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "False historical _______ (claimed) may spread quickly when they provoke emotion.",
+     "opts": [],
+     "ans": "False historical claims (claimed) may spread quickly when they provoke emotion. claims",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Complete the sentences using the correct form of the words in brackets.",
+    "the source and date.",
+    "posts.",
+    "historical evidence.",
+    "provoke emotion."
+   ]
+  },
+  {
+   "lesson": "Lesson 4 : Social Media and Historical Events",
+   "block": "Class Performance",
+   "page": 144,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "The old glass bottle was so ..........that staff carried it carefully.",
+     "opts": [
+      [
+       "a",
+       "remarkable"
+      ],
+      [
+       "b",
+       "fragile"
+      ],
+      [
+       "c",
+       "submerged"
+      ],
+      [
+       "d",
+       "accurate"
+      ]
+     ],
+     "ans": "b. fragile",
+     "how": "stem",
+     "al": "b"
+    },
+    {
+     "n": "2",
+     "grp": 1,
+     "stem": "Photographs, maps, and notes provide ..........of discoveries.",
+     "opts": [
+      [
+       "a",
+       "accuracy"
+      ],
+      [
+       "b",
+       "documentation"
+      ],
+      [
+       "c",
+       "excavation"
+      ],
+      [
+       "d",
+       "tradition"
+      ]
+     ],
+     "ans": "b. documentation",
+     "how": "options",
+     "al": "b"
+    },
+    {
+     "n": "3",
+     "grp": 1,
+     "stem": "Workers started a/an ..........after buried stones were found near the temple.",
+     "opts": [
+      [
+       "a",
+       "documentation"
+      ],
+      [
+       "b",
+       "accuracy"
+      ],
+      [
+       "c",
+       "tradition"
+      ],
+      [
+       "d",
+       "excavation"
+      ]
+     ],
+     "ans": "d. excavation",
+     "how": "options",
+     "al": "d"
+    },
+    {
+     "n": "4",
+     "grp": 1,
+     "stem": "“Heavy rainfall caused the local river to burst its banks, leaving several parked cars submerged up to their windows.” In the sentence above, “submerged” most nearly means:",
+     "opts": [
+      [
+       "a",
+       "covered or hidden under water"
+      ],
+      [
+       "b",
+       "parked safely on high ground"
+      ],
+      [
+       "c",
+       "washed and polished until shiny"
+      ],
+      [
+       "d",
+       "towed away by local authorities"
+      ]
+     ],
+     "ans": "a. covered or hidden under water",
+     "how": "options",
+     "al": "a"
+    }
+   ],
+   "_txt": [
+    "a. remarkable b. fragile c. submerged d. accurate",
+    "a. accuracy b. documentation c. excavation d. tradition",
+    "temple.",
+    "a. documentation b. accuracy c. tradition d. excavation",
+    "parked cars submerged up to their windows.” In the sentence above,",
+    "“submerged” most nearly means:",
+    "a. covered or hidden under water b. parked safely on high ground",
+    "c. washed and polished until shiny",
+    "d. towed away by local authorities",
+    "selective framing – hashtag – citizen journalism – real-time documentation",
+    "– digital archive A student witnessed an archaeological discovery and",
+    "posted a video while it was happening. This is an example of (1) _______.",
+    "Because the student was not a trained reporter, the post also illustrates (2)",
+    "_______. Later, the class saved verified photos and reports in a (3)",
+    "_______. The teacher warned that showing only the most dramatic images",
+    "could create (4) _______. Students added a clear (5) _______ to their",
+    "group posts about the discovery.",
+    "false (F). Justify your answer.",
+    "A. Viral historical posts spread rapidly across social media platforms.",
+    "Emotional engagement often drives this online sharing rather than",
+    "historical accuracy or truth.",
+    "Social media platforms prioritize strict historical accuracy and truth over",
+    "emotional engagement when sharing viral posts.",
+    "True: _______ False: _______ Justification: _______"
+   ]
+  },
+  {
+   "lesson": "Lesson 4 : Social Media and Historical Events",
+   "block": "Home Assessment",
+   "page": 144,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "Write a 150–180-word discursive essay discussing how social media is bringing Egyptian discoveries to the world.",
+     "opts": [],
+     "ans": "Social media plays an increasingly important role in bringing Egyptian discoveries to a global audience. Through real-time documentation, archaeologists and even ordinary witnesses can share newly found artifacts, inscriptions, or excavation sites instantly with millions of people worldwide, generating excitement and interest in Egypt’s heritage far beyond what traditional media could achieve. Citizen journalism allows anyone present at a discovery to become part of the story, while digital archives preserve verified photos and reports for long-term educational use. On the other hand, this rapid sharing carries real risks. Selective framing — showing only the most dramatic images — can distort public understanding of a discovery’s true significance, and emotional, viral content often spreads faster than carefully verified, accurate information. Without clear sourcing, viral posts about ancient finds can mislead more than inform. In conclusion, social media is a powerful tool for sharing Egypt’s discoveries internationally, but its benefits depend on responsible use — verifying sources, prioritizing accuracy, and using hashtags and context to support genuine understanding rather than only viral excitement. (≈175 words) A. Choose the correct answer 1. A statement presented as true is a .......... a. claim b. priority c. decade d. construction 2. A delicate object easily damaged is .......... a. fragile b. submerged c. accurate d. remarkable 3. Saving verified reports for future use creates a .......... a. digital archive b. selective framing c. hashtag d. excavation B. Read a",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "Write a 150–180-word discursive essay discussing how social media is",
+    "bringing Egyptian discoveries to the world."
+   ]
+  },
+  {
+   "lesson": "Lesson 4 : Social Media and Historical Events",
+   "block": "Weekly Assessment",
+   "page": 145,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A statement presented as true is a ...........",
+     "opts": [
+      [
+       "a",
+       "claim"
+      ],
+      [
+       "b",
+       "priority"
+      ],
+      [
+       "c",
+       "decade"
+      ],
+      [
+       "d",
+       "construction"
+      ]
+     ],
+     "ans": "a. claim",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A delicate object easily damaged is ...........",
+     "opts": [
+      [
+       "a",
+       "fragile"
+      ],
+      [
+       "b",
+       "submerged"
+      ],
+      [
+       "c",
+       "accurate"
+      ],
+      [
+       "d",
+       "remarkable"
+      ]
+     ],
+     "ans": "a. fragile",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Saving verified reports for future use creates a ...........",
+     "opts": [
+      [
+       "a",
+       "digital archive"
+      ],
+      [
+       "b",
+       "selective framing"
+      ],
+      [
+       "c",
+       "hashtag"
+      ],
+      [
+       "d",
+       "excavation"
+      ]
+     ],
+     "ans": "a. digital archive",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A difference that is important or noticeable is ...........",
+     "opts": [
+      [
+       "a",
+       "significant"
+      ],
+      [
+       "b",
+       "trivial"
+      ],
+      [
+       "c",
+       "private"
+      ],
+      [
+       "d",
+       "narrow"
+      ]
+     ],
+     "ans": "a. significant",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Photos, maps, and notes provide ...........",
+     "opts": [
+      [
+       "a",
+       "documentation"
+      ],
+      [
+       "b",
+       "excavation"
+      ],
+      [
+       "c",
+       "tradition"
+      ],
+      [
+       "d",
+       "submersion"
+      ]
+     ],
+     "ans": "a. documentation",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Showing only selected details to shape understanding is ...........",
+     "opts": [
+      [
+       "a",
+       "selective framing"
+      ],
+      [
+       "b",
+       "citizen journalism"
+      ],
+      [
+       "c",
+       "archive"
+      ],
+      [
+       "d",
+       "accuracy"
+      ]
+     ],
+     "ans": "a. selective framing",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "An object covered under water is ...........",
+     "opts": [
+      [
+       "a",
+       "submerged"
+      ],
+      [
+       "b",
+       "fragile"
+      ],
+      [
+       "c",
+       "remarkable"
+      ],
+      [
+       "d",
+       "accurate"
+      ]
+     ],
+     "ans": "a. submerged",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "A discovery that is unusually impressive is ...........",
+     "opts": [
+      [
+       "a",
+       "remarkable"
+      ],
+      [
+       "b",
+       "trivial"
+      ],
+      [
+       "c",
+       "selective"
+      ],
+      [
+       "d",
+       "private"
+      ]
+     ],
+     "ans": "a. remarkable",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "A report written by an ordinary witness may be an example of ...........",
+     "opts": [
+      [
+       "a",
+       "citizen journalism"
+      ],
+      [
+       "b",
+       "excavation"
+      ],
+      [
+       "c",
+       "conservation"
+      ],
+      [
+       "d",
+       "chronology"
+      ]
+     ],
+     "ans": "a. citizen journalism",
+     "how": "stem",
+     "al": "a"
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer",
+    "construction).",
+    "remarkable).",
+    "selective framing / hashtag / excavation).",
+    "B. Read and evaluate. A viral post about an archaeological find shows",
+    "dramatic images, gives no source, and asks users to share immediately.",
+    "Identify two warning signs and explain why each matters.",
+    "C. JRE. Can social media help preserve history while also spreading",
+    "misinformation? Give judgment, reasoning, and one example.",
+    "Group B",
+    "A. Choose the correct answer",
+    "/ narrow).",
+    "/ submersion).",
+    "framing / citizen journalism / archive / accuracy).",
+    "B. Read and evaluate. A student posts a live video of a discovery before",
+    "experts confirm what it is. Later, the school saves only verified information.",
+    "Identify one benefit and one risk of the student’s post, and one good",
+    "media-literacy action.",
+    "C. JRE. Should speed or accuracy be the first priority when historical",
+    "discoveries are shared online? Give judgment, reasoning, and",
+    "evidence/example.",
+    "Group C",
+    "A. Choose the correct answer",
+    "accurate).",
+    "selective / private).",
+    "journalism / excavation / conservation / chronology).",
+    "B. Read and evaluate. Two posts describe the same historical event. One",
+    "is emotional and viral; the other gives sources, dates, and several",
+    "perspectives.",
+    "Which is more reliable and why? Give two reasons.",
+    "C. JRE. Does popularity make a historical claim trustworthy? Give",
+    "judgment, reasoning, and one relevant example.",
+    "Chapter 3 - Part 1"
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Class Performance",
+   "page": 146,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Explain why Professor Summerlee agrees to test Challenger’s claims in person.",
+     "opts": [],
+     "ans": "As a rigorous scientist, Summerlee is deeply skeptical of Challenger’s extraordinary claims and believes the only way to properly evaluate them is through firsthand, verifiable investigation, so he agrees to join an expedition to test the truth himself rather than accept or reject the claims on reputation alone.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "How do Malone and Lord John Roxton become members of the expedition?",
+     "opts": [],
+     "ans": "Malone volunteers publicly as a journalist eager for adventure and to prove himself to Gladys, while Lord John Roxton, an experienced adventurer and hunter, joins because of his enthusiasm for exploration and his skills, which make him a valuable and willing addition to the team.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Explain why Challenger sends a blank sheet of paper and then appears in Manaos himself.",
+     "opts": [],
+     "ans": "Challenger sends a blank sheet to protect the secret location of the plateau from being written down and possibly discovered by rivals; he then appears in person in Manaos so he can guide the expedition directly without ever revealing the exact route on paper.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "Analyze the contrast between Challenger and Summerlee. How might their different personalities affect the expedition?",
+     "opts": [],
+     "ans": "Challenger is confident, aggressive, and certain of his claims, while Summerlee is cautious, skeptical, and demands proof — this contrast could create productive tension, with Summerlee’s doubt forcing rigorous verification of every discovery, but it could also cause conflict and slow decision-making during the journey. JRE (Justify, Reasoning & Evidence) Was forming a team with such different personalities a wise decision? Justify: State your judgment. Yes, it was a wise decision overall. Reasoning: Explain how their differences could help or harm the expedition. A team combining Challenger’s boldness and expertise with Summerlee’s skepticism balances enthusiasm with caution, making the expedition both ambitious and scientifically credible, even though their clashing personalities could create tension. Evidence: Refer to details about at least two team members. Challenger’s confidence and firsthand knowledge of the plateau’s location make the journey possible, while Summerlee’s demand to test the claims in person ensures the expedition’s findings will be taken seriously by the wider scientific community.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "person.",
+    "expedition?",
+    "in Manaos himself.",
+    "their different personalities affect the expedition?"
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Home Assessment",
+   "page": 146,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "JRE (Justify, Reasoning & Evidence) Was forming a team with such different personalities a wise decision?",
+     "opts": [],
+     "ans": "Justify: State your judgment. Yes, it was a wise decision overall. Reasoning: Explain how their differences could help or harm the expedition. A team combining Challenger’s boldness and expertise with Summerlee’s skepticism balances enthusiasm with caution, making the expedition both ambitious and scientifically credible, even though their clashing personalities could create tension. Evidence: Refer to details about at least two team members. Challenger’s confidence and firsthand knowledge of the plateau’s location make the journey possible, while Summerlee’s demand to test the claims in person ensures the expedition’s findings will be taken seriously by the wider scientific community.",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "JRE (Justify, Reasoning & Evidence)",
+    "Was forming a team with such different personalities a wise decision?",
+    "Justify: State your judgment.",
+    "Reasoning: Explain how their differences could help or harm the expedition.",
+    "Evidence: Refer to details about at least two team members.",
+    "Chapter 3 - Part 2"
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Class Performance",
+   "page": 147,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "How do the four main members of the expedition bring different strengths to the team?",
+     "opts": [],
+     "ans": "Challenger provides the scientific claim and knowledge of the plateau’s location; Summerlee brings rigorous, skeptical scientific verification; Lord John Roxton contributes practical adventuring and survival skills; and Malone offers energy, courage, and the ability to document and report the expedition’s discoveries to the wider world.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Analyze how Malone’s final conversation with Gladys before leaving England shows a change in his motivation.",
+     "opts": [],
+     "ans": "Whereas Malone initially sought adventure mainly to impress Gladys and prove his courage to her, his final conversation reveals a shift toward genuine personal purpose and commitment to the expedition itself, suggesting his motivation is maturing from seeking approval to pursuing real discovery.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Evaluate Malone’s decision to volunteer publicly for the journey. Was it courageous, impulsive, or both?",
+     "opts": [],
+     "ans": "Explain. It was both. Volunteering publicly took real courage, since it committed him irrevocably to a dangerous, unknown journey in front of witnesses; but it also shows impulsiveness, since he makes the decision quickly, driven by emotion and desire for adventure rather than careful practical planning.",
+     "how": "stem",
+     "al": ""
+    },
+    {
+     "n": "4",
+     "grp": 0,
+     "stem": "Evaluate Challenger’s decision to hide his plan to join the expedition. Was his secrecy sensible or unnecessary?",
+     "opts": [],
+     "ans": "Give reasons. His secrecy was largely sensible, since revealing his participation early could have let rivals or skeptics interfere with or sabotage the expedition before it began; however, it also shows his continuing pattern of excessive secrecy, which has already damaged his credibility once before. JRE (Justify, Reasoning & Evidence) Is Summerlee’s skepticism valuable to the expedition? Justify: State your judgment. Yes, it is valuable. Reasoning: Explain why questioning Challenger may help or hinder the search for truth. Healthy scientific skepticism forces claims to be tested rigorously rather than accepted on trust, which strengthens the credibility of whatever the expedition eventually discovers. Evidence: Use evidence from the meeting or the preparations for the journey. Summerlee’s insistence on testing Challenger’s claims in person, rather than accepting his word, is precisely what gives the eventual expedition scientific legitimacy in the eyes of the wider world. A.",
+     "how": "stem",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "strengths to the team?",
+    "England shows a change in his motivation.",
+    "courageous, impulsive, or both? Explain.",
+    "Was his secrecy sensible or unnecessary? Give reasons."
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Home Assessment",
+   "page": 147,
+   "items": [
+    {
+     "n": "1",
+     "grp": 1,
+     "stem": "JRE (Justify, Reasoning & Evidence) Is Summerlee’s skepticism valuable to the expedition?",
+     "opts": [],
+     "ans": "Justify: State your judgment. Yes, it is valuable. Reasoning: Explain why questioning Challenger may help or hinder the search for truth. Healthy scientific skepticism forces claims to be tested rigorously rather than accepted on trust, which strengthens the credibility of whatever the expedition eventually discovers. Evidence: Use evidence from the meeting or the preparations for the journey. Summerlee’s insistence on testing Challenger’s claims in person, rather than accepting his word, is precisely what gives the eventual expedition scientific legitimacy in the eyes of the wider world. A. Choose the correct answer",
+     "how": "",
+     "al": ""
+    }
+   ],
+   "_txt": [
+    "JRE (Justify, Reasoning & Evidence)",
+    "Is Summerlee’s skepticism valuable to the expedition?",
+    "Justify: State your judgment.",
+    "Reasoning: Explain why questioning Challenger may help or hinder the",
+    "search for truth.",
+    "Evidence: Use evidence from the meeting or the preparations for the",
+    "journey."
+   ]
+  },
+  {
+   "lesson": "Story",
+   "block": "Weekly Assessment",
+   "page": 147,
+   "items": [
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Choosing details to include or exclude to shape understanding is ...........",
+     "opts": [
+      [
+       "a",
+       "selective framing"
+      ],
+      [
+       "b",
+       "conservation"
+      ],
+      [
+       "c",
+       "chronology"
+      ],
+      [
+       "d",
+       "excavation"
+      ]
+     ],
+     "ans": "a. selective framing",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Summerlee joins the expedition mainly to ...........",
+     "opts": [
+      [
+       "a",
+       "test Challenger’s claims"
+      ],
+      [
+       "b",
+       "support Challenger without question"
+      ],
+      [
+       "c",
+       "write a newspaper article"
+      ],
+      [
+       "d",
+       "avoid scientific debate"
+      ]
+     ],
+     "ans": "a. test Challenger’s claims",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "Museum objects arranged by time are in _______ order. ..........",
+     "opts": [
+      [
+       "a",
+       "chronological"
+      ],
+      [
+       "b",
+       "selective"
+      ],
+      [
+       "c",
+       "fragile"
+      ],
+      [
+       "d",
+       "viral"
+      ]
+     ],
+     "ans": "a. chronological",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "Protecting fragile cultural objects from damage is ...........",
+     "opts": [
+      [
+       "a",
+       "conservation"
+      ],
+      [
+       "b",
+       "framing"
+      ],
+      [
+       "c",
+       "literacy"
+      ],
+      [
+       "d",
+       "excavation"
+      ]
+     ],
+     "ans": "a. conservation",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Challenger sends a blank sheet because he wants to ...........",
+     "opts": [
+      [
+       "a",
+       "keep the location secret"
+      ],
+      [
+       "b",
+       "end the expedition"
+      ],
+      [
+       "c",
+       "prove Summerlee right"
+      ],
+      [
+       "d",
+       "cancel the meeting"
+      ]
+     ],
+     "ans": "a. keep the location secret",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "A person who organizes museum collections is a ...........",
+     "opts": [
+      [
+       "a",
+       "curator"
+      ],
+      [
+       "b",
+       "citizen journalist"
+      ],
+      [
+       "c",
+       "visitor"
+      ],
+      [
+       "d",
+       "representative"
+      ]
+     ],
+     "ans": "a. curator",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "1",
+     "grp": 0,
+     "stem": "A place preserving shared memories and identity is a ...........",
+     "opts": [
+      [
+       "a",
+       "site of memory"
+      ],
+      [
+       "b",
+       "viral claim"
+      ],
+      [
+       "c",
+       "news report"
+      ],
+      [
+       "d",
+       "hashtag"
+      ]
+     ],
+     "ans": "a. site of memory",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "2",
+     "grp": 0,
+     "stem": "Malone’s public volunteering can best be described as ...........",
+     "opts": [
+      [
+       "a",
+       "courageous, impulsive, or both"
+      ],
+      [
+       "b",
+       "purely scientific"
+      ],
+      [
+       "c",
+       "completely cautious"
+      ],
+      [
+       "d",
+       "unwilling"
+      ]
+     ],
+     "ans": "a. courageous, impulsive, or both",
+     "how": "stem",
+     "al": "a"
+    },
+    {
+     "n": "3",
+     "grp": 0,
+     "stem": "An online collection of verified historical materials is a ...........",
+     "opts": [
+      [
+       "a",
+       "digital archive"
+      ],
+      [
+       "b",
+       "excavation"
+      ],
+      [
+       "c",
+       "dynasty"
+      ],
+      [
+       "d",
+       "concession"
+      ]
+     ],
+     "ans": "a. digital archive",
+     "how": "stem",
+     "al": "a"
+    }
+   ],
+   "_txt": [
+    "Group A",
+    "A. Choose the correct answer",
+    "(selective framing / conservation / chronology / excavation).",
+    "support Challenger without question / write a newspaper article / avoid",
+    "scientific debate).",
+    "selective / fragile / viral)",
+    "B. Story evidence. How do Malone and Lord John become members of",
+    "the expedition? Explain one way Challenger and Summerlee’s different",
+    "personalities could strengthen the search for truth.",
+    "C. JRE. Was forming a team with such different personalities a wise",
+    "decision?",
+    "Give judgment, reasoning, and evidence from at least two team members.",
+    "Group B",
+    "A. Choose the correct answer",
+    "framing / literacy / excavation).",
+    "secret / end the expedition / prove Summerlee right / cancel the meeting).",
+    "journalist / visitor / representative).",
+    "B. Story evidence. What different strengths do Challenger, Summerlee,",
+    "Lord John, and Malone bring to the expedition? Mention at least two",
+    "members and explain.",
+    "C. JRE. Identify one moment when Summerlee’s skepticism protects",
+    "scientific reasoning and one moment when it may delay agreement.",
+    "Group C",
+    "A. Choose the correct answer",
+    "viral claim / news report / hashtag).",
+    "impulsive, or both / purely scientific / completely cautious / unwilling).",
+    "excavation / dynasty / concession).",
+    "B. Story evidence. How does Malone’s final conversation with Gladys",
+    "show a change in his motivation? Why might Challenger’s secrecy create",
+    "both advantages and problems?",
+    "C. JRE. Was Challenger’s decision to hide his plan to join the expedition",
+    "sensible?",
+    "Give judgment, reasoning, and evidence from Chapter 3."
+   ]
+  }
+ ],
+ "tasks": 70,
+ "copy": 81
+}
