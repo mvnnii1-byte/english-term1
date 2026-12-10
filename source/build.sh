@@ -109,6 +109,7 @@ python3 l15reading.py         # reading passage Arabic support
 python3 unit1vocab.py          # restore the printed L1 and L2 Questions Book vocabulary
 python3 vocab-support.py       # Arabic and meanings for direct Sparkles vocabulary prompts
 python3 writtenq.py            # written answers count as questions, never scored
+python3 card-support.py        # individually checked Arabic prompts and why lines
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
 rm -f out/lesson1.html
 python3 grammarfix6.py              # L17/L19 block order

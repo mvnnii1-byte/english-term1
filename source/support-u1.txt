@@ -1,0 +1,141 @@
+R.1 | يقارن المراهقون أنفسهم على وسائل التواصل بالمشاهير البعيدين فقط. صح أم خطأ؟ برّر من النص. | The passage names classmates, acquaintances and influencers as comparison targets too.
+R.2 | يصف النص المراهقين بأنهم في مرحلة شديدة الحساسية من تكوين الهوية. صح أم خطأ؟ برّر من النص. | The passage explicitly calls identity formation a particularly sensitive stage for teenagers.
+R.3 | أثر استعراض أفضل اللحظات فقط | A complete picture includes ordinary and difficult moments that a highlight reel leaves out.
+R.4 | تحيّز | Neutrality is the lack of bias toward either side.
+R.5 | تقييمي | Descriptive language states what something is like without judging it.
+R.6 | أداة تكثيف | A softener lowers the strength of an expression, while an intensifier raises it.
+R.7 | سؤال بلاغي | A direct question seeks an answer; a rhetorical question is asked for effect.
+mb1.17a1 | «تتحكم وسائل التواصل تماماً في طريقة تفكير الشباب.» | Look for an absolute claim, such as “completely”, that can be made more cautious without reversing the idea.
+mb1.17a2 | «يهدر المراهقون كل وقتهم على وسائل التواصل.» | “All” claims there are no exceptions; a hedge limits how widely the claim applies.
+mb1.17a3 | «وسائل التواصل هي أسوأ شيء حدث للشباب.» | “Worst” is a strong judgment; neutral wording can describe a drawback without ranking it above every other one.
+mb1.18q1 | حلّل: لماذا يتأثر المراهقون بوسائل التواصل أكثر من غيرهم؟ | Look for what the passage says about identity formation during adolescence.
+mb1.18q2 | حلّل: لماذا تُعد المقارنة الاجتماعية خطيرة؟ | Explain why comparing your whole life with selected moments from someone else’s life can be misleading.
+2.reading.1 | العافية | Wellness and well-being both refer to being healthy and feeling well.
+2.reading.2 | قليل الحركة | Inactive describes someone who moves or exercises very little.
+2.reading.3 | اختصاصي تغذية | A diet expert is someone who can advise about food and eating habits.
+2.reading.4 | طعام مُصنَّع | In the passage, packaged food is the expression used for ready-made processed items.
+2.reading.5 | يُستهان به | Undervalued means not given as much importance as it deserves.
+2.reading.6 | اليقظة الذهنية | Mindfulness involves awareness of what is happening in the present moment.
+2.reading.7 | قليل الحركة | Active involves movement, in contrast to a sedentary routine.
+2.reading.8 | طعام مُصنَّع | Fresh food is contrasted with packaged, processed choices in the text.
+2.reading.9 | يُستهان به | Appreciated means that people recognize its value, rather than valuing it too little.
+2.reading.10 | قابل للقياس | Immeasurable means that you cannot measure it.
+2.reading.11 | اليقظة الذهنية | The text contrasts paying attention to the present with being distracted.
+2.reading.12 | حقق معظم المراهقين في الدراسة التي قادتها منظمة الصحة العالمية المستوى اليومي الموصى به من النشاط البدني. صح أم خطأ؟ برّر من النص. | The passage says that most teenagers did not meet the daily activity target.
+2.reading.13 | يلزم ممارسة اليقظة الذهنية فترة طويلة يومياً قبل أن تخفف التوتر. صح أم خطأ؟ برّر من النص. | The passage says that even ten minutes each day can reduce stress over several weeks.
+2.reading.14 | قد تكون خدمات التوصيل الرقمية مريحة، لكنها قد تتضمن تكاليف ووقت انتظار. صح أم خطأ؟ برّر من النص. | The prompt mentions both the price and possible delivery delays.
+3.reading.1 | القدرة على اتخاذ القرار والتصرف | Agency is having some control over your own choices and actions.
+3.reading.2 | دفعة لطيفة | A gentle prompt encourages a choice without forcing it.
+3.reading.3 | القدرة على التعافي والتكيّف | Adaptability helps a person adjust when circumstances change.
+3.reading.4 | الثقة بقدرتك على النجاح | Self-efficacy is confidence in your ability to do a task or reach a goal.
+3.reading.5 | عائق بنيوي | A systemic obstacle is built into the system or environment, rather than coming from one person’s choices.
+3.reading.6 | يُضعف القدرة على التصرف | Something discouraging makes a person less willing to act or keep trying.
+3.reading.7 | القدرة على اتخاذ القرار والتصرف | Powerlessness is a lack of control over what happens to you.
+3.reading.8 | يُضعف القدرة على التصرف | Empowering gives people more control instead of taking it away.
+3.reading.9 | دفعة لطيفة | Strict pressure forces a choice, rather than gently encouraging it.
+3.reading.10 | القدرة على التعافي والتكيّف | In this exercise, weakness contrasts with being able to recover from setbacks.
+3.reading.11 | عائق بنيوي | An opportunity opens a possibility, while a barrier blocks it.
+3.reading.12 | يوصي الرأي الأخير بسلب حرية الناس لتحسين الصحة العامة. صح أم خطأ؟ برّر من النص. | The last perspective makes healthier choices easier without removing people’s freedom to choose.
+3.reading.13 | قد يصبح الناس سلبيين إذا نسبوا كل اختياراتهم الشخصية إلى عوامل خارجية. صح أم خطأ؟ برّر من النص. | The text says that attributing all choices to outside forces can discourage people from acting.
+4.reading.1 | مشورة مهنية | Counseling is professional guidance or support.
+4.reading.2 | يهتم بالجماعة | Collectivist describes giving priority to the group’s needs.
+4.reading.3 | موجَّه | Targeted means directed toward a particular group or purpose.
+4.reading.4 | يقع في المدينة | Urban refers to a town or city.
+4.reading.5 | يتصرف باستقلالية | Individualistic emphasizes personal decisions or preferences.
+4.reading.6 | يتواصل | Interacted refers to communicating or doing something with another person.
+4.reading.7 | يهتم بالجماعة | Individualistic focuses on the individual, not the group.
+4.reading.8 | يقع في المدينة | Rural refers to the countryside rather than the city.
+4.reading.9 | يركز على الفرد | Collectivist puts the group first, in contrast to centering individual wishes.
+4.reading.10 | تجنّب التواصل | Someone who interacted made contact rather than avoiding it.
+4.reading.11 | غير انتقائي | A targeted action is directed toward particular people or a purpose, rather than toward everyone indiscriminately.
+4.reading.12 | يقع في الريف | Urban refers to the city rather than the countryside.
+4.reading.13 | تثبت الدراسة أن طريقة واحدة للتعامل مع الضغط هي الأفضل لكل المراهقين. صح أم خطأ؟ برّر من النص. | The study found that neither approach worked best for everyone; the quality of support mattered more.
+4.reading.14 | سجّل المراهقون الذين مارسوا الرياضة بانتظام متوسط توتر أقل من أقرانهم قليلي الحركة. صح أم خطأ؟ برّر من النص. | The passage reports that regular exercisers had stress levels 34% lower on average.
+J.4 | «استخدام العبارات التحوطية يجعل الكتابة ضعيفة». هل توافق؟ ادعم إجابتك بأسباب وأمثلة. | The model contrasts a cautious claim you can support with a sweeping claim you cannot prove.
+J.5 | كيف تساعد المدرسة الطلاب على تجنّب ضغط مقارنة أنفسهم بالآخرين على الإنترنت؟ برّر اقتراحاتك بأسباب وأمثلة. | The model pairs two solutions with two causes: edited posts distort comparisons, and real activities build confidence offline.
+J.6 | اكتب عن تأثير المشاهير والمؤثرين على المراهقين. برّر رأيك واذكر الأسباب والأمثلة. | The model supports a balanced claim with one example of a helpful influence and one of an unrealistic standard.
+J.7 | حدد عبارتين تُظهران رأي الكاتب. اشرح لماذا قد تجعل إحداهما بعض القراء يشعرون بأن الكاتب يحكم عليهم. | The phrase “lazy weekends” turns a decision about scheduling into a judgment about the reader’s character.
+J.8 | حلّل أثر المنشور على الطلاب الذين لا يستطيعون حضور نادي الجري في الخامسة صباحاً. استخدم تفصيلين على الأقل من النص. | The model connects the early start and the label “lazy” to reasons students might feel judged or excluded.
+2.skills.11 | أيهما أهم لعافية المراهق: التمارين والتغذية والنوم، أم اليقظة الذهنية والتواصل الاجتماعي؟ برّر اختيارك بدليل من النص. | The model chooses sleep and nutrition and supports that choice with the text’s evidence about recovery and concentration.
+2.skills.12 | «التكنولوجيا الحديثة تضرّ بصحة المراهقين أكثر مما تنفعها». إلى أي مدى توافق؟ برّر إجابتك. | The model weighs sedentary screen habits against a counterexample: an app can encourage walking.
+2.skills.13 | هل ينبغي أن تعلّم المدارس اليقظة الذهنية؟ ادعم رأيك بأسباب ومثال. | The model connects the study’s findings about stress with a short breathing exercise students could practise.
+2.skills.14 | لماذا يُستهان غالباً بالنوم المنتظم؟ اشرح بالأسباب والأمثلة. | The model contrasts the visible results of exercise with the more gradual effects of missed sleep.
+2.skills.15 | اكتب روتيناً يومياً متوازناً لطالب مشغول يهتم بصحته الجسدية والعقلية والعاطفية. برّر كل اختيار. | The model gives a different habit for each area and connects it to a benefit from the text.
+2.skills.16 | اكتب فقرة تحليلية: «يلعب النشاط البدني دوراً أساسياً في عافية المراهقين». أدرج ادعاءً ودليلاً وتفسيراً وجملة ختامية. | The model explains how the evidence about endorphins supports its claim before drawing a conclusion.
+3.skills.1 | من يتحمل مسؤولية أكبر عن نمط حياة المراهق الصحي: الفرد أم المجتمع؟ برّر إجابتك بالرأي والتعليل والدليل. | The model links personal choice to what is affordable and available, with the example of a school sports field.
+3.skills.2 | «من يلوم العوامل الخارجية على مشكلاته يصبح سلبياً». هل توافق؟ ادعم إجابتك بأسباب وأدلة. | The model explains that blaming everything on outside forces can discourage a person from trying to change anything.
+3.skills.3 | هل يحق للحكومات تطبيق سياسات مثل فرض ضرائب على المشروبات السكرية؟ برّر رأيك. | The model argues that changing the environment can make the healthier option easier without taking away choice.
+3.skills.4 | ماذا يقصد الكاتب بـ«دفعة لطيفة»؟ اشرح بمثال من حياتك. | Moving the fruit to the front of the canteen makes it easier to choose without banning other snacks.
+3.skills.5 | كيف يؤثر الإعلان ووسائل التواصل في اختيارات المراهقين؟ برّر إجابتك. | The model connects companies’ campaign spending with a concrete example of an influencer shaping what a student wants.
+4.skills.1 | حدد عادتين يستخدمهما الكاتب للمحافظة على عافيته. اشرح كيف يمكن أن تساعده إحداهما. | The model names two habits and connects drinking water with staying focused while arranging flowers.
+4.skills.2 | أي عادة يُرجح أن تساعد الكاتب فوراً بعد الوقوف مدة طويلة؟ اذكر دليلاً من النص. | The profile links tense shoulders after standing with a walk or stretch.
+4.skills.3 | ما الأسباب الرئيسية للتوتر لدى المراهقين المصريين حسب الاستبيان؟ أيها تراه الأخطر؟ برّر. | The model uses the survey ranking and explains why the top cause can affect students day after day.
+4.skills.4 | هل ينبغي أن يكون لكل مدرسة مرشد؟ برّر رأيك بأسباب وأدلة من النص. | The model compares access in urban and rural schools to explain why access should not depend on where students live.
+4.skills.5 | «ممارسة الرياضة بانتظام وسيلة فعالة لتقليل توتر المراهقين». إلى أي مدى يدعم النص هذا القول؟ | The model cites the measured stress difference and leaves room for other useful habits.
+4.skills.6 | قارن طرق التعامل مع التوتر لدى الأسر التي تعطي الأولوية للجماعة والأسر التي تركز على الفرد. أيها يبدو أنفع؟ برّر. | The passage compares both strategies and points to the quality of support rather than a universally better approach.
+4.skills.7 | ما مدى موثوقية استطلاع شمل ٤٥٠ مراهقاً من خمس محافظات؟ علّل رأيك. | The model balances a clear urban–rural comparison against a limited sample and self-reported answers.
+4.skills.8 | اقترح خطة تتبعها المدرسة لمساعدة الطلاب على التعامل مع توتر الامتحانات. برّر كل خطوة. | The model matches school support, exercise and realistic family expectations to several causes of stress.
+G3.26 | اربط الجملتين باستخدام ضمير صلة. الرجل عمي. هو يقف بجوار الباب. | “Who” refers to the man and is the subject of “is standing”.
+G3.27 | اربط الجملتين بجملة صلة. قابلت فتاة. والدها طبيب. | “Whose” marks possession: the father is the girl’s father.
+G3.28 | اربط الجملتين بضمير صلة. القاهرة مدينة كبيرة. يعيش فيها ملايين الناس. | “Where” refers to living in a place, in this case Cairo.
+G3.29 | اربط الجملتين بجملة صلة. أتذكر اليوم. التقينا لأول مرة في ذلك اليوم. | “When” introduces the time at which they met.
+G3.30 | أعد الكتابة بوضع حرف الجر قبل ضمير الصلة. المرأة عمتي. سافرت معها. | In formal English, a preposition before a relative pronoun takes “whom” for a person.
+G3.31 | اربط الجملتين باستخدام «which» للإشارة إلى الفكرة كلها. نجح في الامتحان. جعل ذلك والديه فخورين. | “Which” refers to his passing the exam as a whole; the comma sets off the added comment.
+G3.32 | أعد الكتابة بحياد أكثر باستخدام التحوّط. تدمر وسائل التواصل ثقة كل مراهق بنفسه. | “May” lowers certainty and “some” avoids a claim about every teenager.
+G3.33 | أعد الكتابة بحياد أكثر باستخدام التحوّط. كل من يستخدم المرشحات يكره وجهه الحقيقي. | “Some” and “may” make the claim more limited, and “feel unhappy” is less extreme than “hates”.
+2.grammar.53 | لم ............. (يغيّر) الزخارف أثناء الإصلاحات، فاحتفظت بتفاصيلها الأصلية. | The carvings received the action, so use the past participle “altered” after “not”.
+2.grammar.58 | بعد أن ............. (يُصلَح) السقف قبل الشتاء، لم تظهر فيه تسريبات خلال موسم الأمطار. | After “having”, a completed passive action uses “been” plus the past participle.
+2.grammar.82 | قابلت معلمي وأنا أسير إلى المنزل. صحّح صيغة «Walk». | “Walking” expresses an active action happening at the same time as the meeting.
+2.grammar.83 | جلست بعدما فوجئت بالخبر. صحّح صيغة «Surprising». | The person received the surprise, so the past participle “surprised” fits.
+2.grammar.84 | غادر بعدما أنهى التقرير. صحّح صيغة «finish». | The perfect participle is “having” plus a past participle: “finished”.
+2.grammar.85 | الرجل الواقف عند الباب عمي. صحّح صيغة «stand». | “Standing at the door” identifies the man and shortens “who is standing”.
+2.grammar.86 | لم يُفهم السؤال وكانت الإجابة خاطئة. صحّح علاقة جملة اسم الفاعل بالفاعل. | The person who did not understand must also be the subject of the main clause; the answer cannot understand a question.
+2.grammar.87 | الرسالة التي كُتبت في ١٩٩٠ ما زالت هنا. صحّح صيغة «writing». | The letter was written by someone, so use the passive past participle “written”.
+2.grammar.88 | بعد تزيين القاعة بدت أكثر إشراقاً. صحّح صيغة «decorate». | The perfect passive uses “having been” plus “decorated”.
+2.grammar.89 | اختصر جملة الصلة باستخدام صيغة اشتقاقية. الصبي الذي يجلس على المقعد ابن عمي. | “Sitting” replaces the active relative clause “who is sitting”.
+2.grammar.90 | اختصر جملة الصلة باستخدام صيغة اشتقاقية. الصور التي التُقطت العام الماضي معلّقة على الحائط. | The photos received the action, so “taken” replaces “that were taken”.
+2.grammar.91 | أعد الكتابة باستخدام جملة اشتقاقية. لأنها شعرت بالتعب، ذهبت للنوم مبكراً. | “Feeling tired” describes the same person who went to bed.
+2.grammar.92 | أعد الكتابة باستخدام صيغة اسم الفاعل التامة. بعدما أنهى واجبه، لعب كرة القدم. | “Having finished” makes clear that the homework was completed before he played.
+2.grammar.93 | أعد الكتابة باستخدام الصيغة التامة المبنية للمجهول. بعد تنظيف الغرفة، بدت مرتبة. | “Having been cleaned” puts the completed cleaning before the result and keeps the passive meaning.
+2.grammar.94 | أعد الكتابة باستخدام جملة اشتقاقية منفية. لأنها لم تعرف الإجابة، سألت معلمتها. | “Not” comes before the -ing form to make the participle clause negative.
+2.grammar.95 | أعد الكتابة باستخدام جملة اشتقاقية. لأن الكتاب كُتب بإنجليزية بسيطة، كان سهل القراءة. | “Written” keeps the passive sense of “was written” and describes the book.
+3.vocab.48 | بعد خسارة المباراة الأولى، ظل الفريق ............. وفاز في المباراتين التاليتين. | Use “resilient” after “remained” to describe a team capable of recovering.
+3.vocab.49 | تمنح المنظمة السكان المحليين ............. أكبر بإشراكهم في القرارات المهمة. | “Agency” is the noun for the ability to act and make decisions.
+3.vocab.50 | قد يكون استبعاد الشاب من كل قرار عائلي أمراً ............. للغاية. | “Disempowering” describes something that takes away a person’s control or ability to act.
+3.vocab.51 | أزال الجسر الجديد عائقاً ............. كان يفصل المجتمعين. | “Structural” is the adjective describing a barrier built into the environment.
+3.vocab.52 | يمكن للتدريب المنتظم أن ............. ثقة الرياضي الشاب. | After “can”, use the base verb “strengthen”.
+3.vocab.53 | يُعرف إيمان الشخص بقدرته على إتمام مهمة باسم «self-.............». | “Self-efficacy” is belief in your ability to carry out a task.
+3.vocab.54 | عادة ما يتحمل أصحاب مركز التحكم الداخلي ............. أكبر عن اختياراتهم. | The gap needs the noun “responsibility” after “greater”.
+3.vocab.55 | بعد دراسة النتائج الأخيرة، عبّر المدرب عن ............. مبررة بقدرة الفريق على التعافي. | “Confidence” is the noun for belief in the team’s ability.
+3.vocab.56 | يمكن للأهداف اليومية الواضحة أن ............. الشباب من تنظيم وقتهم بشكل أفضل. | “Enable” is a verb meaning to make it possible for someone to do something.
+4.grammar.36 | يعرف أنه إذا ............. وجبة الإفطار فإنه يشعر بالتعب قبل الظهر. | The zero conditional uses present simple in both clauses; “he” takes “skips”.
+4.grammar.37 | إذا ............. معه طعام كافٍ غداً، فلن يحتاج إلى شراء وجبات خفيفة. | In a first-conditional if-clause, use the present simple “has” even when the result is in the future.
+4.grammar.38 | وعد بأنه إذا تأخرت الحافلة فسوف ............. بأسرته فوراً. | After “will”, use the base verb “call”.
+4.grammar.39 | إذا شعرت بالدوار فلا ............. المشي؛ توقف واسترح. | After “do not”, use the base form “continue”.
+4.grammar.40 | تضع أيضاً سترة خفيفة في حقيبته ............. يصبح الطقس بارداً. | “In case” introduces a possibility she is preparing for, rather than a condition for packing the jacket.
+4.grammar.83 | إذا رأيتها فسأخبرها. صحّح استخدام «will» في جملة الشرط. | The first conditional puts “will” in the result clause, not after “if”.
+4.grammar.84 | لو كان قد ذاكر لنجح في الامتحان. صحّح صيغة النتيجة في الشرط الثالث. | An unreal past result takes “would have” plus the past participle.
+4.grammar.86 | ستتأخر ما لم تسرع. صحّح صيغة النفي بعد «unless». | “Unless” already means “if not”, so the extra “don't” changes the meaning.
+4.grammar.87 | إن احتجت إلى مساعدة فاتصل بي. صحّح الفعل بعد «should». | An inverted conditional uses “should”, then the subject, then the base verb “need”.
+4.grammar.88 | لو كنت عرفت الإجابة لأخبرتك. صحّح صيغة «know» بعد «had». | “Had” is followed by the past participle “known”, including in an inversion.
+4.grammar.89 | خذ سترتك احتياطاً للمطر. صحّح استخدام «will» بعد «in case». | Use present simple after “in case” to describe the possible event.
+4.grammar.90 | إذا سخّنت الثلج فإنه يذوب. استخدم صيغة مناسبة للحقيقة العامة. | Use the zero conditional for a general truth: present simple in both clauses.
+4.grammar.91 | أعد الكتابة بتقديم «Should». إذا احتجت إلى مساعدة، فاتصل بي. | “Should you need” can replace “If you need” without changing the meaning.
+4.grammar.92 | أعد الكتابة بتقديم «Were». لو كنت مكانك لاعتذرت. | “Were I you” is the formal inversion of “If I were you”.
+4.grammar.93 | أعد الكتابة بتقديم «Had». لو غادر مبكراً للحق بالحافلة. | “Had he left” replaces “If he had left” in an unreal past condition.
+4.grammar.94 | أعد الكتابة باستخدام «unless». إذا لم تذاكر فسترسب. | “Unless you study” already expresses “if you don't study”.
+4.grammar.95 | أعد الكتابة باستخدام «as long as». يمكنك الحضور فقط إذا وعدت بأن تلتزم الهدوء. | “As long as” expresses the condition that must be met.
+4.grammar.96 | أعد الكتابة باستخدام «but for». لولا مساعدتك لأخفقنا. | “But for” means “without” and is followed by the noun phrase “your help”.
+4.grammar.97 | أعد الكتابة باستخدام «in case». خذ مظلة لأنه قد يمطر. | We do something now to prepare for a possibility later, so “in case” fits.
+4.vocab.49 | بعد مقارنة الطريقين، اتخذت الأسرة أخيراً ............. بالسفر بالقطار. | The expression is “make a decision”; the article “a” calls for a noun.
+4.vocab.50 | بعد ليالٍ من دون نوم، تحدثت فرح مع ............. متخصص عن مخاوفها. | “Counselor” is the person who offers counseling.
+4.vocab.51 | أدت سرعة ............. إلى تحويل البلدة الهادئة إلى مدينة مزدحمة. | “Urbanization” is the noun for the process of becoming more urban.
+4.vocab.52 | يجعل الـ............. بين الشخصيتين الرئيسيتين المشهد الأخير مؤثراً بشكل خاص. | “Interaction” is the noun for what happens between the two characters.
+4.vocab.53 | رغم أنهم سافروا معاً، دفع كل شخص ثمن وجبته ............. | “Individually” describes how each person paid, so an adverb is needed.
+4.vocab.54 | كان الدليل الأخير ............. في إثبات تعديل الصورة. | “Decisive” is an adjective for something that settles the question.
+4.vocab.55 | يقدم الموقع نصائح ............. للآباء المسافرين مع أطفال صغار. | “Targeted” describes advice directed at a particular audience.
+4.vocab.56 | كانت خريطة المتحف ............. بالكامل، ويمكن للزوار الضغط على كل غرفة للحصول على معلومات. | “Interactive” describes something the visitor can use by taking an action such as tapping.
+4.vocab.57 | كل شهر ............. المجلة الأفلام الجديدة حسب أصوات القراء وتنشر النتائج على الإنترنت. | The magazine is singular, so the present-tense verb is “ranks”.
+4.vocab.58 | قد ............. عدد الركاب بدرجة كبيرة بين أيام العمل وعطلة نهاية الأسبوع. | After “can”, use the base verb “vary”, meaning to change.
+4.vocab.59 | بعد العاصفة عمل الجيران ............. لإزالة الأغصان المتساقطة من الطريق. | “Collectively” is the adverb for people doing an action together.
+4.vocab.60 | قد تجعل ............. المنطقة توفير وسائل نقل عامة منتظمة أمراً صعباً. | “Rurality” is a noun for the area's rural character.
