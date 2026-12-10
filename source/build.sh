@@ -108,6 +108,7 @@ python3 l15review.py           # preserve the printed review guide and word-coun
 python3 l15reading.py         # reading passage Arabic support
 python3 unit1vocab.py          # restore the printed L1 and L2 Questions Book vocabulary
 python3 vocab-support.py       # Arabic and meanings for direct Sparkles vocabulary prompts
+python3 context-support.py      # book Arabic and definition on fill-in-the-blank vocabulary
 python3 writtenq.py            # written answers count as questions, never scored
 python3 card-support.py        # individually checked Arabic prompts and why lines
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
