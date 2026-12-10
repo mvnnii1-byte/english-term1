@@ -8,7 +8,17 @@ import os, re
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 
-CSS = (".tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;direction:ltr;text-align:left}"
+CSS = (".chk{margin:14px 0;border:1px solid #2A2A2A;border-radius:10px;overflow:hidden}"
+       ".chk-h{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #2A2A2A;font-size:13px}"
+       ".chk-t{font-weight:600;direction:ltr;text-align:left}"
+       ".chk-n{color:#8A8A8A;white-space:nowrap}"
+       ".chkrow{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid #1E1E1E;font-size:14px;line-height:1.5;direction:ltr;text-align:left}"
+       ".chkrow:last-child{border-bottom:0}"
+       ".chkrow input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:#E2E2E2}"
+       ".chkq{flex:1 1 auto}"
+       ".chkh{color:#8A8A8A;font-size:12px;flex:1 1 45%;text-align:right}"
+       ".chkrow.done .chkq{color:#8A8A8A;text-decoration:line-through}"
+       ".tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;direction:ltr;text-align:left}"
        ".tbl th,.tbl td{border:1px solid #2A2A2A;padding:7px 9px;vertical-align:top}"
        ".tbl th{background:#141414;font-weight:600}"
        ".ynrow{padding:10px 12px;border-bottom:1px solid #1E1E1E}"
@@ -131,7 +141,7 @@ for rel, parts in BLOCKS.items():
         print("ministryblocks: no anchor on", rel); continue
     html = "".join(parts)
     s = s.replace(anchor, html + anchor, 1)
-    if ".ynrow{" not in s:
+    if ".chkrow{" not in s:
         s = s.replace("</style>", CSS + "</style>", 1)
     open(f, "w", encoding="utf-8").write(s)
     print("ministryblocks: %s -> %d blocks" % (rel, len(parts)))
