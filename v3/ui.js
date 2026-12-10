@@ -779,8 +779,6 @@
 (function () {
   if (!/\/reading\.html$/.test(location.pathname)) return;
   if (!('speechSynthesis' in window)) return;
-  var box = document.querySelector('.passage');
-  if (!box) return;
   var ps = document.querySelectorAll('.bp');
   if (!ps.length) return;
 
