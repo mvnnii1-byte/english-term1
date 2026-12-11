@@ -185,6 +185,7 @@ def main():
                 if key in name.lower():rule=pick(bl,[box]);break
             mixed=('review' in name.lower())
             if not rule and not mixed and l in FALLBACK:rule=pick(bl,[FALLBACK[l]])
+            if rule and not rule['ar'] and not our_arabic(rule):rule='CARD'
             if not rule:rule='CARD'
             if rule=='CARD':
                 cite='From the book · rule box'; en=''; ar=''
