@@ -59,7 +59,7 @@ def build(lesson, source, first, last, start_marker):
     raw = "\n".join(src[first - 1:last])
     i = raw.find(start_marker)
     if i >= 0:
-        raw = raw[i + len(start_marker):]
+        raw = raw[i:]
     paras = passage(raw)
     return paras
 
@@ -83,6 +83,7 @@ CONFIG = {
     # lesson: (source, first pdf page, last pdf page, start marker, stop marker)
     "l7": ("exp", 151, 152, "2. Reading text: Moving More", "THINK IN ENGLISH"),
     "l9": ("exp", 193, 194, "Reading and listening text", "When I stood at the entrance"),
+    "l8": ("exp", 168, 169, "We started early in the morning", "THINK IN ENGLISH"),
 }
 
 
@@ -107,6 +108,49 @@ def write(lesson):
     return "%d paragraphs, %d words" % (len(paras), sum(len(re.sub('<[^>]+>', '', p).split()) for p in paras))
 
 
+
+
+# --- straight repairs inside a passage that is otherwise right --------------
+L4_PARA = ("Cultural background also was a significant factor in how teenagers managed stress. Students from families with "
+           "strong collectivist<sup>6</sup> values were considerably more likely to seek emotional support from parents or "
+           "siblings when facing difficulties. In contrast<sup>7</sup>, students from more individualistic<sup>8</sup> "
+           "household environments tended to rely on individual coping strategies, such as listening to music, exercising "
+           "alone, or spending time in nature. Neither approach was found to be universally more effective; rather, the study "
+           "suggested that the availability and quality of support networks were the decisive<sup>9</sup> variables.")
+
+REPAIRS = {
+    "l4": [("The researchers also noted a significant gap", L4_PARA + "</p><p class=\"bp\">The researchers also noted a significant gap")],
+    "l18": [("the policy 15 that are making this possible", "the policy frameworks<sup>15</sup> that are making this possible")],
+}
+
+
+def repair(lesson):
+    page = OUT / lesson / "reading.html"
+    s = page.read_text(encoding="utf-8")
+    before = s
+    for old, new in REPAIRS.get(lesson, []):
+        s = s.replace(old, new)
+    if lesson == "l3":
+        m = re.search(r'(<div class="passage[^"]*"[^>]*>)(.*?)(</div>)', s, re.S)
+        if m:
+            body = re.sub(r"(?<=[A-Za-z])\s?(\d{1,2})(?=[\s,.;:)])", r"<sup>\1</sup>", m.group(2))
+            paras = re.findall(r'<p class="bp">.*?</p>', body, re.S)
+            keep = []
+            for p_ in paras:
+                plain = re.sub(r"<[^>]+>", " ", p_)
+                if re.search(r"[\u0600-\u06FF]", plain) and re.search(r"\d", plain):
+                    break
+                keep.append(p_)
+            body = "".join(keep) if keep else body
+            s = s[:m.start(2)] + body + s[m.end(2):]
+    if s != before:
+        page.write_text(s, encoding="utf-8")
+        return "repaired"
+    return "unchanged"
+
+
 if __name__ == "__main__" and len(sys.argv) > 1:
     for lesson in sys.argv[1:]:
-        print(lesson, write(lesson))
+        if lesson in CONFIG:
+            print(lesson, write(lesson))
+        print(lesson, repair(lesson))
