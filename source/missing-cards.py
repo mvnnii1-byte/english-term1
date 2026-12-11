@@ -68,6 +68,11 @@ MCQ = [
 
 # page, question id, stem, our Arabic, the book's model answer, printed page
 CARDS = [
+    ("l8", "skills.html", "2.4.7.4",
+     "How did the narrator's idea of leisure change by the end of the text? Support your answer.",
+     "كيف تغيرت فكرة الراوي عن وقت الفراغ في نهاية النص؟ ادعم إجابتك.",
+     "Claim: His idea of leisure changed from stillness to effort. Reason: This is because the cycling trip showed him a different kind of enjoyment. Evidence: The text says he used to believe the best free day was completely quiet, but after the ride he felt a satisfaction that rest had never given him.",
+     "160"),
     ("l8", "skills.html", "2.4.7.3",
      "Do you agree that comfort is not always the best kind of leisure? Give a reason and evidence from the text.",
      "هل توافق أن الراحة ليست دائما أفضل نوع من وقت الفراغ؟ أعط سببا ودليلا من النص.",
