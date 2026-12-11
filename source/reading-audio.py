@@ -99,7 +99,7 @@ def main():
         rp = OUT / ("l%d" % n) / "reading.html"
         if lp.is_file():
             s = lp.read_text(encoding="utf-8")
-            if "<audio" in s:
+            if "<audio" in s and "Text recording:" not in s:
                 continue
         if not rp.is_file():
             continue
