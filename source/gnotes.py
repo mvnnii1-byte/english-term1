@@ -118,7 +118,7 @@ for n in range(1, 21):
                         '<div class="gd">%s</div>' % E(ct))
         else:
             bits.append('<span class="gl">The difference from the rule above</span>'
-                        '<div class="gp">The book does not state a difference here.</div>')
+                        '<div class="gp">The book does not print a contrast with the rule above in this box.</div>')
         note = '<div class="gn">' + ''.join(bits) + '</div>'
         if m:
             ch = ch[:m.end()] + note + ch[m.end():]
