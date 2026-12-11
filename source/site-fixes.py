@@ -72,6 +72,8 @@ def main():
         s = close_gaps(s)
         if p.parent.name == "l1" and p.name == "reading.html":
             s = fix_l1(s)
+        if p.parent.name == "l4" and p.name == "reading.html":
+            s = s.replace("Explanation Book \u00b7 p84</span>", "Explanation Book \u00b7 pp83-84</span>")
         if p.parent.name == "l13" and p.name == "reading.html":
             s = fix_l13(s)
         if "</head>" in s and ".block-h{flex-wrap:wrap}" not in s:
