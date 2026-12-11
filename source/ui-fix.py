@@ -29,6 +29,7 @@ STYLE = ('<style>svg.i{width:1em;height:1em;fill:currentColor;vertical-align:-.1
          'textarea,input[type=text],input[type=search],input:not([type]){font-size:max(16px,1em)}'
          '@media print{'
          'html,body{background:#fff!important;color:#000!important}'
+         '*{color:#000!important;background:transparent!important;box-shadow:none!important}'
          '.tbin,.topbar,.secfoot,.foot,.menu,.sheet,.vp,.pbtn,.btn-step,.rev,.spk,.sn,.chip,.chips,.fabs,.wordcount,.wc,.timer,.ttl,.lab,.bar,.rs,.more,.fig,.figs{display:none!important}'
          '.q,.bpart,.qgroup,.card,article{break-inside:avoid;page-break-inside:avoid}'
          '.q,.bpart,.card{background:#fff!important;border-color:#bbb!important;color:#000!important}'
