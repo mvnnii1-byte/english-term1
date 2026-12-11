@@ -129,6 +129,18 @@ REL_KEYS={'whom':'3. whom (formal)','whose':'6. whose (possession)','which':'4. 
  'when':'7. Relative adverbs','why':'7. Relative adverbs'}
 
 
+def best_block(bl, name):
+    """The rule box on this page that best matches the question group's name."""
+    words=set(re.findall(r'[a-z]{4,}',name.lower()))
+    cand=[b for b in bl if b['en'] and b['ar']] or [b for b in bl if b['en']]
+    if not cand:return None
+    best,score=None,0
+    for b in cand:
+        sc=len(words & set(re.findall(r'[a-z]{4,}',b['hdr'].lower())))
+        if sc>score:best,score=b,sc
+    return best or cand[0]
+
+
 def route(body, l, bl):
     """Which printed rule box a card in a mixed group belongs to, from its own
     answer and options. Only the book's own boxes are used."""
@@ -178,8 +190,10 @@ WRAP_FIX=[('أو</span> at</p>','أو</span> at which.</p>'),
 
 def main():
     total=0
-    for l in (1,2,4):
-        p=OUT/f'l{l}'/'grammar.html'; s=p.read_text(); bl=blocks(s)
+    for l in range(1,21):
+        p=OUT/f'l{l}'/'grammar.html'
+        if not p.is_file():continue
+        s=p.read_text(); bl=blocks(s)
         for a,b in WRAP_FIX:s=s.replace(a,b)
         for g in list(GROUP.finditer(s))[::-1]:
             head=re.search(r'<div class="qg-h"><span class="ins"[^>]*>([^<]+)</span>',g[1])
@@ -191,6 +205,7 @@ def main():
                 if key in name.lower():rule=pick(bl,[box]);break
             mixed=('review' in name.lower())
             if not rule and not mixed and l in FALLBACK:rule=pick(bl,[FALLBACK[l]])
+            fb=best_block(bl,name)
             if rule and not rule['ar'] and not our_arabic(rule):rule='CARD'
             if not rule:rule='CARD'
             if rule=='CARD':
@@ -203,7 +218,7 @@ def main():
                 nonlocal total
                 body=m[3]
                 if 'lang="ar"' in body or 'Our note · Why' in body:return m[0]
-                use=route(body,l,bl) if (mixed or rule=='CARD') else rule
+                use=(route(body,l,bl) or fb) if (mixed or rule=='CARD') else rule
                 if not use:return m[0]
                 cite=('From the book · rule box · p%s' % use['page']) if use['page'] else 'From the book · rule box'
                 en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(use['en']))
