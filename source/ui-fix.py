@@ -71,9 +71,17 @@ def main():
         texts += len(re.findall(r"[\u25b6\u2713\u2717\u25a1\u25a0\u25cf]\ufe0e", s))
 
         # 3. text-size control in the top bar
-        if 'id="fsz"' not in s and 'id="morebtn"' in s:
-            s = s.replace('<button class="tbtn" id="morebtn"', BTN + '<button class="tbtn" id="morebtn"', 1)
-            sizes += 1
+        if 'id="fsz"' not in s:
+            if 'id="morebtn"' in s:
+                s = s.replace('<button class="tbtn" id="morebtn"', BTN + '<button class="tbtn" id="morebtn"', 1)
+                sizes += 1
+            elif '<div class="ttl">' in s:
+                s = re.sub(r'(<div class="ttl">.*?</div>)', lambda m: m.group(1) + BTN, s, count=1, flags=re.S)
+                sizes += 1
+            elif '<div class="lg">Sparkles English</div>' in s:
+                s = s.replace('<div class="lg">Sparkles English</div>',
+                              '<div class="lg">Sparkles English</div>' + BTN, 1)
+                sizes += 1
 
         # 4. Words reachable from the menu
         if 'words.html"' not in s.split('</head>')[-1][:20000] and '<div class="sheet">' in s:
