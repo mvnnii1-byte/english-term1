@@ -52,11 +52,24 @@ def fix_l13(s):
     return s
 
 
+GAP_SUP = re.compile(r"(<sup>\d{1,2}</sup>)\s+([.,;:])")
+GAP_PLAIN = re.compile(r"([A-Za-z])\s+([.,;:])")
+
+
+def close_gaps(s):
+    def fix_block(m):
+        body = GAP_SUP.sub(r"\1\2", m.group(2))
+        body = GAP_PLAIN.sub(r"\1\2", body)
+        return m.group(1) + body + m.group(3)
+    return re.sub(r'(<div class="passage[^"]*"[^>]*>)(.*?)(</div>)', fix_block, s, flags=re.S)
+
+
 def main():
     css_added = dead_buttons = guarded = 0
     for p in sorted(OUT.rglob("*.html")):
         s = p.read_text(encoding="utf-8", errors="ignore")
         orig = s
+        s = close_gaps(s)
         if p.parent.name == "l1" and p.name == "reading.html":
             s = fix_l1(s)
         if p.parent.name == "l13" and p.name == "reading.html":

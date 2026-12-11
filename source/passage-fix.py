@@ -84,7 +84,7 @@ CONFIG = {
     # lesson: (source, first pdf page, last pdf page, start marker, stop marker)
     "l7": ("exp", 151, 152, "2. Reading text: Moving More", "THINK IN ENGLISH"),
     "l9": ("exp", 193, 194, "Reading and listening text", "When I stood at the entrance"),
-    "l8": ("exp", 168, 169, "We started early in the morning", "THINK IN ENGLISH"),
+    "l8": ("exp", 167, 168, "2. Reading text (literary extract): Not Exactly a Relaxing Day", "THINK IN ENGLISH"),
 }
 
 
@@ -119,7 +119,17 @@ L4_PARA = ("Cultural background also was a significant factor in how teenagers m
            "alone, or spending time in nature. Neither approach was found to be universally more effective; rather, the study "
            "suggested that the availability and quality of support networks were the decisive<sup>9</sup> variables.")
 
+THALER_PARA = ('<p class="bp">Economist Richard Thaler' + chr(8217) + 's concept of the ' + chr(8220) + 'nudge' + chr(8221) +
+               ' captures this idea precisely: small, well-designed changes to the context in which decisions are made can '
+               'shift<sup>14</sup> behavior without restricting freedom. From this viewpoint, responsibility is not abandoned '
+               'by the individual ' + chr(8212) + ' it is supported and shared by the structures around them.</p>')
+
 REPAIRS = {
+    "l3": [("the healthier choice becomes the easier choice.</p>",
+            "the healthier choice becomes the easier choice.</p>" + THALER_PARA),
+           ("to eat nutritiously , to sleep well", "to eat nutritiously<sup>3</sup>, to sleep well"),
+           ("do not remove individual freedom " + chr(8212) + " they reshape",
+            "do not remove individual freedom<sup>13</sup> " + chr(8212) + " they reshape")],
     "l4": [("The researchers also noted a significant gap", L4_PARA + "</p><p class=\"bp\">The researchers also noted a significant gap")],
     "l18": [("the policy 15 that are making this possible", "the policy frameworks<sup>15</sup> that are making this possible")],
 }
