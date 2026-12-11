@@ -14,6 +14,11 @@ EXP = Path("/tmp/exp402.txt")
 
 REGION = {
     "l4": ("2. Listening text: Under Pressure", r"\n\s*Lesson \d+ ·"),
+    "l2": ("2. Reading: Habits for a Healthy Lifestyle", r"\n\s*Lesson \d+ ·"),
+    "l3": ("2. Reading: Perspectives on Responsibility and Well-being", r"\n\s*Lesson \d+ ·"),
+    "l6": ("2. Reading text: Creative Arts as Leisure Activities", r"\n\s*Lesson \d+ ·"),
+    "l13": ("2. Reading text: The Causes of Food Waste in Egyptian Homes", r"\n\s*Lesson \d+ ·"),
+    "l17": ("2. Reading text: The Climate Crisis", r"\n\s*Lesson \d+ ·"),
 }
 
 
@@ -32,8 +37,11 @@ def printed_markers(first, last):
     return out
 
 
+TARGET = {"l4": "reading.html"}
+
+
 def apply(lesson):
-    path = HERE / "out" / lesson / "reading.html"
+    path = HERE / "out" / lesson / TARGET.get(lesson, "listening.html")
     s = path.read_text(encoding="utf-8")
     m = re.search(r'(<div class="passage[^"]*"[^>]*>)(.*?)(</div>)', s, re.S)
     if not m:
@@ -52,6 +60,9 @@ def apply(lesson):
             continue
         got = hit.group(1) or ""
         if got.startswith("<sup>"):
+            cursor = hit.end()
+            continue
+        if got.strip() and got.strip() != n:
             cursor = hit.end()
             continue
         repl = w + "<sup>" + n + "</sup>"
