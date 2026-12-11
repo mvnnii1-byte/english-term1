@@ -78,6 +78,40 @@ def pick(blocks_list,keys):
 CROSS={1:blocks((OUT/'l1'/'grammar.html').read_text()),2:blocks((OUT/'l2'/'grammar.html').read_text())}
 
 
+L4_KEYS={'had':'Inversion in conditionals','were':'Inversion in conditionals',
+ 'should':'Inversion in conditionals','in case':'5. Other words that replace if',
+ 'as long as':'5. Other words that replace if','unless':'5. Other words that replace if',
+ 'provided that':'5. Other words that replace if','providing':'5. Other words that replace if',
+ 'even if':'5. Other words that replace if','otherwise':'5. Other words that replace if',
+ 'but for':'5. Other words that replace if','without':'5. Other words that replace if'}
+REL_KEYS={'whom':'3. whom (formal)','whose':'6. whose (possession)','which':'4. which / that (things and animals)',
+ 'who':'2. who / that (people)','that':'2. who / that (people)','where':'7. Relative adverbs',
+ 'when':'7. Relative adverbs','why':'7. Relative adverbs'}
+
+
+def route(body, l, bl):
+    """Which printed rule box a card in a mixed group belongs to, from its own
+    answer and options. Only the book's own boxes are used."""
+    a=re.search(r'data-ans="([^"]*)"',body)
+    ans=clean(a.group(1)).lower() if a else ''
+    opts=' '.join(clean(o) for o in re.findall(r'<span class="ltr">[a-d]</span><span>(.*?)</span>',body,re.S)).lower()
+    stem=clean(re.sub(r'<[^>]+>',' ',body)).lower()
+    if l==4:
+        if 'inverted' in stem or 'inversion' in stem:return pick(bl,['Inversion in conditionals'])
+        for k,box in L4_KEYS.items():
+            if ans==k or (not ans and k in stem):return pick(bl,[box])
+        if ans in REL_KEYS or 'relative' in stem:return pick(CROSS[1],[REL_KEYS.get(ans,'2. who / that (people)')])
+        if 'would have' in opts or 'had' in opts:return pick(bl,['4. Third conditional'])
+        if 'will' in opts.split() or 'unless' in opts:return pick(bl,['2. First conditional'])
+        if 'would' in opts.split():return pick(bl,['3. Second conditional'])
+        return pick(bl,['7. Common mistakes'])
+    if l==1:
+        if ans in REL_KEYS:return pick(bl,[REL_KEYS[ans]])
+        if 'preposition' in stem or ans in ('in','on','at','to','with','for','about','by'):return pick(bl,['11. Preposition + relative pronoun'])
+        return pick(bl,[FALLBACK[1]])
+    return None
+
+
 def card_rule(body, l, bl):
     """Pick the rule box a mixed review card belongs to, from its own wording."""
     opts=' '.join(clean(o) for o in re.findall(r'<span class="ltr">[a-d]</span><span>(.*?)</span>',body,re.S)).lower()
@@ -111,15 +145,18 @@ def main():
                 if key in name.lower():rule=pick(bl,[box]);break
             mixed=('review' in name.lower())
             if not rule and not mixed and l in FALLBACK:rule=pick(bl,[FALLBACK[l]])
-            if not rule:continue
-            cite=('From the book · rule box · p%s' % rule['page']) if rule['page'] else 'From the book · rule box'
-            en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(rule['en']))
-            ar=('<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(rule['ar'])) if rule['ar'] else ''
+            if not rule:rule='CARD'
+            if rule=='CARD':
+                cite='From the book · rule box'; en=''; ar=''
+            else:
+                cite=('From the book · rule box · p%s' % rule['page']) if rule['page'] else 'From the book · rule box'
+                en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(rule['en']))
+                ar=('<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(rule['ar'])) if rule['ar'] else ''
             def patch(m):
                 nonlocal total
                 body=m[3]
                 if 'lang="ar"' in body or 'Our note · Why' in body:return m[0]
-                use=card_rule(body,l,bl) if mixed else rule
+                use=route(body,l,bl) if (mixed or rule=='CARD') else rule
                 if not use:return m[0]
                 cite=('From the book · rule box · p%s' % use['page']) if use['page'] else 'From the book · rule box'
                 en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(use['en']))
