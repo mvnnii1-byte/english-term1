@@ -11,8 +11,9 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "out"
 
 WRAP_CSS = ("<style>.block-h{flex-wrap:wrap}"
-            "span.ins{white-space:normal;overflow-wrap:anywhere;min-width:0}"
-            ".bpart,.qgroup,article.q{max-width:100%}</style>")
+            ".block-h span.ins,.block-h .ins,span.ins{white-space:normal !important;"
+            "overflow-wrap:anywhere;word-break:break-word;min-width:0}"
+            ".bpart,.block-h,.qgroup,article.q{max-width:100%}</style>")
 
 REV_GUARD_OLD = "a.querySelector('.rev').addEventListener('click',function(){"
 REV_GUARD_NEW = ("var _rev=a.querySelector('.rev');if(_rev)_rev.addEventListener('click',function(){")
