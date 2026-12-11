@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+"""Rebuild a lesson's reading passage from the printed pages, column for column.
+
+The earlier extraction read the two-column PDF row by row, which interleaved
+sentences and left footnote numbers as bare digits. This reads the page with
+pdftotext -layout (already saved page by page), keeps the passage region, drops
+the JRE boxes, and turns a footnote number into a superscript.
+"""
+import re, sys
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "out"
+EXP = Path("/tmp/exp402.txt")
+EXAM = Path("/tmp/examq.txt")
+
+
+def pages(path):
+    return path.read_text(encoding="utf-8", errors="ignore").split("\f")
+
+
+def strip_jre(txt):
+    return re.sub(r"(?s)JRE QUESTION.*?According to the text\.\.\.", " ", txt)
+
+
+def sup(txt):
+    """A digit glued to a word, or a bare number before punctuation, is a footnote."""
+    txt = re.sub(r"(?<=[A-Za-z])(\d{1,2})(?=[\s,.;:)])", r"<sup>\1</sup>", txt)
+    return txt
+
+
+def passage(raw):
+    txt = strip_jre(raw)
+    # drop running heads, page numbers and the footnote table at the foot
+    lines = []
+    for ln in txt.split("\n"):
+        s = ln.rstrip()
+        if re.search(r"S ?P ?A ?R ?K ?L ?E ?S|WRITE HERE|^\s*\d+\s*$", s):
+            continue
+        if re.match(r"^\s*\d{1,2}\s+[A-Za-z].*[\u0600-\u06FF]", s):
+            continue
+        lines.append(s)
+    txt = "\n".join(lines)
+    # a blank-line separated block is a paragraph
+    paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", txt)]
+    out = []
+    for p in paras:
+        if len(p.split()) < 12:
+            continue
+        if re.match(r"^(Lesson \d|Section [A-D]|Key idea|REMEMBER|\d\.\s)", p):
+            continue
+        out.append(sup(p))
+    return out
+
+
+def build(lesson, source, first, last, start_marker):
+    src = pages(EXP if source == "exp" else EXAM)
+    raw = "\n".join(src[first - 1:last])
+    i = raw.find(start_marker)
+    if i >= 0:
+        raw = raw[i + len(start_marker):]
+    paras = passage(raw)
+    return paras
+
+
+if __name__ == "__main__":
+    tests = {
+        "l7": ("exp", 151, 152, "2. Reading text: Moving More"),
+        "l8": ("exp", 178, 181, "2. Reading text"),
+        "l9": ("exp", 193, 194, "Reading and listening text"),
+        "l18": ("exp", 356, 357, "Listening and reading text"),
+    }
+    for k, (src, a, b, mark) in tests.items():
+        ps = build(k, src, a, b, mark)
+        print("== %s: %d paragraphs, %d words" % (k, len(ps), sum(len(re.sub('<[^>]+>', '', p).split()) for p in ps)))
+        for p in ps[:3]:
+            print("   >", re.sub("<[^>]+>", "", p)[:150])
+
+
+# --- writer -----------------------------------------------------------------
+CONFIG = {
+    # lesson: (source, first pdf page, last pdf page, start marker, stop marker)
+    "l7": ("exp", 151, 152, "2. Reading text: Moving More", "THINK IN ENGLISH"),
+    "l9": ("exp", 193, 194, "Reading and listening text", "When I stood at the entrance"),
+}
+
+
+def write(lesson):
+    src, a, b, start, stop = CONFIG[lesson]
+    paras = build(lesson, src, a, b, start)
+    if stop:
+        keep = []
+        for p in paras:
+            if stop in p:
+                break
+            keep.append(p)
+        paras = keep
+    page = OUT / lesson / "reading.html"
+    s = page.read_text(encoding="utf-8")
+    m = re.search(r'(<div class="passage[^"]*"[^>]*>)(.*?)(</div>)', s, re.S)
+    if not m:
+        return "no passage div"
+    block = "".join('<p class="bp">%s</p>' % p for p in paras)
+    s = s[:m.start(2)] + block + s[m.end(2):]
+    page.write_text(s, encoding="utf-8")
+    return "%d paragraphs, %d words" % (len(paras), sum(len(re.sub('<[^>]+>', '', p).split()) for p in paras))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1:
+    for lesson in sys.argv[1:]:
+        print(lesson, write(lesson))

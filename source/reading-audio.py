@@ -101,6 +101,13 @@ def main():
             s = lp.read_text(encoding="utf-8")
             if "<audio" in s and "Text recording:" not in s:
                 continue
+            if "Text recording:" in s:
+                # rewrite only when the passage on the reading page has changed
+                _t, _c, _p = passage_of(rp) if rp.is_file() else ("", "", [])
+                old = re.search(r'<div class="passage[^"]*"[^>]*>(.*?)</div>', s, re.S)
+                old_n = len(re.findall(r"<p\b", old.group(1))) if old else 0
+                if old_n == len(_p):
+                    continue
         if not rp.is_file():
             continue
         title, cite, paras = passage_of(rp)

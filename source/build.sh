@@ -125,9 +125,12 @@ python3 missing-cards.py       # printed questions the twenty-lesson check found
 python3 l7-listening.py        # lesson 7: the book's listening text, printed as its reading passage
 python3 full-passages.py       # the whole printed passage where a page carried a fragment
 python3 reading-audio.py       # a recording for every lesson that prints a text
+#!/bin/sh
 
 python3 tts-printed.py l7      # lesson 7: the recording, read from the printed text
 python3 nav-listening.py       # link each lesson's listening page from its section list
+python3 passage-fix.py l7 l9  # the reading passages rebuilt from the printed page
+python3 site-fixes.py          # wrapping headers, dead play buttons, reveal guards
 python3 secmap.py             # every lesson count and the progress map read the built pages
 python3 groupcounts.py        # separate printed prompts from the online answer boxes
 echo BUILD_OK

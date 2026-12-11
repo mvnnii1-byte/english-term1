@@ -124,9 +124,6 @@ def card_open(qid, stem, model):
 
 
 def main():
-    if PAGE.exists() and 'data-q="2.3.4"' in PAGE.read_text(encoding="utf-8"):
-        print("l7-listening: already present")
-        return
     body = [head(), '<body>\n<div class="wrap">\n<div class="shead">\n'
             '<div class="lab">Section <span class="num">5</span> of <span class="num">5</span></div>\n'
             '<h1>Listening</h1>\n<div class="ssub">Listening text · full recording and its questions</div>\n</div>\n',

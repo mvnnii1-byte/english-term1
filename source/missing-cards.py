@@ -18,7 +18,7 @@ OURS = '<small lang="en" dir="ltr">Our Arabic</small>'
 MCQ = [
     ("l1", "reading.html", "1.1.9.1",
      "The teacher ............. explains grammar lessons clearly is popular with students.",
-     [("a", "where"), ("b", "who"), ("c", "when"), ("d", "which")], "b",
+     [("a", "where"), ("b", "who"), ("c", "when"), ("d", "whom")], "b",
      "المدرس الذي يشرح دروس القواعد بوضوح محبوب بين الطلاب. الضمير الموصول للعاقل في محل الفاعل هو who.",
      "The noun is a person and the pronoun is the subject of explains, so the book's answer is who.",
      "57"),

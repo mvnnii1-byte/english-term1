@@ -11,8 +11,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 OVR = json.load(open(os.path.join(HERE, "assess_over.json"), encoding="utf-8"))
 
-for unit in (2, 3, 4, 5):
+CACHE = "/tmp/assess-cache"
+os.makedirs(CACHE, exist_ok=True)
+
+
+def cached_parse(unit):
+    """Parsing the book is the slow part of this build; keep the result until
+    the PDF changes."""
+    src = os.path.join(CACHE, "u%d.json" % unit)
+    stamp = os.path.join(CACHE, "u%d.stamp" % unit)
+    pdf_mtime = str(os.path.getmtime(assessparse.BOOK))
+    if os.path.exists(src) and os.path.exists(stamp) and open(stamp).read().strip() == pdf_mtime:
+        return json.load(open(src, encoding="utf-8"))
     data = assessparse.parse(unit)
+    json.dump(data, open(src, "w", encoding="utf-8"), ensure_ascii=False)
+    open(stamp, "w").write(pdf_mtime)
+    return data
+
+
+for unit in (2, 3, 4, 5):
+    data = cached_parse(unit)
     for key, fix in OVR.get(str(unit), {}).items():
         for b in data["blocks"]:
             for it in b["items"]:
