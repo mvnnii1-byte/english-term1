@@ -100,7 +100,7 @@ for f in sorted(glob.glob(os.path.join(OUT, "story", "ch*.html"))):
     t = re.sub(r'<article class="q" data-ourq="1".*?</article>', tag, t, flags=re.S)
     t = t.replace('data-ourq="1" ', '')
     note = ('<div class="qg-intro">Extra · the multiple-choice questions in this chapter are ours, '
-            'written from the chapter text. The book prints no questions for the story chapters.</div>')
+            'written from the chapter text. The book prints no comprehension questions for this chapter.</div>')
     if "Extra · the multiple-choice questions" not in t:
         t = re.sub(r'(<div class="qgroup"><div class="qg-h">.*?</div>)',
                    lambda m: m.group(1) + (note if '<article class="q"' in t else ''), t, count=1, flags=re.S)
