@@ -111,6 +111,7 @@ python3 vocab-support.py       # Arabic and meanings for direct Sparkles vocabul
 python3 context-support.py      # book Arabic and definition on fill-in-the-blank vocabulary
 python3 writtenq.py            # written answers count as questions, never scored
 python3 card-support.py        # individually checked Arabic prompts and why lines
+python3 vocab-why.py            # the book's word and a why line on vocabulary questions the word table covers
 python3 family-support.py       # one printed rule line per grammar family, shared by its cards
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
 rm -f out/lesson1.html
