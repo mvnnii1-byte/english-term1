@@ -24,6 +24,9 @@ SVG = {
 }
 
 STYLE = ('<style>svg.i{width:1em;height:1em;fill:currentColor;vertical-align:-.14em}'
+         '.secfoot{padding-bottom:env(safe-area-inset-bottom,0px)}'
+         '@supports (min-height:100dvh){.wrap{min-height:100dvh}}'
+         'textarea,input[type=text],input[type=search],input:not([type]){font-size:max(16px,1em)}'
          '#fsz{font-weight:600;letter-spacing:.5px}'
          'html.fs-1{zoom:1.12}html.fs-2{zoom:1.26}'
          '.mrow .idx{min-width:2.2em}</style>')
