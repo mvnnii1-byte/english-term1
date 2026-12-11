@@ -60,6 +60,7 @@
     '.vp .vpd{font-size:9px;letter-spacing:-1px}' +
     '.vp .vpplay.on .vptri{display:none}' +
     '.vp .vpplay.on .vpause{display:flex}' +
+    '.vw{padding-inline-start:9px}' +
     '.vw.vpcur{outline:1px solid #EDEDED;outline-offset:-1px}' +
     '.vw.vpcur .w{color:#fff}';
   document.head.appendChild(css);
