@@ -122,6 +122,8 @@ rm -f out/lesson1.html
 python3 counters.py            # final pass: every count reads the finished pages
 python3 l3-reading.py         # lesson 3: the eight comprehension questions the book prints
 python3 missing-cards.py       # printed questions the twenty-lesson check found absent
+python3 l7-listening.py        # lesson 7: the book's listening text, printed as its reading passage
+python3 tts-printed.py l7      # lesson 7: the recording, read from the printed text
 python3 secmap.py             # every lesson count and the progress map read the built pages
 python3 groupcounts.py        # separate printed prompts from the online answer boxes
 echo BUILD_OK
