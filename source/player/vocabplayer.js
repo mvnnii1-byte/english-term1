@@ -34,13 +34,22 @@
   var SRC = BASE + 'audio/vocab-l' + data.lesson + '.mp3';
   var RATES = [0.75, 1, 1.25, 1.5];
 
+  var SVG = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6L19 12z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="5" width="3.6" height="14" rx=".6"/><rect x="13.4" y="5" width="3.6" height="14" rx=".6"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.5 12 20 5.2v13.6zM3.6 5.2h2.6v13.6H3.6z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 12 4 5.2v13.6zM17.8 5.2h2.6v13.6h-2.6z"/></svg>',
+    down: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11.2l4.6-4.6 1.7 1.7L12 18.6 5.7 12.3l1.7-1.7L12 15.2V4z"/></svg>',
+    spk: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11L18 12z"/></svg>'
+  };
+
   var css = document.createElement('style');
   css.textContent =
     '.vp{position:fixed;left:0;right:0;bottom:var(--foot-h,58px);z-index:45;background:#0B0B0B;border-top:1px solid #2B2B2B;' +
     'padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}' +
     '.vp .vpi{max-width:min(96vw,1560px);margin:0 auto}' +
     '.vp .vpr{display:flex;align-items:flex-start;gap:8px;margin-bottom:5px;min-height:30px}' +
-    '.vp .vpw{font-family:var(--disp,system-ui);font-size:13px;line-height:1.2;font-weight:600;color:#EDEDED;flex:1 1 auto;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}' +
+    '.vp .vpw{font-family:var(--disp,system-ui);font-size:13px;line-height:1.2;font-weight:600;color:#EDEDED;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}' +
     '.vp .vpa{font-family:var(--ar,system-ui);font-size:12.5px;line-height:1.2;color:#9A9A9A;direction:rtl;flex:0 0 auto;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;padding-top:1px}' +
     '.vp .vpn{font-family:var(--mono,monospace);font-size:10px;color:#7A7A7A;flex:none;font-variant-numeric:tabular-nums;padding-top:3px}' +
     '.vp .vpbar{height:2px;background:#2B2B2B;position:relative;overflow:hidden;margin-bottom:6px}' +
@@ -60,9 +69,12 @@
     '.vp .vpd{font-size:9px;letter-spacing:-1px}' +
     '.vp .vpplay.on .vptri{display:none}' +
     '.vp .vpplay.on .vpause{display:flex}' +
+    '.vp svg{width:15px;height:15px;display:block;fill:currentColor}' +
+    '.vp .vpplay svg{width:19px;height:19px}' +
+    '.spk svg{width:10px;height:10px;display:block;fill:currentColor}' +
     '.vw{padding-inline-start:9px}' +
-    '.vw.vpcur{outline:1px solid #EDEDED;outline-offset:-1px}' +
     '.vw.vpcur .w{color:#fff}';
+
   document.head.appendChild(css);
 
   var bar = document.createElement('div');
@@ -74,13 +86,13 @@
       '<div class="vpr"><span class="vpw">—</span><span class="vpa"></span><span class="vpn"></span></div>' +
       '<div class="vpbar"><i></i></div>' +
       '<div class="vpb">' +
-        '<button type="button" data-vp="prev" aria-label="Previous word"><span class="vpd">&#9664;&#9664;</span></button>' +
+        '<button type="button" data-vp="prev" aria-label="Previous word">' + SVG.prev + '</button>' +
         '<button class="vpplay" type="button" data-vp="play" aria-label="Play">' +
-          '<span class="vptri">&#9654;</span><span class="vpause"><i></i><i></i></span>' +
+          '<span class="vptri">' + SVG.play + '</span><span class="vpause">' + SVG.pause + '</span>' +
         '</button>' +
-        '<button type="button" data-vp="next" aria-label="Next word"><span class="vpd">&#9654;&#9654;</span></button>' +
+        '<button type="button" data-vp="next" aria-label="Next word">' + SVG.next + '</button>' +
         '<button class="vpspd" type="button" data-vp="speed" aria-label="Speed">1&times;</button>' +
-        '<a class="vpdl" href="' + SRC + '" download aria-label="Download this lesson as one MP3" title="Download MP3">&#8595;</a>' +
+        '<a class="vpdl" href="' + SRC + '" download aria-label="Download this lesson as one MP3" title="Download MP3">' + SVG.down + '</a>' +
       '</div>' +
     '</div>';
   document.body.appendChild(bar);
@@ -191,7 +203,8 @@
       else goto(idx - 1, playing);
     } else if (act === 'speed') {
       rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
-      btnSpd.innerHTML = String(rate).replace('0.', '.') + '&times;';
+      Array.prototype.forEach.call(document.querySelectorAll('.spk'), function (b) { b.innerHTML = SVG.spk; });
+  btnSpd.innerHTML = String(rate).replace('0.', '.') + '&times;';
       if (a) a.playbackRate = rate;
       try { localStorage.setItem('vp_rate', String(rate)); } catch (e) {}
     }
