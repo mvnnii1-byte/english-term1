@@ -7,7 +7,7 @@ regenerates out/ from scratch, so this step puts all three back after the pages
 are written: the script, the twenty recordings, and the cue block plus script tag
 at the end of each lesson's vocabulary page.
 """
-import json, shutil
+import json, re, shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,11 +34,13 @@ def main():
         if not page.is_file() or not cues.is_file():
             continue
         s = page.read_text(encoding="utf-8", errors="ignore")
-        if "vp-cues" in s:
-            continue
         block = ('<script id="vp-cues" type="application/json">' + cues.read_text(encoding="utf-8").strip() +
-                 '</script><script src="../vocabplayer.js?v=1"></script>')
-        if "</body>" in s:
+                 '</script><script src="../vocabplayer.js?v=2"></script>')
+        old_block = re.search(r'<script id="vp-cues" type="application/json">.*?</script>'
+                              r'<script src="\.\./vocabplayer\.js\?v=\d+"></script>', s, re.S)
+        if old_block:
+            s = s[:old_block.start()] + block + s[old_block.end():]
+        elif "</body>" in s:
             s = s.replace("</body>", block + "</body>", 1)
         else:
             s = s + block

@@ -1,7 +1,8 @@
 /* Vocabulary hands-free player — walks the lesson's word list:
-   word, Arabic meaning, example sentence, then the next word.
-   One audio file per lesson, driven by a cue map (start of word / meaning / example / end).
-   Controls: play-pause, previous, next, speed. Lock-screen controls via Media Session. */
+   the English word, then its example sentence, then the next word.
+   One audio file per lesson, driven by a cue map (start of word / start of example / end).
+   Controls: play-pause, previous, next, speed. Lock-screen controls via Media Session.
+   Icon treatment copies the page's own speaker buttons: 1px #414141 circle, white fill when on. */
 (function () {
   var holder = document.getElementById('vp-cues');
   if (!holder) return;
@@ -13,16 +14,17 @@
 
   var items = Array.prototype.slice.call(document.querySelectorAll('.vw'));
   var cues = raw.map(function (c) {
-    var o = { s: c[0], t: c[3] };
-    if (c[1] != null) o.a = c[1];
-    if (c[2] != null) o.e = c[2];
+    var o = { s: c[0], t: c[2] };
+    if (c[1] != null) o.e = c[1];
     return o;
   });
   var words = cues.map(function (c, i) {
     var el = items[i];
-    var w = el && el.querySelector('.w') ? el.querySelector('.w').textContent.trim() : '';
-    var ar = el && el.querySelector('.armean .arv') ? el.querySelector('.armean .arv').textContent.trim() : '';
-    return { w: w, ar: ar, el: el };
+    return {
+      w: el && el.querySelector('.w') ? el.querySelector('.w').textContent.trim() : '',
+      ar: el && el.querySelector('.armean .arv') ? el.querySelector('.armean .arv').textContent.trim() : '',
+      el: el
+    };
   });
 
   var BASE = (function () {
@@ -34,28 +36,31 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.vp{position:fixed;left:0;right:0;bottom:var(--foot-h,58px);z-index:45;background:#141414;border-top:1px solid #414141;' +
-    'padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));font-family:var(--mono,ui-monospace,monospace);' +
-    '-webkit-tap-highlight-color:transparent}' +
+    '.vp{position:fixed;left:0;right:0;bottom:var(--foot-h,58px);z-index:45;background:#0B0B0B;border-top:1px solid #2B2B2B;' +
+    'padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}' +
     '.vp .vpi{max-width:min(96vw,1560px);margin:0 auto}' +
-    '.vp .vpr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;min-height:18px}' +
+    '.vp .vpr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;min-height:17px}' +
     '.vp .vpw{font-family:var(--disp,system-ui);font-size:14px;font-weight:600;color:#EDEDED;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.vp .vpa{font-family:var(--ar,system-ui);font-size:13px;color:#9A9A9A;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:right}' +
-    '.vp .vpn{font-size:10px;color:#7A7A7A;flex:none;font-variant-numeric:tabular-nums}' +
+    '.vp .vpn{font-family:var(--mono,monospace);font-size:10px;color:#7A7A7A;flex:none;font-variant-numeric:tabular-nums}' +
     '.vp .vpbar{height:2px;background:#2B2B2B;position:relative;overflow:hidden;margin-bottom:7px}' +
     '.vp .vpbar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:#EDEDED;width:0}' +
-    '.vp .vpb{display:flex;align-items:center;gap:8px}' +
-    '.vp button{border:1px solid #414141;background:transparent;color:#EDEDED;cursor:pointer;padding:0;' +
-    'display:grid;place-items:center;font-family:inherit;line-height:1;touch-action:manipulation}' +
+    '.vp .vpb{display:flex;align-items:center;justify-content:center;gap:10px}' +
+    '.vp button,.vp .vpdl{border:1px solid #414141;background:transparent;color:#EDEDED;cursor:pointer;padding:0;' +
+    'display:grid;place-items:center;font-family:var(--mono,monospace);line-height:1;border-radius:50%;' +
+    'width:44px;height:44px;font-size:12px;touch-action:manipulation;flex:none}' +
     '.vp button:active{background:#EDEDED;color:#0A0A0A}' +
-    '.vp .vpnav{width:44px;height:44px;font-size:13px}' +
-    '.vp .vpplay{flex:1;height:44px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-size:11px;gap:8px;grid-auto-flow:column}' +
-    '.vp .vpplay span{font-size:15px}' +
-    '.vp .vpspd{width:52px;height:44px;font-size:12px;font-variant-numeric:tabular-nums}' +
-    '.vp .vpdl{width:44px;height:44px;border:1px solid #414141;color:#9A9A9A;display:grid;place-items:center;font-size:13px}' +
+    '.vp .vpplay{width:52px;height:52px;font-size:15px}' +
+    '.vp .vpplay.on{background:#EDEDED;color:#0A0A0A}' +
+    '.vp .vpspd{border-radius:0}' +
+    '.vp .vpdl{text-decoration:none}' +
+    '.vp .vpdl:active{background:#EDEDED;color:#0A0A0A}' +
+    '.vp .vpause{display:none;gap:4px}' +
+    '.vp .vpause i{display:block;width:3px;height:13px;background:currentColor}' +
+    '.vp .vpplay.on .vptri{display:none}' +
+    '.vp .vpplay.on .vpause{display:flex}' +
     '.vw.vpcur{box-shadow:inset 3px 0 0 #EDEDED}' +
-    '.vw.vpcur .w{color:#fff}' +
-    '@media (max-width:420px){.vp .vpspd{width:46px}}';
+    '.vw.vpcur .w{color:#fff}';
   document.head.appendChild(css);
 
   var bar = document.createElement('div');
@@ -67,15 +72,17 @@
       '<div class="vpr"><span class="vpw">—</span><span class="vpa"></span><span class="vpn"></span></div>' +
       '<div class="vpbar"><i></i></div>' +
       '<div class="vpb">' +
-        '<button class="vpnav" type="button" data-vp="prev" aria-label="Previous word">&#9198;</button>' +
-        '<button class="vpplay" type="button" data-vp="play" aria-label="Play"><span>&#9654;</span><b>Play</b></button>' +
-        '<button class="vpnav" type="button" data-vp="next" aria-label="Next word">&#9197;</button>' +
+        '<button type="button" data-vp="prev" aria-label="Previous word">&#9664;</button>' +
+        '<button class="vpplay" type="button" data-vp="play" aria-label="Play">' +
+          '<span class="vptri">&#9654;</span><span class="vpause"><i></i><i></i></span>' +
+        '</button>' +
+        '<button type="button" data-vp="next" aria-label="Next word">&#9654;</button>' +
         '<button class="vpspd" type="button" data-vp="speed" aria-label="Speed">1&times;</button>' +
-        '<a class="vpdl" href="' + SRC + '" download aria-label="Download this lesson as one MP3" title="Download MP3">&#8681;</a>' +
+        '<a class="vpdl" href="' + SRC + '" download aria-label="Download this lesson as one MP3" title="Download MP3">&#8595;</a>' +
       '</div>' +
     '</div>';
   document.body.appendChild(bar);
-  document.body.style.paddingBottom = 'calc(var(--foot-h,58px) + 150px)';
+  document.body.style.paddingBottom = 'calc(var(--foot-h,58px) + 140px)';
 
   var elW = bar.querySelector('.vpw'), elA = bar.querySelector('.vpa'), elN = bar.querySelector('.vpn');
   var elBar = bar.querySelector('.vpbar i');
@@ -83,7 +90,7 @@
   var rate = 1;
   try { var r0 = parseFloat(localStorage.getItem('vp_rate')); if (RATES.indexOf(r0) > -1) rate = r0; } catch (e) {}
 
-  var a = null, idx = 0, playing = false, marked = null;
+  var a = null, idx = 0, playing = false, marked = null, seeking = false;
 
   function ensure() {
     if (a) return a;
@@ -101,8 +108,6 @@
     return a;
   }
 
-  var seeking = false;
-
   function paint(i) {
     var c = cues[i], w = words[i] || {};
     elW.textContent = w.w || ('#' + (i + 1));
@@ -118,20 +123,13 @@
           artist: w.ar || '',
           album: 'Sparkles English · Lesson ' + data.lesson + ' vocabulary'
         });
-        if (navigator.mediaSession.setPositionState && isFinite(a.duration) && a.duration > 0) {
-          navigator.mediaSession.setPositionState({
-            duration: a.duration, playbackRate: rate,
-            position: Math.min(a.currentTime, a.duration)
-          });
-        }
       } catch (e) {}
     }
   }
 
   function setPlaying(on) {
     playing = on;
-    btnPlay.querySelector('span').innerHTML = on ? '&#10073;&#10073;' : '&#9654;';
-    btnPlay.querySelector('b').textContent = on ? 'Pause' : 'Play';
+    btnPlay.classList.toggle('on', on);
     btnPlay.setAttribute('aria-label', on ? 'Pause' : 'Play');
     if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = on ? 'playing' : 'paused'; } catch (e) {} }
   }
@@ -159,11 +157,10 @@
       if (idx < n - 1) goto(idx + 1, true);
       else { a.pause(); setPlaying(false); }
     }
-    if (playing && isFinite(a.duration) && a.duration > 0 && navigator.mediaSession && navigator.mediaSession.setPositionState) {
+    if (playing && navigator.mediaSession && navigator.mediaSession.setPositionState && isFinite(a.duration) && a.duration > 0) {
       try {
         navigator.mediaSession.setPositionState({
-          duration: a.duration, playbackRate: rate,
-          position: Math.min(a.currentTime, a.duration)
+          duration: a.duration, playbackRate: rate, position: Math.min(a.currentTime, a.duration)
         });
       } catch (e) {}
     }
@@ -195,7 +192,6 @@
       btnSpd.innerHTML = String(rate).replace('0.', '.') + '&times;';
       if (a) a.playbackRate = rate;
       try { localStorage.setItem('vp_rate', String(rate)); } catch (e) {}
-      if ('mediaSession' in navigator) { try { navigator.mediaSession.setPlaybackRate && navigator.mediaSession.setPlaybackRate(rate); } catch (e) {} }
     }
   });
 
