@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, "out")
 
 L1_TITLE = "Listening text: The Impossible Standard"
 L1_SRC = "Exam Questions Book · p2-3"
-L4_SRC = "Exam Questions Book · p21"
+L4_SRC = "Exam Questions Book · pp21-23"
 
 HDR = re.compile(r'(<div class="block-h"><span class="ins" dir="ltr">)([^<]*)(</span>'
                  r'<span class="ins">)([^<]*)(</span></div>)')
@@ -47,6 +47,15 @@ def patch(path, title=None, src=None):
     for m in HDR.finditer(s, 0, i):
         pass
     if not m:
+        one = re.compile(r'(<div class="block-h"><span class="ins" dir="ltr">)([^<]*)(</span></div>)')
+        last = None
+        for last in one.finditer(s, 0, i):
+            pass
+        if last and src:
+            s = s[:last.start()] + last.group(1) + last.group(2) + last.group(3) + \
+                '<span class="ins">%s</span></div>' % src + s[last.end():]
+            open(path, "w", encoding="utf-8").write(s)
+            return "%r (page cite added)" % src
         return "no header"
     new_title = title if title is not None else m.group(2)
     new_src = src if src is not None else m.group(4)

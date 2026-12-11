@@ -145,7 +145,7 @@ def audio():
             print("l9listen: recording in place (%d bytes)" % os.path.getsize(src))
 
 
-LABEL = "Explanation Book \u00b7 pp191, 203-204"
+LABEL = "Explanation Book \u00b7 pp191-192, 203-204"
 
 
 def label():
