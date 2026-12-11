@@ -120,6 +120,7 @@ rm -f out/lesson1.html
 python3 grammarfix6.py              # L17/L19 block order
 rm -f out/lesson1.html
 python3 counters.py            # final pass: every count reads the finished pages
+python3 l3-reading.py         # lesson 3: the eight comprehension questions the book prints
 python3 secmap.py             # every lesson count and the progress map read the built pages
 python3 groupcounts.py        # separate printed prompts from the online answer boxes
 echo BUILD_OK
