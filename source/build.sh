@@ -126,6 +126,7 @@ python3 l7-listening.py        # lesson 7: the book's listening text, printed as
 python3 reading-audio.py       # a recording for every lesson that prints a text
 
 python3 tts-printed.py l7      # lesson 7: the recording, read from the printed text
+python3 nav-listening.py       # link each lesson's listening page from its section list
 python3 secmap.py             # every lesson count and the progress map read the built pages
 python3 groupcounts.py        # separate printed prompts from the online answer boxes
 echo BUILD_OK

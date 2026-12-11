@@ -27,11 +27,15 @@ def head(lesson):
 
 def passage_of(page):
     s = page.read_text(encoding="utf-8")
-    hdr = re.search(r'<div class="block-h">\s*<span class="ins" dir="ltr">([^<]*)</span>\s*'
-                    r'<span class="ins">([^<]*)</span>', s)
+    m = re.search(r'<div class="passage[^"]*"[^>]*>(.*?)</div>', s, re.S)
+    hdr = None
+    if m:
+        for h in re.finditer(r'<div class="block-h">\s*<span class="ins" dir="ltr">([^<]*)</span>\s*'
+                             r'<span class="ins">([^<]*)</span>', s):
+            if h.start() < m.start():
+                hdr = h
     title = unescape(hdr.group(1)).strip() if hdr else ""
     cite = unescape(hdr.group(2)).strip() if hdr else ""
-    m = re.search(r'<div class="passage[^"]*"[^>]*>(.*?)</div>', s, re.S)
     if not m:
         return title, cite, []
     paras = []
@@ -73,6 +77,21 @@ def write_page(lesson, title, cite, paras):
     return "%d paragraphs" % len(paras)
 
 
+def nav_row(index):
+    """Put a Listening row in the lesson's section list, once."""
+    s = index.read_text(encoding="utf-8")
+    if 'href="listening.html"' in s:
+        return False
+    m = re.search(r'(<a class="mrow" data-sec="reading" href="reading\.html">.*?</a>)', s, re.S)
+    if not m:
+        return False
+    row = m.group(1).replace('data-sec="reading"', 'data-sec="listening"').replace('reading.html', 'listening.html')
+    row = row.replace('<span class="idx">04</span>', '<span class="idx">05</span>').replace('>Reading<', '>Listening<')
+    s = s[:m.end()] + "\n" + row + s[m.end():]
+    index.write_text(s, encoding="utf-8")
+    return True
+
+
 def main():
     made = []
     for n in range(1, 21):
@@ -89,6 +108,9 @@ def main():
         if words < 60:
             continue
         state = write_page(n, title, cite, paras)
+        idx = OUT / ("l%d" % n) / "index.html"
+        if idx.is_file():
+            nav_row(idx)
         made.append((n, title, cite, state))
         print("l%d: %s | %s | %s" % (n, title[:52], cite, state))
     print("reading-audio:", len(made), "lesson pages written")
