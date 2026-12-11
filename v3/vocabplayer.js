@@ -73,7 +73,9 @@
     '.vp .vpplay.on .vpause{display:flex}' +
     '.vp svg{width:15px;height:15px;display:block}' +
     '.vp .vpplay svg{width:19px;height:19px}' +
-    '.spk svg{width:12px;height:12px;display:block}' +
+    '.spk svg{width:15px;height:15px;display:block;stroke-width:2.4}' +
+    '@media (max-width:640px){.spk svg{width:18px;height:18px}}' +
+    '.vw .vtop .spk{margin-inline-start:14px}' +
     '.vw{padding-inline-start:9px}' +
     '.vw.vpcur .w{color:#fff}';
 

@@ -35,7 +35,7 @@ def main():
             continue
         s = page.read_text(encoding="utf-8", errors="ignore")
         block = ('<script id="vp-cues" type="application/json">' + cues.read_text(encoding="utf-8").strip() +
-                 '</script><script src="../vocabplayer.js?v=9"></script>')
+                 '</script><script src="../vocabplayer.js?v=10"></script>')
         old_block = re.search(r'<script id="vp-cues" type="application/json">.*?</script>'
                               r'<script src="\.\./vocabplayer\.js\?v=\d+"></script>', s, re.S)
         if old_block:
