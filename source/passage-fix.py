@@ -156,6 +156,8 @@ def repair(lesson):
                 kept.append(p_)
             if kept:
                 body = ''.join(kept)
+            if lesson == "l4" and "no separate reading text" not in body:
+                body = '<p class="bp" dir="ltr"><small>Our note</small><br>This lesson has no separate reading text. The text below is the listening text of this lesson, printed in the Explanation Book under Lesson 4 · Living Under Pressure, pp83-84, and the listening questions are set on it.</p>' + body
             s = s[:m.start(2)] + body + s[m.end(2):]
     if s != before:
         page.write_text(s, encoding="utf-8")
