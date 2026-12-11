@@ -57,6 +57,7 @@
     '.vp .vpdl:active{background:#EDEDED;color:#0A0A0A}' +
     '.vp .vpause{display:none;gap:4px}' +
     '.vp .vpause i{display:block;width:3px;height:13px;background:currentColor}' +
+    '.vp .vpd{font-size:9px;letter-spacing:-1px}' +
     '.vp .vpplay.on .vptri{display:none}' +
     '.vp .vpplay.on .vpause{display:flex}' +
     '.vw.vpcur{box-shadow:inset 3px 0 0 #EDEDED}' +
@@ -72,11 +73,11 @@
       '<div class="vpr"><span class="vpw">—</span><span class="vpa"></span><span class="vpn"></span></div>' +
       '<div class="vpbar"><i></i></div>' +
       '<div class="vpb">' +
-        '<button type="button" data-vp="prev" aria-label="Previous word">&#9664;</button>' +
+        '<button type="button" data-vp="prev" aria-label="Previous word"><span class="vpd">&#9664;&#9664;</span></button>' +
         '<button class="vpplay" type="button" data-vp="play" aria-label="Play">' +
           '<span class="vptri">&#9654;</span><span class="vpause"><i></i><i></i></span>' +
         '</button>' +
-        '<button type="button" data-vp="next" aria-label="Next word">&#9654;</button>' +
+        '<button type="button" data-vp="next" aria-label="Next word"><span class="vpd">&#9654;&#9654;</span></button>' +
         '<button class="vpspd" type="button" data-vp="speed" aria-label="Speed">1&times;</button>' +
         '<a class="vpdl" href="' + SRC + '" download aria-label="Download this lesson as one MP3" title="Download MP3">&#8595;</a>' +
       '</div>' +
