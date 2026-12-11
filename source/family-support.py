@@ -145,6 +145,12 @@ def route(body, l, bl):
         if 'will' in opts.split() or 'unless' in opts:return pick(bl,['2. First conditional'])
         if 'would' in opts.split():return pick(bl,['3. Second conditional'])
         return pick(bl,['7. Common mistakes'])
+    if l==2:
+        if re.match(r'^having\b', ans) or 'having' in opts:return pick(bl,['3. Perfect participial phrases'])
+        if ans.endswith('ing') or re.search(r'\b\w+ing\b', ans):return pick(bl,['1. Present participial phrases'])
+        if ans.endswith('ed') or ans.endswith('en') or 'passive' in stem:return pick(bl,['2. Past participial phrases'])
+        if 'adjective' in stem or '-ing or -ed' in stem:return pick(bl,['8. Participial adjectives'])
+        return pick(bl,['5. Common mistakes'])
     if l==1:
         if ans in REL_KEYS:return pick(bl,[REL_KEYS[ans]])
         if 'preposition' in stem or ans in ('in','on','at','to','with','for','about','by'):return pick(bl,['11. Preposition + relative pronoun'])
