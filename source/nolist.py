@@ -7,6 +7,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
 gone = 0
 for n in (2, 3):
+    page = os.path.join(OUT, 'l%d' % n, 'listening.html')
+    # a page that carries a recording is a text recording, not a listening part
+    if os.path.exists(page) and '<audio' in open(page, encoding='utf-8').read():
+        continue
     for f in glob.glob(os.path.join(OUT, 'l%d' % n, 'listening*')) + \
              glob.glob(os.path.join(OUT, 'l%d' % n, 'l%d_listening.mp3' % n)):
         if os.path.exists(f):
