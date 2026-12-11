@@ -7,7 +7,7 @@ on the page before it was used. The text is the book's, with the footnote
 numbers dropped and nothing else changed; the page number is cited above it.
 """
 import json, re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,8 +19,34 @@ CITE = {"l10": "Explanation Book · pp208-209",
         "l16": "Explanation Book · pp312-313"}
 
 
+FROM_LISTENING = ["l9", "l12", "l15", "l20"]
+
+
+def listening_passage(lesson):
+    """The same printed text, already on the lesson's listening page."""
+    page = OUT / lesson / "listening.html"
+    if not page.is_file():
+        return [], ""
+    s = page.read_text(encoding="utf-8")
+    m = re.search(r'<div class="passage[^"]*"[^>]*>(.*?)</div>', s, re.S)
+    if not m:
+        return [], ""
+    paras = []
+    for chunk in re.findall(r"<p\b[^>]*>(.*?)</p>", m.group(1), re.S):
+        t = " ".join(unescape(re.sub(r"<[^>]+>", " ", chunk)).split())
+        if t and not re.match(r"^\d+\.\s*(Reading|Listening)", t):
+            paras.append(t)
+    hdr = re.search(r'<div class="block-h">\s*<span class="ins" dir="ltr">[^<]*</span>\s*<span class="ins">([^<]*)</span>', s)
+    return paras, (unescape(hdr.group(1)).strip() if hdr else "")
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    for lesson in FROM_LISTENING:
+        paras, cite = listening_passage(lesson)
+        if paras and cite:
+            data[lesson] = paras
+            CITE[lesson] = cite
     for lesson, paras in data.items():
         page = OUT / lesson / "reading.html"
         if not page.is_file() or not paras:
