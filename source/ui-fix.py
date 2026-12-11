@@ -27,6 +27,18 @@ STYLE = ('<style>svg.i{width:1em;height:1em;fill:currentColor;vertical-align:-.1
          '.secfoot{padding-bottom:env(safe-area-inset-bottom,0px)}'
          '@supports (min-height:100dvh){.wrap{min-height:100dvh}}'
          'textarea,input[type=text],input[type=search],input:not([type]){font-size:max(16px,1em)}'
+         '@media print{'
+         'html,body{background:#fff!important;color:#000!important}'
+         '.tbin,.topbar,.secfoot,.foot,.menu,.sheet,.vp,.pbtn,.btn-step,.rev,.spk,.sn,.chip,.chips,.fabs,.wordcount,.wc,.timer,.ttl,.lab,.bar,.rs,.more,.fig,.figs{display:none!important}'
+         '.q,.bpart,.qgroup,.card,article{break-inside:avoid;page-break-inside:avoid}'
+         '.q,.bpart,.card{background:#fff!important;border-color:#bbb!important;color:#000!important}'
+         '.opt,.opts button{border:1px solid #999!important;background:#fff!important;color:#000!important}'
+         'textarea,input{background:#fff!important;color:#000!important;border:1px solid #999!important}'
+         '.ans{display:none!important}'
+         'a{color:#000!important;text-decoration:none}'
+         '@page{margin:14mm}'
+         '}'
+
          '#fsz{font-weight:600;letter-spacing:.5px}'
          'html.fs-1{zoom:1.12}html.fs-2{zoom:1.26}'
          '.mrow .idx{min-width:2.2em}</style>')
