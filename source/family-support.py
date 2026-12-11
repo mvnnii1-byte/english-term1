@@ -49,8 +49,20 @@ def blocks(html):
         hdr=clean(b[1][:b[1].find('</div>')])
         # only the rule text itself: what follows an <h4> sub-heading is a
         # how-to-decide note or a practice line, not the rule box.
-        body=b[1].split('<h4 class="bh4">')[0]
-        texts=[clean(x) for x in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',body,re.S)]
+        body=b[1]
+        # paragraphs under a sub-heading such as "How to decide ..." are a note
+        # about the rule, not the rule itself; a real rule section may open with
+        # an <h4>, so those paragraphs are kept when nothing else is printed.
+        SKIP_H=re.compile(r'how to decide|practice|worked example|check your understanding',re.I)
+        segs=re.split(r'<h4 class="bh4">(.*?)</h4>',body,flags=re.S)
+        keep=[segs[0]]
+        for i in range(1,len(segs),2):
+            head_txt=clean(segs[i])
+            if not SKIP_H.search(head_txt):
+                keep.append(segs[i+1] if i+1<len(segs) else '')
+        pre=[clean(x) for x in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',keep[0],re.S)]
+        allx=[clean(x) for x in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',''.join(keep),re.S)]
+        texts=pre if any(t and not AR.search(t) and len(t.split())>=8 for t in pre) else allx
         ar=[t for t in texts if AR.search(t) and len(t.split())>6]
         en=[t for t in texts if t and not AR.search(t) and len(t.split())>=8]
         en.sort(key=lambda t:0 if t.endswith(('.',':')) else 1)

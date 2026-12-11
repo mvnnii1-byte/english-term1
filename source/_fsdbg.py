@@ -1,0 +1,174 @@
+"""One printed rule line per grammar family, shared by the cards in that family.
+
+The English and Arabic wording is the Explanation Book's own rule box for the
+family; nothing here is written by us. A card whose family has no matching box
+is left for a written note instead of getting a vague rule.
+"""
+from html import escape,unescape
+from pathlib import Path
+import re
+
+OUT=Path(__file__).resolve().parent/'out'
+ART=re.compile(r'(<article\b(?=[^>]*\bdata-q="([^"]+)")[^>]*>)(.*?)(</article>)',re.S)
+GROUP=re.compile(r'<div class="qgroup">(.*?)(?=<div class="qgroup">|</main>|\Z)',re.S)
+BLOCK=re.compile(r'<div class="bpart">(.*?)(?=<div class="bpart">|<div class="qgroup">|</main>)',re.S)
+AR=re.compile(r'[\u0600-\u06FF]')
+
+# group header keyword -> rule box header keyword
+MAP={
+ 1:[('when, where and why','Relative adverbs'),('preposition','Preposition + relative pronoun'),
+    ('only one sentence','Tricky points in relative clauses'),('tricky points','Tricky points in relative clauses'),
+    ('check your understanding','Tricky points in relative clauses'),('who, whom and whose','who / that (people)'),
+    ('which and that','which / that (things')],
+ 2:[('active and passive','8. Participial adjectives'),('only one sentence','4. Participial phrase or relative clause'),
+    ('special cases','Special cases of participial'),('getting started','1. Present participial phrases'),
+    ('check your understanding','5. Common mistakes'),('advanced','3. Perfect participial phrases'),
+    ('grammar in context','4. Participial phrase or relative clause')],
+ 4:[('inversion','Inversion in conditionals'),('unit 1 grammar review','Grammar Focus 3 · Conditional Structures'),
+    ('conditional types','Grammar Focus 3 · Conditional Structures'),('getting started','2. First conditional'),
+    ('special cases','6. Inverted (formal) conditionals'),('check your understanding','7. Common mistakes'),
+    ('only one sentence','7. Common mistakes')],
+}
+FALLBACK={1:'1. Defining and non-defining relative clauses',2:'1. Present participial phrases'}
+
+
+def clean(s):return ' '.join(unescape(re.sub(r'<[^>]+>',' ',s)).split())
+
+
+def sentence_cut(t,n):
+    if len(t)<=n:return t
+    part=t[:n]; i=max(part.rfind('. '),part.rfind('؟ '),part.rfind('.'))
+    if i>60:return part[:i+1].strip()
+    return (t if len(t)<=n*1.8 else part).strip()
+
+
+def blocks(html):
+    out=[]
+    for b in BLOCK.finditer(html):
+        head=re.search(r'<span class="ins"[^>]*>([^<]*)</span>',b[1]); title=re.search(r'<span class="ins">([^<]*)</span>',b[1])
+        hdr=clean(b[1][:b[1].find('</div>')])
+        # only the rule text itself: what follows an <h4> sub-heading is a
+        # how-to-decide note or a practice line, not the rule box.
+        body=b[1].split('<h4 class="bh4">')[0]
+        texts=[clean(x) for x in re.findall(r'<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',body,re.S)]
+        ar=[t for t in texts if AR.search(t) and len(t.split())>6]
+        en=[t for t in texts if t and not AR.search(t) and len(t.split())>=8]
+        en.sort(key=lambda t:0 if t.endswith(('.',':')) else 1)
+        page=re.search(r'\bp(\d{2,3})\b',hdr)
+        out.append({'hdr':hdr,'ar':sentence_cut(ar[0],420) if ar else '','en':sentence_cut(en[0],330) if en else '','page':page[1] if page else ''})
+    return out
+
+
+def intro(b):
+    """A Grammar Focus section intro, not one of its numbered rules."""
+    h=b['hdr'].lower()
+    return 'grammar focus' in h and '(continued)' not in h and not re.search(r'\d+\.',h)
+
+
+def pick(blocks_list,keys):
+    for key in keys:
+        hits=[b for b in blocks_list if key.lower() in b['hdr'].lower() and b['en']]
+        hits=[b for b in hits if not intro(b)]
+        if not hits:continue
+        hits.sort(key=lambda b:0 if re.search(r'\d+\.',b['hdr']) else 1)
+        return hits[0]
+    return None
+
+
+CROSS={1:blocks((OUT/'l1'/'grammar.html').read_text()),2:blocks((OUT/'l2'/'grammar.html').read_text())}
+
+
+L4_KEYS={'had':'Inversion in conditionals','were':'Inversion in conditionals',
+ 'should':'Inversion in conditionals','in case':'5. Other words that replace if',
+ 'as long as':'5. Other words that replace if','unless':'5. Other words that replace if',
+ 'provided that':'5. Other words that replace if','providing':'5. Other words that replace if',
+ 'even if':'5. Other words that replace if','otherwise':'5. Other words that replace if',
+ 'but for':'5. Other words that replace if','without':'5. Other words that replace if'}
+REL_KEYS={'whom':'3. whom (formal)','whose':'6. whose (possession)','which':'4. which / that (things and animals)',
+ 'who':'2. who / that (people)','that':'2. who / that (people)','where':'7. Relative adverbs',
+ 'when':'7. Relative adverbs','why':'7. Relative adverbs'}
+
+
+def route(body, l, bl):
+    """Which printed rule box a card in a mixed group belongs to, from its own
+    answer and options. Only the book's own boxes are used."""
+    a=re.search(r'data-ans="([^"]*)"',body)
+    ans=clean(a.group(1)).lower() if a else ''
+    opts=' '.join(clean(o) for o in re.findall(r'<span class="ltr">[a-d]</span><span>(.*?)</span>',body,re.S)).lower()
+    stem=clean(re.sub(r'<[^>]+>',' ',body)).lower()
+    if l==4:
+        if 'inverted' in stem or 'inversion' in stem:return pick(bl,['Inversion in conditionals'])
+        for k,box in L4_KEYS.items():
+            if ans==k or (not ans and k in stem):return pick(bl,[box])
+        if ans in REL_KEYS or 'relative' in stem:return pick(CROSS[1],[REL_KEYS.get(ans,'2. who / that (people)')])
+        if 'would have' in opts or 'had' in opts:return pick(bl,['4. Third conditional'])
+        if 'will' in opts.split() or 'unless' in opts:return pick(bl,['2. First conditional'])
+        if 'would' in opts.split():return pick(bl,['3. Second conditional'])
+        return pick(bl,['7. Common mistakes'])
+    if l==1:
+        if ans in REL_KEYS:return pick(bl,[REL_KEYS[ans]])
+        if 'preposition' in stem or ans in ('in','on','at','to','with','for','about','by'):return pick(bl,['11. Preposition + relative pronoun'])
+        return pick(bl,[FALLBACK[1]])
+    return None
+
+
+def card_rule(body, l, bl):
+    """Pick the rule box a mixed review card belongs to, from its own wording."""
+    opts=' '.join(clean(o) for o in re.findall(r'<span class="ltr">[a-d]</span><span>(.*?)</span>',body,re.S)).lower()
+    stem=clean(re.sub(r'<[^>]+>',' ',body)).lower()
+    if any(w in opts.split() for w in ('who','whom','whose','which','that','where','when')) or 'relative' in stem:
+        return pick(CROSS[1],['Tricky points in relative clauses'])
+    if l==2 and (re.search(r'\b\w+ing\b',opts) and 'having' in (opts+stem) or 'participle' in stem):
+        return pick(CROSS[2],['1. Present participial phrases'])
+    return pick(bl,[FALLBACK[l]])
+
+
+  
+# The book prints "... in which أو at which." on p25; the word which wrapped to
+# the next line and the text extraction left it behind. Restore the printed word.
+WRAP_FIX=[('أو</span> at</p>','أو</span> at which.</p>'),
+          ('in which أو at</p>','in which أو at which.</p>')]
+
+
+def main():
+    total=0
+    for l in (1,2,4):
+        p=OUT/f'l{l}'/'grammar.html'; s=p.read_text(); bl=blocks(s)
+        for a,b in WRAP_FIX:s=s.replace(a,b)
+        for g in list(GROUP.finditer(s))[::-1]:
+            head=re.search(r'<div class="qg-h"><span class="ins"[^>]*>([^<]+)</span>',g[1])
+            if not head:continue
+            name=clean(head[1])
+            if not re.search(r'question',g[1]):continue
+            rule=None
+            for key,box in MAP.get(l,[]):
+                if key in name.lower():rule=pick(bl,[box]);break
+            mixed=('review' in name.lower())
+            if not rule and not mixed and l in FALLBACK:rule=pick(bl,[FALLBACK[l]])
+            if not rule:rule='CARD'
+            if rule=='CARD':
+                cite='From the book · rule box'; en=''; ar=''
+            else:
+                cite=('From the book · rule box · p%s' % rule['page']) if rule['page'] else 'From the book · rule box'
+                en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(rule['en']))
+                ar=('<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(rule['ar'])) if rule['ar'] else ''
+            def patch(m):
+                nonlocal total
+                body=m[3]
+                if 'lang="ar"' in body or 'Our note · Why' in body:return m[0]
+                use=route(body,l,bl) if (mixed or rule=='CARD') else rule
+                if not use:return m[0]
+                cite=('From the book · rule box · p%s' % use['page']) if use['page'] else 'From the book · rule box'
+                en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(use['en']))
+                ar=('<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(use['ar'])) if use['ar'] else ''
+                stem=re.search(r'<p\b[^>]*class="stem"[^>]*>.*?</p>',body,re.S)
+                if not stem:return m[0]
+                body=body[:stem.end()]+ar+en+body[stem.end():]
+                total+=1
+                return m[1]+body+m[4]
+            new=ART.sub(patch,g[1]); s=s[:g.start(1)]+new+s[g.end(1):]
+        p.write_text(s,encoding='utf-8')
+    print('family-support:',total,'grammar cards given their printed rule line')
+
+
+if __name__=='__main__':main()
