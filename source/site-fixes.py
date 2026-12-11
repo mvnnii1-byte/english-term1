@@ -21,7 +21,7 @@ REV_GUARD_NEW = ("var _rev=a.querySelector('.rev');if(_rev)_rev.addEventListener
 
 L1_NOTE = ('<p class="bp" dir="ltr"><small>Our note</small><br>This lesson has no separate '
            'reading text. The text below is the listening text of this lesson, printed in the '
-           'Explanation Book under Lesson 1 \u00b7 Social Media and Self-Image, p5, and the '
+           'Explanation Book under Lesson 1 \u00b7 Social Media and Self-Image, pp5-6, and the '
            'listening questions are set on it.</p>')
 
 L13_OLD = ("better 27. These changes do not cost a lot of money. If these recommendations<sup>28</sup> habits are followed")

@@ -73,7 +73,7 @@ def apply(lesson):
     if lesson == "l4" and "no separate reading text" not in s:
         label = ('<p class="bp" dir="ltr"><small>Our note</small><br>This lesson has no separate '
                  'reading text. The text below is the listening text of this lesson, printed in the '
-                 'Explanation Book under Lesson 4 \u00b7 Living Under Pressure, pp83-84, and the '
+                 'Explanation Book under Lesson 4 \u00b7 Living Under Pressure, pp84-85, and the '
                  'listening questions are set on it.</p>')
         s = re.sub(r'(<div class="passage[^"]*"[^>]*>)', r'\1' + label, s, count=1)
     path.write_text(s, encoding="utf-8")

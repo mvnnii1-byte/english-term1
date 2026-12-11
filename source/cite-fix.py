@@ -1,25 +1,37 @@
 # -*- coding: utf-8 -*-
-"""Point every reading page's "Explanation Book · pN" at the pages the passage is really printed on.
+"""Point every reading page's "Explanation Book · pN" label at the pages the passage is printed on.
 
-The citation was carried over from an older edition and mapped by a table that
-turned out to be wrong for at least two lessons. This finds the passage in the
-printed book by its opening words, then by its closing words, and rewrites the
-label with the printed page numbers those two land on.
+The label was carried over from an older edition through a page map that turned
+out to be wrong. The ranges below were read off the printed book: for each
+lesson the passage's opening sentence sits on the first page of the range and
+the rest of the passage inside it. This step checks that before it writes the
+label, so a wrong range is reported instead of published.
 """
-import re, sys
+import re
 from html import unescape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 EXP = Path("/tmp/exp402.txt")
-EXAM = Path("/tmp/qb2.txt")
+
+# lesson: (first printed page, last printed page)
+CITE = {
+    "l1": (5, 6), "l2": (34, 35), "l3": (62, 63), "l4": (84, 85),
+    "l5": (115, 116), "l6": (131, 132), "l7": (149, 150), "l8": (165, 166),
+    "l9": (191, 191), "l10": (209, 210), "l11": (226, 227), "l12": (241, 242),
+    "l13": (261, 263), "l14": (279, 280), "l15": (297, 298), "l16": (313, 314),
+    "l17": (337, 339), "l18": (354, 356), "l19": (371, 372), "l20": (386, 387),
+}
+
+CUT = ("key facts for the exam", "think in english", "our addition", "glossary", "at a glance")
 
 
 def norm(t):
     t = unescape(t)
-    t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
-    t = t.replace("\u2014", " ").replace("\u2013", " ")
+    for a, b in ((chr(8217), "'"), (chr(8216), "'"), (chr(8220), '"'), (chr(8221), '"'),
+                 (chr(8212), " "), (chr(8213), " ")):
+        t = t.replace(a, b)
     t = re.sub(r"<sup>\d{1,2}</sup>", "", t)
     t = re.sub(r"<[^>]+>", " ", t)
     t = re.sub(r"(?<=[A-Za-z])\d{1,2}\b", "", t)
@@ -27,75 +39,68 @@ def norm(t):
     return " ".join(t.lower().split())
 
 
-def pages_of(path):
-    if not path.is_file():
-        return []
-    return [norm(p) for p in path.read_text(encoding="utf-8", errors="ignore").split("\f")]
-
-
-def locate(pages, probe):
-    words = probe.split()
-    for n in (12, 9, 6):
-        key = " ".join(words[:n])
-        if len(key) < 15:
-            continue
-        for i, pg in enumerate(pages):
-            if key in pg:
-                return i
-    return -1
+def passage_text(html):
+    m = re.search(r'<div class="passage[^"]*"[^>]*>(.*?)</div>', html, re.S)
+    t = norm(m.group(1)) if m else ""
+    if not t:
+        m2 = re.search(r'<div class="bpart">(.*?)<div class="qgroup">', html, re.S)
+        t = norm(m2.group(1)) if m2 else ""
+    k = t.find("questions are set on it")
+    if k >= 0:
+        t = t[k + len("questions are set on it"):]
+    for c in CUT:
+        j = t.find(c)
+        if j > 0:
+            t = t[:j]
+    return t
 
 
 def main():
-    books = [("exp", pages_of(EXP)), ("exam", pages_of(EXAM))]
-    fixed = 0
+    pages = [norm(p) for p in EXP.read_text(encoding="utf-8", errors="ignore").split("\f")] if EXP.is_file() else []
+    fixed = bad = 0
     for n in range(1, 21):
-        page = OUT / ("l%d" % n) / "reading.html"
+        lesson = "l%d" % n
+        page = OUT / lesson / "reading.html"
         if not page.is_file():
             continue
         s = page.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r'(<div class="passage[^"]*"[^>]*>)(.*?)(</div>)', s, re.S)
-        if not m:
-            print("l%-3d no passage div" % n)
-            continue
-        text = norm(m.group(2))
-        ws = text.split()
-        if len(ws) < 20:
-            continue
-        best = None
-        for tag, pages in books:
-            if not pages:
+        a, b = CITE[lesson]
+        cite = ("p%d" % a) if a == b else ("pp%d-%d" % (a, b))
+        want = "Explanation Book " + chr(183) + " " + cite
+        ws = passage_text(s).split()
+        if pages and len(ws) > 20:
+            rng = " ".join(pages[a + 1:b + 2]) if b + 2 <= len(pages) else ""
+            opens = " ".join(ws[:12]) in (pages[a + 1] if a + 1 < len(pages) else "")
+            wins = [" ".join(ws[i:i + 10]) for i in range(0, max(1, len(ws) - 10), 10)]
+            cov = sum(1 for w in wins if w in rng) / max(1, len(wins))
+            if not opens or cov < 0.80:
+                print("cite-fix: %s NOT verified (opening on p%d: %s, coverage %.2f) - label left alone"
+                      % (lesson, a, opens, cov))
+                bad += 1
                 continue
-            first = locate(pages, " ".join(ws[:14]))
-            if first < 0:
+        m = re.search(r'<div class="passage[^"]*"[^>]*>', s)
+        if m:
+            bstart = s.rfind('<div class="bpart">', 0, m.start())
+            bstart = 0 if bstart < 0 else bstart
+            head = s[bstart:m.start()]
+            tail = s[m.start():]
+        else:
+            # l1 has no passage div: its block header carries the label
+            bstart = s.find('<div class="bpart">')
+            if bstart < 0:
+                print("cite-fix: %s has no block to label" % lesson)
+                bad += 1
                 continue
-            tail = " ".join(ws[-8:])
-            last = first
-            for i in range(first, min(first + 4, len(pages))):
-                if tail in pages[i]:
-                    last = i
-                    break
-            span = (first, last)
-            if best is None:
-                best = (tag, span)
-        if not best:
-            print("l%-3d passage not found in the printed books" % n)
-            continue
-        tag, (first, last) = best
-        # pdf index -> printed page number
-        p1, p2 = first - 1, last - 1
-        cite = ("p%d" % p1) if p1 == p2 else ("pp%d-%d" % (p1, p2))
-        book = "Explanation Book" if tag == "exp" else "Exam Questions Book"
-        want = book + " " + chr(183) + " " + cite
-        # rewrite only the label inside the block that holds the passage
-        start = s.rfind('<div class="bpart">', 0, m.start())
-        head = s[start if start >= 0 else 0:m.start()]
-        new_head = re.sub(r"(Explanation Book|Exam Questions Book) \u00b7 p\d{1,3}(?:[\u2013-]\d+)?", lambda _m: want, head, count=1)
-        if new_head != head:
-            s = s[:start if start >= 0 else 0] + new_head + s[m.start():]
+            nxt = s.find('<div class="bpart">', bstart + 1)
+            head = s[bstart:nxt if nxt > 0 else len(s)]
+            tail = s[nxt if nxt > 0 else len(s):]
+        head2 = re.sub(r"(Explanation Book|Exam Questions Book) " + chr(183) + r" p{1,2}\d{1,3}(?:[\u2013-]\d+)?(?:,\s*p{0,2}\d{1,3}(?:[\u2013-]\d+)?)*",
+                       lambda _mm: want, head, count=1)
+        if head2 != head:
+            s = s[:bstart] + head2 + tail
             page.write_text(s, encoding="utf-8")
             fixed += 1
-            print("l%-3d cited %s (printed pages of the passage)" % (n, cite))
-    print("cite-fix: %d pages relabelled" % fixed)
+    print("cite-fix: %d labels written, %d unverified" % (fixed, bad))
 
 
 if __name__ == "__main__":
