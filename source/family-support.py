@@ -87,6 +87,34 @@ def pick(blocks_list,keys):
     return None
 
 
+
+# The book prints several rules in English only. For those, and only those, we
+# add our own short Arabic and say so on the line itself.
+OUR_AR=[
+ ('11. Preposition + relative pronoun',
+  'حرف الجر قد يأتي قبل whom أو which في الرسمية، أو يبقى في نهاية الجملة في غير الرسمية. ومع that و who يبقى حرف الجر في النهاية، ولا نحذف الضمير بعد حرف الجر.'),
+ ('10. Quantifier + of + whom',
+  'بعد فاصلة نستخدم كلمة كمية مثل some أو many أو all أو most + of whom للعاقل، أو of which لغير العاقل. هذه صيغة رسمية.'),
+ ('3. Do not repeat the pronoun',
+  'لا نعيد الضمير بعد who أو which أو that، لأن الضمير الموصول يحل مكانه: نقول the book that I read، ولا نقول the book that I read it.'),
+ ('4. Which verb agrees with which noun',
+  'الفعل في الجملة الموصولة يتبع الاسم الذي قبل الضمير: the students who study، و the student who studies.'),
+ ('Mixed conditionals',
+  'في الشرط المختلط تكون جملة if في زمن والجملة الرئيسية في زمن آخر، لأن كل واحدة منهما تشير إلى وقت مختلف.'),
+ ('The ten if-alternatives',
+  'هناك عشر صيغ تحل محل if وتحمل المعنى نفسه، ولكل صيغة شكلها ومعناها ومثالها.'),
+]
+OUR_AR_LABEL='Our Arabic · the book prints this rule in English only'
+
+
+def our_arabic(block):
+    for key,txt in OUR_AR:
+        if key.lower() in block['hdr'].lower():
+            return ('<p class="bp" dir="rtl" lang="ar">%s<br>'
+                    '<small lang="en" dir="ltr">%s</small></p>' % (escape(txt),escape(OUR_AR_LABEL)))
+    return ''
+
+
 CROSS={1:blocks((OUT/'l1'/'grammar.html').read_text()),2:blocks((OUT/'l2'/'grammar.html').read_text())}
 
 
@@ -172,7 +200,7 @@ def main():
                 if not use:return m[0]
                 cite=('From the book · rule box · p%s' % use['page']) if use['page'] else 'From the book · rule box'
                 en='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(use['en']))
-                ar=('<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(use['ar'])) if use['ar'] else ''
+                ar=('<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(use['ar'])) if use['ar'] else our_arabic(use)
                 stem=re.search(r'<p\b[^>]*class="stem"[^>]*>.*?</p>',body,re.S)
                 if not stem:return m[0]
                 body=body[:stem.end()]+ar+en+body[stem.end():]
