@@ -26,7 +26,8 @@ def strip_jre(txt):
 
 def sup(txt):
     """A digit glued to a word, or a bare number before punctuation, is a footnote."""
-    txt = re.sub(r"(?<=[A-Za-z])(\d{1,2})(?=[\s,.;:)])", r"<sup>\1</sup>", txt)
+    txt = re.sub(r"(?<=[A-Za-z])\s?(\d{1,2})(?=[\s,.;:)])", r"<sup>\1</sup>", txt)
+    txt = re.sub(r"(<sup>\d{1,2}</sup>)\s(\d{1,2})(?=[\s,.;:)])", r"\1<sup>\2</sup>", txt)
     return txt
 
 
@@ -142,6 +143,19 @@ def repair(lesson):
                     break
                 keep.append(p_)
             body = "".join(keep) if keep else body
+            s = s[:m.start(2)] + body + s[m.end(2):]
+        m = re.search(r'(<div class="passage[^"]*"[^>]*>)(.*?)(</div>)', s, re.S)
+        if m:
+            body = re.sub(r'(?<=[A-Za-z])\s?(\d{1,2})(?=[\s,.;:)])', r'<sup>\1</sup>', m.group(2))
+            body = re.sub(r'(<sup>\d{1,2}</sup>)\s(\d{1,2})(?=[\s,.;:)])', r'\1<sup>\2</sup>', body)
+            kept = []
+            for p_ in re.findall(r'<p class="bp">.*?</p>', body, re.S):
+                plain = ' '.join(re.sub(r'<[^>]+>', ' ', p_).split())
+                if re.match(r'(JRE QUESTION|J claim R because|\d\. Reading:)', plain):
+                    continue
+                kept.append(p_)
+            if kept:
+                body = ''.join(kept)
             s = s[:m.start(2)] + body + s[m.end(2):]
     if s != before:
         page.write_text(s, encoding="utf-8")
