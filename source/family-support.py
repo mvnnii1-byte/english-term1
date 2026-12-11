@@ -179,7 +179,7 @@ def main():
             head=re.search(r'<div class="qg-h"><span class="ins"[^>]*>([^<]+)</span>',g[1])
             if not head:continue
             name=clean(head[1])
-            if not re.search(r'question',g[1]):continue
+            if re.search(r'printed prompt|\bpractice\b',name,re.I):continue
             rule=None
             for key,box in MAP.get(l,[]):
                 if key in name.lower():rule=pick(bl,[box]);break
