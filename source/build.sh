@@ -113,6 +113,7 @@ python3 writtenq.py            # written answers count as questions, never score
 python3 card-support.py        # individually checked Arabic prompts and why lines
 python3 vocab-why.py            # the book's word and a why line on vocabulary questions the word table covers
 python3 family-support.py       # one printed rule line per grammar family, shared by its cards
+python3 skills-support.py       # the book's rule box on the writing and speaking questions
 python3 staticquiz.py          # list-first vocabulary pages need their own question bindings
 rm -f out/lesson1.html
 python3 grammarfix6.py              # L17/L19 block order
