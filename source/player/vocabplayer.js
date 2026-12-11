@@ -205,7 +205,6 @@
       else goto(idx - 1, playing);
     } else if (act === 'speed') {
       rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length];
-      Array.prototype.forEach.call(document.querySelectorAll('.spk'), function (b) { b.innerHTML = SVG.spk; });
   btnSpd.innerHTML = String(rate).replace('0.', '.') + '&times;';
       if (a) a.playbackRate = rate;
       try { localStorage.setItem('vp_rate', String(rate)); } catch (e) {}
@@ -218,6 +217,7 @@
   }, true);
 
   btnSpd.innerHTML = String(rate).replace('0.', '.') + '&times;';
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function (b) { b.innerHTML = SVG.spk; });
   paint(0);
 
   if ('mediaSession' in navigator) {
