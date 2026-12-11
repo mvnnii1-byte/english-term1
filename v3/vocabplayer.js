@@ -39,10 +39,10 @@
     '.vp{position:fixed;left:0;right:0;bottom:var(--foot-h,58px);z-index:45;background:#0B0B0B;border-top:1px solid #2B2B2B;' +
     'padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}' +
     '.vp .vpi{max-width:min(96vw,1560px);margin:0 auto}' +
-    '.vp .vpr{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;min-height:17px}' +
-    '.vp .vpw{font-family:var(--disp,system-ui);font-size:14px;font-weight:600;color:#EDEDED;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '.vp .vpa{font-family:var(--ar,system-ui);font-size:13px;color:#9A9A9A;direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:right}' +
-    '.vp .vpn{font-family:var(--mono,monospace);font-size:10px;color:#7A7A7A;flex:none;font-variant-numeric:tabular-nums}' +
+    '.vp .vpr{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;min-height:32px}' +
+    '.vp .vpw{font-family:var(--disp,system-ui);font-size:13px;line-height:1.2;font-weight:600;color:#EDEDED;flex:1 1 auto;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}' +
+    '.vp .vpa{font-family:var(--ar,system-ui);font-size:12.5px;line-height:1.2;color:#9A9A9A;direction:rtl;flex:0 1 auto;max-width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;padding-top:1px}' +
+    '.vp .vpn{font-family:var(--mono,monospace);font-size:10px;color:#7A7A7A;flex:none;font-variant-numeric:tabular-nums;padding-top:3px}' +
     '.vp .vpbar{height:2px;background:#2B2B2B;position:relative;overflow:hidden;margin-bottom:7px}' +
     '.vp .vpbar i{position:absolute;inset-inline-start:0;top:0;height:100%;background:#EDEDED;width:0}' +
     '.vp .vpb{display:flex;align-items:center;justify-content:center;gap:10px}' +
@@ -60,7 +60,7 @@
     '.vp .vpd{font-size:9px;letter-spacing:-1px}' +
     '.vp .vpplay.on .vptri{display:none}' +
     '.vp .vpplay.on .vpause{display:flex}' +
-    '.vw.vpcur{box-shadow:inset 3px 0 0 #EDEDED}' +
+    '.vw.vpcur{outline:1px solid #EDEDED;outline-offset:-1px}' +
     '.vw.vpcur .w{color:#fff}';
   document.head.appendChild(css);
 
