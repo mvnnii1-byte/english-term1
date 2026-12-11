@@ -65,7 +65,13 @@ def blocks(html):
         texts=pre if any(t and not AR.search(t) and len(t.split())>=8 for t in pre) else allx
         ar=[t for t in texts if AR.search(t) and len(t.split())>6]
         en=[t for t in texts if t and not AR.search(t) and len(t.split())>=8]
-        en.sort(key=lambda t:0 if t.endswith(('.',':')) else 1)
+        def rank(t):
+            low=t.lower()
+            if low.startswith(('"','“','the text says','✗','✓')):return 3
+            if '=' in t or low.startswith(('use ','when ','we use','the ')):return 0
+            if t.endswith(('.',':')):return 1
+            return 2
+        en.sort(key=rank)
         page=re.search(r'\bp(\d{2,3})\b',hdr)
         out.append({'hdr':hdr,'ar':sentence_cut(ar[0],420) if ar else '','en':sentence_cut(en[0],330) if en else '','page':page[1] if page else ''})
     return out
@@ -229,6 +235,28 @@ def main():
                 total+=1
                 return m[1]+body+m[4]
             new=ART.sub(patch,g[1]); s=s[:g.start(1)]+new+s[g.end(1):]
+        # cards printed straight after a rule box, with no question group
+        covered=[(g.start(1),g.end(1)) for g in GROUP.finditer(s)]
+        def ingroup(pos):return any(a<=pos<b for a,b in covered)
+        for m in list(ART.finditer(s))[::-1]:
+            if ingroup(m.start()):continue
+            body=m[3]
+            if 'lang="ar"' in body or 'Our note · Why' in body:continue
+            prev=None
+            for b in BLOCK.finditer(s,0,m.start()):prev=b
+            use=None
+            if prev:
+                pb=blocks(prev.group(0))
+                if pb and pb[0]['ar'] and pb[0]['en']:use=pb[0]
+            use=use or best_block(bl,'')
+            if not use or not use['ar']:continue
+            stem=re.search(r'<p\b[^>]*class="stem"[^>]*>.*?</p>',body,re.S)
+            if not stem:continue
+            cite=('From the book · rule box · p%s' % use['page']) if use['page'] else 'From the book · rule box'
+            arp='<p class="bp" dir="rtl" lang="ar">%s</p>' % escape(use['ar'])
+            enp='<p class="bp" dir="ltr"><small>%s</small><br>%s</p>' % (escape(cite),escape(use['en']))
+            s=s[:m.start(3)]+body[:stem.end()]+arp+enp+body[stem.end():]+s[m.end(3):]
+            total+=1
         p.write_text(s,encoding='utf-8')
     print('family-support:',total,'grammar cards given their printed rule line')
 
