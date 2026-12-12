@@ -3856,6 +3856,17 @@
         ],
         "label_headword": true
       }
+    },
+    "lead to": {
+      "syn": {
+        "values": [
+          "result(s) in",
+          ""
+        ],
+        "page": 346,
+        "headword": "lead(s) to",
+        "lesson": 17
+      }
     }
   },
   "20": {
