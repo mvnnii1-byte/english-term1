@@ -2752,6 +2752,32 @@
         "lesson": 10,
         "label_headword": true
       }
+    },
+    "chronological": {
+      "wf": {
+        "values": [
+          "chronology",
+          "chronological",
+          "chronologically"
+        ],
+        "page": 216,
+        "headword": "chronology",
+        "lesson": 10,
+        "label_headword": true
+      }
+    },
+    "curator": {
+      "wf": {
+        "values": [
+          "curation / curator",
+          "curatorial",
+          ""
+        ],
+        "page": 216,
+        "headword": "curate",
+        "lesson": 10,
+        "label_headword": true
+      }
     }
   },
   "11": {
