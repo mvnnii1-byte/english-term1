@@ -612,5 +612,111 @@
         "sense": "originally"
       }
     }
+  },
+  "9": {
+    "achievements": {
+      "syn": {
+        "value": "accomplishments, successes",
+        "url": "https://www.merriam-webster.com/thesaurus/achievements",
+        "sense": "accomplishments"
+      },
+      "ant": {
+        "value": "failures",
+        "url": "https://www.merriam-webster.com/thesaurus/achievements",
+        "sense": "accomplishments"
+      }
+    },
+    "avenue": {
+      "syn": {
+        "value": "street, thoroughfare",
+        "url": "https://www.merriam-webster.com/thesaurus/avenue",
+        "sense": "street"
+      }
+    },
+    "carved": {
+      "syn": {
+        "value": "sculpted, engraved, chiseled",
+        "url": "https://www.merriam-webster.com/thesaurus/carved",
+        "sense": "sculpted"
+      }
+    },
+    "column": {
+      "syn": {
+        "value": "pillar, post",
+        "url": "https://www.merriam-webster.com/thesaurus/column",
+        "sense": "pilaster"
+      }
+    },
+    "encouraged": {
+      "syn": {
+        "value": "inspired, emboldened, heartened",
+        "url": "https://www.merriam-webster.com/thesaurus/encouraged",
+        "sense": "inspired"
+      },
+      "ant": {
+        "value": "discouraged",
+        "url": "https://www.merriam-webster.com/thesaurus/encouraged",
+        "sense": "inspired"
+      }
+    },
+    "landscape": {
+      "syn": {
+        "value": "terrain, scenery",
+        "url": "https://www.merriam-webster.com/thesaurus/landscape",
+        "sense": "geography"
+      }
+    },
+    "temple": {
+      "syn": {
+        "value": "shrine",
+        "url": "https://www.merriam-webster.com/thesaurus/temple",
+        "sense": "church"
+      }
+    },
+    "carve": {
+      "syn": {
+        "value": "sculpt, chisel, engrave",
+        "url": "https://www.merriam-webster.com/thesaurus/carve",
+        "sense": "to sculpt"
+      }
+    },
+    "accumulation": {
+      "syn": {
+        "value": "accumulating, increase",
+        "url": "https://www.merriam-webster.com/thesaurus/accumulation",
+        "sense": "accumulating"
+      }
+    },
+    "tourist": {
+      "syn": {
+        "value": "traveler, sightseer",
+        "url": "https://www.merriam-webster.com/thesaurus/tourist",
+        "sense": "traveler"
+      }
+    },
+    "ancient": {
+      "syn": {
+        "value": "old",
+        "url": "https://www.merriam-webster.com/thesaurus/ancient",
+        "sense": "venerable"
+      },
+      "ant": {
+        "value": "modern, new",
+        "url": "https://www.merriam-webster.com/thesaurus/ancient",
+        "sense": "venerable"
+      }
+    },
+    "historic": {
+      "syn": {
+        "value": "important, significant",
+        "url": "https://www.merriam-webster.com/thesaurus/historic",
+        "sense": "major"
+      },
+      "ant": {
+        "value": "trivial",
+        "url": "https://www.merriam-webster.com/thesaurus/historic",
+        "sense": "major"
+      }
+    }
   }
 }
