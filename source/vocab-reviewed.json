@@ -505,5 +505,112 @@
         "sense": "activity"
       }
     }
+  },
+  "8": {
+    "complaint": {
+      "syn": {
+        "value": "grievance",
+        "url": "https://www.merriam-webster.com/thesaurus/complaint",
+        "sense": "grievance"
+      },
+      "ant": {
+        "value": "compliment, praise",
+        "url": "https://www.merriam-webster.com/thesaurus/complaint",
+        "sense": "grievance"
+      }
+    },
+    "dawn": {
+      "syn": {
+        "value": "sunrise",
+        "url": "https://www.merriam-webster.com/thesaurus/dawn",
+        "sense": "sunrise"
+      },
+      "ant": {
+        "value": "sunset",
+        "url": "https://www.merriam-webster.com/thesaurus/dawn",
+        "sense": "sunrise"
+      }
+    },
+    "genuinely": {
+      "syn": {
+        "value": "really, actually, truly",
+        "url": "https://www.merriam-webster.com/thesaurus/genuinely",
+        "sense": "very"
+      },
+      "ant": {
+        "value": "supposedly",
+        "url": "https://www.merriam-webster.com/thesaurus/genuinely",
+        "sense": "very"
+      }
+    },
+    "outdoors": {
+      "ant": {
+        "value": "indoors, inside",
+        "url": "https://www.merriam-webster.com/thesaurus/outdoors",
+        "sense": "outside"
+      }
+    },
+    "rainstorm": {
+      "syn": {
+        "value": "downpour",
+        "url": "https://www.merriam-webster.com/thesaurus/rainstorm",
+        "sense": "rain"
+      }
+    },
+    "unwillingness": {
+      "syn": {
+        "value": "reluctance",
+        "url": "https://www.merriam-webster.com/thesaurus/unwillingness",
+        "sense": "reluctance"
+      },
+      "ant": {
+        "value": "willingness",
+        "url": "https://www.merriam-webster.com/thesaurus/unwillingness",
+        "sense": "reluctance"
+      }
+    },
+    "trail": {
+      "syn": {
+        "value": "path, footpath, track",
+        "url": "https://www.merriam-webster.com/thesaurus/trail",
+        "sense": "path"
+      }
+    },
+    "exhausting": {
+      "syn": {
+        "value": "tiring, draining",
+        "url": "https://www.merriam-webster.com/thesaurus/exhausting",
+        "sense": "tiring"
+      },
+      "ant": {
+        "value": "energizing, invigorating",
+        "url": "https://www.merriam-webster.com/thesaurus/exhausting",
+        "sense": "tiring"
+      }
+    },
+    "once in a blue moon": {
+      "syn": {
+        "value": "rarely, infrequently",
+        "url": "https://www.merriam-webster.com/thesaurus/once-in-a-blue-moon",
+        "sense": "sometimes"
+      },
+      "ant": {
+        "value": "frequently, often",
+        "url": "https://www.merriam-webster.com/thesaurus/once-in-a-blue-moon",
+        "sense": "sometimes"
+      }
+    },
+    "at first": {
+      "syn": {
+        "value": "initially, to start with",
+        "url": "https://www.merriam-webster.com/thesaurus/at-first",
+        "sense": "originally"
+      },
+      "ant": {
+        "value": "finally",
+        "url": "https://www.merriam-webster.com/thesaurus/at-first",
+        "sense": "originally"
+      }
+    }
   }
 }
