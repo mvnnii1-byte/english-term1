@@ -439,5 +439,71 @@
         "sense": "art"
       }
     }
+  },
+  "7": {
+    "adulthood": {
+      "syn": {
+        "value": "maturity",
+        "url": "https://www.merriam-webster.com/thesaurus/adulthood",
+        "sense": "maturity"
+      }
+    },
+    "competence": {
+      "syn": {
+        "value": "ability, capability, competency",
+        "url": "https://www.merriam-webster.com/thesaurus/competence",
+        "sense": "ability"
+      },
+      "ant": {
+        "value": "incompetence",
+        "url": "https://www.merriam-webster.com/thesaurus/competence",
+        "sense": "ability"
+      }
+    },
+    "foundation": {
+      "syn": {
+        "value": "basis, groundwork",
+        "url": "https://www.merriam-webster.com/thesaurus/foundation",
+        "sense": "basis"
+      }
+    },
+    "peak": {
+      "syn": {
+        "value": "height, top, culmination",
+        "url": "https://www.merriam-webster.com/thesaurus/peak",
+        "sense": "pinnacle"
+      },
+      "ant": {
+        "value": "bottom",
+        "url": "https://www.merriam-webster.com/thesaurus/peak",
+        "sense": "pinnacle"
+      }
+    },
+    "self-esteem": {
+      "syn": {
+        "value": "confidence",
+        "url": "https://www.merriam-webster.com/thesaurus/self-esteem",
+        "sense": "confidence"
+      },
+      "ant": {
+        "value": "insecurity",
+        "url": "https://www.merriam-webster.com/thesaurus/self-esteem",
+        "sense": "confidence"
+      }
+    },
+    "recommended": {
+      "syn": {
+        "value": "suggested, advised",
+        "url": "https://www.merriam-webster.com/thesaurus/recommended",
+        "sense": "suggested"
+      }
+    },
+    "exercise": {
+      "syn": {
+        "value": "training, workout",
+        "url": "https://www.merriam-webster.com/thesaurus/exercise",
+        "sense": "activity"
+      }
+    }
   }
 }
