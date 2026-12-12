@@ -2140,6 +2140,28 @@
         "sense": "relaxation",
         "url": "https://www.merriam-webster.com/thesaurus/leisure"
       }
+    },
+    "curtain": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/curtain",
+        "value": "drape, drapery",
+        "sense": "a piece of cloth that covers a window"
+      }
+    },
+    "fulfilled": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/fulfilled",
+        "value": "satisfied, pleased",
+        "sense": "satisfied because you are doing what you want"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/fulfilled",
+        "value": "dissatisfied",
+        "sense": "satisfied because you are doing what you want"
+      }
     }
   },
   "9": {
