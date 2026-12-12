@@ -946,5 +946,61 @@
         "sense": "intentionally"
       }
     }
+  },
+  "13": {
+    "amount": {
+      "syn": {
+        "value": "quantity",
+        "url": "https://www.merriam-webster.com/thesaurus/amount",
+        "sense": "quantity"
+      }
+    },
+    "incorrectly": {
+      "ant": {
+        "value": "correctly, properly",
+        "url": "https://www.merriam-webster.com/thesaurus/incorrectly",
+        "sense": "mistakenly"
+      }
+    },
+    "poorly": {
+      "syn": {
+        "value": "badly, inadequately",
+        "url": "https://www.merriam-webster.com/thesaurus/poorly",
+        "sense": "badly"
+      },
+      "ant": {
+        "value": "well, satisfactorily",
+        "url": "https://www.merriam-webster.com/thesaurus/poorly",
+        "sense": "badly"
+      }
+    },
+    "throw away": {
+      "syn": {
+        "value": "discard, dump",
+        "url": "https://www.merriam-webster.com/thesaurus/throw-away",
+        "sense": "to dump"
+      }
+    },
+    "portion": {
+      "syn": {
+        "value": "share",
+        "url": "https://www.merriam-webster.com/thesaurus/portion",
+        "sense": "part"
+      }
+    },
+    "carry out": {
+      "syn": {
+        "value": "perform, execute",
+        "url": "https://www.merriam-webster.com/thesaurus/carry-out",
+        "sense": "to fulfill"
+      }
+    },
+    "food": {
+      "syn": {
+        "value": "provisions",
+        "url": "https://www.merriam-webster.com/thesaurus/food",
+        "sense": "provisions"
+      }
+    }
   }
 }
