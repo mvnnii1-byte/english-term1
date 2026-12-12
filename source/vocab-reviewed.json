@@ -2162,6 +2162,34 @@
         "value": "intolerant",
         "sense": "not criticising people"
       }
+    },
+    "take part in": {
+      "syn": {
+        "value": "participate in",
+        "sense": "يشارك في | take part in ▶ Known يشارك في From the book take part in",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
+      },
+      "ant": {
+        "value": "withdraw from",
+        "sense": "يشارك في | take part in ▶ Known يشارك في From the book take part in",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
+      }
+    },
+    "take part in | a rehearsal, a production, an activity, a competition": {
+      "syn": {
+        "value": "participate in",
+        "sense": "يشارك في | take part in | a rehearsal, a production, an activity, a competition ▶ Known a rehearsal, a production, an activity, a competition Our addition يشارك في Our translation · the book prints none",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
+      },
+      "ant": {
+        "value": "withdraw from",
+        "sense": "يشارك في | take part in | a rehearsal, a production, an activity, a competition ▶ Known a rehearsal, a production, an activity, a competition Our addition يشارك في Our translation · the book prints none",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
+      }
     }
   },
   "7": {
