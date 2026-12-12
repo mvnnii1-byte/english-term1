@@ -769,6 +769,441 @@
         "headword": "opportunity",
         "lesson": 7
       }
+    },
+    "accessible": {
+      "syn": {
+        "page": 214,
+        "headword": "accessible",
+        "lesson": 10,
+        "values": [
+          "reachable, available, easy to use",
+          "inaccessible, unreachable, restricted"
+        ]
+      }
+    },
+    "brand": {
+      "syn": {
+        "page": 283,
+        "headword": "brand",
+        "lesson": 14,
+        "values": [
+          "trademark, make, label",
+          "generic, unbranded product"
+        ]
+      },
+      "wf": {
+        "page": 285,
+        "headword": "brand",
+        "lesson": 14,
+        "values": [
+          "brand",
+          "branded / unbranded",
+          ""
+        ]
+      }
+    },
+    "preference": {
+      "syn": {
+        "page": 283,
+        "headword": "preference",
+        "lesson": 14,
+        "values": [
+          "liking, choice, priority",
+          "dislike, indifference"
+        ]
+      }
+    },
+    "invest": {
+      "syn": {
+        "page": 284,
+        "headword": "invest",
+        "lesson": 14,
+        "values": [
+          "put in, spend, fund",
+          "waste, withdraw"
+        ]
+      },
+      "wf": {
+        "page": 286,
+        "headword": "invest",
+        "lesson": 14,
+        "values": [
+          "investment / investor",
+          "invested",
+          ""
+        ]
+      }
+    },
+    "campaign": {
+      "syn": {
+        "page": 390,
+        "headword": "campaign",
+        "lesson": 20,
+        "values": [
+          "drive, crusade, movement",
+          "inaction"
+        ]
+      }
+    },
+    "economic": {
+      "syn": {
+        "page": 359,
+        "headword": "economic",
+        "lesson": 18,
+        "values": [
+          "financial, commercial, monetary",
+          ""
+        ]
+      }
+    },
+    "evaluate": {
+      "syn": {
+        "page": 359,
+        "headword": "evaluate",
+        "lesson": 18,
+        "values": [
+          "assess, judge, examine",
+          "ignore"
+        ]
+      },
+      "wf": {
+        "page": 19,
+        "headword": "evaluate",
+        "lesson": 1,
+        "values": [
+          "evaluation",
+          "evaluative",
+          ""
+        ]
+      }
+    },
+    "genuine": {
+      "syn": {
+        "page": 15,
+        "headword": "genuine",
+        "lesson": 1,
+        "values": [
+          "real, authentic, sincere",
+          "fake, false, artificial"
+        ]
+      }
+    },
+    "maintain": {
+      "syn": {
+        "page": 44,
+        "headword": "maintain",
+        "lesson": 2,
+        "values": [
+          "keep, preserve, sustain",
+          "lose, abandon, neglect"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "maintain",
+        "lesson": 2,
+        "values": [
+          "maintenance",
+          "maintained",
+          ""
+        ]
+      }
+    },
+    "manage": {
+      "syn": {
+        "page": 246,
+        "headword": "manage",
+        "lesson": 12,
+        "values": [
+          "handle, control, run",
+          "neglect, mismanage"
+        ]
+      },
+      "wf": {
+        "page": 248,
+        "headword": "manage",
+        "lesson": 12,
+        "values": [
+          "management / manager",
+          "manageable",
+          ""
+        ]
+      }
+    },
+    "remove": {
+      "wf": {
+        "page": 248,
+        "headword": "remove",
+        "lesson": 12,
+        "values": [
+          "removal",
+          "removable",
+          ""
+        ]
+      }
+    },
+    "struggle": {
+      "syn": {
+        "page": 170,
+        "headword": "struggle",
+        "lesson": 8,
+        "values": [
+          "strive, battle, fight, find it hard",
+          "cope easily, manage easily"
+        ]
+      },
+      "wf": {
+        "page": 172,
+        "headword": "struggle",
+        "lesson": 8,
+        "values": [
+          "struggle",
+          "struggling",
+          ""
+        ]
+      }
+    },
+    "capable": {
+      "syn": {
+        "page": 170,
+        "headword": "capable",
+        "lesson": 8,
+        "values": [
+          "able, competent, skilled",
+          "incapable, unable, incompetent"
+        ]
+      },
+      "wf": {
+        "page": 172,
+        "headword": "capable",
+        "lesson": 8,
+        "values": [
+          "capability",
+          "capable",
+          ""
+        ]
+      }
+    },
+    "overcome": {
+      "syn": {
+        "page": 170,
+        "headword": "overcome",
+        "lesson": 8,
+        "values": [
+          "defeat, conquer, beat, get over",
+          "give in to, surrender to"
+        ]
+      }
+    },
+    "promote": {
+      "syn": {
+        "page": 231,
+        "headword": "promote",
+        "lesson": 11,
+        "values": [
+          "encourage, support, advance",
+          "discourage, hinder, hold back"
+        ]
+      },
+      "wf": {
+        "page": 233,
+        "headword": "promote",
+        "lesson": 11,
+        "values": [
+          "promotion",
+          "promotional",
+          ""
+        ]
+      }
+    },
+    "priority": {
+      "syn": {
+        "page": 231,
+        "headword": "priority",
+        "lesson": 11,
+        "values": [
+          "importance, precedence, first concern",
+          "triviality, neglect"
+        ]
+      },
+      "wf": {
+        "page": 233,
+        "headword": "priority",
+        "lesson": 11,
+        "values": [
+          "priority",
+          "prioritised",
+          ""
+        ]
+      }
+    },
+    "entirely": {
+      "syn": {
+        "page": 120,
+        "headword": "entirely",
+        "lesson": 5,
+        "values": [
+          "completely, totally, fully",
+          "partly, slightly, partially"
+        ]
+      }
+    },
+    "passive": {
+      "syn": {
+        "page": 137,
+        "headword": "passive",
+        "lesson": 6,
+        "values": [
+          "inactive, idle, submissive",
+          "active, energetic, involved"
+        ]
+      }
+    },
+    "enormous": {
+      "syn": {
+        "page": 196,
+        "headword": "enormous",
+        "lesson": 9,
+        "values": [
+          "huge, vast, immense",
+          "tiny, small, minute"
+        ]
+      }
+    },
+    "increasingly": {
+      "syn": {
+        "page": 154,
+        "headword": "increasingly",
+        "lesson": 7,
+        "values": [
+          "more and more, progressively, steadily",
+          "decreasingly, less and less"
+        ]
+      }
+    },
+    "consequence": {
+      "syn": {
+        "page": 342,
+        "headword": "consequence",
+        "lesson": 17,
+        "values": [
+          "result, effect, outcome",
+          "cause, reason"
+        ]
+      },
+      "wf": {
+        "page": 344,
+        "headword": "consequence",
+        "lesson": 17,
+        "values": [
+          "consequence",
+          "consequent",
+          "consequently"
+        ]
+      }
+    },
+    "decision": {
+      "syn": {
+        "page": 317,
+        "headword": "decision",
+        "lesson": 16,
+        "values": [
+          "choice, judgment, resolution",
+          "hesitation"
+        ]
+      }
+    },
+    "determination": {
+      "syn": {
+        "page": 389,
+        "headword": "determination",
+        "lesson": 20,
+        "values": [
+          "resolve, persistence, strong will",
+          "indecision, hesitation"
+        ]
+      }
+    },
+    "advocate": {
+      "wf": {
+        "page": 344,
+        "headword": "advocate",
+        "lesson": 17,
+        "values": [
+          "advocacy / advocate",
+          "",
+          ""
+        ]
+      }
+    },
+    "psychology": {
+      "wf": {
+        "page": 19,
+        "headword": "psychology",
+        "lesson": 1,
+        "values": [
+          "psychologist / psychology",
+          "psychological",
+          "psychologically"
+        ]
+      }
+    },
+    "research": {
+      "wf": {
+        "page": 122,
+        "headword": "research",
+        "lesson": 5,
+        "values": [
+          "research / researcher",
+          "",
+          ""
+        ]
+      }
+    },
+    "design": {
+      "wf": {
+        "page": 303,
+        "headword": "design",
+        "lesson": 15,
+        "values": [
+          "design / designer",
+          "designed",
+          ""
+        ]
+      }
+    },
+    "fresh": {
+      "wf": {
+        "page": 267,
+        "headword": "fresh",
+        "lesson": 13,
+        "values": [
+          "freshness",
+          "fresh",
+          "freshly"
+        ]
+      },
+      "syn": {
+        "page": 265,
+        "headword": "fresh",
+        "lesson": 13,
+        "values": [
+          "new, crisp, recently made",
+          "stale, old, rotten"
+        ]
+      }
+    },
+    "safe": {
+      "wf": {
+        "page": 268,
+        "headword": "safe",
+        "lesson": 13,
+        "values": [
+          "safety",
+          "safe / unsafe",
+          "safely"
+        ]
+      }
     }
   },
   "4": {
