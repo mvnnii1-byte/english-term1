@@ -2229,6 +2229,71 @@
         ],
         "label_headword": true
       }
+    },
+    "addictive": {
+      "wf": {
+        "values": [
+          "addiction / addict",
+          "addictive / addicted",
+          ""
+        ],
+        "page": 122,
+        "headword": "addict",
+        "lesson": 5,
+        "label_headword": true
+      }
+    },
+    "anxiety": {
+      "wf": {
+        "values": [
+          "anxiety",
+          "anxious",
+          "anxiously"
+        ],
+        "page": 122,
+        "headword": "anxious",
+        "lesson": 5,
+        "label_headword": true
+      }
+    },
+    "fulfilling": {
+      "wf": {
+        "values": [
+          "fulfilment",
+          "fulfilling / fulfilled",
+          ""
+        ],
+        "page": 122,
+        "headword": "fulfil",
+        "lesson": 5,
+        "label_headword": true
+      }
+    },
+    "entirely": {
+      "wf": {
+        "values": [
+          "entirety",
+          "entire",
+          "entirely"
+        ],
+        "page": 122,
+        "headword": "entire",
+        "lesson": 5,
+        "label_headword": true
+      }
+    },
+    "loneliness": {
+      "wf": {
+        "values": [
+          "loneliness",
+          "lonely",
+          ""
+        ],
+        "page": 122,
+        "headword": "lone",
+        "lesson": 5,
+        "label_headword": true
+      }
     }
   },
   "7": {
