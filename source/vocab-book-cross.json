@@ -1244,6 +1244,17 @@
           "completely, totally, fully",
           "partly, slightly, partially"
         ]
+      },
+      "wf": {
+        "values": [
+          "entirety",
+          "entire",
+          "entirely"
+        ],
+        "page": 122,
+        "headword": "entire",
+        "lesson": 5,
+        "label_headword": true
       }
     },
     "passive": {
@@ -1463,6 +1474,84 @@
         "page": 346,
         "headword": "lead(s) to",
         "lesson": 17
+      }
+    },
+    "disempowering": {
+      "wf": {
+        "values": [
+          "disempowerment",
+          "disempowered",
+          ""
+        ],
+        "page": 76,
+        "headword": "disempower",
+        "lesson": 3,
+        "label_headword": true
+      }
+    },
+    "resilience": {
+      "wf": {
+        "values": [
+          "resilience",
+          "resilient",
+          ""
+        ],
+        "page": 96,
+        "headword": "resilient",
+        "lesson": 4,
+        "label_headword": true
+      }
+    },
+    "affordable": {
+      "wf": {
+        "values": [
+          "affordability",
+          "affordable",
+          "affordably"
+        ],
+        "page": 76,
+        "headword": "afford",
+        "lesson": 3,
+        "label_headword": true
+      }
+    },
+    "influential": {
+      "wf": {
+        "values": [
+          "influence",
+          "influential",
+          "influentially"
+        ],
+        "page": 75,
+        "headword": "influence",
+        "lesson": 3,
+        "label_headword": true
+      }
+    },
+    "failures": {
+      "wf": {
+        "values": [
+          "failure",
+          "failed",
+          ""
+        ],
+        "page": 96,
+        "headword": "fail",
+        "lesson": 4,
+        "label_headword": true
+      }
+    },
+    "advocates": {
+      "wf": {
+        "values": [
+          "advocate / advocacy",
+          "",
+          ""
+        ],
+        "page": 392,
+        "headword": "advocate",
+        "lesson": 20,
+        "label_headword": true
       }
     }
   },

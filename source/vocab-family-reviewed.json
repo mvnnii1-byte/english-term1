@@ -294,6 +294,22 @@
       "publisher": "Merriam-Webster",
       "url": "https://www.merriam-webster.com/dictionary/billion",
       "adj": "billionth"
+    },
+    "mandatory": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/mandatory",
+      "adv": "mandatorily"
+    },
+    "genuine": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/genuine",
+      "noun": "genuineness"
+    },
+    "independent": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/independent",
+      "noun": "independence",
+      "adv": "independently"
     }
   },
   "15": {
