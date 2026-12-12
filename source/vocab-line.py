@@ -58,9 +58,9 @@ def render_field(cl, label, value, source=None):
     url = ''
     if source:
         publisher, url = source
-        expected = {'Longman':'www.ldoceonline.com', 'Merriam-Webster':'www.merriam-webster.com'}
+        expected = {'Longman':'www.ldoceonline.com', 'Merriam-Webster':'www.merriam-webster.com', 'Cambridge':'dictionary.cambridge.org'}
         assert urlparse(url).scheme == 'https' and urlparse(url).hostname == expected[publisher]
-        label += '*' if publisher == 'Merriam-Webster' else '†'
+        label += {'Merriam-Webster':'*','Longman':'†','Cambridge':'‡'}[publisher]
     provenance = '' if not source else f' data-src="dict" data-source-url="{escape(url, quote=True)}"'
     return f'<span class="{cl}"{provenance}><b>{escape(label)}</b> {value}</span>'
 
@@ -119,7 +119,7 @@ def main():
             family = reviewed_families.get(n, {}).get(word) or families.get(word, {})
             if not forms:
                 forms = [(k,family[k]) for k in ('noun','adj','verb','adv') if family.get(k)]
-                familysource = ('Longman',family['url']) if forms else None
+                familysource = (family.get('publisher','Longman'),family['url']) if forms else None
             else:
                 familysource = None
             if forms:
@@ -163,6 +163,8 @@ def main():
             m = re.search(r'<div class="vlist"[^>]*>',s)
             if m:
                 leg='<div class="vxleg">* Merriam-Webster · † Longman · Unmarked: book</div>'
+                if any('dictionary.cambridge.org/' in text for _, _, text in updates):
+                    leg = leg.replace(' · Unmarked:', ' · ‡ Cambridge · Unmarked:')
                 updates.append((m.start(), m.start(), leg))
         right = len(s)
         for start,end,replacement in sorted(updates,reverse=True):

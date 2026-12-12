@@ -309,6 +309,34 @@
         "sense": "viewpoint",
         "url": "https://www.merriam-webster.com/thesaurus/perspective"
       }
+    },
+    "rise": {
+      "syn": {
+        "value": "increase, gain",
+        "sense": "increase",
+        "url": "https://www.merriam-webster.com/thesaurus/rise"
+      }
+    },
+    "carry": {
+      "syn": {
+        "value": "include, entail",
+        "sense": "to include",
+        "url": "https://www.merriam-webster.com/thesaurus/carry"
+      }
+    },
+    "especially": {
+      "syn": {
+        "value": "particularly, in particular",
+        "sense": "particularly",
+        "url": "https://www.merriam-webster.com/thesaurus/especially"
+      }
+    },
+    "platform": {
+      "syn": {
+        "value": "medium, outlet",
+        "sense": "forum",
+        "url": "https://www.merriam-webster.com/thesaurus/platform"
+      }
     }
   },
   "2": {
