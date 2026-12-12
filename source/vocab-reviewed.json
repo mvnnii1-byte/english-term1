@@ -2655,6 +2655,22 @@
         "sense": "long",
         "url": "https://www.merriam-webster.com/thesaurus/long-term"
       }
+    },
+    "household": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/household",
+        "value": "family, family circle",
+        "sense": "all the people in a home"
+      }
+    },
+    "go bad": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/go-bad",
+        "value": "rot, spoil, go off",
+        "sense": "to become rotten"
+      }
     }
   },
   "14": {
