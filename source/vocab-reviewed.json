@@ -2990,6 +2990,44 @@
         "sense": "to cause",
         "value": "cause, bring about"
       }
+    },
+    "drought": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/drought",
+        "value": "period of dry weather, lack of rain",
+        "sense": "a long period without rain"
+      }
+    },
+    "hurricane": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/hurricane",
+        "value": "violent tropical storm",
+        "sense": "a violent storm with strong winds"
+      }
+    },
+    "low-lying": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/low-lying",
+        "value": "low",
+        "sense": "close to sea level"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/low-lying",
+        "value": "high",
+        "sense": "close to sea level"
+      }
+    },
+    "community": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/community",
+        "value": "group, population",
+        "sense": "people living in one place"
+      }
     }
   },
   "18": {
