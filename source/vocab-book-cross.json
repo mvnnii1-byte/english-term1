@@ -1908,6 +1908,52 @@
         "headword": "expire",
         "lesson": 12
       }
+    },
+    "common": {
+      "wf": {
+        "page": 319,
+        "headword": "common",
+        "lesson": 16,
+        "values": [
+          "commonness",
+          "common",
+          "commonly"
+        ]
+      }
+    },
+    "survey": {
+      "syn": {
+        "page": 92,
+        "headword": "survey",
+        "lesson": 4,
+        "values": [
+          "poll, questionnaire, study",
+          "guess, assumption"
+        ]
+      }
+    },
+    "environment": {
+      "wf": {
+        "page": 376,
+        "headword": "environment",
+        "lesson": 19,
+        "values": [
+          "environment / environmentalist",
+          "environmental",
+          "environmentally"
+        ]
+      }
+    },
+    "raise": {
+      "syn": {
+        "page": 284,
+        "headword": "raise",
+        "lesson": 14,
+        "values": [
+          "bring up, lift, increase",
+          "lower, drop"
+        ]
+      }
     }
   },
   "14": {
