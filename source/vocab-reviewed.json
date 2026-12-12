@@ -391,6 +391,14 @@
         "value": "log out",
         "sense": "to stop using a computer or an account"
       }
+    },
+    "subjective": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/thesaurus/subjective",
+        "value": "personal",
+        "sense": "based on personal opinion"
+      }
     }
   },
   "2": {

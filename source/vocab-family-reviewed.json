@@ -175,6 +175,18 @@
       "publisher": "Merriam-Webster",
       "url": "https://www.merriam-webster.com/dictionary/hidden",
       "noun": "hiddenness"
+    },
+    "psychiatry": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/psychiatry",
+      "adj": "psychiatric",
+      "adv": "psychiatrically"
+    },
+    "cyberbullying": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/cyberbullying",
+      "noun": "cyberbully",
+      "verb": "cyberbully"
     }
   },
   "3": {
