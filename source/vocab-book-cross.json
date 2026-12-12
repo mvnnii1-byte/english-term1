@@ -185,5 +185,109 @@
         "lesson": 8
       }
     }
+  },
+  "2": {
+    "loneliness": {
+      "syn": {
+        "values": [
+          "isolation, solitude, emptiness",
+          "company, togetherness, friendship"
+        ],
+        "page": 120,
+        "headword": "loneliness",
+        "lesson": 5
+      }
+    },
+    "mental health": {
+      "syn": {
+        "values": [
+          "psychological well-being, emotional health",
+          "mental illness, distress"
+        ],
+        "page": 92,
+        "headword": "mental health",
+        "lesson": 4
+      }
+    },
+    "quality": {
+      "syn": {
+        "values": [
+          "standard, excellence, grade",
+          "inferiority"
+        ],
+        "page": 266,
+        "headword": "quality",
+        "lesson": 13
+      }
+    },
+    "release": {
+      "syn": {
+        "values": [
+          "let out, emit, discharge",
+          "keep, hold, trap"
+        ],
+        "page": 342,
+        "headword": "release",
+        "lesson": 17
+      }
+    },
+    "alongside": {
+      "syn": {
+        "values": [
+          "beside, together with, next to",
+          "apart from, away from"
+        ],
+        "page": 246,
+        "headword": "alongside",
+        "lesson": 12
+      }
+    },
+    "moderation": {
+      "syn": {
+        "values": [
+          "checking, control, restraint",
+          "excess, extremism"
+        ],
+        "page": 246,
+        "headword": "moderation",
+        "lesson": 12
+      }
+    },
+    "stretch": {
+      "wf": {
+        "values": [
+          "stretch",
+          "stretched",
+          "-"
+        ],
+        "page": 198,
+        "headword": "stretch",
+        "lesson": 9
+      }
+    },
+    "focus": {
+      "wf": {
+        "values": [
+          "focus",
+          "focused",
+          "-"
+        ],
+        "page": 172,
+        "headword": "focus",
+        "lesson": 8
+      }
+    },
+    "process / processed": {
+      "wf": {
+        "values": [
+          "processing / process",
+          "processed",
+          "-"
+        ],
+        "page": 48,
+        "headword": "process",
+        "lesson": 2
+      }
+    }
   }
 }
