@@ -167,6 +167,27 @@
         "url": "https://www.merriam-webster.com/thesaurus/raise",
         "sense": "to increase; to present for discussion"
       }
+    },
+    "symptom": {
+      "syn": {
+        "value": "manifestation",
+        "url": "https://www.merriam-webster.com/thesaurus/symptom",
+        "sense": "manifestation"
+      }
+    },
+    "self-image": {
+      "syn": {
+        "value": "self-concept",
+        "url": "https://www.merriam-webster.com/thesaurus/self-image",
+        "sense": "self-concept"
+      }
+    },
+    "instinctively": {
+      "syn": {
+        "value": "intuitively",
+        "url": "https://www.merriam-webster.com/thesaurus/instinctively",
+        "sense": "intuitively"
+      }
     }
   },
   "2": {
