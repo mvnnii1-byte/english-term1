@@ -1587,6 +1587,17 @@
         "page": 44,
         "headword": "mindfulness",
         "lesson": 2
+      },
+      "wf": {
+        "values": [
+          "mindfulness",
+          "mindful",
+          "mindfully"
+        ],
+        "page": 47,
+        "headword": "mind",
+        "lesson": 2,
+        "label_headword": true
       }
     },
     "interact": {
@@ -1812,6 +1823,58 @@
           "worried / worrying",
           "worryingly"
         ],
+        "label_headword": true
+      }
+    },
+    "collectivist": {
+      "wf": {
+        "values": [
+          "collectivism",
+          "collectivist",
+          ""
+        ],
+        "page": 96,
+        "headword": "collectivism",
+        "lesson": 4,
+        "label_headword": true
+      }
+    },
+    "individualistic": {
+      "wf": {
+        "values": [
+          "individualism",
+          "individualistic",
+          ""
+        ],
+        "page": 96,
+        "headword": "individual",
+        "lesson": 4,
+        "label_headword": true
+      }
+    },
+    "commonly": {
+      "wf": {
+        "values": [
+          "commonness",
+          "common",
+          "commonly"
+        ],
+        "page": 319,
+        "headword": "common",
+        "lesson": 16,
+        "label_headword": true
+      }
+    },
+    "counseling": {
+      "wf": {
+        "values": [
+          "counselling / counsellor",
+          "",
+          ""
+        ],
+        "page": 95,
+        "headword": "counsel",
+        "lesson": 4,
         "label_headword": true
       }
     }
