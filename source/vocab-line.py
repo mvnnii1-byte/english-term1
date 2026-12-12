@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 DATA = Path("/tmp/vocab_extra2.json")
 DICT = Path("/tmp/vocab_dict.json")
+FAMD = Path("/tmp/vocab_fam.json")
 
 
 def head(w):
@@ -30,7 +31,7 @@ def pick(word, table):
     return table.get(h)
 
 
-def line_for(word, syn_t, fam_t, dic=None):
+def line_for(word, syn_t, fam_t, dic=None, famd=None):
     a = pick(word, syn_t) or {}
     f = pick(word, fam_t) or {}
     bits = []
@@ -45,6 +46,16 @@ def line_for(word, syn_t, fam_t, dic=None):
             forms.append("<i>%s</i> %s" % (pos, escape(v)))
     if forms:
         bits.append('<span class="vxf"><b>family</b> ' + "; ".join(forms) + "</span>")
+    elif famd:
+        f2 = famd.get(word.strip().lower()) or famd.get(head(word))
+        if f2:
+            ff = []
+            for pos in ("noun", "adj", "verb", "adv"):
+                v = (f2.get(pos) or "").strip()
+                if v:
+                    ff.append("<i>%s</i> %s" % (pos, escape(v)))
+            if ff:
+                bits.append('<span class="vxf" data-src="dict"><b>family*</b> ' + "; ".join(ff) + "</span>")
     if not bits and dic:
         d = dic.get(word.strip().lower()) or dic.get(head(word))
         if d:
@@ -61,6 +72,7 @@ def main():
         return
     d = json.loads(DATA.read_text())
     dic = {int(k): v for k, v in json.loads(DICT.read_text()).items()} if DICT.is_file() else {}
+    famd = json.loads(FAMD.read_text()) if FAMD.is_file() else {}
     syn = {int(k): v for k, v in d["syn"].items()}
     fam = {int(k): v for k, v in d["fam"].items()}
     cards = gs = ga = gf = none = 0
@@ -90,7 +102,7 @@ def main():
                 continue
             cards += 1
             word = unescape(m.group(1))
-            bits = line_for(word, S, F, dic.get(n, {}))
+            bits = line_for(word, S, F, dic.get(n, {}), famd)
             if bits:
                 gs += any(x.startswith('<span class="vxs"') for x in bits)
                 ga += any(x.startswith('<span class="vxa"') for x in bits)
@@ -118,7 +130,7 @@ def main():
                 if not wm:
                     continue
                 w = unescape(wm.group(1))
-                if w.strip().lower() in main_words and line_for(w, S, F, dic.get(n, {})):
+                if w.strip().lower() in main_words and line_for(w, S, F, dic.get(n, {}), famd):
                     dropped += 1          # duplicated on its card now
                 else:
                     keep.append('<div class="vw"' + chunk)
