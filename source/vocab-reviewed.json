@@ -1878,6 +1878,22 @@
         "sense": "to cause",
         "value": "cause, bring about"
       }
+    },
+    "audience": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/audience",
+        "value": "crowd, spectator",
+        "sense": "people who watch a show"
+      }
+    },
+    "community": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/community",
+        "value": "group, population",
+        "sense": "a group of people living in one area"
+      }
     }
   },
   "7": {
