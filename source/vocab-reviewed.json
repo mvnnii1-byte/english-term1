@@ -3488,6 +3488,14 @@
         "value": "intermittence",
         "sense": "stopping and starting; not constant"
       }
+    },
+    "photovoltaic panel": {
+      "syn": {
+        "publisher": "Longman",
+        "url": "https://www.ldoceonline.com/dictionary/photovoltaic-panel",
+        "value": "solar panel",
+        "sense": "a panel that makes electricity from light"
+      }
     }
   },
   "19": {
