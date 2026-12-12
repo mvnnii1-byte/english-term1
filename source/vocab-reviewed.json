@@ -1617,6 +1617,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/company",
         "sense": "firm"
       }
+    },
+    "carry": {
+      "syn": {
+        "value": "include",
+        "url": "https://www.merriam-webster.com/thesaurus/carry",
+        "sense": "to have as part of a whole"
+      }
     }
   },
   "15": {
