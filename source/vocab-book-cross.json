@@ -3210,6 +3210,84 @@
           "scatter, disperse, spend"
         ]
       }
+    },
+    "connect with": {
+      "wf": {
+        "page": 139,
+        "headword": "connect",
+        "lesson": 6,
+        "values": [
+          "connection",
+          "connected",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "inscribe ... on": {
+      "wf": {
+        "page": 198,
+        "headword": "inscribe",
+        "lesson": 9,
+        "values": [
+          "inscription",
+          "inscribed",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "inscribe ... with": {
+      "wf": {
+        "page": 198,
+        "headword": "inscribe",
+        "lesson": 9,
+        "values": [
+          "inscription",
+          "inscribed",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "stretch from ... to": {
+      "wf": {
+        "page": 198,
+        "headword": "stretch",
+        "lesson": 9,
+        "values": [
+          "stretch",
+          "stretched",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "accumulate over": {
+      "wf": {
+        "page": 198,
+        "headword": "accumulate",
+        "lesson": 9,
+        "values": [
+          "accumulation",
+          "accumulated / accumulative",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "survive from": {
+      "wf": {
+        "page": 198,
+        "headword": "survive",
+        "lesson": 9,
+        "values": [
+          "survival / survivor",
+          "surviving",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "17": {
