@@ -2769,6 +2769,18 @@
         ],
         "label_headword": true
       }
+    },
+    "loyalty to": {
+      "syn": {
+        "values": [
+          "faithfulness, devotion, commitment",
+          "disloyalty, betrayal"
+        ],
+        "page": 283,
+        "headword": "loyalty",
+        "lesson": 14,
+        "label_headword": true
+      }
     }
   },
   "15": {
