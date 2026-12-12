@@ -3881,6 +3881,84 @@
         ],
         "label_headword": true
       }
+    },
+    "engagement": {
+      "wf": {
+        "values": [
+          "engagement",
+          "engaged / engaging",
+          ""
+        ],
+        "page": 139,
+        "headword": "engage",
+        "lesson": 6,
+        "label_headword": true
+      }
+    },
+    "additional": {
+      "wf": {
+        "values": [
+          "addition",
+          "additional",
+          "additionally"
+        ],
+        "page": 138,
+        "headword": "add",
+        "lesson": 6,
+        "label_headword": true
+      }
+    },
+    "collaboration": {
+      "wf": {
+        "values": [
+          "collaboration / collaborator",
+          "collaborative",
+          "collaboratively"
+        ],
+        "page": 138,
+        "headword": "collaborate",
+        "lesson": 6,
+        "label_headword": true
+      }
+    },
+    "consistently": {
+      "wf": {
+        "values": [
+          "consistency",
+          "consistent",
+          "consistently"
+        ],
+        "page": 139,
+        "headword": "consist",
+        "lesson": 6,
+        "label_headword": true
+      }
+    },
+    "resilience": {
+      "wf": {
+        "values": [
+          "resilience",
+          "resilient",
+          ""
+        ],
+        "page": 96,
+        "headword": "resilient",
+        "lesson": 4,
+        "label_headword": true
+      }
+    },
+    "rehearsal": {
+      "wf": {
+        "values": [
+          "rehearsal",
+          "rehearsed",
+          ""
+        ],
+        "page": 139,
+        "headword": "rehearse",
+        "lesson": 6,
+        "label_headword": true
+      }
     }
   },
   "8": {
