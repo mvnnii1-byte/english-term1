@@ -67,6 +67,7 @@ def render_field(cl, label, value, source=None):
 
 def main():
     printed = read('wftables.json')
+    definitions = read('vocab-book-definitions.json')
     reviewed = read('vocab-reviewed.json')
     families = read('vocab-longman.json')
     reviewed_families = read('vocab-family-reviewed.json')
@@ -118,9 +119,16 @@ def main():
             stats['dictionary'] += bool(dictionary)
             stats['both'] += bool(book and dictionary)
             stats['empty'] += not (book or dictionary)
+            place = card['child_end'].get('dfn', card['close'])
+            addition = ''
+            if 'dfn' not in card['child_end'] and (item := definitions.get(n, {}).get(word)):
+                page = int(item['page'])
+                addition += f'<div class="dfn" data-src="book" data-book-page="{page}" title="Explanation Book, p{page}">{escape(item["definition"])}</div>'
+                stats['definitions_added'] += 1
             if book or dictionary:
-                place = card['child_end'].get('dfn', card['close'])
-                updates.append((place, place, '<div class="vx">'+''.join(book+dictionary)+'</div>'))
+                addition += '<div class="vx">'+''.join(book+dictionary)+'</div>'
+            if addition:
+                updates.append((place, place, addition))
         for section in parsed.sections:
             sid = section['attrs'].get('id')
             if sid not in {'tsyn','twf'}: continue

@@ -335,6 +335,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/periods",
         "sense": "days"
       }
+    },
+    "bounce back": {
+      "syn": {
+        "value": "recover, rebound",
+        "url": "https://www.merriam-webster.com/thesaurus/bounce-back",
+        "sense": "to recover"
+      }
     }
   },
   "5": {
