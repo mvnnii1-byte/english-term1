@@ -60,7 +60,7 @@ def render_field(cl, label, value, source=None):
         publisher, url = source
         expected = {'Longman':'www.ldoceonline.com', 'Merriam-Webster':'www.merriam-webster.com'}
         assert urlparse(url).scheme == 'https' and urlparse(url).hostname == expected[publisher]
-        label += f'* ({publisher})'
+        label += '*' if publisher == 'Merriam-Webster' else '†'
     provenance = '' if not source else f' data-src="dict" data-source-url="{escape(url, quote=True)}"'
     return f'<span class="{cl}"{provenance}><b>{escape(label)}</b> {value}</span>'
 
@@ -141,7 +141,7 @@ def main():
         if stats['dictionary']:
             m = re.search(r'<div class="vlist"[^>]*>',s)
             if m:
-                leg='<div class="vxleg">* From the named dictionary, not from the book.</div>'
+                leg='<div class="vxleg">* Merriam-Webster · † Longman · Unmarked: book</div>'
                 updates.append((m.start(), m.start(), leg))
         right = len(s)
         for start,end,replacement in sorted(updates,reverse=True):
