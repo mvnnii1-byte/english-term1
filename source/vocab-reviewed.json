@@ -916,6 +916,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/reduce",
         "sense": "make smaller in amount, volume, or extent"
       }
+    },
+    "cope with": {
+      "syn": {
+        "value": "handle, manage",
+        "url": "https://www.merriam-webster.com/thesaurus/cope-with",
+        "sense": "to address"
+      }
     }
   },
   "5": {
