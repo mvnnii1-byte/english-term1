@@ -2484,6 +2484,115 @@
           ""
         ]
       }
+    },
+    "strengthen | neural connections, relationships, skills": {
+      "syn": {
+        "values": [
+          "reinforce, build up, boost",
+          "weaken, damage, reduce"
+        ],
+        "page": 137,
+        "headword": "strengthen",
+        "lesson": 6
+      },
+      "wf": {
+        "values": [
+          "strength",
+          "strengthened",
+          ""
+        ],
+        "page": 139,
+        "headword": "strengthen",
+        "lesson": 6
+      }
+    },
+    "embrace | failure, change, new ideas, technology": {
+      "syn": {
+        "values": [
+          "accept, welcome, adopt",
+          "reject, avoid, refuse"
+        ],
+        "page": 137,
+        "headword": "embrace",
+        "lesson": 6
+      }
+    },
+    "express | yourself, feelings, ideas, an opinion": {
+      "wf": {
+        "values": [
+          "expression / self-expression",
+          "expressive",
+          "expressively"
+        ],
+        "page": 139,
+        "headword": "express",
+        "lesson": 6
+      }
+    },
+    "reduce | stress, cortisol, tension, anxiety": {
+      "syn": {
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ],
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2
+      },
+      "wf": {
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ],
+        "page": 47,
+        "headword": "reduce",
+        "lesson": 2
+      }
+    },
+    "learn | a lesson, a skill, an instrument, from mistakes": {
+      "wf": {
+        "values": [
+          "learner / learning",
+          "",
+          ""
+        ],
+        "page": 376,
+        "headword": "learn",
+        "lesson": 19
+      }
+    },
+    "rank | among the best, highly, first, among the most valuable": {
+      "syn": {
+        "values": [
+          "order, classify, grade",
+          "mix up, disorder"
+        ],
+        "page": 91,
+        "headword": "rank",
+        "lesson": 4
+      },
+      "wf": {
+        "values": [
+          "rank",
+          "ranked",
+          ""
+        ],
+        "page": 96,
+        "headword": "rank",
+        "lesson": 4
+      }
+    },
+    "offer | a space, an opportunity, benefits, support": {
+      "syn": {
+        "values": [
+          "give, provide, present",
+          "refuse, withhold"
+        ],
+        "page": 266,
+        "headword": "offer",
+        "lesson": 13
+      }
     }
   },
   "8": {
