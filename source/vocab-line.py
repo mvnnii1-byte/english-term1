@@ -46,7 +46,15 @@ def line_for(word, syn_t, fam_t, dic=None, famd=None):
             forms.append("<i>%s</i> %s" % (pos, escape(v)))
     if forms:
         bits.append('<span class="vxf"><b>family</b> ' + "; ".join(forms) + "</span>")
-    elif famd:
+    # anything the book did not print comes from the dictionary, and says so
+    if dic and not bits:
+        d = dic.get(word.strip().lower()) or dic.get(head(word))
+        if d:
+            if d.get("syn"):
+                bits.append('<span class="vxs" data-src="dict"><b>syn*</b> ' + escape(d["syn"]) + "</span>")
+            if d.get("ant"):
+                bits.append('<span class="vxa" data-src="dict"><b>ant*</b> ' + escape(d["ant"]) + "</span>")
+    if famd and not forms:
         f2 = famd.get(word.strip().lower()) or famd.get(head(word))
         if f2:
             ff = []
@@ -56,13 +64,6 @@ def line_for(word, syn_t, fam_t, dic=None, famd=None):
                     ff.append("<i>%s</i> %s" % (pos, escape(v)))
             if ff:
                 bits.append('<span class="vxf" data-src="dict"><b>family*</b> ' + "; ".join(ff) + "</span>")
-    if not bits and dic:
-        d = dic.get(word.strip().lower()) or dic.get(head(word))
-        if d:
-            if d.get("syn"):
-                bits.append('<span class="vxs" data-src="dict"><b>syn*</b> ' + escape(d["syn"]) + "</span>")
-            if d.get("ant"):
-                bits.append('<span class="vxa" data-src="dict"><b>ant*</b> ' + escape(d["ant"]) + "</span>")
     return bits
 
 
