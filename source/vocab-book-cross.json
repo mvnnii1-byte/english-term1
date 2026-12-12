@@ -1960,5 +1960,18 @@
         ]
       }
     }
+  },
+  "9": {
+    "accumulate": {
+      "syn": {
+        "page": 231,
+        "headword": "accumulate",
+        "lesson": 11,
+        "values": [
+          "gather, collect, build up",
+          "scatter, disperse, spend"
+        ]
+      }
+    }
   }
 }
