@@ -1209,6 +1209,13 @@
         "sense": "shifting",
         "url": "https://www.merriam-webster.com/thesaurus/shift"
       }
+    },
+    "grow up": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/grow-up",
+        "sense": "to grow",
+        "value": "mature, develop"
+      }
     }
   },
   "4": {
