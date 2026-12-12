@@ -2069,6 +2069,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/address",
         "sense": "to handle"
       }
+    },
+    "annotate": {
+      "syn": {
+        "value": "gloss",
+        "sense": "to add notes or comments",
+        "url": "https://www.merriam-webster.com/thesaurus/annotate"
+      }
     }
   }
 }

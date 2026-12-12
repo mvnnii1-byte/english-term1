@@ -5,7 +5,7 @@
     "dictionary": 817,
     "both": 143,
     "empty": 1075,
-    "syn": 730,
+    "syn": 731,
     "ant": 576,
     "family": 839,
     "definitions_added": 21,
@@ -235,7 +235,7 @@
     },
     "20": {
       "cards": 70,
-      "syn": 24,
+      "syn": 25,
       "ant": 19,
       "book": 19,
       "dictionary": 27,
