@@ -1642,6 +1642,50 @@
         "sense": "the amount of work that is expected to be done Students complained about the hea",
         "url": "https://www.merriam-webster.com/thesaurus/workload"
       }
+    },
+    "household": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/household",
+        "value": "family, family circle",
+        "sense": "all the people living in one house"
+      }
+    },
+    "bottle up": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/bottle-up",
+        "value": "repress, hold back, suppress",
+        "sense": "to hide feelings and not express them"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/bottle-up",
+        "value": "express, let out",
+        "sense": "to hide feelings and not express them"
+      }
+    },
+    "calm down": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/calm-down",
+        "value": "settle down, simmer down",
+        "sense": "to become less angry or upset"
+      }
+    },
+    "cut down on": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/cut-down-on",
+        "value": "cut back, reduce",
+        "sense": "to reduce the amount of something"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/cut-down-on",
+        "value": "increase",
+        "sense": "to reduce the amount of something"
+      }
     }
   },
   "5": {
