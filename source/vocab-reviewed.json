@@ -3362,6 +3362,14 @@
         "value": "network",
         "sense": "the system that carries electricity"
       }
+    },
+    "solar farm": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/solar-farm",
+        "value": "solar park",
+        "sense": "a large area of solar panels"
+      }
     }
   },
   "19": {
