@@ -1575,6 +1575,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/linked",
         "sense": "adjective: Dissimilar Words"
       }
+    },
+    "self-image": {
+      "syn": {
+        "value": "self-concept",
+        "sense": "self-concept",
+        "url": "https://www.merriam-webster.com/thesaurus/self-image"
+      }
     }
   },
   "6": {
