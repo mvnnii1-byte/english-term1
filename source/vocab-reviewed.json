@@ -1848,6 +1848,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/in-the-end",
         "sense": "eventually"
       }
+    },
+    "bargain": {
+      "syn": {
+        "value": "deal, steal",
+        "url": "https://www.merriam-webster.com/thesaurus/bargain",
+        "sense": "deal"
+      }
     }
   },
   "17": {
