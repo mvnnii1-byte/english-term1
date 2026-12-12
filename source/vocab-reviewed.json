@@ -2729,6 +2729,14 @@
         "sense": "banner",
         "url": "https://www.merriam-webster.com/thesaurus/slogan"
       }
+    },
+    "advertisement": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/advertisement",
+        "value": "public notice, commercial",
+        "sense": "a public notice that sells something"
+      }
     }
   },
   "15": {
