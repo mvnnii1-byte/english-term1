@@ -1046,5 +1046,56 @@
         "sense": "firm"
       }
     }
+  },
+  "15": {
+    "feature": {
+      "syn": {
+        "value": "characteristic, attribute",
+        "url": "https://www.merriam-webster.com/thesaurus/feature",
+        "sense": "characteristic"
+      }
+    },
+    "data": {
+      "syn": {
+        "value": "information, facts",
+        "url": "https://www.merriam-webster.com/thesaurus/data",
+        "sense": "information"
+      }
+    },
+    "focus": {
+      "syn": {
+        "value": "concentrate",
+        "url": "https://www.merriam-webster.com/thesaurus/focus",
+        "sense": "to concentrate"
+      }
+    },
+    "platform": {
+      "syn": {
+        "value": "medium, outlet",
+        "url": "https://www.merriam-webster.com/thesaurus/platform",
+        "sense": "forum"
+      }
+    },
+    "flaw": {
+      "syn": {
+        "value": "defect, fault",
+        "url": "https://www.merriam-webster.com/thesaurus/flaw",
+        "sense": "defect"
+      }
+    },
+    "turn off": {
+      "syn": {
+        "value": "shut off, deactivate",
+        "url": "https://www.merriam-webster.com/thesaurus/turn-off",
+        "sense": "to shut off"
+      }
+    },
+    "stay": {
+      "ant": {
+        "value": "leave, go",
+        "url": "https://www.merriam-webster.com/thesaurus/stay",
+        "sense": "to remain"
+      }
+    }
   }
 }
