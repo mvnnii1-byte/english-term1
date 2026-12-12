@@ -461,5 +461,18 @@
         "lesson": 3
       }
     }
+  },
+  "15": {
+    "app / application": {
+      "syn": {
+        "values": [
+          "application, software program",
+          ""
+        ],
+        "page": 301,
+        "headword": "app",
+        "lesson": 15
+      }
+    }
   }
 }
