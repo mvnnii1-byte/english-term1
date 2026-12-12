@@ -1382,6 +1382,51 @@
         "sense": "a change in status for the worse",
         "url": "https://www.merriam-webster.com/thesaurus/setback"
       }
+    },
+    "give up": {
+      "syn": {
+        "value": "quit",
+        "sense": "to abandon",
+        "url": "https://www.merriam-webster.com/thesaurus/give-up"
+      },
+      "ant": {
+        "value": "continue",
+        "sense": "to abandon",
+        "url": "https://www.merriam-webster.com/thesaurus/give-up"
+      }
+    },
+    "take up": {
+      "syn": {
+        "value": "adopt, take on",
+        "sense": "to take for one's own use (something originated by another) one cluster of fans ",
+        "url": "https://www.merriam-webster.com/thesaurus/take-up"
+      }
+    },
+    "carry on": {
+      "syn": {
+        "value": "persist, persevere",
+        "sense": "to persist",
+        "url": "https://www.merriam-webster.com/thesaurus/carry-on"
+      },
+      "ant": {
+        "value": "give up, quit",
+        "sense": "to persist",
+        "url": "https://www.merriam-webster.com/thesaurus/carry-on"
+      }
+    },
+    "figure": {
+      "syn": {
+        "value": "number, numeral",
+        "sense": "digit",
+        "url": "https://www.merriam-webster.com/thesaurus/figure"
+      }
+    },
+    "demands": {
+      "syn": {
+        "value": "requirements, needs",
+        "sense": "necessities",
+        "url": "https://www.merriam-webster.com/thesaurus/demands"
+      }
     }
   },
   "5": {
