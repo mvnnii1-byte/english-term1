@@ -3636,6 +3636,18 @@
         ],
         "label_headword": true
       }
+    },
+    "devotion to": {
+      "syn": {
+        "values": [
+          "dedication, commitment, loyalty",
+          "indifference, neglect"
+        ],
+        "page": 196,
+        "headword": "devotion",
+        "lesson": 9,
+        "label_headword": true
+      }
     }
   },
   "17": {
