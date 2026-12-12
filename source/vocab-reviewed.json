@@ -315,5 +315,59 @@
         "sense": "anxious"
       }
     }
+  },
+  "5": {
+    "platform": {
+      "syn": {
+        "value": "medium, outlet",
+        "url": "https://www.merriam-webster.com/thesaurus/platform",
+        "sense": "forum"
+      }
+    },
+    "regarding": {
+      "syn": {
+        "value": "concerning, about",
+        "url": "https://www.merriam-webster.com/thesaurus/regarding",
+        "sense": "concerning"
+      }
+    },
+    "self-esteem": {
+      "syn": {
+        "value": "confidence",
+        "url": "https://www.merriam-webster.com/thesaurus/self-esteem",
+        "sense": "confidence"
+      },
+      "ant": {
+        "value": "insecurity",
+        "url": "https://www.merriam-webster.com/thesaurus/self-esteem",
+        "sense": "confidence"
+      }
+    },
+    "socializing": {
+      "syn": {
+        "value": "mingling, mixing",
+        "url": "https://www.merriam-webster.com/thesaurus/socializing",
+        "sense": "mingling"
+      }
+    },
+    "face-to-face": {
+      "syn": {
+        "value": "personally",
+        "url": "https://www.merriam-webster.com/thesaurus/face-to-face",
+        "sense": "personally"
+      }
+    },
+    "teamwork": {
+      "syn": {
+        "value": "cooperation, collaboration",
+        "url": "https://www.merriam-webster.com/thesaurus/teamwork",
+        "sense": "coordination"
+      },
+      "ant": {
+        "value": "noncooperation",
+        "url": "https://www.merriam-webster.com/thesaurus/teamwork",
+        "sense": "coordination"
+      }
+    }
   }
 }
