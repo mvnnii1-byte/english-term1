@@ -2651,6 +2651,13 @@
         "sense": "blaze",
         "url": "https://www.merriam-webster.com/thesaurus/wildfire"
       }
+    },
+    "coastal": {
+      "syn": {
+        "value": "littoral, nearshore",
+        "sense": "offshore",
+        "url": "https://www.merriam-webster.com/thesaurus/coastal"
+      }
     }
   },
   "18": {
