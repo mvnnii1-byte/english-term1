@@ -2947,6 +2947,14 @@
         "value": "directions, instructions",
         "sense": "instructions for cooking a dish"
       }
+    },
+    "food bank": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/food-bank",
+        "value": "food pantry",
+        "sense": "a charity that gives food to poor people"
+      }
     }
   },
   "14": {
