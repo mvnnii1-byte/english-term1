@@ -784,6 +784,32 @@
           "voluntarily"
         ]
       }
+    },
+    "suffer from": {
+      "wf": {
+        "page": 95,
+        "headword": "suffer",
+        "lesson": 4,
+        "values": [
+          "suffering / sufferer",
+          "",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "depend on": {
+      "wf": {
+        "page": 48,
+        "headword": "depend",
+        "lesson": 2,
+        "values": [
+          "dependence / dependency",
+          "dependent",
+          "dependently"
+        ],
+        "label_headword": true
+      }
     }
   },
   "3": {
