@@ -2810,6 +2810,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/raise",
         "sense": "to increase; to present for discussion"
       }
+    },
+    "result in": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/result-in",
+        "sense": "to cause",
+        "value": "cause, bring about"
+      }
     }
   },
   "20": {
