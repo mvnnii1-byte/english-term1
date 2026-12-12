@@ -1816,6 +1816,18 @@
         "url": "https://www.merriam-webster.com/thesaurus/at-risk",
         "sense": "susceptible"
       }
+    },
+    "reduce": {
+      "syn": {
+        "value": "decrease, lessen",
+        "url": "https://www.merriam-webster.com/thesaurus/reduce",
+        "sense": "make smaller in amount, volume, or extent"
+      },
+      "ant": {
+        "value": "increase",
+        "url": "https://www.merriam-webster.com/thesaurus/reduce",
+        "sense": "make smaller in amount, volume, or extent"
+      }
     }
   },
   "18": {
