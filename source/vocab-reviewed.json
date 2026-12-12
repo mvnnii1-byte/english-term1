@@ -748,6 +748,27 @@
         "sense": "relaxation",
         "url": "https://www.merriam-webster.com/thesaurus/leisure"
       }
+    },
+    "under the weather": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/under-the-weather",
+        "sense": "bad",
+        "value": "sick, ill"
+      }
+    },
+    "consist of": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/consist-of",
+        "sense": "to comprise",
+        "value": "comprise, contain"
+      }
+    },
+    "result in": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/result-in",
+        "sense": "to cause",
+        "value": "cause, bring about"
+      }
     }
   },
   "3": {
