@@ -1930,6 +1930,14 @@
         "sense": "self-concept",
         "url": "https://www.merriam-webster.com/thesaurus/self-image"
       }
+    },
+    "take a break": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/take-a-break",
+        "value": "rest",
+        "sense": "to stop for a short rest"
+      }
     }
   },
   "6": {
