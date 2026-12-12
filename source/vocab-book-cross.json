@@ -4336,6 +4336,71 @@
         "lesson": 9,
         "label_headword": true
       }
+    },
+    "accumulated": {
+      "wf": {
+        "values": [
+          "accumulation",
+          "accumulated / accumulative",
+          ""
+        ],
+        "page": 198,
+        "headword": "accumulate",
+        "lesson": 9,
+        "label_headword": true
+      }
+    },
+    "encoded": {
+      "wf": {
+        "values": [
+          "encoding",
+          "encoded",
+          ""
+        ],
+        "page": 198,
+        "headword": "encode",
+        "lesson": 9,
+        "label_headword": true
+      }
+    },
+    "inscribed": {
+      "wf": {
+        "values": [
+          "inscription",
+          "inscribed",
+          ""
+        ],
+        "page": 198,
+        "headword": "inscribe",
+        "lesson": 9,
+        "label_headword": true
+      }
+    },
+    "achievements": {
+      "wf": {
+        "values": [
+          "achievement",
+          "achievable",
+          ""
+        ],
+        "page": 198,
+        "headword": "achieve",
+        "lesson": 9,
+        "label_headword": true
+      }
+    },
+    "encouraged": {
+      "wf": {
+        "values": [
+          "encouragement",
+          "encouraging",
+          "encouragingly"
+        ],
+        "page": 76,
+        "headword": "encourage",
+        "lesson": 3,
+        "label_headword": true
+      }
     }
   },
   "17": {
