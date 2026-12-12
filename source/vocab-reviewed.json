@@ -2559,6 +2559,13 @@
         "sense": "embracement",
         "url": "https://www.merriam-webster.com/thesaurus/adoption"
       }
+    },
+    "transition": {
+      "syn": {
+        "value": "transformation",
+        "sense": "transformation",
+        "url": "https://www.merriam-webster.com/thesaurus/transition"
+      }
     }
   },
   "19": {
