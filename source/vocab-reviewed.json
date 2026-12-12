@@ -3579,6 +3579,14 @@
         "value": "group, population",
         "sense": "people living in one area"
       }
+    },
+    "rooftop": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/rooftop",
+        "value": "roof",
+        "sense": "the outside top of a building"
+      }
     }
   }
 }
