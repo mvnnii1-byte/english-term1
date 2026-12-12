@@ -2026,6 +2026,42 @@
         "headword": "app",
         "lesson": 15
       }
+    },
+    "focus": {
+      "wf": {
+        "page": 172,
+        "headword": "focus",
+        "lesson": 8,
+        "values": [
+          "focus",
+          "focused",
+          ""
+        ]
+      }
+    },
+    "research": {
+      "wf": {
+        "page": 122,
+        "headword": "research",
+        "lesson": 5,
+        "values": [
+          "research / researcher",
+          "",
+          ""
+        ]
+      }
+    },
+    "significant": {
+      "wf": {
+        "page": 96,
+        "headword": "significant",
+        "lesson": 4,
+        "values": [
+          "significance",
+          "significant",
+          "significantly"
+        ]
+      }
     }
   },
   "18": {
