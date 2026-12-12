@@ -155,5 +155,18 @@
       "adv": "behaviorally",
       "url": "https://www.ldoceonline.com/dictionary/behaviour"
     }
+  },
+  "2": {
+    "processing": {
+      "noun": "process / processor",
+      "adj": "processed",
+      "verb": "process",
+      "url": "https://www.ldoceonline.com/dictionary/process"
+    },
+    "dehydration": {
+      "adj": "dehydrated",
+      "verb": "dehydrate",
+      "url": "https://www.ldoceonline.com/dictionary/dehydrate"
+    }
   }
 }

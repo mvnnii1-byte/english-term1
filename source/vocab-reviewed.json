@@ -722,6 +722,32 @@
         "sense": "food",
         "url": "https://www.merriam-webster.com/thesaurus/diet"
       }
+    },
+    "despite": {
+      "syn": {
+        "value": "in spite of, notwithstanding",
+        "sense": "notwithstanding",
+        "url": "https://www.merriam-webster.com/thesaurus/despite"
+      }
+    },
+    "portion": {
+      "syn": {
+        "value": "share",
+        "sense": "something belonging to, due to, or contributed by an individual member of a grou",
+        "url": "https://www.merriam-webster.com/thesaurus/portion"
+      }
+    },
+    "leisure": {
+      "syn": {
+        "value": "rest",
+        "sense": "relaxation",
+        "url": "https://www.merriam-webster.com/thesaurus/leisure"
+      },
+      "ant": {
+        "value": "work",
+        "sense": "relaxation",
+        "url": "https://www.merriam-webster.com/thesaurus/leisure"
+      }
     }
   },
   "3": {
