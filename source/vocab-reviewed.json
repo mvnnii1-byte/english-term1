@@ -861,6 +861,66 @@
         "value": "person active in physical exercise and sports",
         "sense": "a person who is good at sport"
       }
+    },
+    "curriculum": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/curriculum",
+        "value": "syllabus, course of study",
+        "sense": "the subjects taught in a school"
+      }
+    },
+    "nutrition": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/nutrition",
+        "value": "nourishment",
+        "sense": "the food a body needs to stay healthy"
+      }
+    },
+    "physical activity": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/physical-activity",
+        "value": "exercise, movement",
+        "sense": "exercise and movement that uses the body"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/physical-activity",
+        "value": "inactivity",
+        "sense": "exercise and movement that uses the body"
+      }
+    },
+    "poor": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/poor",
+        "value": "bad",
+        "sense": "bad in quality; having little money"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/poor",
+        "value": "good",
+        "sense": "bad in quality; having little money"
+      }
+    },
+    "due to": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/due-to",
+        "value": "because of, as a result of",
+        "sense": "because of"
+      }
+    },
+    "workout": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/workout",
+        "value": "exercise",
+        "sense": "a session of exercise"
+      }
     }
   },
   "3": {
