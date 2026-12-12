@@ -1269,6 +1269,45 @@
           "safely"
         ]
       }
+    },
+    "believe in": {
+      "wf": {
+        "page": 76,
+        "headword": "believe",
+        "lesson": 3,
+        "values": [
+          "belief",
+          "believable",
+          "believably"
+        ],
+        "label_headword": true
+      }
+    },
+    "depend on": {
+      "wf": {
+        "page": 76,
+        "headword": "depend",
+        "lesson": 3,
+        "values": [
+          "dependence",
+          "dependent",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "blame a for b": {
+      "wf": {
+        "page": 75,
+        "headword": "blame",
+        "lesson": 3,
+        "values": [
+          "blame",
+          "blamed / blameless",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "4": {
