@@ -609,6 +609,53 @@
         "url": "https://www.merriam-webster.com/thesaurus/overcome",
         "sense": "to achieve a victory over"
       }
+    },
+    "adolescent": {
+      "syn": {
+        "value": "teenager, youngster",
+        "url": "https://www.merriam-webster.com/thesaurus/adolescent",
+        "sense": "juvenile"
+      }
+    },
+    "professionals": {
+      "syn": {
+        "value": "specialists",
+        "url": "https://www.merriam-webster.com/thesaurus/professionals",
+        "sense": "specialists"
+      }
+    },
+    "obstacles": {
+      "syn": {
+        "value": "hurdles, barriers, impediments",
+        "url": "https://www.merriam-webster.com/thesaurus/obstacles",
+        "sense": "hurdles"
+      }
+    },
+    "outcomes": {
+      "syn": {
+        "value": "results, consequences, effects",
+        "url": "https://www.merriam-webster.com/thesaurus/outcomes",
+        "sense": "results"
+      }
+    },
+    "entirely": {
+      "syn": {
+        "value": "completely, totally, fully",
+        "url": "https://www.merriam-webster.com/thesaurus/entirely",
+        "sense": "completely"
+      },
+      "ant": {
+        "value": "partly",
+        "url": "https://www.merriam-webster.com/thesaurus/entirely",
+        "sense": "completely"
+      }
+    },
+    "viewpoint": {
+      "syn": {
+        "value": "perspective, outlook, standpoint",
+        "url": "https://www.merriam-webster.com/thesaurus/viewpoint",
+        "sense": "perspective"
+      }
     }
   },
   "4": {
