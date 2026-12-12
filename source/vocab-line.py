@@ -124,7 +124,10 @@ def main():
                 familysource = None
             if forms:
                 value = '; '.join(f'<i>{k}</i> {escape(v)}' for k,v in forms)
-                line = render_field('vxf','family',value,familysource)
+                label = 'family'
+                if familyrow and familyrow.get('label_headword'):
+                    label += ' (' + familyrow['headword'] + ')'
+                line = render_field('vxf',label,value,familysource)
                 (dictionary if familysource else book).append(from_page(line,familyrow) if familyrow else line)
                 stats['family'] += 1
             stats['book'] += bool(book)

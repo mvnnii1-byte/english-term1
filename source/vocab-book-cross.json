@@ -407,6 +407,45 @@
           ""
         ]
       }
+    },
+    "reshape (...) into": {
+      "wf": {
+        "page": 19,
+        "headword": "reshape",
+        "lesson": 1,
+        "values": [
+          "shape",
+          "shaped",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "transform from ... into": {
+      "wf": {
+        "page": 18,
+        "headword": "transform",
+        "lesson": 1,
+        "values": [
+          "transformation",
+          "transformative",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "fail at": {
+      "wf": {
+        "page": 96,
+        "headword": "fail",
+        "lesson": 4,
+        "values": [
+          "failure",
+          "failed",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "2": {
