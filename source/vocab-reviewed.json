@@ -718,5 +718,75 @@
         "sense": "major"
       }
     }
+  },
+  "10": {
+    "aspect": {
+      "syn": {
+        "value": "part, side",
+        "url": "https://www.merriam-webster.com/thesaurus/aspect",
+        "sense": "side"
+      }
+    },
+    "heritage": {
+      "syn": {
+        "value": "tradition, custom",
+        "url": "https://www.merriam-webster.com/thesaurus/heritage",
+        "sense": "tradition"
+      }
+    },
+    "narrative": {
+      "syn": {
+        "value": "story, account",
+        "url": "https://www.merriam-webster.com/thesaurus/narrative",
+        "sense": "story"
+      }
+    },
+    "plateau": {
+      "syn": {
+        "value": "tableland",
+        "url": "https://www.merriam-webster.com/thesaurus/plateau",
+        "sense": "mesa"
+      }
+    },
+    "program": {
+      "syn": {
+        "value": "plan, project",
+        "url": "https://www.merriam-webster.com/thesaurus/program",
+        "sense": "plan"
+      }
+    },
+    "tomb": {
+      "syn": {
+        "value": "grave, sepulchre",
+        "url": "https://www.merriam-webster.com/thesaurus/tomb",
+        "sense": "burial"
+      }
+    },
+    "dynamic": {
+      "syn": {
+        "value": "energetic, lively",
+        "url": "https://www.merriam-webster.com/thesaurus/dynamic",
+        "sense": "energetic"
+      },
+      "ant": {
+        "value": "sluggish",
+        "url": "https://www.merriam-webster.com/thesaurus/dynamic",
+        "sense": "energetic"
+      }
+    },
+    "label": {
+      "syn": {
+        "value": "tag, marker",
+        "url": "https://www.merriam-webster.com/thesaurus/label",
+        "sense": "tag"
+      }
+    },
+    "house": {
+      "syn": {
+        "value": "home, dwelling, residence",
+        "url": "https://www.merriam-webster.com/thesaurus/house",
+        "sense": "residence"
+      }
+    }
   }
 }
