@@ -95,5 +95,225 @@
         "sense": "to establish"
       }
     }
+  },
+  "4": {
+    "adopt": {
+      "syn": {
+        "value": "take up, embrace",
+        "url": "https://www.merriam-webster.com/thesaurus/adopt",
+        "sense": "single sense"
+      },
+      "ant": {
+        "value": "reject",
+        "url": "https://www.merriam-webster.com/thesaurus/adopt",
+        "sense": "single sense"
+      }
+    },
+    "average": {
+      "syn": {
+        "value": "norm, standard",
+        "url": "https://www.merriam-webster.com/thesaurus/average",
+        "sense": "norm"
+      }
+    },
+    "commonly": {
+      "syn": {
+        "value": "usually, generally",
+        "url": "https://www.merriam-webster.com/thesaurus/commonly",
+        "sense": "usually"
+      },
+      "ant": {
+        "value": "uncommonly",
+        "url": "https://www.merriam-webster.com/thesaurus/commonly",
+        "sense": "usually"
+      }
+    },
+    "gather": {
+      "syn": {
+        "value": "collect, accumulate",
+        "url": "https://www.merriam-webster.com/thesaurus/gather",
+        "sense": "to collect"
+      }
+    },
+    "institution": {
+      "syn": {
+        "value": "institute, establishment",
+        "url": "https://www.merriam-webster.com/thesaurus/institution",
+        "sense": "institute"
+      }
+    },
+    "peer": {
+      "syn": {
+        "value": "counterpart, fellow",
+        "url": "https://www.merriam-webster.com/thesaurus/peer",
+        "sense": "equivalent"
+      }
+    },
+    "primary": {
+      "syn": {
+        "value": "main, predominant",
+        "url": "https://www.merriam-webster.com/thesaurus/primary",
+        "sense": "main"
+      },
+      "ant": {
+        "value": "secondary",
+        "url": "https://www.merriam-webster.com/thesaurus/primary",
+        "sense": "main"
+      }
+    },
+    "aspects": {
+      "syn": {
+        "value": "sides, facets",
+        "url": "https://www.merriam-webster.com/thesaurus/aspects",
+        "sense": "phases"
+      }
+    },
+    "data": {
+      "syn": {
+        "value": "information, facts",
+        "url": "https://www.merriam-webster.com/thesaurus/data",
+        "sense": "information"
+      }
+    },
+    "institutions": {
+      "syn": {
+        "value": "institutes, foundations",
+        "url": "https://www.merriam-webster.com/thesaurus/institutions",
+        "sense": "institutes"
+      }
+    },
+    "peers": {
+      "syn": {
+        "value": "counterparts, fellows",
+        "url": "https://www.merriam-webster.com/thesaurus/peers",
+        "sense": "counterparts"
+      }
+    },
+    "approach": {
+      "syn": {
+        "value": "method, strategy, technique",
+        "url": "https://www.merriam-webster.com/thesaurus/approach",
+        "sense": "method"
+      }
+    },
+    "note": {
+      "syn": {
+        "value": "observe",
+        "url": "https://www.merriam-webster.com/thesaurus/note",
+        "sense": "to notice"
+      },
+      "ant": {
+        "value": "ignore",
+        "url": "https://www.merriam-webster.com/thesaurus/note",
+        "sense": "to notice"
+      }
+    },
+    "burnout": {
+      "syn": {
+        "value": "exhaustion, fatigue",
+        "url": "https://www.merriam-webster.com/thesaurus/burnout",
+        "sense": "exhaustion"
+      }
+    },
+    "counselor": {
+      "syn": {
+        "value": "adviser",
+        "url": "https://www.merriam-webster.com/thesaurus/counselor",
+        "sense": "adviser"
+      }
+    },
+    "vent": {
+      "syn": {
+        "value": "express, voice",
+        "url": "https://www.merriam-webster.com/thesaurus/vent",
+        "sense": "to express"
+      },
+      "ant": {
+        "value": "suppress",
+        "url": "https://www.merriam-webster.com/thesaurus/vent",
+        "sense": "to express"
+      }
+    },
+    "overcome": {
+      "syn": {
+        "value": "conquer",
+        "url": "https://www.merriam-webster.com/thesaurus/overcome",
+        "sense": "to defeat"
+      }
+    },
+    "irritable": {
+      "syn": {
+        "value": "irascible, peevish, grumpy",
+        "url": "https://www.merriam-webster.com/thesaurus/irritable",
+        "sense": "fiery"
+      }
+    },
+    "lonely": {
+      "syn": {
+        "value": "lonesome, forlorn",
+        "url": "https://www.merriam-webster.com/thesaurus/lonely",
+        "sense": "lonesome"
+      }
+    },
+    "reassure": {
+      "syn": {
+        "value": "comfort, soothe",
+        "url": "https://www.merriam-webster.com/thesaurus/reassure",
+        "sense": "to assure"
+      },
+      "ant": {
+        "value": "worry",
+        "url": "https://www.merriam-webster.com/thesaurus/reassure",
+        "sense": "to assure"
+      }
+    },
+    "look after": {
+      "syn": {
+        "value": "supervise, oversee",
+        "url": "https://www.merriam-webster.com/thesaurus/look-after",
+        "sense": "watch"
+      },
+      "ant": {
+        "value": "neglect",
+        "url": "https://www.merriam-webster.com/thesaurus/look-after",
+        "sense": "watch"
+      }
+    },
+    "relieve": {
+      "syn": {
+        "value": "alleviate, ease",
+        "url": "https://www.merriam-webster.com/thesaurus/relieve",
+        "sense": "to alleviate"
+      },
+      "ant": {
+        "value": "aggravate",
+        "url": "https://www.merriam-webster.com/thesaurus/relieve",
+        "sense": "to alleviate"
+      }
+    },
+    "stressed out": {
+      "syn": {
+        "value": "stressed",
+        "url": "https://www.merriam-webster.com/thesaurus/stressed-out",
+        "sense": "stressed"
+      },
+      "ant": {
+        "value": "relaxed",
+        "url": "https://www.merriam-webster.com/thesaurus/stressed-out",
+        "sense": "stressed"
+      }
+    },
+    "on edge": {
+      "syn": {
+        "value": "anxious, nervous, uneasy",
+        "url": "https://www.merriam-webster.com/thesaurus/on-edge",
+        "sense": "anxious"
+      },
+      "ant": {
+        "value": "calm, relaxed",
+        "url": "https://www.merriam-webster.com/thesaurus/on-edge",
+        "sense": "anxious"
+      }
+    }
   }
 }
