@@ -1239,6 +1239,193 @@
         "headword": "mindfulness",
         "lesson": 2
       }
+    },
+    "interact": {
+      "wf": {
+        "page": 216,
+        "headword": "interact",
+        "lesson": 10,
+        "values": [
+          "interaction",
+          "interactive",
+          "interactively"
+        ]
+      }
+    },
+    "academic": {
+      "syn": {
+        "page": 154,
+        "headword": "academic",
+        "lesson": 7,
+        "values": [
+          "educational, scholarly, school-related",
+          "practical, non-academic"
+        ]
+      }
+    },
+    "consistent": {
+      "syn": {
+        "page": 154,
+        "headword": "consistent",
+        "lesson": 7,
+        "values": [
+          "steady, regular, reliable",
+          "inconsistent, irregular, changeable"
+        ]
+      },
+      "wf": {
+        "page": 286,
+        "headword": "consistent",
+        "lesson": 14,
+        "values": [
+          "consistency",
+          "consistent",
+          "consistently"
+        ]
+      }
+    },
+    "manage": {
+      "syn": {
+        "page": 246,
+        "headword": "manage",
+        "lesson": 12,
+        "values": [
+          "handle, control, run",
+          "neglect, mismanage"
+        ]
+      }
+    },
+    "participant": {
+      "syn": {
+        "page": 390,
+        "headword": "participant",
+        "lesson": 20,
+        "values": [
+          "attendee, member, contributor",
+          "spectator, observer"
+        ]
+      }
+    },
+    "considerably": {
+      "syn": {
+        "page": 170,
+        "headword": "considerably",
+        "lesson": 8,
+        "values": [
+          "greatly, significantly, substantially",
+          "slightly, hardly, barely"
+        ]
+      }
+    },
+    "overcome": {
+      "syn": {
+        "page": 170,
+        "headword": "overcome",
+        "lesson": 8,
+        "values": [
+          "defeat, conquer, beat, get over",
+          "give in to, surrender to"
+        ]
+      }
+    },
+    "strong": {
+      "wf": {
+        "page": 139,
+        "headword": "strong",
+        "lesson": 6,
+        "values": [
+          "strength",
+          "strong",
+          "strongly"
+        ]
+      }
+    },
+    "pressure": {
+      "syn": {
+        "page": 14,
+        "headword": "pressure",
+        "lesson": 1,
+        "values": [
+          "stress, strain, demand",
+          "relief, ease, freedom"
+        ]
+      }
+    },
+    "relax": {
+      "wf": {
+        "page": 47,
+        "headword": "relax",
+        "lesson": 2,
+        "values": [
+          "relaxation",
+          "relaxed / relaxing",
+          ""
+        ]
+      }
+    },
+    "reduce": {
+      "wf": {
+        "page": 47,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ]
+      },
+      "syn": {
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ]
+      }
+    },
+    "awareness": {
+      "syn": {
+        "page": 265,
+        "headword": "awareness",
+        "lesson": 13,
+        "values": [
+          "knowledge, understanding, recognition",
+          "ignorance, unawareness"
+        ]
+      }
+    },
+    "withdraw": {
+      "syn": {
+        "page": 120,
+        "headword": "withdraw",
+        "lesson": 5,
+        "values": [
+          "pull back, retreat, remove oneself",
+          "join, participate, engage"
+        ]
+      }
+    },
+    "encourage": {
+      "syn": {
+        "page": 72,
+        "headword": "encourage",
+        "lesson": 3,
+        "values": [
+          "promote, support, inspire",
+          "discourage, deter, prevent"
+        ]
+      },
+      "wf": {
+        "page": 76,
+        "headword": "encourage",
+        "lesson": 3,
+        "values": [
+          "encouragement",
+          "encouraging",
+          "encouragingly"
+        ]
+      }
     }
   },
   "5": {
