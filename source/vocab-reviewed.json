@@ -1414,6 +1414,22 @@
         "value": "source",
         "sense": "something useful that people can use"
       }
+    },
+    "conditions": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/conditions",
+        "value": "circumstances, surroundings",
+        "sense": "the situation in which people live or work"
+      }
+    },
+    "framework": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/framework",
+        "value": "structure, schema",
+        "sense": "a set of ideas used to understand something"
+      }
     }
   },
   "4": {
