@@ -2892,6 +2892,84 @@
           ""
         ]
       }
+    },
+    "invest in": {
+      "wf": {
+        "page": 361,
+        "headword": "invest",
+        "lesson": 18,
+        "values": [
+          "investment / investor",
+          "",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "commit to": {
+      "wf": {
+        "page": 361,
+        "headword": "commit",
+        "lesson": 18,
+        "values": [
+          "commitment",
+          "committed",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "adapt to": {
+      "wf": {
+        "page": 344,
+        "headword": "adapt",
+        "lesson": 17,
+        "values": [
+          "adaptation",
+          "adaptable",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "convert ... into": {
+      "wf": {
+        "page": 361,
+        "headword": "convert",
+        "lesson": 18,
+        "values": [
+          "conversion",
+          "convertible",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "depend on": {
+      "wf": {
+        "page": 76,
+        "headword": "depend",
+        "lesson": 3,
+        "values": [
+          "dependence",
+          "dependent",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "advocate for": {
+      "wf": {
+        "page": 392,
+        "headword": "advocate",
+        "lesson": 20,
+        "values": [
+          "advocate / advocacy",
+          "",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "19": {
