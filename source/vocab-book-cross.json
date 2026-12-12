@@ -1936,5 +1936,29 @@
         ]
       }
     }
+  },
+  "8": {
+    "genuinely": {
+      "syn": {
+        "page": 154,
+        "headword": "genuinely",
+        "lesson": 7,
+        "values": [
+          "truly, sincerely, honestly",
+          "falsely, insincerely"
+        ]
+      }
+    },
+    "persuade": {
+      "syn": {
+        "page": 15,
+        "headword": "persuade",
+        "lesson": 1,
+        "values": [
+          "convince, win over, influence",
+          "dissuade, discourage, put off"
+        ]
+      }
+    }
   }
 }
