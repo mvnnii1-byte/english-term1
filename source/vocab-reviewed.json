@@ -2398,6 +2398,22 @@
         "value": "stay even with",
         "sense": "to stay at the same level as others"
       }
+    },
+    "take a break": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/take-a-break",
+        "value": "rest",
+        "sense": "to stop for a short rest to stop trying"
+      }
+    },
+    "shade": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/thesaurus/shade",
+        "value": "shadow",
+        "sense": "a place protected from the sun"
+      }
     }
   },
   "9": {
