@@ -1910,6 +1910,18 @@
         "url": "https://www.merriam-webster.com/thesaurus/give-up",
         "sense": "to abandon"
       }
+    },
+    "leisure": {
+      "syn": {
+        "value": "rest",
+        "sense": "relaxation",
+        "url": "https://www.merriam-webster.com/thesaurus/leisure"
+      },
+      "ant": {
+        "value": "work",
+        "sense": "relaxation",
+        "url": "https://www.merriam-webster.com/thesaurus/leisure"
+      }
     }
   },
   "9": {
