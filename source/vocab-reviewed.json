@@ -2526,6 +2526,28 @@
         "value": "shadow",
         "sense": "a place protected from the sun"
       }
+    },
+    "call it a day": {
+      "syn": {
+        "value": "stop",
+        "sense": "يكتفي بما أنجز اليوم | call it a day ▶ Known يكتفي بما أنجز اليوم From the lesson text",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/call-it-a-day"
+      },
+      "ant": {
+        "value": "continue",
+        "sense": "يكتفي بما أنجز اليوم | call it a day ▶ Known يكتفي بما أنجز اليوم From the lesson text",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/call-it-a-day"
+      }
+    },
+    "catch your breath": {
+      "syn": {
+        "value": "get your breath, get your breath back",
+        "sense": "يلتقط أنفاسه | catch your breath ▶ Known يلتقط أنفاسه From the lesson text",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/dictionary/english/catch-your-breath"
+      }
     }
   },
   "9": {
