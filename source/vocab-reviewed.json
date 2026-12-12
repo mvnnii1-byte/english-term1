@@ -328,6 +328,231 @@
         "url": "https://www.merriam-webster.com/thesaurus/demonstrate",
         "sense": "to establish"
       }
+    },
+    "attribute": {
+      "syn": {
+        "value": "ascribe",
+        "url": "https://www.merriam-webster.com/thesaurus/attribute",
+        "sense": "to ascribe"
+      }
+    },
+    "brand": {
+      "syn": {
+        "value": "trademark, brand name",
+        "url": "https://www.merriam-webster.com/thesaurus/brand",
+        "sense": "trademark"
+      }
+    },
+    "campaign": {
+      "syn": {
+        "value": "movement, initiative",
+        "url": "https://www.merriam-webster.com/thesaurus/campaign",
+        "sense": "movement"
+      }
+    },
+    "capacity": {
+      "syn": {
+        "value": "ability, capability",
+        "url": "https://www.merriam-webster.com/thesaurus/capacity",
+        "sense": "ability"
+      },
+      "ant": {
+        "value": "inability",
+        "url": "https://www.merriam-webster.com/thesaurus/capacity",
+        "sense": "ability"
+      }
+    },
+    "exert": {
+      "syn": {
+        "value": "apply, wield, exercise",
+        "url": "https://www.merriam-webster.com/thesaurus/exert",
+        "sense": "single sense"
+      }
+    },
+    "facility": {
+      "syn": {
+        "value": "building, complex",
+        "url": "https://www.merriam-webster.com/thesaurus/facility",
+        "sense": "institution"
+      }
+    },
+    "factor": {
+      "syn": {
+        "value": "element, component",
+        "url": "https://www.merriam-webster.com/thesaurus/factor",
+        "sense": "component"
+      }
+    },
+    "genuine": {
+      "syn": {
+        "value": "authentic, real",
+        "url": "https://www.merriam-webster.com/thesaurus/genuine",
+        "sense": "authentic"
+      },
+      "ant": {
+        "value": "fake, false",
+        "url": "https://www.merriam-webster.com/thesaurus/genuine",
+        "sense": "authentic"
+      }
+    },
+    "neighborhood": {
+      "syn": {
+        "value": "district, area",
+        "url": "https://www.merriam-webster.com/thesaurus/neighborhood",
+        "sense": "district"
+      }
+    },
+    "outcome": {
+      "syn": {
+        "value": "result, consequence",
+        "url": "https://www.merriam-webster.com/thesaurus/outcome",
+        "sense": "result"
+      }
+    },
+    "policy": {
+      "syn": {
+        "value": "strategy, program",
+        "url": "https://www.merriam-webster.com/thesaurus/policy",
+        "sense": "procedure"
+      }
+    },
+    "proponent": {
+      "syn": {
+        "value": "advocate, supporter",
+        "url": "https://www.merriam-webster.com/thesaurus/proponent",
+        "sense": "advocate"
+      },
+      "ant": {
+        "value": "opponent",
+        "url": "https://www.merriam-webster.com/thesaurus/proponent",
+        "sense": "advocate"
+      }
+    },
+    "struggle": {
+      "syn": {
+        "value": "strive, endeavor",
+        "url": "https://www.merriam-webster.com/thesaurus/struggle",
+        "sense": "to strive"
+      }
+    },
+    "willpower": {
+      "syn": {
+        "value": "restraint, determination",
+        "url": "https://www.merriam-webster.com/thesaurus/willpower",
+        "sense": "restraint"
+      }
+    },
+    "advocates": {
+      "syn": {
+        "value": "proponents, supporters",
+        "url": "https://www.merriam-webster.com/thesaurus/advocates",
+        "sense": "proponents"
+      },
+      "ant": {
+        "value": "opponents",
+        "url": "https://www.merriam-webster.com/thesaurus/advocates",
+        "sense": "proponents"
+      }
+    },
+    "factors": {
+      "syn": {
+        "value": "components, elements",
+        "url": "https://www.merriam-webster.com/thesaurus/factors",
+        "sense": "components"
+      }
+    },
+    "possess": {
+      "syn": {
+        "value": "have, own",
+        "url": "https://www.merriam-webster.com/thesaurus/possess",
+        "sense": "to have"
+      },
+      "ant": {
+        "value": "lack",
+        "url": "https://www.merriam-webster.com/thesaurus/possess",
+        "sense": "to have"
+      }
+    },
+    "failures": {
+      "syn": {
+        "value": "defeats, setbacks",
+        "url": "https://www.merriam-webster.com/thesaurus/failures",
+        "sense": "defeats"
+      },
+      "ant": {
+        "value": "successes",
+        "url": "https://www.merriam-webster.com/thesaurus/failures",
+        "sense": "defeats"
+      }
+    },
+    "income": {
+      "syn": {
+        "value": "earnings",
+        "url": "https://www.merriam-webster.com/thesaurus/income",
+        "sense": "revenue"
+      }
+    },
+    "profound": {
+      "syn": {
+        "value": "intense, deep",
+        "url": "https://www.merriam-webster.com/thesaurus/profound",
+        "sense": "intense"
+      },
+      "ant": {
+        "value": "weak",
+        "url": "https://www.merriam-webster.com/thesaurus/profound",
+        "sense": "intense"
+      }
+    },
+    "independent": {
+      "syn": {
+        "value": "autonomous",
+        "url": "https://www.merriam-webster.com/thesaurus/independent",
+        "sense": "autonomous"
+      },
+      "ant": {
+        "value": "dependent",
+        "url": "https://www.merriam-webster.com/thesaurus/independent",
+        "sense": "autonomous"
+      }
+    },
+    "proponents": {
+      "syn": {
+        "value": "advocates, supporters",
+        "url": "https://www.merriam-webster.com/thesaurus/proponents",
+        "sense": "advocates"
+      },
+      "ant": {
+        "value": "opponents",
+        "url": "https://www.merriam-webster.com/thesaurus/proponents",
+        "sense": "advocates"
+      }
+    },
+    "benefits": {
+      "syn": {
+        "value": "advantages",
+        "url": "https://www.merriam-webster.com/thesaurus/benefits",
+        "sense": "advantages"
+      },
+      "ant": {
+        "value": "disadvantages, drawbacks",
+        "url": "https://www.merriam-webster.com/thesaurus/benefits",
+        "sense": "advantages"
+      }
+    },
+    "measures": {
+      "syn": {
+        "value": "means, steps",
+        "url": "https://www.merriam-webster.com/thesaurus/measures",
+        "sense": "means"
+      }
+    },
+    "case": {
+      "syn": {
+        "value": "example, instance",
+        "url": "https://www.merriam-webster.com/thesaurus/case",
+        "sense": "example"
+      }
     }
   },
   "4": {
