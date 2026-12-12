@@ -497,5 +497,18 @@
         "lesson": 20
       }
     }
+  },
+  "19": {
+    "raise awareness": {
+      "syn": {
+        "values": [
+          "inform, educate, publicise",
+          "ignore, hide"
+        ],
+        "page": 73,
+        "headword": "raise awareness",
+        "lesson": 3
+      }
+    }
   }
 }
