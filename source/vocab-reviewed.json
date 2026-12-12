@@ -3505,6 +3505,22 @@
         "value": "unavailable",
         "sense": "available in the shop"
       }
+    },
+    "wait for": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/wait-for",
+        "value": "await",
+        "sense": "wait for ▶ Known ‫ينتظر‬ From the lesson text wait for"
+      }
+    },
+    "work together": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/work-together",
+        "value": "cooperate, collaborate",
+        "sense": "work together ▶ Known يعملون معًا From the lesson text work together"
+      }
     }
   },
   "17": {
