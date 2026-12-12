@@ -1002,5 +1002,49 @@
         "sense": "provisions"
       }
     }
+  },
+  "14": {
+    "logo": {
+      "syn": {
+        "value": "symbol, emblem",
+        "url": "https://www.merriam-webster.com/thesaurus/logo",
+        "sense": "emblem"
+      }
+    },
+    "cartoon": {
+      "syn": {
+        "value": "comic, animation",
+        "url": "https://www.merriam-webster.com/thesaurus/cartoon",
+        "sense": "strip"
+      }
+    },
+    "device": {
+      "syn": {
+        "value": "instrument, gadget, apparatus",
+        "url": "https://www.merriam-webster.com/thesaurus/device",
+        "sense": "tool"
+      }
+    },
+    "trend": {
+      "syn": {
+        "value": "vogue, style",
+        "url": "https://www.merriam-webster.com/thesaurus/trend",
+        "sense": "craze"
+      }
+    },
+    "sell": {
+      "syn": {
+        "value": "market, retail",
+        "url": "https://www.merriam-webster.com/thesaurus/sell",
+        "sense": "to market"
+      }
+    },
+    "company": {
+      "syn": {
+        "value": "firm, business, corporation",
+        "url": "https://www.merriam-webster.com/thesaurus/company",
+        "sense": "firm"
+      }
+    }
   }
 }
