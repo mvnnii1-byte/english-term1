@@ -1,0 +1,2512 @@
+{
+  "abandon": {
+    "adj": "abandoned",
+    "noun": "abandonment",
+    "url": "https://www.ldoceonline.com/dictionary/abandon"
+  },
+  "ability": {
+    "adj": "able / unable / disabled",
+    "adv": "ably",
+    "noun": "inability / disability",
+    "url": "https://www.ldoceonline.com/dictionary/ability",
+    "verb": "enable / disable"
+  },
+  "academic": {
+    "adj": "unacademic",
+    "adv": "academically",
+    "noun": "academy / academia / academe",
+    "url": "https://www.ldoceonline.com/dictionary/academic"
+  },
+  "accessible": {
+    "adj": "inaccessible",
+    "adv": "accessibly / inaccessibly",
+    "noun": "access / accessibility / inaccessibility",
+    "url": "https://www.ldoceonline.com/dictionary/accessible",
+    "verb": "access"
+  },
+  "accuracy": {
+    "adj": "accurate / inaccurate",
+    "adv": "accurately / inaccurately",
+    "noun": "inaccuracy",
+    "url": "https://www.ldoceonline.com/dictionary/accuracy"
+  },
+  "accurate": {
+    "adj": "inaccurate",
+    "adv": "accurately / inaccurately",
+    "noun": "accuracy / inaccuracy",
+    "url": "https://www.ldoceonline.com/dictionary/accurate"
+  },
+  "achievement": {
+    "adj": "achievable",
+    "noun": "achiever / underachiever / overachiever",
+    "url": "https://www.ldoceonline.com/dictionary/achievement",
+    "verb": "achieve / underachieve / overachieve"
+  },
+  "action": {
+    "adj": "acting / active / inactive",
+    "adv": "actively",
+    "noun": "act / inaction / activity",
+    "url": "https://www.ldoceonline.com/dictionary/action",
+    "verb": "act / overact"
+  },
+  "active": {
+    "adj": "acting / inactive",
+    "adv": "actively",
+    "noun": "act / action / inaction",
+    "url": "https://www.ldoceonline.com/dictionary/active",
+    "verb": "act / overact"
+  },
+  "activity": {
+    "adj": "acting / active / inactive",
+    "adv": "actively",
+    "noun": "act / action / inaction",
+    "url": "https://www.ldoceonline.com/dictionary/activity",
+    "verb": "act / overact"
+  },
+  "adapt": {
+    "adj": "adaptable / adapted",
+    "noun": "adaptability / adaptation / adapter",
+    "url": "https://www.ldoceonline.com/dictionary/adapt"
+  },
+  "adaptation": {
+    "adj": "adaptable / adapted",
+    "noun": "adaptability / adapter / adaptor",
+    "url": "https://www.ldoceonline.com/dictionary/adaptation",
+    "verb": "adapt"
+  },
+  "advice": {
+    "adj": "advisable / inadvisable / advisory",
+    "adv": "advisedly",
+    "noun": "adviser / advisor / advisability",
+    "url": "https://www.ldoceonline.com/dictionary/advice",
+    "verb": "advise"
+  },
+  "advise": {
+    "adj": "advisable / inadvisable / advisory",
+    "adv": "advisedly",
+    "noun": "advice / adviser / advisor",
+    "url": "https://www.ldoceonline.com/dictionary/advise"
+  },
+  "advocacy": {
+    "noun": "advocate",
+    "url": "https://www.ldoceonline.com/dictionary/advocacy",
+    "verb": "advocate"
+  },
+  "advocate": {
+    "noun": "advocacy",
+    "url": "https://www.ldoceonline.com/dictionary/advocate"
+  },
+  "aim": {
+    "adj": "aimless",
+    "adv": "aimlessly",
+    "noun": "aimlessness",
+    "url": "https://www.ldoceonline.com/dictionary/aim"
+  },
+  "analyze": {
+    "adj": "analytical",
+    "noun": "analysis / analyst",
+    "url": "https://www.ldoceonline.com/dictionary/analyze"
+  },
+  "annual": {
+    "adv": "annually",
+    "url": "https://www.ldoceonline.com/dictionary/annual"
+  },
+  "appearance": {
+    "noun": "disappearance / reappearance",
+    "url": "https://www.ldoceonline.com/dictionary/appearance",
+    "verb": "appear / disappear / reappear"
+  },
+  "approval": {
+    "adj": "approving / disapproving / approved",
+    "adv": "approvingly / disapprovingly",
+    "noun": "disapproval",
+    "url": "https://www.ldoceonline.com/dictionary/approval",
+    "verb": "approve / disapprove"
+  },
+  "approximately": {
+    "adj": "approximate",
+    "noun": "approximation",
+    "url": "https://www.ldoceonline.com/dictionary/approximately",
+    "verb": "approximate"
+  },
+  "ashamed": {
+    "adj": "unashamed / shameful / shameless",
+    "adv": "shamefully / shamelessly",
+    "noun": "shame / shamefulness / shamelessness",
+    "url": "https://www.ldoceonline.com/dictionary/ashamed",
+    "verb": "shame"
+  },
+  "attend": {
+    "adj": "attentive / inattentive",
+    "adv": "attentively / inattentively",
+    "noun": "attention / attendant / attentiveness",
+    "url": "https://www.ldoceonline.com/dictionary/attend"
+  },
+  "attention": {
+    "adj": "attentive / inattentive",
+    "adv": "attentively / inattentively",
+    "noun": "attendant / attentiveness / inattentiveness",
+    "url": "https://www.ldoceonline.com/dictionary/attention",
+    "verb": "attend"
+  },
+  "attractive": {
+    "adj": "unattractive",
+    "adv": "attractively",
+    "noun": "attraction / attractiveness",
+    "url": "https://www.ldoceonline.com/dictionary/attractive",
+    "verb": "attract"
+  },
+  "authority": {
+    "adj": "authoritarian / authoritative / authorized",
+    "adv": "authoritatively",
+    "noun": "authorization / authoritarian / authoritarianism",
+    "url": "https://www.ldoceonline.com/dictionary/authority",
+    "verb": "authorize"
+  },
+  "availability": {
+    "adj": "available / unavailable",
+    "url": "https://www.ldoceonline.com/dictionary/availability"
+  },
+  "available": {
+    "adj": "unavailable",
+    "noun": "availability",
+    "url": "https://www.ldoceonline.com/dictionary/available"
+  },
+  "awareness": {
+    "adj": "aware / unaware",
+    "url": "https://www.ldoceonline.com/dictionary/awareness"
+  },
+  "basically": {
+    "adj": "baseless / basic / based",
+    "noun": "base / the / basics",
+    "url": "https://www.ldoceonline.com/dictionary/basically",
+    "verb": "base"
+  },
+  "bear": {
+    "adj": "bearable / unbearable",
+    "adv": "bearably / unbearably",
+    "noun": "bearer",
+    "url": "https://www.ldoceonline.com/dictionary/bear"
+  },
+  "begin": {
+    "noun": "beginner / beginning",
+    "url": "https://www.ldoceonline.com/dictionary/begin"
+  },
+  "behaviour": {
+    "url": "https://www.ldoceonline.com/dictionary/behaviour",
+    "verb": "behave / misbehave"
+  },
+  "belief": {
+    "adj": "believable / unbelievable / disbelieving",
+    "adv": "unbelievably",
+    "noun": "disbelief / believer",
+    "url": "https://www.ldoceonline.com/dictionary/belief",
+    "verb": "believe / disbelieve"
+  },
+  "beneficial": {
+    "adv": "beneficially",
+    "noun": "benefit / beneficiary",
+    "url": "https://www.ldoceonline.com/dictionary/beneficial",
+    "verb": "benefit"
+  },
+  "biased": {
+    "adj": "unbiased",
+    "noun": "bias",
+    "url": "https://www.ldoceonline.com/dictionary/biased",
+    "verb": "bias"
+  },
+  "breathing": {
+    "adj": "breathless / breathy",
+    "adv": "breathlessly",
+    "noun": "breath / breather",
+    "url": "https://www.ldoceonline.com/dictionary/breathing",
+    "verb": "breathe"
+  },
+  "build": {
+    "adj": "built",
+    "noun": "builder / building",
+    "url": "https://www.ldoceonline.com/dictionary/build",
+    "verb": "rebuild"
+  },
+  "burn": {
+    "adj": "burning / burnt",
+    "adv": "burning",
+    "noun": "burner",
+    "url": "https://www.ldoceonline.com/dictionary/burn"
+  },
+  "calm": {
+    "adv": "calmly",
+    "noun": "calmness",
+    "url": "https://www.ldoceonline.com/dictionary/calm"
+  },
+  "capable": {
+    "adj": "incapable",
+    "adv": "capably",
+    "noun": "capability / incapability",
+    "url": "https://www.ldoceonline.com/dictionary/capable"
+  },
+  "celebrity": {
+    "adj": "celebrated / celebratory",
+    "noun": "celebration",
+    "url": "https://www.ldoceonline.com/dictionary/celebrity",
+    "verb": "celebrate"
+  },
+  "central": {
+    "adj": "centralized / decentralized / centrist",
+    "adv": "centrally",
+    "noun": "centralization / decentralization / centralism",
+    "url": "https://www.ldoceonline.com/dictionary/central",
+    "verb": "centralize / decentralize"
+  },
+  "challenge": {
+    "adj": "challenging / challenged / unchallenged",
+    "adv": "challengingly",
+    "noun": "challenger",
+    "url": "https://www.ldoceonline.com/dictionary/challenge"
+  },
+  "change": {
+    "adj": "changeable / interchangeable / changed",
+    "adv": "interchangeably",
+    "noun": "interchange / interchangeability",
+    "url": "https://www.ldoceonline.com/dictionary/change",
+    "verb": "interchange"
+  },
+  "chemical": {
+    "adv": "chemically",
+    "noun": "chemist / chemistry",
+    "url": "https://www.ldoceonline.com/dictionary/chemical"
+  },
+  "clarify": {
+    "adj": "clear / unclear",
+    "adv": "clear / clearly",
+    "noun": "clarity / clearance / clearing",
+    "url": "https://www.ldoceonline.com/dictionary/clarify",
+    "verb": "clear"
+  },
+  "closing": {
+    "adj": "closed",
+    "noun": "close / closure",
+    "url": "https://www.ldoceonline.com/dictionary/closing",
+    "verb": "close"
+  },
+  "collection": {
+    "adj": "collected / collective / collectable",
+    "adv": "collectively",
+    "noun": "collector / collective / collectable",
+    "url": "https://www.ldoceonline.com/dictionary/collection",
+    "verb": "collect / collectivize"
+  },
+  "collective": {
+    "adj": "collected / collectable / collectible",
+    "adv": "collectively",
+    "noun": "collection / collector / collectable",
+    "url": "https://www.ldoceonline.com/dictionary/collective",
+    "verb": "collect / collectivize"
+  },
+  "comment": {
+    "noun": "commentary",
+    "url": "https://www.ldoceonline.com/dictionary/comment"
+  },
+  "commitment": {
+    "adj": "noncommital / committed / uncommitted",
+    "url": "https://www.ldoceonline.com/dictionary/commitment",
+    "verb": "commit"
+  },
+  "communication": {
+    "adj": "communicative / uncommunicative",
+    "noun": "communicator",
+    "url": "https://www.ldoceonline.com/dictionary/communication",
+    "verb": "communicate"
+  },
+  "compare": {
+    "adj": "comparable / incomparable / comparative",
+    "adv": "comparatively / comparably",
+    "noun": "comparison / comparability / the",
+    "url": "https://www.ldoceonline.com/dictionary/compare"
+  },
+  "comparison": {
+    "adj": "comparable / incomparable / comparative",
+    "adv": "comparatively / comparably",
+    "noun": "comparability / the / comparative",
+    "url": "https://www.ldoceonline.com/dictionary/comparison",
+    "verb": "compare"
+  },
+  "competitive": {
+    "adj": "uncompetitive / competing",
+    "adv": "competitively",
+    "noun": "competition / competitor / competitiveness",
+    "url": "https://www.ldoceonline.com/dictionary/competitive",
+    "verb": "compete"
+  },
+  "competitiveness": {
+    "adj": "competitive / uncompetitive / competing",
+    "adv": "competitively",
+    "noun": "competition / competitor",
+    "url": "https://www.ldoceonline.com/dictionary/competitiveness",
+    "verb": "compete"
+  },
+  "complex": {
+    "noun": "complexity",
+    "url": "https://www.ldoceonline.com/dictionary/complex"
+  },
+  "concentration": {
+    "adj": "concentrated",
+    "url": "https://www.ldoceonline.com/dictionary/concentration",
+    "verb": "concentrate"
+  },
+  "concept": {
+    "adj": "conceptual",
+    "adv": "conceptually",
+    "noun": "conceptualization",
+    "url": "https://www.ldoceonline.com/dictionary/concept",
+    "verb": "conceptualize"
+  },
+  "concerned": {
+    "adj": "unconcerned",
+    "noun": "concern",
+    "url": "https://www.ldoceonline.com/dictionary/concerned",
+    "verb": "concern"
+  },
+  "confide": {
+    "adj": "confident / confidential",
+    "adv": "confidently / confidentially",
+    "noun": "confidence / confidant / confidentiality",
+    "url": "https://www.ldoceonline.com/dictionary/confide"
+  },
+  "confidence": {
+    "adj": "confident / confidential",
+    "adv": "confidently / confidentially",
+    "noun": "confidant / confidentiality",
+    "url": "https://www.ldoceonline.com/dictionary/confidence",
+    "verb": "confide"
+  },
+  "confident": {
+    "adj": "confidential",
+    "adv": "confidently / confidentially",
+    "noun": "confidence / confidant / confidentiality",
+    "url": "https://www.ldoceonline.com/dictionary/confident",
+    "verb": "confide"
+  },
+  "confusion": {
+    "adj": "confused / confusing",
+    "adv": "confusedly / confusingly",
+    "url": "https://www.ldoceonline.com/dictionary/confusion",
+    "verb": "confuse"
+  },
+  "connected": {
+    "adj": "disconnected / unconnected",
+    "noun": "connection / connectedness / connector",
+    "url": "https://www.ldoceonline.com/dictionary/connected",
+    "verb": "connect / disconnect"
+  },
+  "conscious": {
+    "adj": "unconscious / subconscious",
+    "adv": "subconsciously / consciously / unconsciously",
+    "noun": "subconscious / unconscious / consciousness",
+    "url": "https://www.ldoceonline.com/dictionary/conscious"
+  },
+  "consequence": {
+    "adj": "consequent / consequential / inconsequential",
+    "adv": "consequently / inconsequentially",
+    "url": "https://www.ldoceonline.com/dictionary/consequence"
+  },
+  "consequently": {
+    "adj": "consequent / consequential / inconsequential",
+    "adv": "inconsequentially",
+    "noun": "consequence",
+    "url": "https://www.ldoceonline.com/dictionary/consequently"
+  },
+  "consider": {
+    "adj": "considerable / inconsiderable / considerate",
+    "adv": "considerably / considerately / inconsiderately",
+    "noun": "consideration / reconsideration",
+    "url": "https://www.ldoceonline.com/dictionary/consider",
+    "verb": "reconsider"
+  },
+  "considerable": {
+    "adj": "inconsiderable / considerate / inconsiderate",
+    "adv": "considerably / considerately / inconsiderately",
+    "noun": "consideration / reconsideration",
+    "url": "https://www.ldoceonline.com/dictionary/considerable",
+    "verb": "consider / reconsider"
+  },
+  "considerably": {
+    "adj": "considerable / inconsiderable / considerate",
+    "adv": "considerately / inconsiderately",
+    "noun": "consideration / reconsideration",
+    "url": "https://www.ldoceonline.com/dictionary/considerably",
+    "verb": "consider / reconsider"
+  },
+  "construction": {
+    "noun": "reconstruction / constructor / construct",
+    "url": "https://www.ldoceonline.com/dictionary/construction",
+    "verb": "construct / reconstruct"
+  },
+  "consume": {
+    "noun": "consumption / consumer",
+    "url": "https://www.ldoceonline.com/dictionary/consume"
+  },
+  "consumer": {
+    "noun": "consumption",
+    "url": "https://www.ldoceonline.com/dictionary/consumer",
+    "verb": "consume"
+  },
+  "consumption": {
+    "noun": "consumer",
+    "url": "https://www.ldoceonline.com/dictionary/consumption",
+    "verb": "consume"
+  },
+  "context": {
+    "adj": "contextual",
+    "adv": "contextually",
+    "url": "https://www.ldoceonline.com/dictionary/context",
+    "verb": "contextualize"
+  },
+  "continuity": {
+    "adj": "continual / continued / discontinued",
+    "adv": "continually / continuously",
+    "noun": "continuation / discontinuation / discontinuity",
+    "url": "https://www.ldoceonline.com/dictionary/continuity",
+    "verb": "continue / discontinue"
+  },
+  "contrast": {
+    "adj": "contrasting",
+    "url": "https://www.ldoceonline.com/dictionary/contrast"
+  },
+  "control": {
+    "adj": "controlling / controllable / uncontrollable",
+    "adv": "uncontrollably",
+    "noun": "controller",
+    "url": "https://www.ldoceonline.com/dictionary/control"
+  },
+  "convincing": {
+    "adj": "convinced / unconvinced / unconvincing",
+    "adv": "convincingly / unconvincingly",
+    "url": "https://www.ldoceonline.com/dictionary/convincing",
+    "verb": "convince"
+  },
+  "coordination": {
+    "adj": "coordinated / uncoordinated",
+    "noun": "coordinator",
+    "url": "https://www.ldoceonline.com/dictionary/coordination",
+    "verb": "coordinate"
+  },
+  "coordinator": {
+    "adj": "coordinated / uncoordinated",
+    "noun": "coordination",
+    "url": "https://www.ldoceonline.com/dictionary/coordinator",
+    "verb": "coordinate"
+  },
+  "correction": {
+    "adj": "correct / incorrect / corrective",
+    "adv": "correctly / incorrectly",
+    "noun": "correctness / corrective",
+    "url": "https://www.ldoceonline.com/dictionary/correction",
+    "verb": "correct"
+  },
+  "countless": {
+    "adj": "countable / uncountable",
+    "noun": "count / recount / counter",
+    "url": "https://www.ldoceonline.com/dictionary/countless",
+    "verb": "count / recount"
+  },
+  "create": {
+    "adj": "creative / uncreative",
+    "adv": "creatively",
+    "noun": "creation / creativity / creator",
+    "url": "https://www.ldoceonline.com/dictionary/create",
+    "verb": "recreate"
+  },
+  "creative": {
+    "adj": "uncreative",
+    "adv": "creatively",
+    "noun": "creation / creativity / creator",
+    "url": "https://www.ldoceonline.com/dictionary/creative",
+    "verb": "create / recreate"
+  },
+  "creator": {
+    "adj": "creative / uncreative",
+    "adv": "creatively",
+    "noun": "creation / creativity / creativeness",
+    "url": "https://www.ldoceonline.com/dictionary/creator",
+    "verb": "create / recreate"
+  },
+  "criticize": {
+    "adj": "critical / uncritical",
+    "adv": "critically / uncritically",
+    "noun": "critic / criticism",
+    "url": "https://www.ldoceonline.com/dictionary/criticize"
+  },
+  "cultural": {
+    "adj": "cultured",
+    "adv": "culturally",
+    "noun": "culture / subculture",
+    "url": "https://www.ldoceonline.com/dictionary/cultural"
+  },
+  "cut": {
+    "adj": "cutting",
+    "noun": "cutting / cutter",
+    "url": "https://www.ldoceonline.com/dictionary/cut",
+    "verb": "undercut"
+  },
+  "damage": {
+    "adj": "damaging",
+    "noun": "damages",
+    "url": "https://www.ldoceonline.com/dictionary/damage"
+  },
+  "decision": {
+    "adj": "decided / undecided / decisive",
+    "adv": "decidedly / decisively / indecisively",
+    "noun": "indecision",
+    "url": "https://www.ldoceonline.com/dictionary/decision",
+    "verb": "decide"
+  },
+  "decisive": {
+    "adj": "decided / undecided / indecisive",
+    "adv": "decidedly / decisively / indecisively",
+    "noun": "decision / indecision",
+    "url": "https://www.ldoceonline.com/dictionary/decisive",
+    "verb": "decide"
+  },
+  "demand": {
+    "adj": "demanding / undemanding",
+    "noun": "demands",
+    "url": "https://www.ldoceonline.com/dictionary/demand"
+  },
+  "demonstrate": {
+    "adj": "demonstrable / demonstrative",
+    "adv": "demonstrably / demonstratively",
+    "noun": "demonstration / demonstrator",
+    "url": "https://www.ldoceonline.com/dictionary/demonstrate"
+  },
+  "depression": {
+    "adj": "depressed / depressing / depressant",
+    "adv": "depressingly",
+    "noun": "depressant / depressive",
+    "url": "https://www.ldoceonline.com/dictionary/depression",
+    "verb": "depress"
+  },
+  "depth": {
+    "adj": "deep / deepening",
+    "adv": "deeply",
+    "noun": "deep",
+    "url": "https://www.ldoceonline.com/dictionary/depth",
+    "verb": "deepen"
+  },
+  "describe": {
+    "adj": "describable / indescribable / nondescript",
+    "adv": "descriptively",
+    "noun": "description",
+    "url": "https://www.ldoceonline.com/dictionary/describe"
+  },
+  "design": {
+    "noun": "designer",
+    "url": "https://www.ldoceonline.com/dictionary/design"
+  },
+  "designer": {
+    "noun": "design",
+    "url": "https://www.ldoceonline.com/dictionary/designer",
+    "verb": "design"
+  },
+  "desirable": {
+    "adj": "undesirable / desired / undesired",
+    "adv": "desirably",
+    "noun": "desirability / desire",
+    "url": "https://www.ldoceonline.com/dictionary/desirable",
+    "verb": "desire"
+  },
+  "determination": {
+    "adj": "determined / indeterminate / predetermined",
+    "adv": "determinedly",
+    "noun": "determiner",
+    "url": "https://www.ldoceonline.com/dictionary/determination",
+    "verb": "determine"
+  },
+  "determine": {
+    "adj": "determined / indeterminate / predetermined",
+    "adv": "determinedly",
+    "noun": "determination / determiner",
+    "url": "https://www.ldoceonline.com/dictionary/determine"
+  },
+  "determined": {
+    "adj": "indeterminate / predetermined",
+    "adv": "determinedly",
+    "noun": "determination / determiner",
+    "url": "https://www.ldoceonline.com/dictionary/determined",
+    "verb": "determine"
+  },
+  "develop": {
+    "adj": "developed / undeveloped / developing",
+    "noun": "developer / development / redevelopment",
+    "url": "https://www.ldoceonline.com/dictionary/develop",
+    "verb": "redevelop"
+  },
+  "devotion": {
+    "adj": "devoted",
+    "adv": "devotedly",
+    "url": "https://www.ldoceonline.com/dictionary/devotion",
+    "verb": "devote"
+  },
+  "direction": {
+    "adj": "direct / indirect",
+    "adv": "directly / indirectly",
+    "noun": "directness / director",
+    "url": "https://www.ldoceonline.com/dictionary/direction",
+    "verb": "direct / redirect"
+  },
+  "directly": {
+    "adj": "direct / indirect",
+    "adv": "indirectly",
+    "noun": "direction / directness / director",
+    "url": "https://www.ldoceonline.com/dictionary/directly",
+    "verb": "direct / redirect"
+  },
+  "disastrous": {
+    "adv": "disastrously",
+    "noun": "disaster",
+    "url": "https://www.ldoceonline.com/dictionary/disastrous"
+  },
+  "discipline": {
+    "adj": "disciplinary / disciplined / undisciplined",
+    "noun": "disciplinarian",
+    "url": "https://www.ldoceonline.com/dictionary/discipline"
+  },
+  "discovery": {
+    "noun": "discoverer",
+    "url": "https://www.ldoceonline.com/dictionary/discovery",
+    "verb": "discover"
+  },
+  "discrimination": {
+    "adj": "discriminatory",
+    "url": "https://www.ldoceonline.com/dictionary/discrimination",
+    "verb": "discriminate"
+  },
+  "dissatisfaction": {
+    "adj": "satisfactory / unsatisfactory / satisfied",
+    "adv": "satisfactorily / unsatisfactorily / satisfyingly",
+    "noun": "satisfaction",
+    "url": "https://www.ldoceonline.com/dictionary/dissatisfaction",
+    "verb": "satisfy"
+  },
+  "distant": {
+    "adv": "distantly",
+    "noun": "distance",
+    "url": "https://www.ldoceonline.com/dictionary/distant",
+    "verb": "distance"
+  },
+  "do": {
+    "adj": "done / overdone / undone",
+    "noun": "deed / misdeed / doing",
+    "url": "https://www.ldoceonline.com/dictionary/do",
+    "verb": "outdo / overdo / redo"
+  },
+  "documentation": {
+    "adj": "documentary",
+    "noun": "document",
+    "url": "https://www.ldoceonline.com/dictionary/documentation",
+    "verb": "document"
+  },
+  "economic": {
+    "adj": "economical / uneconomic",
+    "adv": "economically / uneconomically",
+    "noun": "economics / economist / economy",
+    "url": "https://www.ldoceonline.com/dictionary/economic",
+    "verb": "economize"
+  },
+  "economist": {
+    "adj": "economic / economical / uneconomic",
+    "adv": "economically / uneconomically",
+    "noun": "economics / economy",
+    "url": "https://www.ldoceonline.com/dictionary/economist",
+    "verb": "economize"
+  },
+  "edit": {
+    "adj": "editorial",
+    "adv": "editorially",
+    "noun": "editor / edition / editorial",
+    "url": "https://www.ldoceonline.com/dictionary/edit"
+  },
+  "education": {
+    "adj": "educated / uneducated / educational",
+    "adv": "educationally",
+    "noun": "educationalist / educationist / educator",
+    "url": "https://www.ldoceonline.com/dictionary/education",
+    "verb": "educate"
+  },
+  "educator": {
+    "adj": "educated / uneducated / educational",
+    "adv": "educationally",
+    "noun": "education / educationalist / educationist",
+    "url": "https://www.ldoceonline.com/dictionary/educator",
+    "verb": "educate"
+  },
+  "effective": {
+    "adj": "ineffective / effectual / ineffectual",
+    "adv": "effectively / ineffectively",
+    "noun": "effect / effectiveness / ineffectiveness",
+    "url": "https://www.ldoceonline.com/dictionary/effective",
+    "verb": "effect"
+  },
+  "effort": {
+    "adj": "effortless",
+    "adv": "effortlessly",
+    "url": "https://www.ldoceonline.com/dictionary/effort"
+  },
+  "effortless": {
+    "adv": "effortlessly",
+    "noun": "effort",
+    "url": "https://www.ldoceonline.com/dictionary/effortless"
+  },
+  "embarrassed": {
+    "adj": "embarrassing",
+    "adv": "embarrassingly",
+    "noun": "embarrassment",
+    "url": "https://www.ldoceonline.com/dictionary/embarrassed",
+    "verb": "embarrass"
+  },
+  "emotional": {
+    "adj": "unemotional / emotive",
+    "adv": "emotionally / emotively",
+    "noun": "emotion / emotionalism",
+    "url": "https://www.ldoceonline.com/dictionary/emotional",
+    "verb": "emote"
+  },
+  "employer": {
+    "adj": "employed / unemployed / employable",
+    "noun": "employee / employment / unemployment",
+    "url": "https://www.ldoceonline.com/dictionary/employer",
+    "verb": "employ"
+  },
+  "encourage": {
+    "adj": "encouraged / discouraged / encouraging",
+    "adv": "encouragingly / discouragingly",
+    "noun": "encouragement / discouragement",
+    "url": "https://www.ldoceonline.com/dictionary/encourage",
+    "verb": "discourage"
+  },
+  "energy": {
+    "adj": "energetic / energizing",
+    "adv": "energetically",
+    "url": "https://www.ldoceonline.com/dictionary/energy",
+    "verb": "energize"
+  },
+  "enforce": {
+    "adj": "enforceable / enforced",
+    "noun": "enforcement / enforcer",
+    "url": "https://www.ldoceonline.com/dictionary/enforce"
+  },
+  "enjoyment": {
+    "adj": "enjoyable",
+    "adv": "enjoyably",
+    "url": "https://www.ldoceonline.com/dictionary/enjoyment",
+    "verb": "enjoy"
+  },
+  "enormous": {
+    "adv": "enormously",
+    "noun": "enormity",
+    "url": "https://www.ldoceonline.com/dictionary/enormous"
+  },
+  "entertainment": {
+    "adj": "entertaining",
+    "adv": "entertainingly",
+    "noun": "entertainer / entertaining",
+    "url": "https://www.ldoceonline.com/dictionary/entertainment",
+    "verb": "entertain"
+  },
+  "entrance": {
+    "noun": "entrant / entry",
+    "url": "https://www.ldoceonline.com/dictionary/entrance",
+    "verb": "enter"
+  },
+  "environment": {
+    "adj": "environmental",
+    "adv": "environmentally",
+    "noun": "environmentalist",
+    "url": "https://www.ldoceonline.com/dictionary/environment"
+  },
+  "environmental": {
+    "adv": "environmentally",
+    "noun": "environment / environmentalist",
+    "url": "https://www.ldoceonline.com/dictionary/environmental"
+  },
+  "equally": {
+    "adj": "equal / unequal",
+    "adv": "unequally",
+    "noun": "equality / inequality / equal",
+    "url": "https://www.ldoceonline.com/dictionary/equally",
+    "verb": "equalize / equal"
+  },
+  "essential": {
+    "adj": "inessential",
+    "adv": "essentially",
+    "noun": "essence / essentials / inessentials",
+    "url": "https://www.ldoceonline.com/dictionary/essential"
+  },
+  "establish": {
+    "adj": "established",
+    "noun": "establishment",
+    "url": "https://www.ldoceonline.com/dictionary/establish"
+  },
+  "evaluate": {
+    "noun": "evaluation",
+    "url": "https://www.ldoceonline.com/dictionary/evaluate"
+  },
+  "examination": {
+    "noun": "exam / cross-examination / examiner",
+    "url": "https://www.ldoceonline.com/dictionary/examination",
+    "verb": "examine / cross-examine"
+  },
+  "examine": {
+    "noun": "exam / examination / cross-examination",
+    "url": "https://www.ldoceonline.com/dictionary/examine",
+    "verb": "cross-examine"
+  },
+  "excitement": {
+    "adj": "excitable / excited / exciting",
+    "adv": "excitedly / excitingly",
+    "noun": "excitability",
+    "url": "https://www.ldoceonline.com/dictionary/excitement",
+    "verb": "excite"
+  },
+  "exhibit": {
+    "noun": "exhibition / exhibitor",
+    "url": "https://www.ldoceonline.com/dictionary/exhibit"
+  },
+  "exhibition": {
+    "noun": "exhibitor / exhibit",
+    "url": "https://www.ldoceonline.com/dictionary/exhibition",
+    "verb": "exhibit"
+  },
+  "expectation": {
+    "adj": "expectant / expected / unexpected",
+    "adv": "expectantly / unexpectedly",
+    "noun": "expectancy",
+    "url": "https://www.ldoceonline.com/dictionary/expectation",
+    "verb": "expect"
+  },
+  "experience": {
+    "adj": "experienced / inexperienced",
+    "noun": "inexperience",
+    "url": "https://www.ldoceonline.com/dictionary/experience"
+  },
+  "exploration": {
+    "adj": "exploratory / unexplored",
+    "noun": "explorer",
+    "url": "https://www.ldoceonline.com/dictionary/exploration",
+    "verb": "explore"
+  },
+  "explore": {
+    "adj": "exploratory / unexplored",
+    "noun": "exploration / explorer",
+    "url": "https://www.ldoceonline.com/dictionary/explore"
+  },
+  "expression": {
+    "adj": "expressive / inexpressive / expressionless",
+    "adv": "expressively / expressionlessly / inexpressibly",
+    "noun": "expressiveness",
+    "url": "https://www.ldoceonline.com/dictionary/expression",
+    "verb": "express"
+  },
+  "external": {
+    "adj": "internal",
+    "adv": "externally / internally",
+    "url": "https://www.ldoceonline.com/dictionary/external"
+  },
+  "fact": {
+    "adj": "factual",
+    "adv": "factually",
+    "url": "https://www.ldoceonline.com/dictionary/fact"
+  },
+  "failure": {
+    "adj": "failed / unfailing",
+    "adv": "unfaillingly",
+    "noun": "fail / failing",
+    "url": "https://www.ldoceonline.com/dictionary/failure",
+    "verb": "fail"
+  },
+  "fairness": {
+    "adj": "fair / unfair",
+    "adv": "fairly / unfairly / fair",
+    "noun": "unfairness",
+    "url": "https://www.ldoceonline.com/dictionary/fairness"
+  },
+  "fat": {
+    "adj": "fattening / fatty / fatted",
+    "noun": "fatty",
+    "url": "https://www.ldoceonline.com/dictionary/fat",
+    "verb": "fatten"
+  },
+  "feel": {
+    "adj": "unfeeling",
+    "noun": "feeling / feelings",
+    "url": "https://www.ldoceonline.com/dictionary/feel"
+  },
+  "feeling": {
+    "adj": "unfeeling",
+    "noun": "feel / feelings",
+    "url": "https://www.ldoceonline.com/dictionary/feeling",
+    "verb": "feel"
+  },
+  "finally": {
+    "adj": "final",
+    "noun": "final / semi-final / finalist",
+    "url": "https://www.ldoceonline.com/dictionary/finally",
+    "verb": "finalize"
+  },
+  "fitness": {
+    "adj": "fitted / fitting / fit",
+    "adv": "fittingly",
+    "noun": "fit / fitting / fitter",
+    "url": "https://www.ldoceonline.com/dictionary/fitness",
+    "verb": "fit"
+  },
+  "flexibility": {
+    "adj": "flexible / inflexible",
+    "adv": "flexibly / inflexibly",
+    "noun": "inflexibility",
+    "url": "https://www.ldoceonline.com/dictionary/flexibility"
+  },
+  "follow": {
+    "adj": "following",
+    "noun": "follower / following",
+    "url": "https://www.ldoceonline.com/dictionary/follow"
+  },
+  "follower": {
+    "adj": "following",
+    "noun": "following",
+    "url": "https://www.ldoceonline.com/dictionary/follower",
+    "verb": "follow"
+  },
+  "force": {
+    "adj": "forceful / forcible / forced",
+    "adv": "forcefully / forcibly",
+    "noun": "forcefulness",
+    "url": "https://www.ldoceonline.com/dictionary/force"
+  },
+  "formation": {
+    "adj": "reformed / reformist / formless",
+    "adv": "formlessly",
+    "noun": "form / transformation / reformer",
+    "url": "https://www.ldoceonline.com/dictionary/formation",
+    "verb": "form / reform / transform"
+  },
+  "freedom": {
+    "adj": "free",
+    "adv": "free / freely",
+    "noun": "freebie",
+    "url": "https://www.ldoceonline.com/dictionary/freedom",
+    "verb": "free"
+  },
+  "fresh": {
+    "adj": "refreshing / refreshed",
+    "adv": "freshly / freshingly / refreshingly",
+    "noun": "freshness / refreshment / refreshments",
+    "url": "https://www.ldoceonline.com/dictionary/fresh",
+    "verb": "freshen / refresh"
+  },
+  "frightening": {
+    "adj": "frightened / frightful",
+    "adv": "frighteningly / frightfully",
+    "noun": "fright / frighteners",
+    "url": "https://www.ldoceonline.com/dictionary/frightening",
+    "verb": "frighten"
+  },
+  "fund": {
+    "adj": "funded",
+    "noun": "refund / funding",
+    "url": "https://www.ldoceonline.com/dictionary/fund",
+    "verb": "refund"
+  },
+  "generation": {
+    "adj": "generational",
+    "url": "https://www.ldoceonline.com/dictionary/generation"
+  },
+  "generosity": {
+    "adj": "generous",
+    "adv": "generously",
+    "url": "https://www.ldoceonline.com/dictionary/generosity"
+  },
+  "global": {
+    "adv": "globally",
+    "noun": "globe / globalization",
+    "url": "https://www.ldoceonline.com/dictionary/global",
+    "verb": "globalize"
+  },
+  "government": {
+    "adj": "governmental / governing / gubernatorial",
+    "adv": "governmentally",
+    "noun": "governor / governess / governorship",
+    "url": "https://www.ldoceonline.com/dictionary/government",
+    "verb": "govern"
+  },
+  "gratitude": {
+    "adj": "grateful / ungrateful",
+    "adv": "gratefully",
+    "noun": "ingratitude / ingrate",
+    "url": "https://www.ldoceonline.com/dictionary/gratitude"
+  },
+  "habit": {
+    "adj": "habitual",
+    "adv": "habitually",
+    "url": "https://www.ldoceonline.com/dictionary/habit",
+    "verb": "habituate"
+  },
+  "harmful": {
+    "adj": "unharmed / harmless",
+    "adv": "harmlessly",
+    "noun": "harm / harmlessness",
+    "url": "https://www.ldoceonline.com/dictionary/harmful",
+    "verb": "harm"
+  },
+  "healthy": {
+    "adj": "unhealthy",
+    "adv": "healthily / unhealthily",
+    "noun": "health / healthiness",
+    "url": "https://www.ldoceonline.com/dictionary/healthy"
+  },
+  "highlight": {
+    "noun": "highlighting",
+    "url": "https://www.ldoceonline.com/dictionary/highlight"
+  },
+  "historian": {
+    "adj": "historic / prehistoric / historical",
+    "adv": "historically",
+    "noun": "history / prehistory",
+    "url": "https://www.ldoceonline.com/dictionary/historian"
+  },
+  "historical": {
+    "adj": "historic / prehistoric",
+    "adv": "historically",
+    "noun": "historian / history / prehistory",
+    "url": "https://www.ldoceonline.com/dictionary/historical"
+  },
+  "hold": {
+    "noun": "holder / holding",
+    "url": "https://www.ldoceonline.com/dictionary/hold"
+  },
+  "identify": {
+    "adj": "identifiable / unidentified",
+    "noun": "identification / identity",
+    "url": "https://www.ldoceonline.com/dictionary/identify"
+  },
+  "identity": {
+    "adj": "identifiable / unidentified",
+    "noun": "identification",
+    "url": "https://www.ldoceonline.com/dictionary/identity",
+    "verb": "identify"
+  },
+  "immeasurable": {
+    "adj": "measurable / measured / measureless",
+    "adv": "measurably / immeasurably",
+    "noun": "measure / measurement",
+    "url": "https://www.ldoceonline.com/dictionary/immeasurable",
+    "verb": "measure"
+  },
+  "impression": {
+    "adj": "impressionable / impressive / unimpressive",
+    "adv": "impressively / impressionistically",
+    "noun": "impressionism / impressionist / impressiveness",
+    "url": "https://www.ldoceonline.com/dictionary/impression",
+    "verb": "impress"
+  },
+  "impressionable": {
+    "adj": "impressive / unimpressive / impressionistic",
+    "adv": "impressively / impressionistically",
+    "noun": "impression / impressionism / impressionist",
+    "url": "https://www.ldoceonline.com/dictionary/impressionable",
+    "verb": "impress"
+  },
+  "impressive": {
+    "adj": "impressionable / unimpressive / impressionistic",
+    "adv": "impressively / impressionistically",
+    "noun": "impression / impressionism / impressionist",
+    "url": "https://www.ldoceonline.com/dictionary/impressive",
+    "verb": "impress"
+  },
+  "inactive": {
+    "adj": "acting / active",
+    "adv": "actively",
+    "noun": "act / action / inaction",
+    "url": "https://www.ldoceonline.com/dictionary/inactive",
+    "verb": "act / overact"
+  },
+  "increasingly": {
+    "adj": "increased / increasing",
+    "noun": "increase",
+    "url": "https://www.ldoceonline.com/dictionary/increasingly",
+    "verb": "increase"
+  },
+  "individual": {
+    "adj": "individualized",
+    "adv": "individually",
+    "noun": "individuality",
+    "url": "https://www.ldoceonline.com/dictionary/individual",
+    "verb": "individualize"
+  },
+  "inequality": {
+    "adj": "equal / unequal",
+    "adv": "equally / unequally",
+    "noun": "equality / equal / equalizer",
+    "url": "https://www.ldoceonline.com/dictionary/inequality",
+    "verb": "equalize / equal"
+  },
+  "infinite": {
+    "adj": "finite",
+    "url": "https://www.ldoceonline.com/dictionary/infinite"
+  },
+  "infrastructure": {
+    "adj": "infrastructural",
+    "url": "https://www.ldoceonline.com/dictionary/infrastructure"
+  },
+  "injury": {
+    "adj": "injured / uninjured / injurious",
+    "noun": "the / injured",
+    "url": "https://www.ldoceonline.com/dictionary/injury",
+    "verb": "injure"
+  },
+  "innovation": {
+    "adj": "innovative / innovatory",
+    "url": "https://www.ldoceonline.com/dictionary/innovation",
+    "verb": "innovate"
+  },
+  "innovative": {
+    "adj": "innovatory",
+    "noun": "innovation",
+    "url": "https://www.ldoceonline.com/dictionary/innovative",
+    "verb": "innovate"
+  },
+  "insecure": {
+    "adj": "secure",
+    "adv": "securely / insecurely",
+    "noun": "security / insecurity",
+    "url": "https://www.ldoceonline.com/dictionary/insecure",
+    "verb": "secure"
+  },
+  "insufficient": {
+    "adj": "sufficient",
+    "adv": "sufficiently / insufficiently",
+    "noun": "sufficiency",
+    "url": "https://www.ldoceonline.com/dictionary/insufficient",
+    "verb": "suffice"
+  },
+  "intend": {
+    "adj": "intended / unintended / intentional",
+    "adv": "intentionally / unintentionally",
+    "noun": "intent / intention",
+    "url": "https://www.ldoceonline.com/dictionary/intend"
+  },
+  "intense": {
+    "adv": "intensely",
+    "noun": "intensity",
+    "url": "https://www.ldoceonline.com/dictionary/intense"
+  },
+  "intensity": {
+    "adj": "intense",
+    "adv": "intensely",
+    "url": "https://www.ldoceonline.com/dictionary/intensity"
+  },
+  "interact": {
+    "adj": "interactive",
+    "adv": "interactively",
+    "noun": "interaction / interactivity",
+    "url": "https://www.ldoceonline.com/dictionary/interact"
+  },
+  "interactive": {
+    "adv": "interactively",
+    "noun": "interaction / interactivity",
+    "url": "https://www.ldoceonline.com/dictionary/interactive",
+    "verb": "interact"
+  },
+  "internal": {
+    "adj": "external",
+    "adv": "externally / internally",
+    "url": "https://www.ldoceonline.com/dictionary/internal"
+  },
+  "introduce": {
+    "adj": "introductory",
+    "noun": "introduction / intro",
+    "url": "https://www.ldoceonline.com/dictionary/introduce"
+  },
+  "invest": {
+    "noun": "investment / investor",
+    "url": "https://www.ldoceonline.com/dictionary/invest"
+  },
+  "investment": {
+    "noun": "investor",
+    "url": "https://www.ldoceonline.com/dictionary/investment",
+    "verb": "invest"
+  },
+  "involve": {
+    "adj": "involved / uninvolved",
+    "noun": "involvement",
+    "url": "https://www.ldoceonline.com/dictionary/involve"
+  },
+  "irreversible": {
+    "adj": "reverse / reversible",
+    "noun": "reversal / reverse",
+    "url": "https://www.ldoceonline.com/dictionary/irreversible",
+    "verb": "reverse"
+  },
+  "isolate": {
+    "adj": "isolated / isolationist",
+    "noun": "isolation / isolationism / isolationist",
+    "url": "https://www.ldoceonline.com/dictionary/isolate"
+  },
+  "isolation": {
+    "adj": "isolated / isolationist",
+    "noun": "isolationism / isolationist",
+    "url": "https://www.ldoceonline.com/dictionary/isolation",
+    "verb": "isolate"
+  },
+  "journal": {
+    "adj": "journalistic",
+    "noun": "journalism / journalist / journalese",
+    "url": "https://www.ldoceonline.com/dictionary/journal"
+  },
+  "journalist": {
+    "adj": "journalistic",
+    "noun": "journal / journalism / journalese",
+    "url": "https://www.ldoceonline.com/dictionary/journalist"
+  },
+  "keep": {
+    "adj": "kept",
+    "noun": "keeper / keeping",
+    "url": "https://www.ldoceonline.com/dictionary/keep"
+  },
+  "largely": {
+    "adj": "large / largish",
+    "noun": "enlargement / enlarger",
+    "url": "https://www.ldoceonline.com/dictionary/largely",
+    "verb": "enlarge"
+  },
+  "law": {
+    "adj": "lawful / unlawful",
+    "adv": "lawfully / unlawfully",
+    "noun": "lawyer / outlaw / lawfulness",
+    "url": "https://www.ldoceonline.com/dictionary/law",
+    "verb": "outlaw"
+  },
+  "lead": {
+    "adj": "leading",
+    "noun": "leader / leadership",
+    "url": "https://www.ldoceonline.com/dictionary/lead"
+  },
+  "leadership": {
+    "adj": "lead / leading",
+    "noun": "lead / leader",
+    "url": "https://www.ldoceonline.com/dictionary/leadership",
+    "verb": "lead"
+  },
+  "learner": {
+    "adj": "learned",
+    "adv": "learnedly",
+    "noun": "learning / unlearn",
+    "url": "https://www.ldoceonline.com/dictionary/learner",
+    "verb": "learn"
+  },
+  "legislation": {
+    "adj": "legislative",
+    "noun": "legislator / legislature",
+    "url": "https://www.ldoceonline.com/dictionary/legislation",
+    "verb": "legislate"
+  },
+  "lie": {
+    "adj": "lying",
+    "noun": "liar",
+    "url": "https://www.ldoceonline.com/dictionary/lie"
+  },
+  "like": {
+    "adj": "likeable",
+    "noun": "dislike / liking",
+    "url": "https://www.ldoceonline.com/dictionary/like",
+    "verb": "dislike"
+  },
+  "limit": {
+    "adj": "limited / unlimited / limiting",
+    "noun": "limitation / delimitation",
+    "url": "https://www.ldoceonline.com/dictionary/limit",
+    "verb": "delimit"
+  },
+  "link": {
+    "noun": "linkage",
+    "url": "https://www.ldoceonline.com/dictionary/link"
+  },
+  "literacy": {
+    "adj": "literary / literate / illiterate",
+    "noun": "literature / illiteracy / illiterate",
+    "url": "https://www.ldoceonline.com/dictionary/literacy"
+  },
+  "lose": {
+    "adj": "lost",
+    "noun": "loser / loss",
+    "url": "https://www.ldoceonline.com/dictionary/lose"
+  },
+  "loss": {
+    "adj": "lost",
+    "noun": "loser",
+    "url": "https://www.ldoceonline.com/dictionary/loss",
+    "verb": "lose"
+  },
+  "maintain": {
+    "noun": "maintenance",
+    "url": "https://www.ldoceonline.com/dictionary/maintain"
+  },
+  "make": {
+    "adj": "unmade",
+    "noun": "remake / maker / making",
+    "url": "https://www.ldoceonline.com/dictionary/make",
+    "verb": "remake"
+  },
+  "manage": {
+    "adj": "manageable / unmanageable / managerial",
+    "noun": "management / manager / manageability",
+    "url": "https://www.ldoceonline.com/dictionary/manage"
+  },
+  "management": {
+    "adj": "manageable / unmanageable / managerial",
+    "noun": "manager / manageability / manageress",
+    "url": "https://www.ldoceonline.com/dictionary/management",
+    "verb": "manage"
+  },
+  "manipulate": {
+    "adj": "manipulative",
+    "noun": "manipulation / manipulator",
+    "url": "https://www.ldoceonline.com/dictionary/manipulate"
+  },
+  "material": {
+    "adj": "immaterial / materialistic / materialist",
+    "adv": "materialistically / materially",
+    "noun": "materialism / materialist / materials",
+    "url": "https://www.ldoceonline.com/dictionary/material",
+    "verb": "materialize"
+  },
+  "meaningful": {
+    "adj": "meaningless",
+    "adv": "meaningfully",
+    "noun": "meaning",
+    "url": "https://www.ldoceonline.com/dictionary/meaningful",
+    "verb": "mean"
+  },
+  "measurable": {
+    "adj": "immeasurable / measured / measureless",
+    "adv": "measurably / immeasurably",
+    "noun": "measure / measurement",
+    "url": "https://www.ldoceonline.com/dictionary/measurable",
+    "verb": "measure"
+  },
+  "measure": {
+    "adj": "measurable / immeasurable / measured",
+    "adv": "measurably / immeasurably",
+    "noun": "measurement",
+    "url": "https://www.ldoceonline.com/dictionary/measure"
+  },
+  "measured": {
+    "adj": "measurable / immeasurable / measureless",
+    "adv": "measurably / immeasurably",
+    "noun": "measure / measurement",
+    "url": "https://www.ldoceonline.com/dictionary/measured",
+    "verb": "measure"
+  },
+  "measurement": {
+    "adj": "measurable / immeasurable / measured",
+    "adv": "measurably / immeasurably",
+    "noun": "measure",
+    "url": "https://www.ldoceonline.com/dictionary/measurement",
+    "verb": "measure"
+  },
+  "mechanism": {
+    "adj": "mechanical / mechanized / mechanistic",
+    "adv": "mechanically / mechanistically",
+    "noun": "machine / machinery / machinist",
+    "url": "https://www.ldoceonline.com/dictionary/mechanism",
+    "verb": "machine / mechanize"
+  },
+  "medicine": {
+    "adj": "medical / medicated / medicinal",
+    "adv": "medically / medicinally",
+    "noun": "medical / medication / medic",
+    "url": "https://www.ldoceonline.com/dictionary/medicine"
+  },
+  "memorable": {
+    "adj": "memorial / immemorial",
+    "adv": "memorably",
+    "noun": "memorial / memory / memo",
+    "url": "https://www.ldoceonline.com/dictionary/memorable",
+    "verb": "memorize / memorialize"
+  },
+  "mental": {
+    "adv": "mentally",
+    "noun": "mentality",
+    "url": "https://www.ldoceonline.com/dictionary/mental"
+  },
+  "mindful": {
+    "adj": "mindless / minded",
+    "adv": "mindlessly",
+    "noun": "mind / minder / reminder",
+    "url": "https://www.ldoceonline.com/dictionary/mindful",
+    "verb": "mind / remind"
+  },
+  "misinformation": {
+    "adj": "informative / uninformative / informed",
+    "adv": "informatively",
+    "noun": "informant / information / informer",
+    "url": "https://www.ldoceonline.com/dictionary/misinformation",
+    "verb": "inform / misinform"
+  },
+  "miss": {
+    "adj": "missing",
+    "url": "https://www.ldoceonline.com/dictionary/miss"
+  },
+  "misunderstand": {
+    "adj": "understandable / understanding / misunderstood",
+    "adv": "understandably",
+    "noun": "understanding / misunderstanding",
+    "url": "https://www.ldoceonline.com/dictionary/misunderstand",
+    "verb": "understand"
+  },
+  "mixed": {
+    "noun": "mix / mixer / mixture",
+    "url": "https://www.ldoceonline.com/dictionary/mixed",
+    "verb": "mix"
+  },
+  "mood": {
+    "adj": "moody",
+    "adv": "moodily",
+    "noun": "moodiness",
+    "url": "https://www.ldoceonline.com/dictionary/mood"
+  },
+  "motivated": {
+    "adj": "motivational / motiveless",
+    "noun": "motive / motivation",
+    "url": "https://www.ldoceonline.com/dictionary/motivated",
+    "verb": "motivate"
+  },
+  "motivation": {
+    "adj": "motivated / motivational / motiveless",
+    "noun": "motive",
+    "url": "https://www.ldoceonline.com/dictionary/motivation",
+    "verb": "motivate"
+  },
+  "musician": {
+    "adj": "musical / unmusical",
+    "adv": "musically",
+    "noun": "music / musical / musicianship",
+    "url": "https://www.ldoceonline.com/dictionary/musician"
+  },
+  "national": {
+    "adj": "international / multinational / nationalist",
+    "adv": "nationally / internationally",
+    "noun": "nation / multinational / nationalism",
+    "url": "https://www.ldoceonline.com/dictionary/national",
+    "verb": "nationalize / internationalize"
+  },
+  "nature": {
+    "adj": "natural / unnatural / supernatural",
+    "adv": "naturally / unnaturally / naturalistically",
+    "noun": "naturalist / naturalism / naturalization",
+    "url": "https://www.ldoceonline.com/dictionary/nature",
+    "verb": "naturalize"
+  },
+  "necessarily": {
+    "adj": "necessary / unnecessary",
+    "adv": "unnecessarily",
+    "noun": "necessity / the / necessaries",
+    "url": "https://www.ldoceonline.com/dictionary/necessarily",
+    "verb": "necessitate"
+  },
+  "nervous": {
+    "adj": "nerveless / nerve-racking / nervy",
+    "adv": "nervously",
+    "noun": "nerve / nerves / nervousness",
+    "url": "https://www.ldoceonline.com/dictionary/nervous",
+    "verb": "nerve / unnerve"
+  },
+  "objective": {
+    "adv": "objectively",
+    "noun": "objectivity",
+    "url": "https://www.ldoceonline.com/dictionary/objective"
+  },
+  "obvious": {
+    "adv": "obviously",
+    "noun": "obviousness",
+    "url": "https://www.ldoceonline.com/dictionary/obvious"
+  },
+  "occasional": {
+    "adv": "occasionally",
+    "noun": "occasion",
+    "url": "https://www.ldoceonline.com/dictionary/occasional"
+  },
+  "occur": {
+    "noun": "occurrence",
+    "url": "https://www.ldoceonline.com/dictionary/occur"
+  },
+  "occurrence": {
+    "url": "https://www.ldoceonline.com/dictionary/occurrence",
+    "verb": "occur"
+  },
+  "officially": {
+    "adj": "official / unofficial / officious",
+    "adv": "unofficially / officiously",
+    "noun": "office / officer / official",
+    "url": "https://www.ldoceonline.com/dictionary/officially",
+    "verb": "officiate"
+  },
+  "open": {
+    "adj": "opening / unopened",
+    "adv": "openly",
+    "noun": "the / opener / opening",
+    "url": "https://www.ldoceonline.com/dictionary/open"
+  },
+  "organization": {
+    "adj": "organizational / organized / disorganized",
+    "noun": "disorganization / reorganization / organizer",
+    "url": "https://www.ldoceonline.com/dictionary/organization",
+    "verb": "organize / disorganize / reorganize"
+  },
+  "overestimate": {
+    "adj": "estimated",
+    "noun": "estimate / estimation / estimator",
+    "url": "https://www.ldoceonline.com/dictionary/overestimate",
+    "verb": "estimate / underestimate"
+  },
+  "ownership": {
+    "noun": "owner",
+    "url": "https://www.ldoceonline.com/dictionary/ownership",
+    "verb": "own / disown"
+  },
+  "package": {
+    "adj": "packed",
+    "noun": "pack / packaging / packet",
+    "url": "https://www.ldoceonline.com/dictionary/package",
+    "verb": "pack / unpack"
+  },
+  "participant": {
+    "noun": "participation",
+    "url": "https://www.ldoceonline.com/dictionary/participant",
+    "verb": "participate"
+  },
+  "participation": {
+    "noun": "participant",
+    "url": "https://www.ldoceonline.com/dictionary/participation",
+    "verb": "participate"
+  },
+  "pass": {
+    "adj": "passing / passable / impassable",
+    "noun": "overpass / underpass / passage",
+    "url": "https://www.ldoceonline.com/dictionary/pass"
+  },
+  "passive": {
+    "adv": "passively",
+    "noun": "passivity",
+    "url": "https://www.ldoceonline.com/dictionary/passive"
+  },
+  "pay": {
+    "adj": "paid / unpaid / underpaid",
+    "noun": "payment / repayment / payer",
+    "url": "https://www.ldoceonline.com/dictionary/pay",
+    "verb": "repay / underpay / overpay"
+  },
+  "perception": {
+    "adj": "perceptible / imperceptible / perceptive",
+    "adv": "perceptibly / imperceptibly / perceptively",
+    "noun": "perceptiveness",
+    "url": "https://www.ldoceonline.com/dictionary/perception",
+    "verb": "perceive"
+  },
+  "perfect": {
+    "adj": "imperfect / perfectible / perfectionist",
+    "adv": "perfectly / imperfectly",
+    "noun": "perfection / imperfection / perfectionist",
+    "url": "https://www.ldoceonline.com/dictionary/perfect"
+  },
+  "performance": {
+    "adj": "performing",
+    "noun": "performer",
+    "url": "https://www.ldoceonline.com/dictionary/performance",
+    "verb": "perform"
+  },
+  "philosopher": {
+    "adj": "philosophical",
+    "adv": "philosophically",
+    "noun": "philosophy",
+    "url": "https://www.ldoceonline.com/dictionary/philosopher"
+  },
+  "physical": {
+    "adv": "physically",
+    "url": "https://www.ldoceonline.com/dictionary/physical"
+  },
+  "plan": {
+    "adj": "planned / unplanned",
+    "noun": "planner / planning",
+    "url": "https://www.ldoceonline.com/dictionary/plan"
+  },
+  "play": {
+    "adj": "playful / playable",
+    "adv": "playfully",
+    "noun": "interplay / replay / player",
+    "url": "https://www.ldoceonline.com/dictionary/play",
+    "verb": "outplay / replay"
+  },
+  "positive": {
+    "adv": "positively",
+    "url": "https://www.ldoceonline.com/dictionary/positive"
+  },
+  "post": {
+    "adj": "postal",
+    "noun": "postage / postie / posting",
+    "url": "https://www.ldoceonline.com/dictionary/post"
+  },
+  "potential": {
+    "adv": "potentially",
+    "noun": "potentiality",
+    "url": "https://www.ldoceonline.com/dictionary/potential"
+  },
+  "powerful": {
+    "adj": "powerless / overpowering / power",
+    "adv": "powerfully / powerlessly / overpoweringly",
+    "noun": "power / superpower / powerlessness",
+    "url": "https://www.ldoceonline.com/dictionary/powerful",
+    "verb": "power / empower / overpower"
+  },
+  "practical": {
+    "adj": "practicable / impracticable / impractical",
+    "adv": "practically / impractically / practicably",
+    "noun": "practicalities / practicality / impracticality",
+    "url": "https://www.ldoceonline.com/dictionary/practical"
+  },
+  "practice": {
+    "noun": "practitioner",
+    "url": "https://www.ldoceonline.com/dictionary/practice"
+  },
+  "practise": {
+    "noun": "practice / practitioner",
+    "url": "https://www.ldoceonline.com/dictionary/practise"
+  },
+  "precisely": {
+    "adj": "precise / imprecise / precision",
+    "adv": "imprecisely",
+    "noun": "precision / imprecision",
+    "url": "https://www.ldoceonline.com/dictionary/precisely"
+  },
+  "predictor": {
+    "adj": "predictable / unpredictable / predictive",
+    "adv": "predictably / unpredictably",
+    "noun": "prediction / predictability / unpredictability",
+    "url": "https://www.ldoceonline.com/dictionary/predictor",
+    "verb": "predict"
+  },
+  "preference": {
+    "adj": "preferable / preferential",
+    "adv": "preferably / preferentially",
+    "url": "https://www.ldoceonline.com/dictionary/preference",
+    "verb": "prefer"
+  },
+  "prehistory": {
+    "adj": "historic / prehistoric / historical",
+    "adv": "historically",
+    "noun": "historian / history",
+    "url": "https://www.ldoceonline.com/dictionary/prehistory"
+  },
+  "preparedness": {
+    "adj": "prepared / unprepared / preparatory",
+    "noun": "preparation / preparations",
+    "url": "https://www.ldoceonline.com/dictionary/preparedness",
+    "verb": "prepare"
+  },
+  "pressure": {
+    "adj": "pressed / pressing / pressurized",
+    "noun": "press / pressing",
+    "url": "https://www.ldoceonline.com/dictionary/pressure",
+    "verb": "press / pressurize"
+  },
+  "previous": {
+    "adv": "previously",
+    "url": "https://www.ldoceonline.com/dictionary/previous"
+  },
+  "prioritize": {
+    "noun": "priority / prioritization",
+    "url": "https://www.ldoceonline.com/dictionary/prioritize"
+  },
+  "priority": {
+    "noun": "prioritization",
+    "url": "https://www.ldoceonline.com/dictionary/priority",
+    "verb": "prioritize"
+  },
+  "privacy": {
+    "adj": "private",
+    "adv": "privately",
+    "noun": "private / privatization",
+    "url": "https://www.ldoceonline.com/dictionary/privacy",
+    "verb": "privatize"
+  },
+  "private": {
+    "adv": "privately",
+    "noun": "privacy / privatization",
+    "url": "https://www.ldoceonline.com/dictionary/private",
+    "verb": "privatize"
+  },
+  "process": {
+    "adj": "processed / processional",
+    "noun": "processing / procession / processor",
+    "url": "https://www.ldoceonline.com/dictionary/process"
+  },
+  "produce": {
+    "adj": "productive / unproductive / counterproductive",
+    "adv": "productively",
+    "noun": "producer / product / production",
+    "url": "https://www.ldoceonline.com/dictionary/produce",
+    "verb": "reproduce"
+  },
+  "product": {
+    "adj": "productive / unproductive / counterproductive",
+    "adv": "productively",
+    "noun": "produce / producer / production",
+    "url": "https://www.ldoceonline.com/dictionary/product",
+    "verb": "produce / reproduce"
+  },
+  "professional": {
+    "adj": "unprofessional",
+    "adv": "professionally / unprofessionally",
+    "noun": "profession / professionalism",
+    "url": "https://www.ldoceonline.com/dictionary/professional"
+  },
+  "promote": {
+    "adj": "promotional",
+    "noun": "promotion / promoter",
+    "url": "https://www.ldoceonline.com/dictionary/promote"
+  },
+  "protect": {
+    "adj": "protected / unprotected / protective",
+    "adv": "protectively",
+    "noun": "protection / protector / protectionism",
+    "url": "https://www.ldoceonline.com/dictionary/protect"
+  },
+  "provide": {
+    "adj": "provisional",
+    "adv": "provisionally",
+    "noun": "provider / provision / provisions",
+    "url": "https://www.ldoceonline.com/dictionary/provide",
+    "verb": "provision"
+  },
+  "psychological": {
+    "adv": "psychologically",
+    "noun": "psychology / psychologist",
+    "url": "https://www.ldoceonline.com/dictionary/psychological"
+  },
+  "psychologist": {
+    "adj": "psychological",
+    "adv": "psychologically",
+    "noun": "psychology",
+    "url": "https://www.ldoceonline.com/dictionary/psychologist"
+  },
+  "psychology": {
+    "adj": "psychological",
+    "adv": "psychologically",
+    "noun": "psychologist",
+    "url": "https://www.ldoceonline.com/dictionary/psychology"
+  },
+  "public": {
+    "adv": "publicly",
+    "noun": "publication / publicist / publicity",
+    "url": "https://www.ldoceonline.com/dictionary/public",
+    "verb": "publicize"
+  },
+  "punish": {
+    "adj": "punishable / punishing / unpunished",
+    "noun": "punishment",
+    "url": "https://www.ldoceonline.com/dictionary/punish"
+  },
+  "purely": {
+    "adj": "pure / impure",
+    "noun": "purification / purist / purity",
+    "url": "https://www.ldoceonline.com/dictionary/purely",
+    "verb": "purify"
+  },
+  "purpose": {
+    "adj": "purposeful / purposeless",
+    "adv": "purposefully / purposelessly / purposely",
+    "noun": "purposefulness / purposelessness",
+    "url": "https://www.ldoceonline.com/dictionary/purpose"
+  },
+  "push": {
+    "adj": "pushed / pushy",
+    "noun": "pusher / pushiness",
+    "url": "https://www.ldoceonline.com/dictionary/push"
+  },
+  "qualified": {
+    "adj": "unqualified / disqualified",
+    "noun": "qualification / disqualification / qualifier",
+    "url": "https://www.ldoceonline.com/dictionary/qualified",
+    "verb": "qualify / disqualify"
+  },
+  "questioning": {
+    "adj": "questionable / unquestionable / unquestioning",
+    "adv": "unquestionably / questioningly / unquestioningly",
+    "noun": "question / questioner / questionnaire",
+    "url": "https://www.ldoceonline.com/dictionary/questioning",
+    "verb": "question"
+  },
+  "rate": {
+    "adj": "overrated / underrated",
+    "noun": "rating",
+    "url": "https://www.ldoceonline.com/dictionary/rate",
+    "verb": "overrate / underrate"
+  },
+  "reaction": {
+    "adj": "acting / active / inactive",
+    "adv": "actively",
+    "noun": "act / action / inaction",
+    "url": "https://www.ldoceonline.com/dictionary/reaction",
+    "verb": "act / overact"
+  },
+  "realistic": {
+    "adj": "real / unreal / unrealistic",
+    "adv": "real / really / realistically",
+    "noun": "realism / realist / reality",
+    "url": "https://www.ldoceonline.com/dictionary/realistic",
+    "verb": "realize"
+  },
+  "reality": {
+    "adj": "real / unreal / realistic",
+    "adv": "real / really / realistically",
+    "noun": "realism / realist / unreality",
+    "url": "https://www.ldoceonline.com/dictionary/reality",
+    "verb": "realize"
+  },
+  "receipt": {
+    "adj": "receptive / unreceptive / received",
+    "noun": "receipts / receiver / reception",
+    "url": "https://www.ldoceonline.com/dictionary/receipt",
+    "verb": "receive"
+  },
+  "reception": {
+    "adj": "receptive / unreceptive / received",
+    "noun": "receipt / receipts / receiver",
+    "url": "https://www.ldoceonline.com/dictionary/reception",
+    "verb": "receive"
+  },
+  "recovery": {
+    "url": "https://www.ldoceonline.com/dictionary/recovery",
+    "verb": "recover"
+  },
+  "reflect": {
+    "adj": "reflective",
+    "noun": "reflection / reflector",
+    "url": "https://www.ldoceonline.com/dictionary/reflect"
+  },
+  "reflection": {
+    "adj": "reflective",
+    "noun": "reflector",
+    "url": "https://www.ldoceonline.com/dictionary/reflection",
+    "verb": "reflect"
+  },
+  "refresh": {
+    "adj": "fresh / refreshing / refreshed",
+    "adv": "freshly / freshingly / refreshingly",
+    "noun": "freshness / refreshment / refreshments",
+    "url": "https://www.ldoceonline.com/dictionary/refresh",
+    "verb": "freshen"
+  },
+  "refund": {
+    "adj": "funded",
+    "noun": "fund / funding",
+    "url": "https://www.ldoceonline.com/dictionary/refund",
+    "verb": "fund"
+  },
+  "regular": {
+    "adj": "irregular",
+    "adv": "regularly / irregularly",
+    "noun": "regularity / irregularity / regularization",
+    "url": "https://www.ldoceonline.com/dictionary/regular",
+    "verb": "regularize"
+  },
+  "regularly": {
+    "adj": "regular / irregular",
+    "adv": "irregularly",
+    "noun": "regular / regularity / irregularity",
+    "url": "https://www.ldoceonline.com/dictionary/regularly",
+    "verb": "regularize"
+  },
+  "regulate": {
+    "adj": "regulatory",
+    "noun": "regulation / regulator",
+    "url": "https://www.ldoceonline.com/dictionary/regulate"
+  },
+  "regulation": {
+    "adj": "regulatory",
+    "noun": "regulator",
+    "url": "https://www.ldoceonline.com/dictionary/regulation",
+    "verb": "regulate"
+  },
+  "reinforce": {
+    "adj": "reinforced",
+    "noun": "reinforcement",
+    "url": "https://www.ldoceonline.com/dictionary/reinforce"
+  },
+  "relax": {
+    "adj": "relaxed / relaxing",
+    "noun": "relaxation",
+    "url": "https://www.ldoceonline.com/dictionary/relax"
+  },
+  "relaxation": {
+    "adj": "relaxed / relaxing",
+    "url": "https://www.ldoceonline.com/dictionary/relaxation",
+    "verb": "relax"
+  },
+  "relevant": {
+    "adj": "irrelevant",
+    "adv": "relevantly / irrelevantly",
+    "noun": "relevance / irrelevance",
+    "url": "https://www.ldoceonline.com/dictionary/relevant"
+  },
+  "reliable": {
+    "adj": "unreliable / reliant",
+    "adv": "reliably",
+    "noun": "reliability / reliance",
+    "url": "https://www.ldoceonline.com/dictionary/reliable",
+    "verb": "rely"
+  },
+  "reliance": {
+    "adj": "reliable / unreliable / reliant",
+    "adv": "reliably",
+    "noun": "reliability",
+    "url": "https://www.ldoceonline.com/dictionary/reliance",
+    "verb": "rely"
+  },
+  "reluctant": {
+    "adv": "reluctantly",
+    "noun": "reluctance",
+    "url": "https://www.ldoceonline.com/dictionary/reluctant"
+  },
+  "rely": {
+    "adj": "reliable / unreliable / reliant",
+    "adv": "reliably",
+    "noun": "reliability / reliance",
+    "url": "https://www.ldoceonline.com/dictionary/rely"
+  },
+  "remarkable": {
+    "adj": "unremarkable",
+    "adv": "remarkably",
+    "noun": "remark",
+    "url": "https://www.ldoceonline.com/dictionary/remarkable",
+    "verb": "remark"
+  },
+  "remarkably": {
+    "adj": "remarkable / unremarkable",
+    "noun": "remark",
+    "url": "https://www.ldoceonline.com/dictionary/remarkably",
+    "verb": "remark"
+  },
+  "remove": {
+    "adj": "movable / unmoved / moving",
+    "adv": "movingly",
+    "noun": "move / movement / removal",
+    "url": "https://www.ldoceonline.com/dictionary/remove",
+    "verb": "move"
+  },
+  "renewable": {
+    "adj": "new / renewed / newsy",
+    "adv": "newly",
+    "noun": "news / renewal",
+    "url": "https://www.ldoceonline.com/dictionary/renewable",
+    "verb": "renew"
+  },
+  "report": {
+    "adj": "unreported",
+    "adv": "reportedly",
+    "noun": "reporter / reportage / reporting",
+    "url": "https://www.ldoceonline.com/dictionary/report"
+  },
+  "representation": {
+    "adj": "representative / unrepresentative / representational",
+    "noun": "representative",
+    "url": "https://www.ldoceonline.com/dictionary/representation",
+    "verb": "represent"
+  },
+  "representative": {
+    "adj": "unrepresentative / representational",
+    "noun": "representation",
+    "url": "https://www.ldoceonline.com/dictionary/representative",
+    "verb": "represent"
+  },
+  "require": {
+    "noun": "requirement",
+    "url": "https://www.ldoceonline.com/dictionary/require"
+  },
+  "research": {
+    "noun": "researcher",
+    "url": "https://www.ldoceonline.com/dictionary/research"
+  },
+  "researcher": {
+    "noun": "research",
+    "url": "https://www.ldoceonline.com/dictionary/researcher",
+    "verb": "research"
+  },
+  "respondent": {
+    "adj": "responsive / unresponsive",
+    "adv": "responsively",
+    "noun": "response / responsiveness",
+    "url": "https://www.ldoceonline.com/dictionary/respondent",
+    "verb": "respond"
+  },
+  "responsibility": {
+    "adj": "responsible / irresponsible",
+    "adv": "responsibly / irresponsibly",
+    "noun": "irresponsibility",
+    "url": "https://www.ldoceonline.com/dictionary/responsibility"
+  },
+  "responsible": {
+    "adj": "irresponsible",
+    "adv": "responsibly / irresponsibly",
+    "noun": "responsibility / irresponsibility",
+    "url": "https://www.ldoceonline.com/dictionary/responsible"
+  },
+  "rest": {
+    "adj": "restless / rested / restful",
+    "adv": "restlessly / restfully",
+    "noun": "unrest / restlessness",
+    "url": "https://www.ldoceonline.com/dictionary/rest"
+  },
+  "restrict": {
+    "adj": "restricted / unrestircted / restrictive",
+    "noun": "restriction",
+    "url": "https://www.ldoceonline.com/dictionary/restrict"
+  },
+  "restriction": {
+    "adj": "restricted / unrestircted / restrictive",
+    "url": "https://www.ldoceonline.com/dictionary/restriction",
+    "verb": "restrict"
+  },
+  "reveal": {
+    "adj": "revealing / revelatory",
+    "adv": "revealingly",
+    "noun": "revelation",
+    "url": "https://www.ldoceonline.com/dictionary/reveal"
+  },
+  "royal": {
+    "adj": "royalist",
+    "adv": "royally",
+    "noun": "royalist / royalty",
+    "url": "https://www.ldoceonline.com/dictionary/royal"
+  },
+  "safe": {
+    "adj": "unsafe",
+    "adv": "safely",
+    "noun": "safety",
+    "url": "https://www.ldoceonline.com/dictionary/safe"
+  },
+  "satisfied": {
+    "adj": "satisfactory / unsatisfactory / dissatisfied",
+    "adv": "satisfactorily / unsatisfactorily / satisfyingly",
+    "noun": "satisfaction / dissatisfaction",
+    "url": "https://www.ldoceonline.com/dictionary/satisfied",
+    "verb": "satisfy"
+  },
+  "schedule": {
+    "adj": "scheduled / rescheduled",
+    "url": "https://www.ldoceonline.com/dictionary/schedule",
+    "verb": "reschedule"
+  },
+  "scientific": {
+    "adj": "unscientific",
+    "adv": "scientifically",
+    "noun": "science / scientist",
+    "url": "https://www.ldoceonline.com/dictionary/scientific"
+  },
+  "scientist": {
+    "adj": "scientific / unscientific",
+    "adv": "scientifically",
+    "noun": "science",
+    "url": "https://www.ldoceonline.com/dictionary/scientist"
+  },
+  "score": {
+    "adj": "scoreless",
+    "noun": "scorer",
+    "url": "https://www.ldoceonline.com/dictionary/score",
+    "verb": "outscore"
+  },
+  "section": {
+    "adj": "sectional",
+    "url": "https://www.ldoceonline.com/dictionary/section"
+  },
+  "seek": {
+    "noun": "seeker",
+    "url": "https://www.ldoceonline.com/dictionary/seek"
+  },
+  "sense": {
+    "adj": "sensible / insensible / senseless",
+    "adv": "sensibly / senselessly / sensitively",
+    "noun": "nonsense / sensibility / insensibility",
+    "url": "https://www.ldoceonline.com/dictionary/sense",
+    "verb": "sensitize"
+  },
+  "sensitive": {
+    "adj": "sensible / insensible / senseless",
+    "adv": "sensibly / senselessly / sensitively",
+    "noun": "sense / nonsense / sensibility",
+    "url": "https://www.ldoceonline.com/dictionary/sensitive",
+    "verb": "sense / sensitize"
+  },
+  "separate": {
+    "adj": "separable / inseparable / separated",
+    "adv": "inseparably / separately",
+    "noun": "separation / separates / separatist",
+    "url": "https://www.ldoceonline.com/dictionary/separate"
+  },
+  "service": {
+    "adj": "serviceable / servile / serving",
+    "noun": "servant / serve / server",
+    "url": "https://www.ldoceonline.com/dictionary/service",
+    "verb": "serve"
+  },
+  "shape": {
+    "adj": "shapeless / shapely / misshapen",
+    "adv": "shapelessly",
+    "url": "https://www.ldoceonline.com/dictionary/shape"
+  },
+  "sign": {
+    "adj": "signed / unsigned",
+    "adv": "signally",
+    "noun": "signal / signatory / signature",
+    "url": "https://www.ldoceonline.com/dictionary/sign",
+    "verb": "signal"
+  },
+  "significant": {
+    "adj": "insignificant",
+    "adv": "significantly / insignificantly",
+    "noun": "significance / insignificance / signification",
+    "url": "https://www.ldoceonline.com/dictionary/significant",
+    "verb": "signify"
+  },
+  "significantly": {
+    "adj": "significant / insignificant",
+    "adv": "insignificantly",
+    "noun": "significance / insignificance / signification",
+    "url": "https://www.ldoceonline.com/dictionary/significantly",
+    "verb": "signify"
+  },
+  "similar": {
+    "adj": "dissimilar",
+    "adv": "similarly",
+    "noun": "similarity / dissimilarity",
+    "url": "https://www.ldoceonline.com/dictionary/similar"
+  },
+  "simple": {
+    "adj": "simplistic",
+    "adv": "simply / simplistically",
+    "noun": "simplicity / simplification / simpleton",
+    "url": "https://www.ldoceonline.com/dictionary/simple",
+    "verb": "simplify"
+  },
+  "sleep": {
+    "adj": "asleep / sleepless / sleepy",
+    "adv": "sleepily / sleeplessly",
+    "noun": "sleeper / sleepiness / sleeplessness",
+    "url": "https://www.ldoceonline.com/dictionary/sleep"
+  },
+  "smoothie": {
+    "adj": "smooth",
+    "adv": "smoothly",
+    "noun": "smoothness",
+    "url": "https://www.ldoceonline.com/dictionary/smoothie",
+    "verb": "smooth"
+  },
+  "social": {
+    "adj": "sociable / unsociable / anti-social",
+    "adv": "socially / sociably / sociologically",
+    "noun": "society / sociologist / sociology",
+    "url": "https://www.ldoceonline.com/dictionary/social",
+    "verb": "socialize"
+  },
+  "sociology": {
+    "adj": "sociable / unsociable / social",
+    "adv": "socially / sociably / sociologically",
+    "noun": "society / sociologist / sociability",
+    "url": "https://www.ldoceonline.com/dictionary/sociology",
+    "verb": "socialize"
+  },
+  "solution": {
+    "adj": "soluble / insoluble / unsolved",
+    "adv": "insolvably",
+    "noun": "solvent / solubility / insolvency",
+    "url": "https://www.ldoceonline.com/dictionary/solution",
+    "verb": "solve"
+  },
+  "specialist": {
+    "adj": "special / specialized",
+    "adv": "specially",
+    "noun": "special / specialization / specialism",
+    "url": "https://www.ldoceonline.com/dictionary/specialist",
+    "verb": "specialize"
+  },
+  "specially": {
+    "adj": "special / specialized",
+    "noun": "special / specialist / specialization",
+    "url": "https://www.ldoceonline.com/dictionary/specially",
+    "verb": "specialize"
+  },
+  "standard": {
+    "adj": "stardard / substandard",
+    "noun": "standardization",
+    "url": "https://www.ldoceonline.com/dictionary/standard",
+    "verb": "standardize"
+  },
+  "state": {
+    "adj": "understated / overstated",
+    "noun": "statement / understatement / overstatement",
+    "url": "https://www.ldoceonline.com/dictionary/state",
+    "verb": "understate / overstate"
+  },
+  "statistic": {
+    "adj": "statistical",
+    "adv": "statistically",
+    "noun": "statistician",
+    "url": "https://www.ldoceonline.com/dictionary/statistic"
+  },
+  "strength": {
+    "adj": "strong",
+    "adv": "strongly",
+    "url": "https://www.ldoceonline.com/dictionary/strength",
+    "verb": "strengthen"
+  },
+  "strong": {
+    "adv": "strongly",
+    "noun": "strength",
+    "url": "https://www.ldoceonline.com/dictionary/strong",
+    "verb": "strengthen"
+  },
+  "study": {
+    "adj": "studious / studied",
+    "adv": "studiously",
+    "noun": "student / studiousness",
+    "url": "https://www.ldoceonline.com/dictionary/study"
+  },
+  "subsidize": {
+    "adj": "subsidized",
+    "noun": "subsidy / subsidization",
+    "url": "https://www.ldoceonline.com/dictionary/subsidize"
+  },
+  "suffer": {
+    "adj": "insufferable",
+    "adv": "insufferably",
+    "noun": "sufferer / suffering / sufferance",
+    "url": "https://www.ldoceonline.com/dictionary/suffer"
+  },
+  "sufficient": {
+    "adj": "insufficient",
+    "adv": "sufficiently / insufficiently",
+    "noun": "sufficiency",
+    "url": "https://www.ldoceonline.com/dictionary/sufficient",
+    "verb": "suffice"
+  },
+  "suggest": {
+    "adj": "suggestive / suggestible",
+    "adv": "suggestively",
+    "noun": "suggestion / suggestiveness",
+    "url": "https://www.ldoceonline.com/dictionary/suggest"
+  },
+  "supportive": {
+    "adj": "supporting",
+    "noun": "support / supporter",
+    "url": "https://www.ldoceonline.com/dictionary/supportive",
+    "verb": "support"
+  },
+  "survey": {
+    "noun": "surveyor",
+    "url": "https://www.ldoceonline.com/dictionary/survey"
+  },
+  "sustainable": {
+    "adj": "unsustainable",
+    "noun": "sustenance / sustainability",
+    "url": "https://www.ldoceonline.com/dictionary/sustainable",
+    "verb": "sustain"
+  },
+  "take": {
+    "noun": "takings / undertaking / taker",
+    "url": "https://www.ldoceonline.com/dictionary/take",
+    "verb": "overtake / undertake"
+  },
+  "tax": {
+    "adj": "taxable / taxing",
+    "noun": "taxation",
+    "url": "https://www.ldoceonline.com/dictionary/tax"
+  },
+  "technological": {
+    "adv": "technologically",
+    "noun": "technology / technologist / techie",
+    "url": "https://www.ldoceonline.com/dictionary/technological"
+  },
+  "technology": {
+    "adj": "technological",
+    "adv": "technologically",
+    "noun": "technologist / techie",
+    "url": "https://www.ldoceonline.com/dictionary/technology"
+  },
+  "tension": {
+    "adj": "tense",
+    "adv": "tensely",
+    "noun": "tenseness",
+    "url": "https://www.ldoceonline.com/dictionary/tension",
+    "verb": "tense"
+  },
+  "theory": {
+    "adj": "theoretical",
+    "adv": "theoretically",
+    "noun": "theorist / theorem / theoretician",
+    "url": "https://www.ldoceonline.com/dictionary/theory",
+    "verb": "theorize"
+  },
+  "threat": {
+    "adj": "threatening",
+    "adv": "threateningly",
+    "url": "https://www.ldoceonline.com/dictionary/threat",
+    "verb": "threaten"
+  },
+  "trace": {
+    "adj": "traceable",
+    "url": "https://www.ldoceonline.com/dictionary/trace"
+  },
+  "traditional": {
+    "adj": "traditionalist",
+    "adv": "traditionally",
+    "noun": "tradition / traditionalist / traditionalism",
+    "url": "https://www.ldoceonline.com/dictionary/traditional"
+  },
+  "training": {
+    "adj": "trained / untrained",
+    "noun": "trainee / trainer / retraining",
+    "url": "https://www.ldoceonline.com/dictionary/training",
+    "verb": "train / retrain"
+  },
+  "treat": {
+    "adj": "untreated / treatable",
+    "noun": "treatment / mistreatment",
+    "url": "https://www.ldoceonline.com/dictionary/treat",
+    "verb": "mistreat"
+  },
+  "uncover": {
+    "adj": "undercover / covered / uncovered",
+    "adv": "undercover",
+    "noun": "cover / coverage / covering",
+    "url": "https://www.ldoceonline.com/dictionary/uncover",
+    "verb": "cover"
+  },
+  "unexpected": {
+    "adj": "expectant / expected",
+    "adv": "expectantly / unexpectedly",
+    "noun": "expectancy / expectation",
+    "url": "https://www.ldoceonline.com/dictionary/unexpected",
+    "verb": "expect"
+  },
+  "unrealistic": {
+    "adj": "real / unreal / realistic",
+    "adv": "real / really / realistically",
+    "noun": "realism / realist / reality",
+    "url": "https://www.ldoceonline.com/dictionary/unrealistic",
+    "verb": "realize"
+  },
+  "unsafe": {
+    "adj": "safe",
+    "adv": "safely",
+    "noun": "safe / safety",
+    "url": "https://www.ldoceonline.com/dictionary/unsafe"
+  },
+  "upset": {
+    "adj": "upsetting",
+    "url": "https://www.ldoceonline.com/dictionary/upset"
+  },
+  "urgency": {
+    "adj": "urgent",
+    "adv": "urgently",
+    "url": "https://www.ldoceonline.com/dictionary/urgency"
+  },
+  "valuable": {
+    "adj": "invaluable / overvalued / undervalued",
+    "noun": "valuables / value / values",
+    "url": "https://www.ldoceonline.com/dictionary/valuable",
+    "verb": "value / devalue / overvalue"
+  },
+  "value": {
+    "adj": "valuable / invaluable / overvalued",
+    "noun": "valuables / values / valuation",
+    "url": "https://www.ldoceonline.com/dictionary/value",
+    "verb": "devalue / overvalue / undervalue"
+  },
+  "variable": {
+    "adj": "invariable / varied / various",
+    "adv": "variably / invariably / variously",
+    "noun": "variance / variant / variety",
+    "url": "https://www.ldoceonline.com/dictionary/variable",
+    "verb": "vary"
+  },
+  "varied": {
+    "adj": "variable / invariable / various",
+    "adv": "variably / invariably / variously",
+    "noun": "variable / variance / variant",
+    "url": "https://www.ldoceonline.com/dictionary/varied",
+    "verb": "vary"
+  },
+  "variety": {
+    "adj": "variable / invariable / varied",
+    "adv": "variably / invariably / variously",
+    "noun": "variable / variance / variant",
+    "url": "https://www.ldoceonline.com/dictionary/variety",
+    "verb": "vary"
+  },
+  "view": {
+    "noun": "overview / preview / review",
+    "url": "https://www.ldoceonline.com/dictionary/view",
+    "verb": "preview / review"
+  },
+  "viewer": {
+    "noun": "view / overview / preview",
+    "url": "https://www.ldoceonline.com/dictionary/viewer",
+    "verb": "view / preview / review"
+  },
+  "visit": {
+    "noun": "visitor / visitation",
+    "url": "https://www.ldoceonline.com/dictionary/visit",
+    "verb": "revisit"
+  },
+  "visitor": {
+    "noun": "visit / visitation",
+    "url": "https://www.ldoceonline.com/dictionary/visitor",
+    "verb": "visit / revisit"
+  },
+  "voluntary": {
+    "adj": "involuntary",
+    "adv": "voluntarily / involuntarily",
+    "noun": "volunteer",
+    "url": "https://www.ldoceonline.com/dictionary/voluntary",
+    "verb": "volunteer"
+  },
+  "volunteer": {
+    "adj": "voluntary / involuntary",
+    "adv": "voluntarily / involuntarily",
+    "url": "https://www.ldoceonline.com/dictionary/volunteer"
+  },
+  "warm": {
+    "adj": "warming",
+    "adv": "warmly",
+    "noun": "warmth / the / warmer",
+    "url": "https://www.ldoceonline.com/dictionary/warm"
+  },
+  "widely": {
+    "adj": "wide",
+    "adv": "wide",
+    "noun": "width",
+    "url": "https://www.ldoceonline.com/dictionary/widely",
+    "verb": "widen"
+  },
+  "willing": {
+    "adj": "unwilling",
+    "adv": "willingly / unwillingly",
+    "noun": "willingness / unwillingness",
+    "url": "https://www.ldoceonline.com/dictionary/willing"
+  },
+  "worldwide": {
+    "adj": "world / worldly / unworldly",
+    "noun": "world / underworld / worldliness",
+    "url": "https://www.ldoceonline.com/dictionary/worldwide"
+  }
+}

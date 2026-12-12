@@ -14,8 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 DATA = Path("/tmp/vocab_extra2.json")
-DICT = Path("/tmp/vocab_dict.json")
-FAMD = Path("/tmp/vocab_fam.json")
+DICT = HERE / "vocab-reviewed.json"
+FAMD = HERE / "vocab-longman.json"
 
 
 def head(w):
@@ -47,15 +47,15 @@ def line_for(word, syn_t, fam_t, dic=None, famd=None):
     if forms:
         bits.append('<span class="vxf"><b>family</b> ' + "; ".join(forms) + "</span>")
     # anything the book did not print comes from the dictionary, and says so
-    if dic and not bits:
-        d = dic.get(word.strip().lower()) or dic.get(head(word))
+    if dic:
+        d = dic.get(word.strip().lower())
         if d:
-            if d.get("syn"):
-                bits.append('<span class="vxs" data-src="dict"><b>syn*</b> ' + escape(d["syn"]) + "</span>")
-            if d.get("ant"):
-                bits.append('<span class="vxa" data-src="dict"><b>ant*</b> ' + escape(d["ant"]) + "</span>")
+            if d.get("syn") and not a.get("syn", "").strip(" -"):
+                bits.append('<span class="vxs" data-src="dict"><b>syn* (Merriam-Webster)</b> ' + escape(d["syn"]) + "</span>")
+            if d.get("ant") and not a.get("ant", "").strip(" -"):
+                bits.append('<span class="vxa" data-src="dict"><b>ant* (Merriam-Webster)</b> ' + escape(d["ant"]) + "</span>")
     if famd and not forms:
-        f2 = famd.get(word.strip().lower()) or famd.get(head(word))
+        f2 = famd.get(word.strip().lower())
         if f2:
             ff = []
             for pos in ("noun", "adj", "verb", "adv"):
@@ -63,7 +63,7 @@ def line_for(word, syn_t, fam_t, dic=None, famd=None):
                 if v:
                     ff.append("<i>%s</i> %s" % (pos, escape(v)))
             if ff:
-                bits.append('<span class="vxf" data-src="dict"><b>family*</b> ' + "; ".join(ff) + "</span>")
+                bits.append('<span class="vxf" data-src="dict"><b>family* (Longman)</b> ' + "; ".join(ff) + "</span>")
     return bits
 
 
@@ -145,10 +145,10 @@ def main():
                 s = s[:m.start()] + s[m.end():]
                 dropped += 1
         if 'data-src="dict"' in s and 'class="vxleg"' not in s:
-            leg = '<div class="vxleg">* from Merriam-Webster · everything without a star is the book\u2019s own</div>'
+            leg = '<div class="vxleg">* from the named dictionary, not from the book · everything without a star is the book\u2019s own</div>'
             s = s.replace('<div class="vlist">', leg + '<div class="vlist">', 1)
         page.write_text(s, encoding="utf-8")
-    print("vocab-line: %d cards; syn %d, ant %d, family %d, nothing printed by the book %d; reference sections trimmed %d, entries removed %d"
+    print("vocab-line: %d cards; syn %d, ant %d, family %d, cards without any addition %d; reference sections trimmed %d, entries removed %d"
           % (cards, gs, ga, gf, none, trimmed, dropped))
 
 
