@@ -32,9 +32,18 @@ def main():
             before = a
             a, n1 = AR_STEM.subn("", a)
             a, n2 = AR_STEM2.subn("", a)
+            # an Arabic note or gloss inside the card, outside the options:
+            # protect the options first so nothing there is touched
+            opts = []
+            def keep(m):
+                opts.append(m.group(0))
+                return "\x00OPT%d\x00" % (len(opts) - 1)
+            a = re.sub(r'<div class="opts">.*?</div>', keep, a, flags=re.S)
+            a, n5 = re.subn(r'<p class="(?:bp|arp)"[^>]*dir="rtl"[^>]*>(?:(?!</p>).)*?</p>', "", a, flags=re.S)
+            a = re.sub(r"\x00OPT(\d+)\x00", lambda m: opts[int(m.group(1))], a)
             a, n3 = WHY.subn("", a)
             a, n4 = WHY2.subn("", a)
-            ar += n1 + n2
+            ar += n1 + n2 + n5
             why += n3 + n4
             return a
 
