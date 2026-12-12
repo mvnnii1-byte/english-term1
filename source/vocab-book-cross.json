@@ -184,6 +184,229 @@
         "headword": "proud",
         "lesson": 8
       }
+    },
+    "obvious": {
+      "syn": {
+        "page": 73,
+        "headword": "obvious",
+        "lesson": 3,
+        "values": [
+          "clear, evident, plain",
+          "hidden, unclear, obscure"
+        ]
+      }
+    },
+    "psychological": {
+      "syn": {
+        "page": 154,
+        "headword": "psychological",
+        "lesson": 7,
+        "values": [
+          "mental, emotional",
+          "physical, bodily"
+        ]
+      }
+    },
+    "intense": {
+      "syn": {
+        "page": 154,
+        "headword": "intense",
+        "lesson": 7,
+        "values": [
+          "extreme, strong, fierce",
+          "mild, weak, gentle"
+        ]
+      },
+      "wf": {
+        "page": 156,
+        "headword": "intense",
+        "lesson": 7,
+        "values": [
+          "intensity",
+          "intense / intensive",
+          "intensely / intensively"
+        ]
+      }
+    },
+    "healthy": {
+      "syn": {
+        "page": 44,
+        "headword": "healthy",
+        "lesson": 2,
+        "values": [
+          "fit, well, sound",
+          "unhealthy, sick, unwell"
+        ]
+      }
+    },
+    "ordinary": {
+      "syn": {
+        "page": 214,
+        "headword": "ordinary",
+        "lesson": 10,
+        "values": [
+          "common, usual, normal",
+          "extraordinary, special, unusual"
+        ]
+      }
+    },
+    "accurate": {
+      "syn": {
+        "page": 231,
+        "headword": "accurate",
+        "lesson": 11,
+        "values": [
+          "correct, precise, exact",
+          "inaccurate, wrong, false"
+        ]
+      },
+      "wf": {
+        "page": 233,
+        "headword": "accurate",
+        "lesson": 11,
+        "values": [
+          "accuracy",
+          "accurate",
+          "accurately"
+        ]
+      }
+    },
+    "reliable": {
+      "syn": {
+        "page": 231,
+        "headword": "reliable",
+        "lesson": 11,
+        "values": [
+          "trustworthy, dependable, sound",
+          "unreliable, doubtful, untrustworthy"
+        ]
+      },
+      "wf": {
+        "page": 96,
+        "headword": "reliable",
+        "lesson": 4,
+        "values": [
+          "reliability",
+          "reliable",
+          "reliably"
+        ]
+      }
+    },
+    "transform": {
+      "syn": {
+        "page": 246,
+        "headword": "transform",
+        "lesson": 12,
+        "values": [
+          "change, convert, alter",
+          "keep, preserve, maintain"
+        ]
+      }
+    },
+    "awareness": {
+      "syn": {
+        "page": 265,
+        "headword": "awareness",
+        "lesson": 13,
+        "values": [
+          "knowledge, understanding, recognition",
+          "ignorance, unawareness"
+        ]
+      }
+    },
+    "raise": {
+      "syn": {
+        "page": 284,
+        "headword": "raise",
+        "lesson": 14,
+        "values": [
+          "bring up, lift, increase",
+          "lower, drop"
+        ]
+      }
+    },
+    "misleading": {
+      "syn": {
+        "page": 317,
+        "headword": "misleading",
+        "lesson": 16,
+        "values": [
+          "deceptive, false, confusing",
+          "honest, clear"
+        ]
+      }
+    },
+    "pressure": {
+      "wf": {
+        "page": 95,
+        "headword": "pressure",
+        "lesson": 4,
+        "values": [
+          "pressure",
+          "pressured",
+          ""
+        ]
+      }
+    },
+    "symptom": {
+      "wf": {
+        "page": 95,
+        "headword": "symptom",
+        "lesson": 4,
+        "values": [
+          "symptom",
+          "symptomatic",
+          ""
+        ]
+      }
+    },
+    "balance": {
+      "wf": {
+        "page": 48,
+        "headword": "balance",
+        "lesson": 2,
+        "values": [
+          "balance",
+          "balanced",
+          ""
+        ]
+      }
+    },
+    "isolate": {
+      "wf": {
+        "page": 47,
+        "headword": "isolate",
+        "lesson": 2,
+        "values": [
+          "isolation",
+          "isolated",
+          ""
+        ]
+      }
+    },
+    "simple": {
+      "wf": {
+        "page": 157,
+        "headword": "simple",
+        "lesson": 7,
+        "values": [
+          "simplicity",
+          "simple",
+          "simply"
+        ]
+      }
+    },
+    "regulate": {
+      "wf": {
+        "page": 76,
+        "headword": "regulate",
+        "lesson": 3,
+        "values": [
+          "regulation",
+          "regulatory",
+          ""
+        ]
+      }
     }
   },
   "2": {
