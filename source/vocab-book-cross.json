@@ -2723,6 +2723,84 @@
           "significantly"
         ]
       }
+    },
+    "focus on": {
+      "wf": {
+        "page": 172,
+        "headword": "focus",
+        "lesson": 8,
+        "values": [
+          "focus",
+          "focused",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "react to": {
+      "wf": {
+        "page": 303,
+        "headword": "react",
+        "lesson": 15,
+        "values": [
+          "reaction",
+          "reactive",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "benefit from": {
+      "wf": {
+        "page": 156,
+        "headword": "benefit",
+        "lesson": 7,
+        "values": [
+          "benefit",
+          "beneficial",
+          "beneficially"
+        ],
+        "label_headword": true
+      }
+    },
+    "access to": {
+      "wf": {
+        "page": 156,
+        "headword": "access",
+        "lesson": 7,
+        "values": [
+          "access / accessibility",
+          "accessible",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "depend on": {
+      "wf": {
+        "page": 48,
+        "headword": "depend",
+        "lesson": 2,
+        "values": [
+          "dependence / dependency",
+          "dependent",
+          "dependently"
+        ],
+        "label_headword": true
+      }
+    },
+    "protect from": {
+      "wf": {
+        "page": 47,
+        "headword": "protect",
+        "lesson": 2,
+        "values": [
+          "protection",
+          "protective",
+          "protectively"
+        ],
+        "label_headword": true
+      }
     }
   },
   "18": {
