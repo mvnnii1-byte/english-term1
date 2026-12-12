@@ -353,6 +353,44 @@
         "value": "compulsion, obsession",
         "sense": "a strong need to keep doing something"
       }
+    },
+    "hidden": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/hidden",
+        "value": "concealed, unseen",
+        "sense": "not easy to see or find"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/hidden",
+        "value": "unconcealed",
+        "sense": "not easy to see or find"
+      }
+    },
+    "phenomenon": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/phenomenon",
+        "value": "occurrence, happening",
+        "sense": "a fact or event that can be observed"
+      }
+    },
+    "log on": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/log-on",
+        "value": "log in",
+        "sense": "to start using a computer or an account"
+      }
+    },
+    "log off": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/log-off",
+        "value": "log out",
+        "sense": "to stop using a computer or an account"
+      }
     }
   },
   "2": {
