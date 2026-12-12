@@ -785,6 +785,44 @@
         "sense": "to cause",
         "value": "cause, bring about"
       }
+    },
+    "recent": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/recent",
+        "value": "new, not long past",
+        "sense": "happening a short time ago"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/recent",
+        "value": "old",
+        "sense": "happening a short time ago"
+      }
+    },
+    "range": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/range",
+        "value": "variety, assortment, selection",
+        "sense": "a variety of things"
+      }
+    },
+    "risk": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/risk",
+        "value": "danger, hazard",
+        "sense": "the possibility of something bad"
+      }
+    },
+    "athlete": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/athlete",
+        "value": "person active in physical exercise and sports",
+        "sense": "a person who is good at sport"
+      }
     }
   },
   "3": {
