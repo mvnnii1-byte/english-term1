@@ -788,5 +788,109 @@
         "sense": "residence"
       }
     }
+  },
+  "11": {
+    "citizen": {
+      "syn": {
+        "value": "national",
+        "url": "https://www.merriam-webster.com/thesaurus/citizen",
+        "sense": "national"
+      },
+      "ant": {
+        "value": "noncitizen",
+        "url": "https://www.merriam-webster.com/thesaurus/citizen",
+        "sense": "national"
+      }
+    },
+    "consequences": {
+      "syn": {
+        "value": "outcomes, results, effects",
+        "url": "https://www.merriam-webster.com/thesaurus/consequences",
+        "sense": "outcomes"
+      },
+      "ant": {
+        "value": "causes",
+        "url": "https://www.merriam-webster.com/thesaurus/consequences",
+        "sense": "outcomes"
+      }
+    },
+    "scale": {
+      "syn": {
+        "value": "range",
+        "url": "https://www.merriam-webster.com/thesaurus/scale",
+        "sense": "spectrum"
+      }
+    },
+    "source": {
+      "syn": {
+        "value": "origin",
+        "url": "https://www.merriam-webster.com/thesaurus/source",
+        "sense": "origin"
+      }
+    },
+    "trend": {
+      "syn": {
+        "value": "craze, vogue, style",
+        "url": "https://www.merriam-webster.com/thesaurus/trend",
+        "sense": "craze"
+      }
+    },
+    "platform": {
+      "syn": {
+        "value": "medium, outlet",
+        "url": "https://www.merriam-webster.com/thesaurus/platform",
+        "sense": "forum"
+      }
+    },
+    "misleading": {
+      "syn": {
+        "value": "deceptive, false",
+        "url": "https://www.merriam-webster.com/thesaurus/misleading",
+        "sense": "deceptive"
+      },
+      "ant": {
+        "value": "straightforward",
+        "url": "https://www.merriam-webster.com/thesaurus/misleading",
+        "sense": "deceptive"
+      }
+    },
+    "fake": {
+      "syn": {
+        "value": "counterfeit, false",
+        "url": "https://www.merriam-webster.com/thesaurus/fake",
+        "sense": "counterfeit"
+      },
+      "ant": {
+        "value": "genuine, authentic",
+        "url": "https://www.merriam-webster.com/thesaurus/fake",
+        "sense": "counterfeit"
+      }
+    },
+    "evidence": {
+      "syn": {
+        "value": "proof, documentation",
+        "url": "https://www.merriam-webster.com/thesaurus/evidence",
+        "sense": "proof"
+      }
+    },
+    "spread": {
+      "syn": {
+        "value": "circulate, get out",
+        "url": "https://www.merriam-webster.com/thesaurus/spread",
+        "sense": "to circulate"
+      }
+    },
+    "false": {
+      "syn": {
+        "value": "incorrect, wrong",
+        "url": "https://www.merriam-webster.com/thesaurus/false",
+        "sense": "erroneous"
+      },
+      "ant": {
+        "value": "true, correct",
+        "url": "https://www.merriam-webster.com/thesaurus/false",
+        "sense": "erroneous"
+      }
+    }
   }
 }
