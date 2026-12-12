@@ -186,6 +186,122 @@
         "url": "https://www.merriam-webster.com/thesaurus/deliberate",
         "sense": "conscious"
       }
+    },
+    "absorb": {
+      "syn": {
+        "value": "soak (up)",
+        "url": "https://www.merriam-webster.com/thesaurus/absorb",
+        "sense": "to drink"
+      }
+    },
+    "anxiety": {
+      "syn": {
+        "value": "worry, unease",
+        "url": "https://www.merriam-webster.com/thesaurus/anxiety",
+        "sense": "fear"
+      },
+      "ant": {
+        "value": "ease",
+        "url": "https://www.merriam-webster.com/thesaurus/anxiety",
+        "sense": "fear"
+      }
+    },
+    "fatigue": {
+      "syn": {
+        "value": "exhaustion, weariness, tiredness",
+        "url": "https://www.merriam-webster.com/thesaurus/fatigue",
+        "sense": "exhaustion"
+      }
+    },
+    "foundation": {
+      "syn": {
+        "value": "basis, groundwork",
+        "url": "https://www.merriam-webster.com/thesaurus/foundation",
+        "sense": "basis"
+      }
+    },
+    "self-confidence": {
+      "syn": {
+        "value": "confidence, assurance",
+        "url": "https://www.merriam-webster.com/thesaurus/self-confidence",
+        "sense": "confidence"
+      },
+      "ant": {
+        "value": "insecurity",
+        "url": "https://www.merriam-webster.com/thesaurus/self-confidence",
+        "sense": "confidence"
+      }
+    },
+    "target": {
+      "syn": {
+        "value": "goal, aim",
+        "url": "https://www.merriam-webster.com/thesaurus/target",
+        "sense": "goal"
+      }
+    },
+    "brisk": {
+      "syn": {
+        "value": "quick, fast",
+        "url": "https://www.merriam-webster.com/thesaurus/brisk",
+        "sense": "rapid"
+      },
+      "ant": {
+        "value": "slow",
+        "url": "https://www.merriam-webster.com/thesaurus/brisk",
+        "sense": "rapid"
+      }
+    },
+    "common": {
+      "syn": {
+        "value": "usual, frequent",
+        "url": "https://www.merriam-webster.com/thesaurus/common",
+        "sense": "ordinary"
+      },
+      "ant": {
+        "value": "rare, uncommon",
+        "url": "https://www.merriam-webster.com/thesaurus/common",
+        "sense": "ordinary"
+      }
+    },
+    "evidence": {
+      "syn": {
+        "value": "proof, documentation",
+        "url": "https://www.merriam-webster.com/thesaurus/evidence",
+        "sense": "proof"
+      }
+    },
+    "furthermore": {
+      "syn": {
+        "value": "also, moreover",
+        "url": "https://www.merriam-webster.com/thesaurus/furthermore",
+        "sense": "then"
+      }
+    },
+    "last": {
+      "syn": {
+        "value": "continue, endure",
+        "url": "https://www.merriam-webster.com/thesaurus/last",
+        "sense": "to survive"
+      },
+      "ant": {
+        "value": "end",
+        "url": "https://www.merriam-webster.com/thesaurus/last",
+        "sense": "to survive"
+      }
+    },
+    "task": {
+      "syn": {
+        "value": "job, duty, assignment",
+        "url": "https://www.merriam-webster.com/thesaurus/task",
+        "sense": "job"
+      }
+    },
+    "device": {
+      "syn": {
+        "value": "instrument, gadget, apparatus",
+        "url": "https://www.merriam-webster.com/thesaurus/device",
+        "sense": "tool"
+      }
     }
   },
   "3": {
