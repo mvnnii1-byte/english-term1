@@ -3531,6 +3531,22 @@
         "sense": "to cause",
         "value": "cause, bring about"
       }
+    },
+    "electronic waste": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/dictionary/english/e-waste",
+        "value": "e-waste",
+        "sense": "old phones and computers thrown away"
+      }
+    },
+    "environmentally friendly": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/dictionary/english/environmentally-friendly",
+        "value": "eco-friendly",
+        "sense": "not harmful to nature"
+      }
     }
   },
   "20": {
