@@ -1439,6 +1439,105 @@
         "headword": "mental health",
         "lesson": 4
       }
+    },
+    "concentration": {
+      "syn": {
+        "page": 301,
+        "headword": "concentration",
+        "lesson": 15,
+        "values": [
+          "focus, attention",
+          "distraction"
+        ]
+      }
+    },
+    "report": {
+      "wf": {
+        "page": 96,
+        "headword": "report",
+        "lesson": 4,
+        "values": [
+          "report / reporter",
+          "reported",
+          "reportedly"
+        ]
+      }
+    },
+    "pressure": {
+      "wf": {
+        "page": 95,
+        "headword": "pressure",
+        "lesson": 4,
+        "values": [
+          "pressure",
+          "pressured",
+          ""
+        ]
+      },
+      "syn": {
+        "page": 14,
+        "headword": "pressure",
+        "lesson": 1,
+        "values": [
+          "stress, strain, demand",
+          "relief, ease, freedom"
+        ]
+      }
+    },
+    "significantly": {
+      "syn": {
+        "page": 266,
+        "headword": "significantly",
+        "lesson": 13,
+        "values": [
+          "considerably, markedly, greatly",
+          "slightly, insignificantly"
+        ]
+      }
+    },
+    "reduce": {
+      "syn": {
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ]
+      }
+    },
+    "habit": {
+      "syn": {
+        "page": 44,
+        "headword": "habit",
+        "lesson": 2,
+        "values": [
+          "routine, custom, practice",
+          "one-off, exception"
+        ]
+      }
+    },
+    "sleep": {
+      "wf": {
+        "page": 48,
+        "headword": "sleep",
+        "lesson": 2,
+        "values": [
+          "sleep",
+          "sleepy / asleep",
+          "sleepily"
+        ]
+      }
     }
   },
   "7": {
