@@ -289,5 +289,29 @@
         "lesson": 2
       }
     }
+  },
+  "3": {
+    "raise": {
+      "syn": {
+        "values": [
+          "bring up, lift, increase",
+          "lower, drop"
+        ],
+        "page": 284,
+        "headword": "raise",
+        "lesson": 14
+      }
+    },
+    "opportunity": {
+      "syn": {
+        "values": [
+          "chance, opening, possibility",
+          "obstacle, disadvantage"
+        ],
+        "page": 154,
+        "headword": "opportunity",
+        "lesson": 7
+      }
+    }
   }
 }
