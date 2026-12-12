@@ -967,6 +967,22 @@
         "value": "dietary",
         "sense": "connected with food and health"
       }
+    },
+    "on the go": {
+      "syn": {
+        "value": "on the move",
+        "sense": "دائم الحركة | on the go ▶ Known دائم الحركة From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/on-the-go"
+      }
+    },
+    "take it easy": {
+      "syn": {
+        "value": "relax",
+        "sense": "خذ الأمور ببساطة | take it easy ▶ Known خذ الأمور ببساطة From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-it-easy"
+      }
     }
   },
   "3": {
