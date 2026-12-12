@@ -3256,6 +3256,28 @@
         "value": "group, population",
         "sense": "people living in one place"
       }
+    },
+    "arctic": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/arctic",
+        "value": "north polar region",
+        "sense": "the region around the North Pole"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/arctic",
+        "value": "the Antarctic",
+        "sense": "the region around the North Pole"
+      }
+    },
+    "glacier": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/glacier",
+        "value": "glacial mass",
+        "sense": "a large mass of ice moving slowly"
+      }
     }
   },
   "18": {
