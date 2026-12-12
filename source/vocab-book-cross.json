@@ -1530,6 +1530,45 @@
           "encouragingly"
         ]
       }
+    },
+    "suffer from": {
+      "wf": {
+        "page": 95,
+        "headword": "suffer",
+        "lesson": 4,
+        "values": [
+          "suffering / sufferer",
+          "",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "rely on": {
+      "wf": {
+        "page": 376,
+        "headword": "rely",
+        "lesson": 19,
+        "values": [
+          "reliance",
+          "reliant / reliable",
+          "reliably"
+        ],
+        "label_headword": true
+      }
+    },
+    "worry about": {
+      "wf": {
+        "page": 95,
+        "headword": "worry",
+        "lesson": 4,
+        "values": [
+          "worry",
+          "worried / worrying",
+          "worryingly"
+        ],
+        "label_headword": true
+      }
     }
   },
   "5": {
