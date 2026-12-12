@@ -104,7 +104,8 @@ def main():
                     matched['tsyn'].add(word)
                     stats[label] += 1
                 elif (row := other.get('syn')) and valid(row['values'][idx]):
-                    book.append(from_page(render_field(cl,label,escape(row['values'][idx])),row))
+                    heading = label + " (" + row["headword"] + ")" if row.get("label_headword") else label
+                    book.append(from_page(render_field(cl,heading,escape(row['values'][idx])),row))
                     stats[label] += 1
                 elif review.get(label):
                     entry = review[label]

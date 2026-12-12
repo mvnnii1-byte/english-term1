@@ -1308,6 +1308,29 @@
         ],
         "label_headword": true
       }
+    },
+    "shared responsibility": {
+      "syn": {
+        "values": [
+          "joint, common, collective",
+          "individual, separate, personal"
+        ],
+        "page": 72,
+        "headword": "shared",
+        "lesson": 3,
+        "label_headword": true
+      }
+    },
+    "lead to": {
+      "syn": {
+        "values": [
+          "result(s) in",
+          ""
+        ],
+        "page": 346,
+        "headword": "lead(s) to",
+        "lesson": 17
+      }
     }
   },
   "4": {
