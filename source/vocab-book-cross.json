@@ -424,5 +424,28 @@
         "lesson": 1
       }
     }
+  },
+  "13": {
+    "expire": {
+      "syn": {
+        "values": [
+          "end, run out, lapse",
+          "begin, start, continue"
+        ],
+        "page": 246,
+        "headword": "expire",
+        "lesson": 12
+      },
+      "wf": {
+        "values": [
+          "expiry / expiration",
+          "expired",
+          "-"
+        ],
+        "page": 248,
+        "headword": "expire",
+        "lesson": 12
+      }
+    }
   }
 }
