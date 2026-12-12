@@ -1891,6 +1891,25 @@
         "url": "https://www.merriam-webster.com/thesaurus/launch",
         "sense": "to establish"
       }
+    },
+    "reduce": {
+      "syn": {
+        "value": "decrease, lessen",
+        "url": "https://www.merriam-webster.com/thesaurus/reduce",
+        "sense": "make smaller in amount, volume, or extent"
+      },
+      "ant": {
+        "value": "increase",
+        "url": "https://www.merriam-webster.com/thesaurus/reduce",
+        "sense": "make smaller in amount, volume, or extent"
+      }
+    },
+    "raise": {
+      "syn": {
+        "value": "increase, bring up",
+        "url": "https://www.merriam-webster.com/thesaurus/raise",
+        "sense": "to increase; to present for discussion"
+      }
     }
   },
   "20": {
