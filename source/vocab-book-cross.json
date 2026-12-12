@@ -3541,6 +3541,19 @@
         "lesson": 15,
         "label_headword": true
       }
+    },
+    "notification": {
+      "wf": {
+        "values": [
+          "notification",
+          "notified",
+          ""
+        ],
+        "page": 303,
+        "headword": "notify",
+        "lesson": 15,
+        "label_headword": true
+      }
     }
   },
   "18": {
