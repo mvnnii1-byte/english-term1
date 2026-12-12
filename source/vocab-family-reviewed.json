@@ -237,6 +237,16 @@
       "adj": "dehydrated",
       "verb": "dehydrate",
       "url": "https://www.ldoceonline.com/dictionary/dehydrate"
+    },
+    "yoga": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/yoga",
+      "adj": "yogic"
+    },
+    "sugar": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/sugar",
+      "adj": "sugarless"
     }
   }
 }

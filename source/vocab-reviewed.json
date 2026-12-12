@@ -929,6 +929,14 @@
         "value": "exercise",
         "sense": "a session of exercise"
       }
+    },
+    "nutritional": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/thesaurus/nutritional",
+        "value": "dietary",
+        "sense": "connected with food and health"
+      }
     }
   },
   "3": {
