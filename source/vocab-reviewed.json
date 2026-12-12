@@ -3981,6 +3981,14 @@
         "publisher": "Cambridge",
         "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
       }
+    },
+    "wait for": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/wait-for",
+        "value": "await",
+        "sense": "wait for ▶ Known ‫ينتظر‬ From the lesson text wait for"
+      }
     }
   }
 }
