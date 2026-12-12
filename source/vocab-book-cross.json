@@ -1823,6 +1823,102 @@
           "unhealthy, sick, unwell"
         ]
       }
+    },
+    "expand | the range of options, a business, your knowledge": {
+      "syn": {
+        "values": [
+          "enlarge, widen, increase",
+          "reduce, shrink, narrow"
+        ],
+        "page": 154,
+        "headword": "expand",
+        "lesson": 7
+      },
+      "wf": {
+        "values": [
+          "expansion",
+          "expansive",
+          "expansively"
+        ],
+        "page": 156,
+        "headword": "expand",
+        "lesson": 7
+      }
+    },
+    "persevere | through difficulty, with a task, in the face of failure": {
+      "syn": {
+        "values": [
+          "persist, keep going, carry on",
+          "give up, quit, surrender"
+        ],
+        "page": 154,
+        "headword": "persevere",
+        "lesson": 7
+      },
+      "wf": {
+        "values": [
+          "perseverance",
+          "persevering",
+          "perseveringly"
+        ],
+        "page": 157,
+        "headword": "persevere",
+        "lesson": 7
+      }
+    },
+    "support | teammates, a cause, a decision, young people": {
+      "syn": {
+        "values": [
+          "back, help, assist",
+          "oppose, hinder, undermine"
+        ],
+        "page": 73,
+        "headword": "support",
+        "lesson": 3
+      },
+      "wf": {
+        "values": [
+          "support / supporter",
+          "supportive",
+          "supportively"
+        ],
+        "page": 47,
+        "headword": "support",
+        "lesson": 2
+      }
+    },
+    "improve | coordination, fitness, endurance, emotional regulation": {
+      "wf": {
+        "values": [
+          "improvement",
+          "improved",
+          ""
+        ],
+        "page": 47,
+        "headword": "improve",
+        "lesson": 2
+      },
+      "syn": {
+        "values": [
+          "develop, enhance, upgrade",
+          "worsen, damage, harm"
+        ],
+        "page": 44,
+        "headword": "improve",
+        "lesson": 2
+      }
+    },
+    "lose | gracefully, a match, interest, weight": {
+      "wf": {
+        "values": [
+          "loss",
+          "lost / losing",
+          ""
+        ],
+        "page": 319,
+        "headword": "lose",
+        "lesson": 16
+      }
     }
   },
   "10": {

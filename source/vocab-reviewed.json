@@ -1807,6 +1807,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/facility",
         "sense": "institution"
       }
+    },
+    "due to": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/due-to",
+        "sense": "with",
+        "value": "because of, owing to"
+      }
     }
   },
   "8": {
