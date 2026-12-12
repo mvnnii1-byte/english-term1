@@ -330,6 +330,27 @@
         "url": "https://www.merriam-webster.com/thesaurus/device",
         "sense": "tool"
       }
+    },
+    "cope with": {
+      "syn": {
+        "value": "handle, manage",
+        "url": "https://www.merriam-webster.com/thesaurus/cope-with",
+        "sense": "to address"
+      }
+    },
+    "non-judgmental": {
+      "syn": {
+        "value": "tolerant, impartial",
+        "url": "https://www.merriam-webster.com/thesaurus/non-judgmental",
+        "sense": "open"
+      }
+    },
+    "reduction": {
+      "syn": {
+        "value": "decrease, decline, drop",
+        "url": "https://www.merriam-webster.com/thesaurus/reduction",
+        "sense": "amount by which something is lessened"
+      }
     }
   },
   "3": {
