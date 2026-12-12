@@ -1551,6 +1551,129 @@
         "headword": "belonging",
         "lesson": 14
       }
+    },
+    "consistent": {
+      "wf": {
+        "page": 286,
+        "headword": "consistent",
+        "lesson": 14,
+        "values": [
+          "consistency",
+          "consistent",
+          "consistently"
+        ]
+      }
+    },
+    "significant": {
+      "wf": {
+        "page": 96,
+        "headword": "significant",
+        "lesson": 4,
+        "values": [
+          "significance",
+          "significant",
+          "significantly"
+        ]
+      }
+    },
+    "survey": {
+      "syn": {
+        "page": 92,
+        "headword": "survey",
+        "lesson": 4,
+        "values": [
+          "poll, questionnaire, study",
+          "guess, assumption"
+        ]
+      }
+    },
+    "force": {
+      "syn": {
+        "page": 317,
+        "headword": "force",
+        "lesson": 16,
+        "values": [
+          "make, push, oblige",
+          "allow, permit"
+        ]
+      },
+      "wf": {
+        "page": 319,
+        "headword": "force",
+        "lesson": 16,
+        "values": [
+          "force",
+          "forced / forceful",
+          "forcefully"
+        ]
+      }
+    },
+    "challenge": {
+      "wf": {
+        "page": 76,
+        "headword": "challenge",
+        "lesson": 3,
+        "values": [
+          "challenge / challenger",
+          "challenging",
+          ""
+        ]
+      }
+    },
+    "individual": {
+      "wf": {
+        "page": 76,
+        "headword": "individual",
+        "lesson": 3,
+        "values": [
+          "individual / individuality",
+          "individual",
+          "individually"
+        ]
+      }
+    },
+    "benefit": {
+      "syn": {
+        "page": 301,
+        "headword": "benefit",
+        "lesson": 15,
+        "values": [
+          "gain, advantage, profit",
+          "harm, drawback"
+        ]
+      }
+    },
+    "exercise": {
+      "syn": {
+        "page": 44,
+        "headword": "exercise",
+        "lesson": 2,
+        "values": [
+          "workout, physical activity, training",
+          "inactivity, rest"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "exercise",
+        "lesson": 2,
+        "values": [
+          "exercise",
+          "exercised",
+          ""
+        ]
+      }
+    },
+    "healthy": {
+      "syn": {
+        "page": 44,
+        "headword": "healthy",
+        "lesson": 2,
+        "values": [
+          "fit, well, sound",
+          "unhealthy, sick, unwell"
+        ]
+      }
     }
   },
   "10": {
