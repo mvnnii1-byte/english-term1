@@ -14,6 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 DATA = Path("/tmp/vocab_extra2.json")
+DICT = Path("/tmp/vocab_dict.json")
 
 
 def head(w):
@@ -29,7 +30,7 @@ def pick(word, table):
     return table.get(h)
 
 
-def line_for(word, syn_t, fam_t):
+def line_for(word, syn_t, fam_t, dic=None):
     a = pick(word, syn_t) or {}
     f = pick(word, fam_t) or {}
     bits = []
@@ -44,6 +45,13 @@ def line_for(word, syn_t, fam_t):
             forms.append("<i>%s</i> %s" % (pos, escape(v)))
     if forms:
         bits.append('<span class="vxf"><b>family</b> ' + "; ".join(forms) + "</span>")
+    if not bits and dic:
+        d = dic.get(word.strip().lower()) or dic.get(head(word))
+        if d:
+            if d.get("syn"):
+                bits.append('<span class="vxs" data-src="dict"><b>syn*</b> ' + escape(d["syn"]) + "</span>")
+            if d.get("ant"):
+                bits.append('<span class="vxa" data-src="dict"><b>ant*</b> ' + escape(d["ant"]) + "</span>")
     return bits
 
 
@@ -52,6 +60,7 @@ def main():
         print("vocab-line: no table data")
         return
     d = json.loads(DATA.read_text())
+    dic = {int(k): v for k, v in json.loads(DICT.read_text()).items()} if DICT.is_file() else {}
     syn = {int(k): v for k, v in d["syn"].items()}
     fam = {int(k): v for k, v in d["fam"].items()}
     cards = gs = ga = gf = none = 0
@@ -81,7 +90,7 @@ def main():
                 continue
             cards += 1
             word = unescape(m.group(1))
-            bits = line_for(word, S, F)
+            bits = line_for(word, S, F, dic.get(n, {}))
             if bits:
                 gs += any(x.startswith('<span class="vxs"') for x in bits)
                 ga += any(x.startswith('<span class="vxa"') for x in bits)
@@ -109,7 +118,7 @@ def main():
                 if not wm:
                     continue
                 w = unescape(wm.group(1))
-                if w.strip().lower() in main_words and line_for(w, S, F):
+                if w.strip().lower() in main_words and line_for(w, S, F, dic.get(n, {})):
                     dropped += 1          # duplicated on its card now
                 else:
                     keep.append('<div class="vw"' + chunk)
@@ -122,6 +131,9 @@ def main():
             else:
                 s = s[:m.start()] + s[m.end():]
                 dropped += 1
+        if 'data-src="dict"' in s and 'class="vxleg"' not in s:
+            leg = '<div class="vxleg">* from Merriam-Webster · everything without a star is the book\u2019s own</div>'
+            s = s.replace('<div class="vlist">', leg + '<div class="vlist">', 1)
         page.write_text(s, encoding="utf-8")
     print("vocab-line: %d cards; syn %d, ant %d, family %d, nothing printed by the book %d; reference sections trimmed %d, entries removed %d"
           % (cards, gs, ga, gf, none, trimmed, dropped))

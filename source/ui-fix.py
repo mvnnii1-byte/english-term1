@@ -31,6 +31,8 @@ STYLE = ('<style>svg.i{width:1em;height:1em;fill:currentColor;vertical-align:-.1
          '.vx span{overflow-wrap:anywhere;min-width:0}'
          '.vx b{color:#7A7A7A;font-weight:600;margin-right:4px}'
          '.vx i{font-style:normal;color:#6F6F6F}'
+         '.vx [data-src=dict] b{color:#8A8A8A}'
+         '.vxleg{font-size:11px;color:#6F6F6F;margin:2px 0 8px}'
          '@media print{'
          'html,body{background:#fff!important;color:#000!important}'
          '*{color:#000!important;background:transparent!important;box-shadow:none!important}'
