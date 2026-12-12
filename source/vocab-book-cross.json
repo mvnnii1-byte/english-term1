@@ -3739,6 +3739,71 @@
           ""
         ]
       }
+    },
+    "design for": {
+      "wf": {
+        "page": 303,
+        "headword": "design",
+        "lesson": 15,
+        "values": [
+          "design / designer",
+          "designed",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "participate in": {
+      "wf": {
+        "page": 391,
+        "headword": "participate",
+        "lesson": 20,
+        "values": [
+          "participant / participation",
+          "participatory",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "commit to": {
+      "wf": {
+        "page": 391,
+        "headword": "commit",
+        "lesson": 20,
+        "values": [
+          "commitment",
+          "committed",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "innovate in": {
+      "wf": {
+        "page": 391,
+        "headword": "innovate",
+        "lesson": 20,
+        "values": [
+          "innovation / innovator",
+          "innovative",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "encourage to": {
+      "wf": {
+        "page": 76,
+        "headword": "encourage",
+        "lesson": 3,
+        "values": [
+          "encouragement",
+          "encouraging",
+          "encouragingly"
+        ],
+        "label_headword": true
+      }
     }
   },
   "16": {
