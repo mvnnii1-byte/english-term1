@@ -2468,6 +2468,12 @@
         "value": "indoors, inside",
         "url": "https://www.merriam-webster.com/thesaurus/outdoors",
         "sense": "outside"
+      },
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/outdoors",
+        "value": "outside, out-of-doors",
+        "sense": "adverb: outside a building"
       }
     },
     "rainstorm": {
