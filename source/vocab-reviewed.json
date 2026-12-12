@@ -2028,6 +2028,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/historic",
         "sense": "major"
       }
+    },
+    "angle": {
+      "syn": {
+        "value": "viewpoint",
+        "sense": "side",
+        "url": "https://www.merriam-webster.com/thesaurus/angle"
+      }
     }
   },
   "10": {
