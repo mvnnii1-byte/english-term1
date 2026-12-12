@@ -3089,6 +3089,42 @@
         ],
         "label_headword": true
       }
+    },
+    "switch to": {
+      "syn": {
+        "values": [
+          "change, move, shift",
+          "stay"
+        ],
+        "page": 359,
+        "headword": "switch",
+        "lesson": 18,
+        "label_headword": true
+      }
+    },
+    "barrier to": {
+      "syn": {
+        "values": [
+          "obstacle, block, hurdle",
+          "help, aid"
+        ],
+        "page": 359,
+        "headword": "barrier",
+        "lesson": 18,
+        "label_headword": true
+      }
+    },
+    "potential for": {
+      "syn": {
+        "values": [
+          "ability, promise, capacity",
+          "limitation"
+        ],
+        "page": 359,
+        "headword": "potential",
+        "lesson": 18,
+        "label_headword": true
+      }
     }
   },
   "19": {
