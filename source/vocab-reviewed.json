@@ -2275,6 +2275,14 @@
         "sense": "side",
         "url": "https://www.merriam-webster.com/thesaurus/angle"
       }
+    },
+    "inscription": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/inscription",
+        "value": "engraving, carving",
+        "sense": "words carved into a surface"
+      }
     }
   },
   "10": {
