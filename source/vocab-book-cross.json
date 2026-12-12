@@ -2153,6 +2153,58 @@
         "headword": "lose",
         "lesson": 16
       }
+    },
+    "force ... into": {
+      "wf": {
+        "page": 319,
+        "headword": "force",
+        "lesson": 16,
+        "values": [
+          "force",
+          "forced / forceful",
+          "forcefully"
+        ],
+        "label_headword": true
+      }
+    },
+    "transfer into": {
+      "wf": {
+        "page": 157,
+        "headword": "transfer",
+        "lesson": 7,
+        "values": [
+          "transfer / transference",
+          "transferable",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "persevere through": {
+      "wf": {
+        "page": 157,
+        "headword": "persevere",
+        "lesson": 7,
+        "values": [
+          "perseverance",
+          "persevering",
+          "perseveringly"
+        ],
+        "label_headword": true
+      }
+    },
+    "access to": {
+      "wf": {
+        "page": 156,
+        "headword": "access",
+        "lesson": 7,
+        "values": [
+          "access / accessibility",
+          "accessible",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "10": {
