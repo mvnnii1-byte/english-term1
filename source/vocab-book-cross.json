@@ -361,5 +361,18 @@
         "lesson": 4
       }
     }
+  },
+  "7": {
+    "belonging": {
+      "syn": {
+        "values": [
+          "connection, acceptance, membership",
+          "isolation, exclusion, alienation"
+        ],
+        "page": 283,
+        "headword": "belonging",
+        "lesson": 14
+      }
+    }
   }
 }
