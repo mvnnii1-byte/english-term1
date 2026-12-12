@@ -1673,6 +1673,32 @@
         "sense": "gifted",
         "url": "https://www.merriam-webster.com/thesaurus/talented"
       }
+    },
+    "layer": {
+      "syn": {
+        "value": "level, stratum",
+        "sense": "level",
+        "url": "https://www.merriam-webster.com/thesaurus/layer"
+      }
+    },
+    "literally": {
+      "syn": {
+        "value": "verbatim, precisely",
+        "sense": "accurately",
+        "url": "https://www.merriam-webster.com/thesaurus/literally"
+      }
+    },
+    "leisure": {
+      "syn": {
+        "value": "rest",
+        "sense": "relaxation",
+        "url": "https://www.merriam-webster.com/thesaurus/leisure"
+      },
+      "ant": {
+        "value": "work",
+        "sense": "relaxation",
+        "url": "https://www.merriam-webster.com/thesaurus/leisure"
+      }
     }
   },
   "7": {
