@@ -1,13 +1,13 @@
 {
   "totals": {
     "cards": 2320,
-    "book": 647,
-    "dictionary": 765,
-    "both": 167,
-    "empty": 1075,
-    "syn": 777,
-    "ant": 629,
-    "family": 847,
+    "book": 656,
+    "dictionary": 761,
+    "both": 171,
+    "empty": 1074,
+    "syn": 782,
+    "ant": 634,
+    "family": 849,
     "definitions_added": 21,
     "folded_rows": 702
   },
@@ -73,13 +73,13 @@
     },
     "6": {
       "cards": 123,
-      "syn": 34,
-      "ant": 26,
-      "book": 29,
-      "dictionary": 37,
-      "both": 8,
-      "empty": 65,
-      "family": 41,
+      "syn": 39,
+      "ant": 31,
+      "book": 38,
+      "dictionary": 33,
+      "both": 12,
+      "empty": 64,
+      "family": 43,
       "folded_rows": 36
     },
     "7": {

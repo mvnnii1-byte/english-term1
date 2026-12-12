@@ -1061,6 +1061,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/craft",
         "sense": "art"
       }
+    },
+    "instrument": {
+      "syn": {
+        "value": "tool, device",
+        "url": "https://www.merriam-webster.com/thesaurus/instrument",
+        "sense": "tool"
+      }
     }
   },
   "7": {

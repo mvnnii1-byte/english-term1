@@ -1688,5 +1688,130 @@
         "lesson": 3
       }
     }
+  },
+  "6": {
+    "psychological": {
+      "syn": {
+        "page": 154,
+        "headword": "psychological",
+        "lesson": 7,
+        "values": [
+          "mental, emotional",
+          "physical, bodily"
+        ]
+      }
+    },
+    "rank": {
+      "syn": {
+        "page": 91,
+        "headword": "rank",
+        "lesson": 4,
+        "values": [
+          "order, classify, grade",
+          "mix up, disorder"
+        ]
+      },
+      "wf": {
+        "page": 96,
+        "headword": "rank",
+        "lesson": 4,
+        "values": [
+          "rank",
+          "ranked",
+          ""
+        ]
+      }
+    },
+    "accessible": {
+      "syn": {
+        "page": 214,
+        "headword": "accessible",
+        "lesson": 10,
+        "values": [
+          "reachable, available, easy to use",
+          "inaccessible, unreachable, restricted"
+        ]
+      }
+    },
+    "activate": {
+      "wf": {
+        "page": 156,
+        "headword": "activate",
+        "lesson": 7,
+        "values": [
+          "activation",
+          "activated / deactivated",
+          ""
+        ]
+      }
+    },
+    "consume": {
+      "syn": {
+        "page": 44,
+        "headword": "consume",
+        "lesson": 2,
+        "values": [
+          "eat, use up, take in",
+          "produce, save, make"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "consume",
+        "lesson": 2,
+        "values": [
+          "consumption / consumer",
+          "consumed",
+          ""
+        ]
+      }
+    },
+    "safe": {
+      "wf": {
+        "page": 268,
+        "headword": "safe",
+        "lesson": 13,
+        "values": [
+          "safety",
+          "safe / unsafe",
+          "safely"
+        ]
+      }
+    },
+    "perfect": {
+      "syn": {
+        "page": 15,
+        "headword": "perfect",
+        "lesson": 1,
+        "values": [
+          "flawless, ideal, faultless",
+          "imperfect, flawed, faulty"
+        ]
+      }
+    },
+    "individual": {
+      "wf": {
+        "page": 76,
+        "headword": "individual",
+        "lesson": 3,
+        "values": [
+          "individual / individuality",
+          "individual",
+          "individually"
+        ]
+      }
+    },
+    "design": {
+      "wf": {
+        "page": 303,
+        "headword": "design",
+        "lesson": 15,
+        "values": [
+          "design / designer",
+          "designed",
+          ""
+        ]
+      }
+    }
   }
 }
