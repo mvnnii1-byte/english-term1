@@ -2032,6 +2032,20 @@
         "value": "group, population",
         "sense": "a group of people living in one area"
       }
+    },
+    "non-judgmental": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/non-judgmental",
+        "value": "open-minded, tolerant",
+        "sense": "not criticising people"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/non-judgmental",
+        "value": "intolerant",
+        "sense": "not criticising people"
+      }
     }
   },
   "7": {
