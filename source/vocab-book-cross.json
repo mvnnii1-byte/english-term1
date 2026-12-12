@@ -3221,6 +3221,30 @@
         ],
         "label_headword": true
       }
+    },
+    "reliance on": {
+      "syn": {
+        "values": [
+          "dependence, trust, need",
+          "independence"
+        ],
+        "page": 374,
+        "headword": "reliance",
+        "lesson": 19,
+        "label_headword": true
+      }
+    },
+    "solution to": {
+      "syn": {
+        "values": [
+          "answer, remedy, fix",
+          "problem, difficulty"
+        ],
+        "page": 375,
+        "headword": "solution",
+        "lesson": 19,
+        "label_headword": true
+      }
     }
   },
   "6": {
