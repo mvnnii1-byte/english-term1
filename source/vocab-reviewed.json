@@ -1306,5 +1306,54 @@
         "sense": "to establish"
       }
     }
+  },
+  "20": {
+    "positioned": {
+      "syn": {
+        "value": "situated, placed, located",
+        "url": "https://www.merriam-webster.com/thesaurus/positioned",
+        "sense": "situated"
+      }
+    },
+    "delegate": {
+      "syn": {
+        "value": "representative, deputy",
+        "url": "https://www.merriam-webster.com/thesaurus/delegate",
+        "sense": "representative"
+      }
+    },
+    "network": {
+      "syn": {
+        "value": "system, web",
+        "url": "https://www.merriam-webster.com/thesaurus/network",
+        "sense": "system"
+      }
+    },
+    "face": {
+      "syn": {
+        "value": "confront, encounter",
+        "url": "https://www.merriam-webster.com/thesaurus/face",
+        "sense": "to confront"
+      },
+      "ant": {
+        "value": "avoid",
+        "url": "https://www.merriam-webster.com/thesaurus/face",
+        "sense": "to confront"
+      }
+    },
+    "launch": {
+      "syn": {
+        "value": "initiate, introduce",
+        "url": "https://www.merriam-webster.com/thesaurus/launch",
+        "sense": "to establish"
+      }
+    },
+    "address": {
+      "syn": {
+        "value": "handle, treat",
+        "url": "https://www.merriam-webster.com/thesaurus/address",
+        "sense": "to handle"
+      }
+    }
   }
 }
