@@ -3759,6 +3759,19 @@
         "lesson": 18,
         "label_headword": true
       }
+    },
+    "achievable": {
+      "wf": {
+        "values": [
+          "achievement",
+          "achievable",
+          ""
+        ],
+        "page": 361,
+        "headword": "achieve",
+        "lesson": 18,
+        "label_headword": true
+      }
     }
   },
   "19": {
