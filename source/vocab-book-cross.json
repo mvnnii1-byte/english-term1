@@ -4863,6 +4863,32 @@
         ],
         "label_headword": true
       }
+    },
+    "actually": {
+      "wf": {
+        "values": [
+          "",
+          "actual",
+          "actually"
+        ],
+        "page": 319,
+        "headword": "actual",
+        "lesson": 16,
+        "label_headword": true
+      }
+    },
+    "immediately": {
+      "wf": {
+        "values": [
+          "",
+          "immediate",
+          "immediately"
+        ],
+        "page": 319,
+        "headword": "immediate",
+        "lesson": 16,
+        "label_headword": true
+      }
     }
   }
 }
