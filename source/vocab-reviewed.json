@@ -560,6 +560,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/case",
         "sense": "example"
       }
+    },
+    "overcome": {
+      "syn": {
+        "value": "surmount",
+        "url": "https://www.merriam-webster.com/thesaurus/overcome",
+        "sense": "to achieve a victory over"
+      }
     }
   },
   "4": {
