@@ -1270,6 +1270,52 @@
         "sense": "to grow",
         "value": "mature, develop"
       }
+    },
+    "advertising": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/advertising",
+        "value": "promotion, publicity",
+        "sense": "the activity of promoting products to the public"
+      }
+    },
+    "free will": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/free-will",
+        "value": "volition, freedom of choice",
+        "sense": "the ability to choose without being forced"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/free-will",
+        "value": "coercion, compulsion",
+        "sense": "the ability to choose without being forced"
+      }
+    },
+    "community": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/community",
+        "value": "group, population",
+        "sense": "a group of people living in the same area"
+      }
+    },
+    "privilege": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/privilege",
+        "value": "advantage, benefit",
+        "sense": "a special advantage"
+      }
+    },
+    "resource": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/resource",
+        "value": "source",
+        "sense": "something useful that people can use"
+      }
     }
   },
   "4": {
