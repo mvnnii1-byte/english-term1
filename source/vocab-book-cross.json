@@ -2265,6 +2265,32 @@
           ""
         ]
       }
+    },
+    "connect with": {
+      "wf": {
+        "page": 139,
+        "headword": "connect",
+        "lesson": 6,
+        "values": [
+          "connection",
+          "connected",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "develop into": {
+      "wf": {
+        "page": 216,
+        "headword": "develop",
+        "lesson": 10,
+        "values": [
+          "development / developer",
+          "developing / developed",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "11": {
