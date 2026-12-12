@@ -3871,6 +3871,20 @@
         "value": "roof",
         "sense": "the outside top of a building"
       }
+    },
+    "take part in": {
+      "syn": {
+        "value": "participate in",
+        "sense": "‫يشارك في‬ | take part in ▶ Known ‫يشارك في‬ From the lesson text take part in",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
+      },
+      "ant": {
+        "value": "withdraw from",
+        "sense": "‫يشارك في‬ | take part in ▶ Known ‫يشارك في‬ From the lesson text take part in",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/take-part-in"
+      }
     }
   }
 }
