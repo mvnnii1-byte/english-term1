@@ -2395,6 +2395,32 @@
           "comparatively"
         ]
       }
+    },
+    "distinguish between": {
+      "wf": {
+        "page": 233,
+        "headword": "distinguish",
+        "lesson": 11,
+        "values": [
+          "distinction",
+          "distinguished / distinctive",
+          "distinctively"
+        ],
+        "label_headword": true
+      }
+    },
+    "priority over": {
+      "wf": {
+        "page": 233,
+        "headword": "priority",
+        "lesson": 11,
+        "values": [
+          "priority",
+          "prioritised",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "12": {
