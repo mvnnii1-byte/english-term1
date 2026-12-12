@@ -407,6 +407,28 @@
         "value": "teen",
         "sense": "a young person between 13 and 19 years old"
       }
+    },
+    "in the long run": {
+      "syn": {
+        "value": "eventually, ultimately",
+        "sense": "على المدى البعيد | in the long run ▶ Known على المدى البعيد From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/in-the-long-run"
+      },
+      "ant": {
+        "value": "immediately",
+        "sense": "على المدى البعيد | in the long run ▶ Known على المدى البعيد From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/in-the-long-run"
+      }
+    },
+    "take with a pinch of salt": {
+      "syn": {
+        "value": "take something with a grain of salt",
+        "sense": "خذه بتحفظ | take with a pinch of salt ▶ Known خذه بتحفظ From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/dictionary/english/take-it-with-a-pinch-of-salt"
+      }
     }
   },
   "2": {
