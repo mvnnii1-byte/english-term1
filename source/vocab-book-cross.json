@@ -2790,6 +2790,17 @@
         "page": 137,
         "headword": "engagement",
         "lesson": 6
+      },
+      "wf": {
+        "values": [
+          "engagement",
+          "engaged / engaging",
+          ""
+        ],
+        "page": 139,
+        "headword": "engage",
+        "lesson": 6,
+        "label_headword": true
       }
     },
     "share": {
@@ -2906,6 +2917,58 @@
           "prioritised",
           ""
         ],
+        "label_headword": true
+      }
+    },
+    "consistently": {
+      "wf": {
+        "values": [
+          "consistency",
+          "consistent",
+          "consistently"
+        ],
+        "page": 233,
+        "headword": "consist",
+        "lesson": 11,
+        "label_headword": true
+      }
+    },
+    "pride": {
+      "wf": {
+        "values": [
+          "pride",
+          "proud",
+          "proudly"
+        ],
+        "page": 172,
+        "headword": "proud",
+        "lesson": 8,
+        "label_headword": true
+      }
+    },
+    "detailed": {
+      "wf": {
+        "values": [
+          "detail",
+          "detailed",
+          "in detail"
+        ],
+        "page": 233,
+        "headword": "detail",
+        "lesson": 11,
+        "label_headword": true
+      }
+    },
+    "rapidly": {
+      "wf": {
+        "values": [
+          "rapidity",
+          "rapid",
+          "rapidly"
+        ],
+        "page": 233,
+        "headword": "rapid",
+        "lesson": 11,
         "label_headword": true
       }
     }
