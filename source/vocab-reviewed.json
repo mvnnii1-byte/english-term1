@@ -1620,6 +1620,20 @@
         "url": "https://www.merriam-webster.com/thesaurus/on-purpose",
         "sense": "intentionally"
       }
+    },
+    "coast": {
+      "syn": {
+        "value": "shore, coastline, shoreline",
+        "url": "https://www.merriam-webster.com/thesaurus/coast",
+        "sense": "shore"
+      }
+    },
+    "civilian": {
+      "syn": {
+        "value": "nonmilitary",
+        "url": "https://www.merriam-webster.com/thesaurus/civilian",
+        "sense": "civil"
+      }
     }
   },
   "13": {

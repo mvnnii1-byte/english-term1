@@ -1851,6 +1851,40 @@
         "headword": "share",
         "lesson": 1
       }
+    },
+    "academic": {
+      "syn": {
+        "page": 154,
+        "headword": "academic",
+        "lesson": 7,
+        "values": [
+          "educational, scholarly, school-related",
+          "practical, non-academic"
+        ]
+      }
+    },
+    "consider": {
+      "wf": {
+        "page": 76,
+        "headword": "consider",
+        "lesson": 3,
+        "values": [
+          "consideration",
+          "considerable / considerate",
+          "considerably / considerately"
+        ]
+      }
+    },
+    "reveal": {
+      "syn": {
+        "page": 15,
+        "headword": "reveal",
+        "lesson": 1,
+        "values": [
+          "show, expose, disclose",
+          "hide, conceal, cover"
+        ]
+      }
     }
   },
   "13": {
