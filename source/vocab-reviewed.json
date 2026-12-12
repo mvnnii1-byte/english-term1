@@ -2707,6 +2707,13 @@
         "sense": "offshore",
         "url": "https://www.merriam-webster.com/thesaurus/coastal"
       }
+    },
+    "result in": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/result-in",
+        "sense": "to cause",
+        "value": "cause, bring about"
+      }
     }
   },
   "18": {
