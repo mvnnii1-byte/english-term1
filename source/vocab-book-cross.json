@@ -2166,6 +2166,50 @@
         "headword": "raise awareness",
         "lesson": 3
       }
+    },
+    "effort": {
+      "wf": {
+        "page": 173,
+        "headword": "effort",
+        "lesson": 8,
+        "values": [
+          "effort",
+          "effortless",
+          "effortlessly"
+        ]
+      }
+    },
+    "raise": {
+      "syn": {
+        "page": 284,
+        "headword": "raise",
+        "lesson": 14,
+        "values": [
+          "bring up, lift, increase",
+          "lower, drop"
+        ]
+      }
+    },
+    "reduce": {
+      "syn": {
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ]
+      }
     }
   },
   "6": {
