@@ -532,6 +532,17 @@
         "page": 120,
         "headword": "loneliness",
         "lesson": 5
+      },
+      "wf": {
+        "values": [
+          "loneliness",
+          "lonely",
+          ""
+        ],
+        "page": 122,
+        "headword": "lone",
+        "lesson": 5,
+        "label_headword": true
       }
     },
     "mental health": {
@@ -587,6 +598,17 @@
         "page": 246,
         "headword": "moderation",
         "lesson": 12
+      },
+      "wf": {
+        "values": [
+          "moderation",
+          "moderate",
+          "moderately"
+        ],
+        "page": 48,
+        "headword": "moderate",
+        "lesson": 2,
+        "label_headword": true
       }
     },
     "stretch": {
@@ -634,6 +656,17 @@
           "worry, fear, nervousness",
           "calm, peace, confidence"
         ]
+      },
+      "wf": {
+        "values": [
+          "anxiety",
+          "anxious",
+          "anxiously"
+        ],
+        "page": 95,
+        "headword": "anxious",
+        "lesson": 4,
+        "label_headword": true
       }
     },
     "survey": {
@@ -882,6 +915,32 @@
           "dependent",
           "dependently"
         ],
+        "label_headword": true
+      }
+    },
+    "mindfulness": {
+      "wf": {
+        "values": [
+          "mindfulness",
+          "mindful",
+          "mindfully"
+        ],
+        "page": 47,
+        "headword": "mind",
+        "lesson": 2,
+        "label_headword": true
+      }
+    },
+    "exhausted": {
+      "wf": {
+        "values": [
+          "exhaustion",
+          "exhausted / exhausting",
+          ""
+        ],
+        "page": 172,
+        "headword": "exhaust",
+        "lesson": 8,
         "label_headword": true
       }
     }

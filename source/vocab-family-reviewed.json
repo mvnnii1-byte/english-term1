@@ -330,6 +330,29 @@
       "publisher": "Merriam-Webster",
       "url": "https://www.merriam-webster.com/dictionary/sugar",
       "adj": "sugarless"
+    },
+    "brisk": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/brisk",
+      "adv": "briskly",
+      "noun": "briskness"
+    },
+    "recent": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/recent",
+      "noun": "recentness"
+    },
+    "alert": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/alert",
+      "adv": "alertly",
+      "noun": "alertness"
+    },
+    "drowsy": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/drowsy",
+      "noun": "drowsiness",
+      "adv": "drowsily"
     }
   },
   "12": {
