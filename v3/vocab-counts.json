@@ -8,7 +8,7 @@
     "syn": 677,
     "ant": 542,
     "family": 824,
-    "definitions_added": 9,
+    "definitions_added": 10,
     "folded_rows": 702
   },
   "lessons": {
@@ -68,6 +68,7 @@
       "both": 7,
       "empty": 62,
       "family": 31,
+      "definitions_added": 1,
       "folded_rows": 37
     },
     "6": {
