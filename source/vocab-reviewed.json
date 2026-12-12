@@ -923,6 +923,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/cope-with",
         "sense": "to address"
       }
+    },
+    "setback": {
+      "syn": {
+        "value": "reversal",
+        "sense": "a change in status for the worse",
+        "url": "https://www.merriam-webster.com/thesaurus/setback"
+      }
     }
   },
   "5": {

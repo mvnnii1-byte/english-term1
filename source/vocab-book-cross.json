@@ -313,5 +313,40 @@
         "lesson": 7
       }
     }
+  },
+  "4": {
+    "quality": {
+      "syn": {
+        "values": [
+          "standard, excellence, grade",
+          "inferiority"
+        ],
+        "page": 266,
+        "headword": "quality",
+        "lesson": 13
+      }
+    },
+    "offer": {
+      "syn": {
+        "values": [
+          "give, provide, present",
+          "refuse, withhold"
+        ],
+        "page": 266,
+        "headword": "offer",
+        "lesson": 13
+      }
+    },
+    "mindfulness": {
+      "syn": {
+        "values": [
+          "awareness, attentiveness, concentration",
+          "mindlessness, distraction, inattention"
+        ],
+        "page": 44,
+        "headword": "mindfulness",
+        "lesson": 2
+      }
+    }
   }
 }
