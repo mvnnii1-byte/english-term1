@@ -135,6 +135,7 @@ python3 site-fixes.py          # wrapping headers, dead play buttons, reveal gua
 python3 cite-fix.py  # point each reading page at the pages the passage is printed on
 python3 vocab-player.py      # the hands-free vocabulary player: script, recordings, cue blocks
 python3 ui-fix.py            # emoji-proof control glyphs, text-size control, Words row in the menu
+python3 strip-q-extras.py    # questions carry only the question, its options and the book answer
 python3 secmap.py             # every lesson count and the progress map read the built pages
 python3 groupcounts.py        # separate printed prompts from the online answer boxes
 echo BUILD_OK
