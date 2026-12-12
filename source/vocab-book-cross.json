@@ -2566,6 +2566,18 @@
         ],
         "label_headword": true
       }
+    },
+    "analyze ... through": {
+      "syn": {
+        "values": [
+          "examine, study, investigate",
+          "ignore, overlook"
+        ],
+        "page": 246,
+        "headword": "analyze",
+        "lesson": 12,
+        "label_headword": true
+      }
     }
   },
   "13": {
