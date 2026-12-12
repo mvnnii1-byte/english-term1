@@ -2261,5 +2261,52 @@
         ]
       }
     }
+  },
+  "17": {
+    "immediate": {
+      "wf": {
+        "page": 172,
+        "headword": "immediate",
+        "lesson": 8,
+        "values": [
+          "immediacy",
+          "immediate",
+          "immediately"
+        ]
+      }
+    },
+    "struggle": {
+      "wf": {
+        "page": 172,
+        "headword": "struggle",
+        "lesson": 8,
+        "values": [
+          "struggle",
+          "struggling",
+          ""
+        ]
+      }
+    },
+    "reduce": {
+      "syn": {
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ]
+      }
+    }
   }
 }
