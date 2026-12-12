@@ -3892,6 +3892,71 @@
         "lesson": 19,
         "label_headword": true
       }
+    },
+    "efficiency": {
+      "wf": {
+        "values": [
+          "efficiency",
+          "efficient",
+          "efficiently"
+        ],
+        "page": 376,
+        "headword": "efficient",
+        "lesson": 19,
+        "label_headword": true
+      }
+    },
+    "recycling": {
+      "wf": {
+        "values": [
+          "recycling",
+          "recyclable / recycled",
+          ""
+        ],
+        "page": 376,
+        "headword": "recycle",
+        "lesson": 19,
+        "label_headword": true
+      }
+    },
+    "sustainability": {
+      "wf": {
+        "values": [
+          "sustainability",
+          "sustainable",
+          "sustainably"
+        ],
+        "page": 376,
+        "headword": "sustain",
+        "lesson": 19,
+        "label_headword": true
+      }
+    },
+    "effectiveness": {
+      "wf": {
+        "values": [
+          "effect / effectiveness",
+          "effective",
+          "effectively"
+        ],
+        "page": 376,
+        "headword": "effect",
+        "lesson": 19,
+        "label_headword": true
+      }
+    },
+    "pollution": {
+      "wf": {
+        "values": [
+          "pollution / pollutant",
+          "polluted",
+          ""
+        ],
+        "page": 376,
+        "headword": "pollute",
+        "lesson": 19,
+        "label_headword": true
+      }
     }
   },
   "6": {
