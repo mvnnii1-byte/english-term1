@@ -1538,6 +1538,155 @@
           "sleepily"
         ]
       }
+    },
+    "interfere | with sleep, schoolwork, concentration, relationships": {
+      "syn": {
+        "values": [
+          "disturb, disrupt, get in the way",
+          "help, support, allow"
+        ],
+        "page": 120,
+        "headword": "interfere",
+        "lesson": 5
+      },
+      "wf": {
+        "values": [
+          "interference",
+          "",
+          ""
+        ],
+        "page": 122,
+        "headword": "interfere",
+        "lesson": 5
+      }
+    },
+    "withdraw | from social activities, friends, a game, a competition": {
+      "syn": {
+        "values": [
+          "pull back, retreat, remove oneself",
+          "join, participate, engage"
+        ],
+        "page": 120,
+        "headword": "withdraw",
+        "lesson": 5
+      },
+      "wf": {
+        "values": [
+          "withdrawal",
+          "withdrawn",
+          ""
+        ],
+        "page": 122,
+        "headword": "withdraw",
+        "lesson": 5
+      }
+    },
+    "gain | confidence, followers, experience, a sense of worth": {
+      "syn": {
+        "values": [
+          "get, earn, win",
+          "lose, give up, waste"
+        ],
+        "page": 120,
+        "headword": "gain",
+        "lesson": 5
+      }
+    },
+    "restore | focus, energy, balance, health": {
+      "syn": {
+        "values": [
+          "bring back, renew, repair",
+          "damage, destroy, harm"
+        ],
+        "page": 120,
+        "headword": "restore",
+        "lesson": 5
+      },
+      "wf": {
+        "values": [
+          "restoration",
+          "restored",
+          ""
+        ],
+        "page": 122,
+        "headword": "restore",
+        "lesson": 5
+      }
+    },
+    "spark | debate, interest, a discussion, curiosity": {
+      "syn": {
+        "values": [
+          "cause, trigger, start",
+          "prevent, stop, end"
+        ],
+        "page": 120,
+        "headword": "spark",
+        "lesson": 5
+      },
+      "wf": {
+        "values": [
+          "spark",
+          "",
+          ""
+        ],
+        "page": 122,
+        "headword": "spark",
+        "lesson": 5
+      }
+    },
+    "reduce | stress, anxiety, screen time, loneliness": {
+      "wf": {
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ],
+        "page": 122,
+        "headword": "reduce",
+        "lesson": 5
+      },
+      "syn": {
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ],
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2
+      }
+    },
+    "recognise | a disorder, a problem, a risk": {
+      "wf": {
+        "values": [
+          "recognition",
+          "recognisable",
+          ""
+        ],
+        "page": 122,
+        "headword": "recognise",
+        "lesson": 5
+      }
+    },
+    "improve | mood, concentration, sleep quality, self-esteem": {
+      "syn": {
+        "values": [
+          "develop, enhance, upgrade",
+          "worsen, damage, harm"
+        ],
+        "page": 44,
+        "headword": "improve",
+        "lesson": 2
+      },
+      "wf": {
+        "values": [
+          "improvement",
+          "improved",
+          ""
+        ],
+        "page": 47,
+        "headword": "improve",
+        "lesson": 2
+      }
     }
   },
   "7": {
