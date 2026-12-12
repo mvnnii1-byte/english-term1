@@ -42,6 +42,124 @@
         "url": "https://www.merriam-webster.com/thesaurus/celebrity",
         "sense": "star"
       }
+    },
+    "self-esteem": {
+      "syn": {
+        "value": "confidence",
+        "url": "https://www.merriam-webster.com/thesaurus/self-esteem",
+        "sense": "confidence"
+      },
+      "ant": {
+        "value": "insecurity",
+        "url": "https://www.merriam-webster.com/thesaurus/self-esteem",
+        "sense": "confidence"
+      }
+    },
+    "selective": {
+      "syn": {
+        "value": "choosy, picky",
+        "url": "https://www.merriam-webster.com/thesaurus/selective",
+        "sense": "particular"
+      },
+      "ant": {
+        "value": "indiscriminate, unselective",
+        "url": "https://www.merriam-webster.com/thesaurus/selective",
+        "sense": "particular"
+      }
+    },
+    "balance": {
+      "syn": {
+        "value": "equilibrium",
+        "url": "https://www.merriam-webster.com/thesaurus/balance",
+        "sense": "equilibrium"
+      },
+      "ant": {
+        "value": "imbalance",
+        "url": "https://www.merriam-webster.com/thesaurus/balance",
+        "sense": "equilibrium"
+      }
+    },
+    "celebrities": {
+      "syn": {
+        "value": "stars, personalities, celebs",
+        "url": "https://www.merriam-webster.com/thesaurus/celebrities",
+        "sense": "stars"
+      }
+    },
+    "judgment": {
+      "syn": {
+        "value": "decision, opinion, conclusion",
+        "url": "https://www.merriam-webster.com/thesaurus/judgment",
+        "sense": "decision"
+      }
+    },
+    "diagram": {
+      "syn": {
+        "value": "illustration, graphic, drawing",
+        "url": "https://www.merriam-webster.com/thesaurus/diagram",
+        "sense": "illustration"
+      }
+    },
+    "tendency": {
+      "syn": {
+        "value": "proneness, propensity",
+        "url": "https://www.merriam-webster.com/thesaurus/tendency",
+        "sense": "proneness"
+      }
+    },
+    "excuses": {
+      "syn": {
+        "value": "justifications, reasons",
+        "url": "https://www.merriam-webster.com/thesaurus/excuses",
+        "sense": "justifications"
+      }
+    },
+    "ordinary": {
+      "syn": {
+        "value": "normal, typical",
+        "url": "https://www.merriam-webster.com/thesaurus/ordinary",
+        "sense": "normal"
+      },
+      "ant": {
+        "value": "extraordinary, unusual",
+        "url": "https://www.merriam-webster.com/thesaurus/ordinary",
+        "sense": "normal"
+      }
+    },
+    "particularly": {
+      "syn": {
+        "value": "especially, in particular",
+        "url": "https://www.merriam-webster.com/thesaurus/particularly",
+        "sense": "especially"
+      }
+    },
+    "term": {
+      "syn": {
+        "value": "word, phrase, expression",
+        "url": "https://www.merriam-webster.com/thesaurus/term",
+        "sense": "word"
+      }
+    },
+    "source": {
+      "syn": {
+        "value": "origin",
+        "url": "https://www.merriam-webster.com/thesaurus/source",
+        "sense": "origin"
+      }
+    },
+    "tool": {
+      "syn": {
+        "value": "device, instrument, implement",
+        "url": "https://www.merriam-webster.com/thesaurus/tool",
+        "sense": "device"
+      }
+    },
+    "misleading": {
+      "syn": {
+        "value": "deceptive, false",
+        "url": "https://www.merriam-webster.com/thesaurus/misleading",
+        "sense": "deceptive"
+      }
     }
   },
   "2": {
