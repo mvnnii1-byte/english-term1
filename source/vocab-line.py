@@ -1,156 +1,159 @@
 # -*- coding: utf-8 -*-
-"""Put the book's synonym, antonym and word family on the word's own card.
+"""Copy printed table cells to matching cards. Retain unmatched printed rows.
 
-Data: the Explanation Book's "5. Synonyms and antonyms" and "7. Word families"
-tables, read lesson by lesson. Nothing is invented: a card gets only what the
-book prints for its word. The two reference sections at the end of each
-vocabulary page are then trimmed to the words that are not in the lesson's word
-list, so nothing is duplicated and nothing is lost.
+Dictionary additions are separate, and never replace printed values. Work on
+HTML spans so the original Arabic, definition, example and audio stay intact.
 """
-import re, json
-from html import escape, unescape
+import json, re
+from collections import Counter, defaultdict
+from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "out"
-DATA = Path("/tmp/vocab_extra2.json")
-DICT = HERE / "vocab-reviewed.json"
-FAMD = HERE / "vocab-longman.json"
+
+class Divs(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.starts = [0] + [m.end() for m in re.finditer('\n', source)]
+        self.stack, self.cards, self.sections = [], [], []
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'div': return
+        attrs = dict(attrs)
+        cl = attrs.get('class', '').split()
+        row, col = self.getpos()
+        start = self.starts[row-1] + col
+        section = self.stack[-1]['sec'] if self.stack else None
+        if 'tb' in cl:
+            section = attrs.get('id')
+        self.stack.append(dict(start=start, attrs=attrs, cl=cl, sec=section,
+                               is_card='vw' in cl, child_end={}))
+
+    def handle_endtag(self, tag):
+        if tag != 'div' or not self.stack: return
+        node = self.stack.pop()
+        row, col = self.getpos()
+        node['close'] = self.starts[row-1] + col
+        node['end'] = node['close'] + len('</div>')
+        if self.stack:
+            for cl in node['cl']:
+                self.stack[-1]['child_end'][cl] = node['end']
+        if node['is_card']: self.cards.append(node)
+        elif 'tb' in node['cl']: self.sections.append(node)
 
 
-def head(w):
-    t = w.strip().lower()
-    return re.sub(r"\s+(word|words|language|adjective|noun|phrase|expression)$", "", t)
+def read(name):
+    return json.loads((HERE / name).read_text(encoding='utf-8'))
 
 
-def pick(word, table):
-    w = word.strip().lower()
-    if w in table:
-        return table[w]
-    h = head(w)
-    return table.get(h)
+def valid(v):
+    return bool(v.strip() and v.strip() not in {'-', '–', '—'})
 
 
-def line_for(word, syn_t, fam_t, dic=None, famd=None):
-    a = pick(word, syn_t) or {}
-    f = pick(word, fam_t) or {}
-    bits = []
-    if a.get("syn", "").strip(" -"):
-        bits.append('<span class="vxs"><b>syn</b> ' + escape(a["syn"]) + "</span>")
-    if a.get("ant", "").strip(" -"):
-        bits.append('<span class="vxa"><b>ant</b> ' + escape(a["ant"]) + "</span>")
-    forms = []
-    for pos in ("noun", "adj", "adv"):
-        v = (f.get(pos) or "").strip()
-        if v and v != "-":
-            forms.append("<i>%s</i> %s" % (pos, escape(v)))
-    if forms:
-        bits.append('<span class="vxf"><b>family</b> ' + "; ".join(forms) + "</span>")
-    # anything the book did not print comes from the dictionary, and says so
-    if dic:
-        d = dic.get(word.strip().lower())
-        if d:
-            if d.get("syn") and not a.get("syn", "").strip(" -"):
-                bits.append('<span class="vxs" data-src="dict"><b>syn* (Merriam-Webster)</b> ' + escape(d["syn"]) + "</span>")
-            if d.get("ant") and not a.get("ant", "").strip(" -"):
-                bits.append('<span class="vxa" data-src="dict"><b>ant* (Merriam-Webster)</b> ' + escape(d["ant"]) + "</span>")
-    if famd and not forms:
-        f2 = famd.get(word.strip().lower())
-        if f2:
-            ff = []
-            for pos in ("noun", "adj", "verb", "adv"):
-                v = (f2.get(pos) or "").strip()
-                if v:
-                    ff.append("<i>%s</i> %s" % (pos, escape(v)))
-            if ff:
-                bits.append('<span class="vxf" data-src="dict"><b>family* (Longman)</b> ' + "; ".join(ff) + "</span>")
-    return bits
+def render_field(cl, label, value, source=None):
+    url = ''
+    if source:
+        publisher, url = source
+        expected = {'Longman':'www.ldoceonline.com', 'Merriam-Webster':'www.merriam-webster.com'}
+        assert urlparse(url).scheme == 'https' and urlparse(url).hostname == expected[publisher]
+        label += f'* ({publisher})'
+    provenance = '' if not source else f' data-src="dict" data-source-url="{escape(url, quote=True)}"'
+    return f'<span class="{cl}"{provenance}><b>{escape(label)}</b> {value}</span>'
 
 
 def main():
-    if not DATA.is_file():
-        print("vocab-line: no table data")
-        return
-    d = json.loads(DATA.read_text())
-    dic = {int(k): v for k, v in json.loads(DICT.read_text()).items()} if DICT.is_file() else {}
-    famd = json.loads(FAMD.read_text()) if FAMD.is_file() else {}
-    syn = {int(k): v for k, v in d["syn"].items()}
-    fam = {int(k): v for k, v in d["fam"].items()}
-    cards = gs = ga = gf = none = 0
-    trimmed = dropped = 0
-    for n in range(1, 21):
-        page = OUT / ("l%d" % n) / "vocab.html"
-        if not page.is_file():
-            continue
-        s = page.read_text(encoding="utf-8", errors="ignore")
-        S, F = syn.get(n, {}), fam.get(n, {})
-
-        # the words that will carry their data on a card
-        main_words = set()
-        for sec_id in ("tv0","tv1","tv2","tv3","tv4","tv5","tv6","tv7","tsx"):
-            mm = re.search(r'<div class="tb" id="%s">.*?(?=<div class="tb"|<div class="qgroup"|$)' % sec_id, s, re.S)
-            if mm:
-                main_words |= {unescape(w).strip().lower() for w in re.findall(r'data-w="([^"]+)"', mm.group(0))}
-
-        # 1. every card in the lesson's word lists (the reference sections carry
-        #    their own columns already, so they are left alone)
-        parts = s.split('<div class="vw"')
-        out = [parts[0]]
-        for chunk in parts[1:]:
-            m = re.match(r' data-w="([^"]+)">', chunk)
-            if not m or 'class="wder"' in chunk:
-                out.append('<div class="vw"' + chunk)
+    printed = read('wftables.json')
+    reviewed = read('vocab-reviewed.json')
+    families = read('vocab-longman.json')
+    totals, results = Counter(), {}
+    for n, t in sorted(printed.items(), key=lambda x: int(x[0])):
+        p = HERE / 'out' / f'l{n}' / 'vocab.html'
+        s = p.read_text(encoding='utf-8')
+        parsed = Divs(s)
+        syn = {r[0].strip().lower():r[1:3] for r in t['syn']}
+        fam = {r[0].strip().lower():dict(zip(('noun','adj','adv'),r[1:4])) for r in t['wf']}
+        by_section = defaultdict(list)
+        matched = defaultdict(set)
+        updates, stats = [], Counter()
+        for card in parsed.cards:
+            section = card['sec']
+            word = card['attrs'].get('data-w', '').strip().lower()
+            if section in {'tsyn','twf'}:
+                by_section[section].append(card)
                 continue
-            cards += 1
-            word = unescape(m.group(1))
-            bits = line_for(word, S, F, dic.get(n, {}), famd)
-            if bits:
-                gs += any(x.startswith('<span class="vxs"') for x in bits)
-                ga += any(x.startswith('<span class="vxa"') for x in bits)
-                gf += any(x.startswith('<span class="vxf"') for x in bits)
-                line = '<div class="vx">' + "".join(bits) + "</div>"
-                if '<div class="dfn">' in chunk:
-                    chunk = re.sub(r'(<div class="dfn">.*?</div>)', lambda mm: mm.group(1) + line, chunk, count=1, flags=re.S)
-                else:
-                    i = chunk.rfind("</div>")
-                    chunk = chunk[:i] + line + chunk[i:]
+            if not word: continue
+            if 'vtop' not in card['child_end']: continue
+            stats['cards'] += 1
+            book, dictionary = [], []
+            review = reviewed.get(n, {}).get(word, {})
+            for idx, (label,cl) in enumerate((('syn','vxs'),('ant','vxa'))):
+                value = syn.get(word, ('',''))[idx]
+                if valid(value):
+                    book.append(render_field(cl,label,escape(value)))
+                    matched['tsyn'].add(word)
+                    stats[label] += 1
+                elif review.get(label):
+                    entry = review[label]
+                    dictionary.append(render_field(cl,label,escape(entry['value']),('Merriam-Webster',entry['url'])))
+                    stats[label] += 1
+            data = fam.get(word, {})
+            forms = [(k,v) for k,v in data.items() if valid(v)]
+            if forms: matched['twf'].add(word)
+            family = families.get(word, {})
+            if not forms:
+                forms = [(k,family[k]) for k in ('noun','adj','verb','adv') if family.get(k)]
+                familysource = ('Longman',family['url']) if forms else None
             else:
-                none += 1
-            out.append('<div class="vw"' + chunk)
-        s = "".join(out)
-
-        # 2. the two reference sections: drop entries that now live on a card
-        for sec in ("tsyn", "twf"):
-            m = re.search(r'<div class="tb" id="%s">.*?(?=<div class="tb"|<div class="qgroup"|$)' % sec, s, re.S)
-            if not m:
-                continue
-            block = m.group(0)
-            keep = []
-            for chunk in block.split('<div class="vw"')[1:]:
-                wm = re.match(r' data-w="([^"]+)">', chunk)
-                if not wm:
-                    continue
-                w = unescape(wm.group(1))
-                if w.strip().lower() in main_words and line_for(w, S, F, dic.get(n, {}), famd):
-                    dropped += 1          # duplicated on its card now
-                else:
-                    keep.append('<div class="vw"' + chunk)
-            if keep:
-                head_html = re.match(r'.*?<div class="vlist">', block, re.S)
-                newblock = (head_html.group(0) if head_html else '') + "".join(keep) + "</div></div>"
-                newblock = re.sub(r'<span class="ins">\d+ words ·', '<span class="ins">%d words ·' % len(keep), newblock, count=1)
-                s = s[:m.start()] + newblock + s[m.end():]
-                trimmed += 1
+                familysource = None
+            if forms:
+                value = '; '.join(f'<i>{k}</i> {escape(v)}' for k,v in forms)
+                (dictionary if familysource else book).append(render_field('vxf','family',value,familysource))
+                stats['family'] += 1
+            stats['book'] += bool(book)
+            stats['dictionary'] += bool(dictionary)
+            stats['both'] += bool(book and dictionary)
+            stats['empty'] += not (book or dictionary)
+            if book or dictionary:
+                place = card['child_end'].get('dfn', card['close'])
+                updates.append((place, place, '<div class="vx">'+''.join(book+dictionary)+'</div>'))
+        for section in parsed.sections:
+            sid = section['attrs'].get('id')
+            if sid not in {'tsyn','twf'}: continue
+            rows = by_section[sid]
+            discard = [r for r in rows if r['attrs'].get('data-w','').strip().lower() in matched[sid]]
+            if not discard: continue
+            stats['folded_rows'] += len(discard)
+            count = len(rows)-len(discard)
+            chip = re.search(r'<a\b[^>]*href="#'+sid+r'"[^>]*>.*?</a>', s, re.S)
+            if chip:
+                label = re.sub(r'(<span class="n">)\d+',rf'\g<1>{count}',chip[0],count=1) if count else ''
+                updates.append((chip.start(),chip.end(),label))
+            if not count:
+                updates.append((section['start'],section['end'],''))
             else:
-                s = s[:m.start()] + s[m.end():]
-                dropped += 1
-        if 'data-src="dict"' in s and 'class="vxleg"' not in s:
-            leg = '<div class="vxleg">* from the named dictionary, not from the book · everything without a star is the book\u2019s own</div>'
-            s = s.replace('<div class="vlist">', leg + '<div class="vlist">', 1)
-        page.write_text(s, encoding="utf-8")
-    print("vocab-line: %d cards; syn %d, ant %d, family %d, cards without any addition %d; reference sections trimmed %d, entries removed %d"
-          % (cards, gs, ga, gf, none, trimmed, dropped))
+                ins = re.search(r'(?<=<span class="ins">)\d+(?= words ·)',s[section['start']:rows[0]['start']])
+                if ins: updates.append((section['start']+ins.start(),section['start']+ins.end(),str(count)))
+                updates.extend((r['start'],r['end'],'') for r in discard)
+        if stats['dictionary']:
+            m = re.search(r'<div class="vlist"[^>]*>',s)
+            if m:
+                leg='<div class="vxleg">* From the named dictionary, not from the book.</div>'
+                updates.append((m.start(), m.start(), leg))
+        right = len(s)
+        for start,end,replacement in sorted(updates,reverse=True):
+            assert end<=right, (n,start,end,right)
+            assert (start==end or s[start:end].startswith(('<a ', '<div ')) or s[start:end].isdigit())
+            s=s[:start]+replacement+s[end:]
+            right=start
+        p.write_text(s,encoding='utf-8')
+        totals.update(stats)
+        results[n]=dict(stats)
+    (HERE/'out'/'vocab-counts.json').write_text(json.dumps({'totals':totals,'lessons':results},indent=2)+'\n')
+    print('vocab-line:', dict(totals))
 
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

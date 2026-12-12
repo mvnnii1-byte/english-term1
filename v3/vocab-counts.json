@@ -1,0 +1,235 @@
+{
+  "totals": {
+    "cards": 2320,
+    "book": 533,
+    "dictionary": 562,
+    "both": 127,
+    "empty": 1352,
+    "syn": 472,
+    "ant": 470,
+    "family": 798,
+    "folded_rows": 702
+  },
+  "lessons": {
+    "1": {
+      "cards": 226,
+      "book": 30,
+      "dictionary": 74,
+      "both": 9,
+      "empty": 131,
+      "syn": 22,
+      "ant": 21,
+      "family": 88,
+      "folded_rows": 33
+    },
+    "2": {
+      "cards": 219,
+      "syn": 21,
+      "ant": 21,
+      "family": 82,
+      "book": 21,
+      "dictionary": 73,
+      "both": 4,
+      "empty": 129,
+      "folded_rows": 29
+    },
+    "3": {
+      "cards": 240,
+      "syn": 21,
+      "ant": 21,
+      "book": 25,
+      "dictionary": 85,
+      "both": 3,
+      "empty": 133,
+      "family": 99,
+      "folded_rows": 33
+    },
+    "4": {
+      "cards": 188,
+      "syn": 16,
+      "ant": 16,
+      "book": 23,
+      "dictionary": 36,
+      "both": 3,
+      "empty": 132,
+      "family": 48,
+      "folded_rows": 28
+    },
+    "5": {
+      "cards": 108,
+      "syn": 25,
+      "ant": 25,
+      "book": 27,
+      "dictionary": 18,
+      "both": 7,
+      "empty": 70,
+      "family": 30,
+      "folded_rows": 37
+    },
+    "6": {
+      "cards": 123,
+      "syn": 25,
+      "ant": 25,
+      "book": 29,
+      "dictionary": 27,
+      "both": 7,
+      "empty": 74,
+      "family": 38,
+      "folded_rows": 36
+    },
+    "7": {
+      "cards": 117,
+      "syn": 30,
+      "ant": 30,
+      "family": 43,
+      "book": 33,
+      "dictionary": 33,
+      "both": 12,
+      "empty": 63,
+      "folded_rows": 40
+    },
+    "8": {
+      "cards": 110,
+      "syn": 28,
+      "ant": 28,
+      "family": 36,
+      "book": 34,
+      "dictionary": 16,
+      "both": 6,
+      "empty": 66,
+      "folded_rows": 48
+    },
+    "9": {
+      "cards": 94,
+      "syn": 26,
+      "ant": 26,
+      "book": 31,
+      "dictionary": 14,
+      "both": 3,
+      "empty": 52,
+      "family": 32,
+      "folded_rows": 44
+    },
+    "10": {
+      "cards": 97,
+      "syn": 26,
+      "ant": 26,
+      "family": 32,
+      "book": 27,
+      "dictionary": 24,
+      "both": 6,
+      "empty": 52,
+      "folded_rows": 34
+    },
+    "11": {
+      "cards": 92,
+      "syn": 26,
+      "ant": 26,
+      "family": 36,
+      "book": 28,
+      "dictionary": 20,
+      "both": 3,
+      "empty": 47,
+      "folded_rows": 42
+    },
+    "12": {
+      "cards": 99,
+      "syn": 27,
+      "ant": 27,
+      "family": 35,
+      "book": 31,
+      "dictionary": 21,
+      "both": 7,
+      "empty": 54,
+      "folded_rows": 41
+    },
+    "13": {
+      "cards": 74,
+      "syn": 26,
+      "ant": 26,
+      "family": 27,
+      "book": 28,
+      "dictionary": 14,
+      "both": 6,
+      "empty": 38,
+      "folded_rows": 39
+    },
+    "14": {
+      "cards": 77,
+      "syn": 28,
+      "ant": 28,
+      "book": 29,
+      "dictionary": 16,
+      "both": 9,
+      "empty": 41,
+      "family": 27,
+      "folded_rows": 39
+    },
+    "15": {
+      "cards": 74,
+      "book": 24,
+      "dictionary": 17,
+      "both": 7,
+      "empty": 40,
+      "syn": 21,
+      "ant": 21,
+      "family": 30,
+      "folded_rows": 34
+    },
+    "16": {
+      "cards": 66,
+      "syn": 19,
+      "ant": 19,
+      "book": 22,
+      "dictionary": 12,
+      "both": 5,
+      "empty": 37,
+      "family": 21,
+      "folded_rows": 28
+    },
+    "17": {
+      "cards": 101,
+      "book": 27,
+      "dictionary": 16,
+      "both": 6,
+      "empty": 64,
+      "syn": 25,
+      "ant": 25,
+      "family": 29,
+      "folded_rows": 38
+    },
+    "18": {
+      "cards": 88,
+      "syn": 24,
+      "ant": 23,
+      "book": 26,
+      "dictionary": 12,
+      "both": 9,
+      "empty": 59,
+      "family": 21,
+      "folded_rows": 33
+    },
+    "19": {
+      "cards": 57,
+      "syn": 18,
+      "ant": 18,
+      "family": 20,
+      "book": 19,
+      "dictionary": 15,
+      "both": 7,
+      "empty": 30,
+      "folded_rows": 23
+    },
+    "20": {
+      "cards": 70,
+      "syn": 18,
+      "ant": 18,
+      "book": 19,
+      "dictionary": 19,
+      "both": 8,
+      "empty": 40,
+      "family": 24,
+      "folded_rows": 23
+    }
+  }
+}

@@ -1,1 +1,99 @@
-{}
+{
+  "1": {
+    "convincing": {
+      "syn": {
+        "value": "compelling, persuasive",
+        "url": "https://www.merriam-webster.com/thesaurus/convincing",
+        "sense": "compelling"
+      },
+      "ant": {
+        "value": "unconvincing",
+        "url": "https://www.merriam-webster.com/thesaurus/convincing",
+        "sense": "compelling"
+      }
+    },
+    "dissatisfaction": {
+      "syn": {
+        "value": "discontent, displeasure",
+        "url": "https://www.merriam-webster.com/thesaurus/dissatisfaction",
+        "sense": "discontent"
+      },
+      "ant": {
+        "value": "satisfaction, contentment",
+        "url": "https://www.merriam-webster.com/thesaurus/dissatisfaction",
+        "sense": "discontent"
+      }
+    },
+    "aggressive": {
+      "syn": {
+        "value": "combative, hostile",
+        "url": "https://www.merriam-webster.com/thesaurus/aggressive",
+        "sense": "combative"
+      },
+      "ant": {
+        "value": "nonaggressive",
+        "url": "https://www.merriam-webster.com/thesaurus/aggressive",
+        "sense": "combative"
+      }
+    },
+    "celebrity": {
+      "syn": {
+        "value": "star, personality",
+        "url": "https://www.merriam-webster.com/thesaurus/celebrity",
+        "sense": "star"
+      }
+    }
+  },
+  "2": {
+    "conscious": {
+      "syn": {
+        "value": "aware, mindful",
+        "url": "https://www.merriam-webster.com/thesaurus/conscious",
+        "sense": "aware"
+      },
+      "ant": {
+        "value": "unaware, oblivious",
+        "url": "https://www.merriam-webster.com/thesaurus/conscious",
+        "sense": "aware"
+      }
+    },
+    "deliberate": {
+      "syn": {
+        "value": "intentional",
+        "url": "https://www.merriam-webster.com/thesaurus/deliberate",
+        "sense": "conscious"
+      },
+      "ant": {
+        "value": "unintentional, accidental",
+        "url": "https://www.merriam-webster.com/thesaurus/deliberate",
+        "sense": "conscious"
+      }
+    }
+  },
+  "3": {
+    "central": {
+      "syn": {
+        "value": "main, primary",
+        "url": "https://www.merriam-webster.com/thesaurus/central",
+        "sense": "main"
+      },
+      "ant": {
+        "value": "secondary",
+        "url": "https://www.merriam-webster.com/thesaurus/central",
+        "sense": "main"
+      }
+    },
+    "demonstrate": {
+      "syn": {
+        "value": "prove, establish",
+        "url": "https://www.merriam-webster.com/thesaurus/demonstrate",
+        "sense": "to establish"
+      },
+      "ant": {
+        "value": "disprove",
+        "url": "https://www.merriam-webster.com/thesaurus/demonstrate",
+        "sense": "to establish"
+      }
+    }
+  }
+}
