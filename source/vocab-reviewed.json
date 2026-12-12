@@ -2491,6 +2491,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/reduce",
         "sense": "make smaller in amount, volume, or extent"
       }
+    },
+    "wildfire": {
+      "syn": {
+        "value": "blaze",
+        "sense": "blaze",
+        "url": "https://www.merriam-webster.com/thesaurus/wildfire"
+      }
     }
   },
   "18": {
