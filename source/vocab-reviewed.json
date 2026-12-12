@@ -3464,6 +3464,14 @@
         "value": "solar park",
         "sense": "a large area of solar panels"
       }
+    },
+    "intermittency": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/intermittency",
+        "value": "intermittence",
+        "sense": "stopping and starting; not constant"
+      }
     }
   },
   "19": {
