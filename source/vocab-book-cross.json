@@ -3558,5 +3558,33 @@
         ]
       }
     }
+  },
+  "16": {
+    "believe in": {
+      "wf": {
+        "page": 76,
+        "headword": "believe",
+        "lesson": 3,
+        "values": [
+          "belief",
+          "believable",
+          "believably"
+        ],
+        "label_headword": true
+      }
+    },
+    "decide on": {
+      "wf": {
+        "page": 319,
+        "headword": "decide",
+        "lesson": 16,
+        "values": [
+          "decision",
+          "decisive",
+          "decisively"
+        ],
+        "label_headword": true
+      }
+    }
   }
 }
