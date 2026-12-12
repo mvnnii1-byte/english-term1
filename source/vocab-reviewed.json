@@ -3096,6 +3096,22 @@
         "sense": "transformation",
         "url": "https://www.merriam-webster.com/thesaurus/transition"
       }
+    },
+    "auditor": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/auditor",
+        "value": "financial examiner",
+        "sense": "a person who checks records"
+      }
+    },
+    "grid": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/grid",
+        "value": "network",
+        "sense": "the system that carries electricity"
+      }
     }
   },
   "19": {
