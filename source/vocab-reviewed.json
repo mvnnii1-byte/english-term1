@@ -3203,6 +3203,22 @@
         "sense": "to add notes or comments",
         "url": "https://www.merriam-webster.com/thesaurus/annotate"
       }
+    },
+    "audience": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/audience",
+        "value": "crowd, spectator, listener",
+        "sense": "people who watch or listen"
+      }
+    },
+    "community": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/community",
+        "value": "group, population",
+        "sense": "people living in one area"
+      }
     }
   }
 }
