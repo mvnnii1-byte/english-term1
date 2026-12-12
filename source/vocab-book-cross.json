@@ -1968,6 +1968,51 @@
         "headword": "afford",
         "lesson": 3
       }
+    },
+    "active": {
+      "wf": {
+        "page": 47,
+        "headword": "active",
+        "lesson": 2,
+        "values": [
+          "activity",
+          "active",
+          "actively"
+        ]
+      }
+    },
+    "actual": {
+      "wf": {
+        "page": 319,
+        "headword": "actual",
+        "lesson": 16,
+        "values": [
+          "",
+          "actual",
+          "actually"
+        ]
+      }
+    },
+    "pressure": {
+      "syn": {
+        "page": 14,
+        "headword": "pressure",
+        "lesson": 1,
+        "values": [
+          "stress, strain, demand",
+          "relief, ease, freedom"
+        ]
+      },
+      "wf": {
+        "page": 95,
+        "headword": "pressure",
+        "lesson": 4,
+        "values": [
+          "pressure",
+          "pressured",
+          ""
+        ]
+      }
     }
   },
   "15": {
