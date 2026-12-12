@@ -511,6 +511,240 @@
         "headword": "process",
         "lesson": 2
       }
+    },
+    "anxiety": {
+      "syn": {
+        "page": 91,
+        "headword": "anxiety",
+        "lesson": 4,
+        "values": [
+          "worry, fear, nervousness",
+          "calm, peace, confidence"
+        ]
+      }
+    },
+    "survey": {
+      "syn": {
+        "page": 92,
+        "headword": "survey",
+        "lesson": 4,
+        "values": [
+          "poll, questionnaire, study",
+          "guess, assumption"
+        ]
+      }
+    },
+    "sufficient": {
+      "syn": {
+        "page": 92,
+        "headword": "sufficient",
+        "lesson": 4,
+        "values": [
+          "enough, adequate, satisfactory",
+          "insufficient, inadequate, lacking"
+        ]
+      }
+    },
+    "common": {
+      "syn": {
+        "page": 265,
+        "headword": "common",
+        "lesson": 13,
+        "values": [
+          "widespread, usual, frequent",
+          "rare, unusual"
+        ]
+      },
+      "wf": {
+        "page": 319,
+        "headword": "common",
+        "lesson": 16,
+        "values": [
+          "commonness",
+          "common",
+          "commonly"
+        ]
+      }
+    },
+    "deliberate": {
+      "syn": {
+        "page": 231,
+        "headword": "deliberate",
+        "lesson": 11,
+        "values": [
+          "intentional, planned, careful",
+          "accidental, unplanned, careless"
+        ]
+      },
+      "wf": {
+        "page": 233,
+        "headword": "deliberate",
+        "lesson": 11,
+        "values": [
+          "deliberation",
+          "deliberate",
+          "deliberately"
+        ]
+      }
+    },
+    "evidence": {
+      "syn": {
+        "page": 137,
+        "headword": "evidence",
+        "lesson": 6,
+        "values": [
+          "proof, data, facts",
+          "doubt, guess, opinion"
+        ]
+      }
+    },
+    "require": {
+      "wf": {
+        "page": 139,
+        "headword": "require",
+        "lesson": 6,
+        "values": [
+          "requirement",
+          "required",
+          ""
+        ]
+      }
+    },
+    "reveal": {
+      "syn": {
+        "page": 15,
+        "headword": "reveal",
+        "lesson": 1,
+        "values": [
+          "show, expose, disclose",
+          "hide, conceal, cover"
+        ]
+      },
+      "wf": {
+        "page": 96,
+        "headword": "reveal",
+        "lesson": 4,
+        "values": [
+          "revelation",
+          "revealing",
+          ""
+        ]
+      }
+    },
+    "worldwide": {
+      "syn": {
+        "page": 359,
+        "headword": "worldwide",
+        "lesson": 18,
+        "values": [
+          "globally, internationally, everywhere",
+          "locally"
+        ]
+      }
+    },
+    "attention": {
+      "syn": {
+        "page": 301,
+        "headword": "attention",
+        "lesson": 15,
+        "values": [
+          "focus, notice",
+          "inattention, neglect"
+        ]
+      }
+    },
+    "concentration": {
+      "syn": {
+        "page": 301,
+        "headword": "concentration",
+        "lesson": 15,
+        "values": [
+          "focus, attention",
+          "distraction"
+        ]
+      }
+    },
+    "recommend": {
+      "syn": {
+        "page": 154,
+        "headword": "recommend",
+        "lesson": 7,
+        "values": [
+          "suggest, advise, propose",
+          "discourage, warn against"
+        ]
+      }
+    },
+    "target": {
+      "syn": {
+        "page": 154,
+        "headword": "target",
+        "lesson": 7,
+        "values": [
+          "goal, aim, objective",
+          ""
+        ]
+      }
+    },
+    "absorb": {
+      "wf": {
+        "page": 138,
+        "headword": "absorb",
+        "lesson": 6,
+        "values": [
+          "absorption",
+          "absorbed / absorbing / absorbent",
+          ""
+        ]
+      }
+    },
+    "mental": {
+      "wf": {
+        "page": 122,
+        "headword": "mental",
+        "lesson": 5,
+        "values": [
+          "mentality",
+          "mental",
+          "mentally"
+        ]
+      }
+    },
+    "link": {
+      "wf": {
+        "page": 122,
+        "headword": "link",
+        "lesson": 5,
+        "values": [
+          "link",
+          "linked",
+          ""
+        ]
+      }
+    },
+    "adapt": {
+      "wf": {
+        "page": 344,
+        "headword": "adapt",
+        "lesson": 17,
+        "values": [
+          "adaptation",
+          "adaptable",
+          ""
+        ]
+      }
+    },
+    "volunteer": {
+      "wf": {
+        "page": 392,
+        "headword": "volunteer",
+        "lesson": 20,
+        "values": [
+          "volunteer",
+          "voluntary",
+          "voluntarily"
+        ]
+      }
     }
   },
   "3": {
