@@ -472,6 +472,228 @@
         "url": "https://www.merriam-webster.com/thesaurus/reduction",
         "sense": "amount by which something is lessened"
       }
+    },
+    "affect": {
+      "syn": {
+        "value": "influence, impact",
+        "sense": "to influence",
+        "url": "https://www.merriam-webster.com/thesaurus/affect"
+      }
+    },
+    "difficulty": {
+      "syn": {
+        "value": "obstacle, hurdle",
+        "sense": "hardship",
+        "url": "https://www.merriam-webster.com/thesaurus/difficulty"
+      }
+    },
+    "face": {
+      "syn": {
+        "value": "confront",
+        "sense": "to confront",
+        "url": "https://www.merriam-webster.com/thesaurus/face"
+      },
+      "ant": {
+        "value": "avoid",
+        "sense": "to confront",
+        "url": "https://www.merriam-webster.com/thesaurus/face"
+      }
+    },
+    "wellness": {
+      "syn": {
+        "value": "health, fitness",
+        "sense": "health",
+        "url": "https://www.merriam-webster.com/thesaurus/wellness"
+      },
+      "ant": {
+        "value": "illness, sickness",
+        "sense": "health",
+        "url": "https://www.merriam-webster.com/thesaurus/wellness"
+      }
+    },
+    "slow": {
+      "syn": {
+        "value": "unhurried, sluggish",
+        "sense": "leisurely",
+        "url": "https://www.merriam-webster.com/thesaurus/slow"
+      },
+      "ant": {
+        "value": "rapid, quick",
+        "sense": "leisurely",
+        "url": "https://www.merriam-webster.com/thesaurus/slow"
+      }
+    },
+    "routine": {
+      "syn": {
+        "value": "pattern",
+        "sense": "grind",
+        "url": "https://www.merriam-webster.com/thesaurus/routine"
+      }
+    },
+    "deprive": {
+      "syn": {
+        "value": "strip",
+        "sense": "to strip",
+        "url": "https://www.merriam-webster.com/thesaurus/deprive"
+      }
+    },
+    "deprivation": {
+      "syn": {
+        "value": "lack, privation",
+        "sense": "lack",
+        "url": "https://www.merriam-webster.com/thesaurus/deprivation"
+      }
+    },
+    "obesity": {
+      "syn": {
+        "value": "adiposity",
+        "sense": "fatness",
+        "url": "https://www.merriam-webster.com/thesaurus/obesity"
+      },
+      "ant": {
+        "value": "leanness",
+        "sense": "fatness",
+        "url": "https://www.merriam-webster.com/thesaurus/obesity"
+      }
+    },
+    "stamina": {
+      "syn": {
+        "value": "endurance",
+        "sense": "endurance",
+        "url": "https://www.merriam-webster.com/thesaurus/stamina"
+      }
+    },
+    "posture": {
+      "syn": {
+        "value": "stance, carriage",
+        "sense": "stance",
+        "url": "https://www.merriam-webster.com/thesaurus/posture"
+      }
+    },
+    "indifference": {
+      "syn": {
+        "value": "unconcern, apathy",
+        "sense": "disregard",
+        "url": "https://www.merriam-webster.com/thesaurus/indifference"
+      },
+      "ant": {
+        "value": "concern, interest",
+        "sense": "disregard",
+        "url": "https://www.merriam-webster.com/thesaurus/indifference"
+      }
+    },
+    "champion": {
+      "syn": {
+        "value": "winner, titleholder",
+        "sense": "champ",
+        "url": "https://www.merriam-webster.com/thesaurus/champion"
+      },
+      "ant": {
+        "value": "loser",
+        "sense": "champ",
+        "url": "https://www.merriam-webster.com/thesaurus/champion"
+      }
+    },
+    "jogging": {
+      "syn": {
+        "value": "trotting",
+        "sense": "trotting",
+        "url": "https://www.merriam-webster.com/thesaurus/jogging"
+      }
+    },
+    "snack": {
+      "syn": {
+        "value": "bite",
+        "sense": "bite",
+        "url": "https://www.merriam-webster.com/thesaurus/snack"
+      }
+    },
+    "skip": {
+      "syn": {
+        "value": "miss",
+        "sense": "to miss",
+        "url": "https://www.merriam-webster.com/thesaurus/skip"
+      },
+      "ant": {
+        "value": "attend",
+        "sense": "to miss",
+        "url": "https://www.merriam-webster.com/thesaurus/skip"
+      }
+    },
+    "overeat": {
+      "syn": {
+        "value": "gorge",
+        "sense": "to gorge",
+        "url": "https://www.merriam-webster.com/thesaurus/overeat"
+      }
+    },
+    "craving": {
+      "syn": {
+        "value": "desire, longing, urge",
+        "sense": "desire",
+        "url": "https://www.merriam-webster.com/thesaurus/craving"
+      }
+    },
+    "insomnia": {
+      "syn": {
+        "value": "sleeplessness",
+        "sense": "restlessness",
+        "url": "https://www.merriam-webster.com/thesaurus/insomnia"
+      }
+    },
+    "nap": {
+      "syn": {
+        "value": "doze, siesta",
+        "sense": "wink",
+        "url": "https://www.merriam-webster.com/thesaurus/nap"
+      }
+    },
+    "drowsy": {
+      "syn": {
+        "value": "sleepy, somnolent",
+        "sense": "sleepy",
+        "url": "https://www.merriam-webster.com/thesaurus/drowsy"
+      },
+      "ant": {
+        "value": "awake, wakeful",
+        "sense": "sleepy",
+        "url": "https://www.merriam-webster.com/thesaurus/drowsy"
+      }
+    },
+    "hobby": {
+      "syn": {
+        "value": "pursuit, recreation",
+        "sense": "pursuit",
+        "url": "https://www.merriam-webster.com/thesaurus/hobby"
+      }
+    },
+    "guideline": {
+      "syn": {
+        "value": "rule",
+        "sense": "rule",
+        "url": "https://www.merriam-webster.com/thesaurus/guideline"
+      }
+    },
+    "program": {
+      "syn": {
+        "value": "plan, scheme",
+        "sense": "plan",
+        "url": "https://www.merriam-webster.com/thesaurus/program"
+      }
+    },
+    "setting": {
+      "syn": {
+        "value": "environment, surroundings",
+        "sense": "environment",
+        "url": "https://www.merriam-webster.com/thesaurus/setting"
+      }
+    },
+    "diet": {
+      "syn": {
+        "value": "food, nourishment",
+        "sense": "food",
+        "url": "https://www.merriam-webster.com/thesaurus/diet"
+      }
     }
   },
   "3": {
