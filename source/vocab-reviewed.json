@@ -2851,6 +2851,20 @@
         "url": "https://www.merriam-webster.com/thesaurus/bargain",
         "sense": "deal"
       }
+    },
+    "fall for": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/fall-for",
+        "value": "believe, swallow",
+        "sense": "to be tricked by"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/fall-for",
+        "value": "disbelieve",
+        "sense": "to be tricked by"
+      }
     }
   },
   "17": {
