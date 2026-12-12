@@ -999,6 +999,115 @@
         "url": "https://www.merriam-webster.com/thesaurus/viewpoint",
         "sense": "perspective"
       }
+    },
+    "determinant": {
+      "syn": {
+        "value": "factor",
+        "sense": "factor",
+        "url": "https://www.merriam-webster.com/thesaurus/determinant"
+      }
+    },
+    "moreover": {
+      "syn": {
+        "value": "also, besides",
+        "sense": "then",
+        "url": "https://www.merriam-webster.com/thesaurus/moreover"
+      }
+    },
+    "accountable": {
+      "syn": {
+        "value": "responsible, answerable",
+        "sense": "responsible",
+        "url": "https://www.merriam-webster.com/thesaurus/accountable"
+      },
+      "ant": {
+        "value": "unaccountable",
+        "sense": "responsible",
+        "url": "https://www.merriam-webster.com/thesaurus/accountable"
+      }
+    },
+    "duty": {
+      "syn": {
+        "value": "obligation, responsibility",
+        "sense": "obligation",
+        "url": "https://www.merriam-webster.com/thesaurus/duty"
+      }
+    },
+    "mandatory": {
+      "syn": {
+        "value": "compulsory, required",
+        "sense": "compulsory",
+        "url": "https://www.merriam-webster.com/thesaurus/mandatory"
+      },
+      "ant": {
+        "value": "optional, voluntary",
+        "sense": "compulsory",
+        "url": "https://www.merriam-webster.com/thesaurus/mandatory"
+      }
+    },
+    "incentive": {
+      "syn": {
+        "value": "encouragement, motivation",
+        "sense": "impetus",
+        "url": "https://www.merriam-webster.com/thesaurus/incentive"
+      },
+      "ant": {
+        "value": "disincentive",
+        "sense": "impetus",
+        "url": "https://www.merriam-webster.com/thesaurus/incentive"
+      }
+    },
+    "poverty": {
+      "syn": {
+        "value": "destitution",
+        "sense": "misery",
+        "url": "https://www.merriam-webster.com/thesaurus/poverty"
+      },
+      "ant": {
+        "value": "wealth, affluence",
+        "sense": "misery",
+        "url": "https://www.merriam-webster.com/thesaurus/poverty"
+      }
+    },
+    "wealth": {
+      "syn": {
+        "value": "fortune, money",
+        "sense": "assets",
+        "url": "https://www.merriam-webster.com/thesaurus/wealth"
+      }
+    },
+    "role model": {
+      "syn": {
+        "value": "example",
+        "sense": "example",
+        "url": "https://www.merriam-webster.com/thesaurus/role-model"
+      }
+    },
+    "upbringing": {
+      "syn": {
+        "value": "rearing",
+        "sense": "rearing",
+        "url": "https://www.merriam-webster.com/thesaurus/upbringing"
+      }
+    },
+    "ban": {
+      "syn": {
+        "value": "prohibition",
+        "sense": "prohibition",
+        "url": "https://www.merriam-webster.com/thesaurus/ban"
+      }
+    },
+    "influential": {
+      "syn": {
+        "value": "powerful, important",
+        "sense": "powerful",
+        "url": "https://www.merriam-webster.com/thesaurus/influential"
+      },
+      "ant": {
+        "value": "unimportant",
+        "sense": "powerful",
+        "url": "https://www.merriam-webster.com/thesaurus/influential"
+      }
     }
   },
   "4": {
