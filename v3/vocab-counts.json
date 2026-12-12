@@ -2,10 +2,10 @@
   "totals": {
     "cards": 2320,
     "book": 814,
-    "dictionary": 987,
+    "dictionary": 989,
     "both": 204,
-    "empty": 723,
-    "syn": 1039,
+    "empty": 721,
+    "syn": 1041,
     "ant": 735,
     "family": 1095,
     "definitions_added": 23,
@@ -84,13 +84,13 @@
     },
     "7": {
       "cards": 117,
-      "syn": 53,
+      "syn": 55,
       "ant": 45,
       "family": 61,
       "book": 50,
-      "dictionary": 45,
+      "dictionary": 47,
       "both": 16,
-      "empty": 38,
+      "empty": 36,
       "folded_rows": 40
     },
     "8": {
