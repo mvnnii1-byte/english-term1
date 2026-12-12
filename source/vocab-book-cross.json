@@ -2085,6 +2085,74 @@
         "headword": "install",
         "lesson": 20
       }
+    },
+    "consistent": {
+      "wf": {
+        "page": 286,
+        "headword": "consistent",
+        "lesson": 14,
+        "values": [
+          "consistency",
+          "consistent",
+          "consistently"
+        ]
+      }
+    },
+    "challenge": {
+      "wf": {
+        "page": 286,
+        "headword": "challenge",
+        "lesson": 14,
+        "values": [
+          "challenge",
+          "challenging",
+          ""
+        ]
+      }
+    },
+    "global": {
+      "syn": {
+        "page": 342,
+        "headword": "global",
+        "lesson": 17,
+        "values": [
+          "worldwide, international, universal",
+          "local, regional"
+        ]
+      }
+    },
+    "reliable": {
+      "wf": {
+        "page": 96,
+        "headword": "reliable",
+        "lesson": 4,
+        "values": [
+          "reliability",
+          "reliable",
+          "reliably"
+        ]
+      }
+    },
+    "reduce": {
+      "syn": {
+        "page": 44,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "lower, cut, decrease",
+          "increase, raise, boost"
+        ]
+      },
+      "wf": {
+        "page": 47,
+        "headword": "reduce",
+        "lesson": 2,
+        "values": [
+          "reduction",
+          "reduced",
+          ""
+        ]
+      }
     }
   },
   "19": {
