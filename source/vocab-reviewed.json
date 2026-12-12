@@ -1248,5 +1248,54 @@
         "sense": "susceptible"
       }
     }
+  },
+  "18": {
+    "aspect": {
+      "syn": {
+        "value": "part, side",
+        "url": "https://www.merriam-webster.com/thesaurus/aspect",
+        "sense": "side"
+      }
+    },
+    "lifetime": {
+      "syn": {
+        "value": "duration, lifespan",
+        "url": "https://www.merriam-webster.com/thesaurus/lifetime",
+        "sense": "duration"
+      }
+    },
+    "manufacturing": {
+      "syn": {
+        "value": "producing, making",
+        "url": "https://www.merriam-webster.com/thesaurus/manufacturing",
+        "sense": "producing"
+      }
+    },
+    "share": {
+      "syn": {
+        "value": "portion, part, proportion",
+        "url": "https://www.merriam-webster.com/thesaurus/share",
+        "sense": "portion"
+      }
+    },
+    "face": {
+      "syn": {
+        "value": "confront, encounter",
+        "url": "https://www.merriam-webster.com/thesaurus/face",
+        "sense": "to confront"
+      },
+      "ant": {
+        "value": "avoid",
+        "url": "https://www.merriam-webster.com/thesaurus/face",
+        "sense": "to confront"
+      }
+    },
+    "wind": {
+      "syn": {
+        "value": "breeze, current",
+        "url": "https://www.merriam-webster.com/thesaurus/wind",
+        "sense": "blow"
+      }
+    }
   }
 }
