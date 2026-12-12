@@ -188,6 +188,127 @@
         "url": "https://www.merriam-webster.com/thesaurus/instinctively",
         "sense": "intuitively"
       }
+    },
+    "teenager": {
+      "syn": {
+        "value": "teen",
+        "sense": "teen",
+        "url": "https://www.merriam-webster.com/thesaurus/teenager"
+      }
+    },
+    "toxic": {
+      "syn": {
+        "value": "harmful",
+        "sense": "poisonous",
+        "url": "https://www.merriam-webster.com/thesaurus/toxic"
+      },
+      "ant": {
+        "value": "nontoxic",
+        "sense": "poisonous",
+        "url": "https://www.merriam-webster.com/thesaurus/toxic"
+      }
+    },
+    "negative": {
+      "syn": {
+        "value": "unfavorable, harmful",
+        "sense": "unfavorable",
+        "url": "https://www.merriam-webster.com/thesaurus/negative"
+      },
+      "ant": {
+        "value": "positive, favorable",
+        "sense": "unfavorable",
+        "url": "https://www.merriam-webster.com/thesaurus/negative"
+      }
+    },
+    "compliment": {
+      "syn": {
+        "value": "commendation",
+        "sense": "tribute",
+        "url": "https://www.merriam-webster.com/thesaurus/compliment"
+      },
+      "ant": {
+        "value": "insult",
+        "sense": "tribute",
+        "url": "https://www.merriam-webster.com/thesaurus/compliment"
+      }
+    },
+    "envy": {
+      "syn": {
+        "value": "jealousy, covetousness",
+        "sense": "jealousy",
+        "url": "https://www.merriam-webster.com/thesaurus/envy"
+      }
+    },
+    "jealous": {
+      "syn": {
+        "value": "envious, covetous",
+        "sense": "envious",
+        "url": "https://www.merriam-webster.com/thesaurus/jealous"
+      }
+    },
+    "false": {
+      "syn": {
+        "value": "incorrect, wrong",
+        "sense": "erroneous",
+        "url": "https://www.merriam-webster.com/thesaurus/false"
+      },
+      "ant": {
+        "value": "true, correct",
+        "sense": "erroneous",
+        "url": "https://www.merriam-webster.com/thesaurus/false"
+      }
+    },
+    "exaggeration": {
+      "syn": {
+        "value": "hyperbole",
+        "sense": "caricature",
+        "url": "https://www.merriam-webster.com/thesaurus/exaggeration"
+      },
+      "ant": {
+        "value": "understatement",
+        "sense": "caricature",
+        "url": "https://www.merriam-webster.com/thesaurus/exaggeration"
+      }
+    },
+    "fake": {
+      "syn": {
+        "value": "counterfeit, false",
+        "sense": "counterfeit",
+        "url": "https://www.merriam-webster.com/thesaurus/fake"
+      },
+      "ant": {
+        "value": "real, genuine",
+        "sense": "counterfeit",
+        "url": "https://www.merriam-webster.com/thesaurus/fake"
+      }
+    },
+    "association": {
+      "syn": {
+        "value": "organization, society",
+        "sense": "organization",
+        "url": "https://www.merriam-webster.com/thesaurus/association"
+      }
+    },
+    "inspire": {
+      "syn": {
+        "value": "encourage, stimulate",
+        "sense": "to encourage",
+        "url": "https://www.merriam-webster.com/thesaurus/inspire"
+      }
+    },
+    "stage": {
+      "syn": {
+        "value": "phase, step",
+        "sense": "chapter",
+        "url": "https://www.merriam-webster.com/thesaurus/stage"
+      }
+    },
+    "perspective": {
+      "syn": {
+        "value": "viewpoint, outlook, standpoint",
+        "sense": "viewpoint",
+        "url": "https://www.merriam-webster.com/thesaurus/perspective"
+      }
     }
   },
   "2": {
