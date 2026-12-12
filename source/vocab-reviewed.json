@@ -2561,6 +2561,30 @@
         "sense": "title",
         "url": "https://www.merriam-webster.com/thesaurus/headline"
       }
+    },
+    "documented": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/documented",
+        "value": "recorded, chronicled",
+        "sense": "recorded in writing, photos or video"
+      }
+    },
+    "housing": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/housing",
+        "value": "shelter, accommodations",
+        "sense": "homes and where people live"
+      }
+    },
+    "inscription": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/inscription",
+        "value": "engraving, carving",
+        "sense": "words carved into a surface"
+      }
     }
   },
   "13": {
