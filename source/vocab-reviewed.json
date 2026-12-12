@@ -2869,6 +2869,14 @@
         "value": "rot, spoil, go off",
         "sense": "to become rotten"
       }
+    },
+    "recipe": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/recipe",
+        "value": "directions, instructions",
+        "sense": "instructions for cooking a dish"
+      }
     }
   },
   "14": {
