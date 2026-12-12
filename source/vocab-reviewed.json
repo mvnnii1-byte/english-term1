@@ -2336,6 +2336,22 @@
         "value": "dissatisfied",
         "sense": "satisfied because you are doing what you want"
       }
+    },
+    "keep going": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/keep-going",
+        "value": "continue",
+        "sense": "to continue and not stop"
+      }
+    },
+    "keep up with": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/keep-up-with",
+        "value": "stay even with",
+        "sense": "to stay at the same level as others"
+      }
     }
   },
   "9": {
