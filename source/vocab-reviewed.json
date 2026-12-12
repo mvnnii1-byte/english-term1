@@ -321,6 +321,20 @@
         "url": "https://www.merriam-webster.com/thesaurus/put-off",
         "sense": "to postpone"
       }
+    },
+    "nationwide": {
+      "syn": {
+        "value": "countrywide",
+        "url": "https://www.merriam-webster.com/thesaurus/nationwide",
+        "sense": "national"
+      }
+    },
+    "periods": {
+      "syn": {
+        "value": "spans, stretches",
+        "url": "https://www.merriam-webster.com/thesaurus/periods",
+        "sense": "days"
+      }
     }
   },
   "5": {
@@ -374,6 +388,13 @@
         "value": "noncooperation",
         "url": "https://www.merriam-webster.com/thesaurus/teamwork",
         "sense": "coordination"
+      }
+    },
+    "linked": {
+      "ant": {
+        "value": "unrelated, unconnected",
+        "url": "https://www.merriam-webster.com/thesaurus/linked",
+        "sense": "adjective: Dissimilar Words"
       }
     }
   },
@@ -511,6 +532,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/exercise",
         "sense": "activity"
       }
+    },
+    "facility": {
+      "syn": {
+        "value": "complex, installation",
+        "url": "https://www.merriam-webster.com/thesaurus/facility",
+        "sense": "institution"
+      }
     }
   },
   "8": {
@@ -617,6 +645,25 @@
         "value": "finally",
         "url": "https://www.merriam-webster.com/thesaurus/at-first",
         "sense": "originally"
+      }
+    },
+    "diary": {
+      "syn": {
+        "value": "journal",
+        "url": "https://www.merriam-webster.com/thesaurus/diary",
+        "sense": "journal"
+      }
+    },
+    "afterwards": {
+      "syn": {
+        "value": "later, subsequently",
+        "url": "https://www.merriam-webster.com/thesaurus/afterwards",
+        "sense": "following in time"
+      },
+      "ant": {
+        "value": "before, earlier",
+        "url": "https://www.merriam-webster.com/thesaurus/afterwards",
+        "sense": "following in time"
       }
     }
   },
@@ -897,6 +944,13 @@
         "value": "true, correct",
         "url": "https://www.merriam-webster.com/thesaurus/false",
         "sense": "erroneous"
+      }
+    },
+    "perspective": {
+      "syn": {
+        "value": "viewpoint, point of view",
+        "url": "https://www.merriam-webster.com/thesaurus/perspective",
+        "sense": "viewpoint"
       }
     }
   },
