@@ -4181,6 +4181,58 @@
         ],
         "label_headword": true
       }
+    },
+    "exhausted": {
+      "wf": {
+        "values": [
+          "exhaustion",
+          "exhausted / exhausting",
+          ""
+        ],
+        "page": 172,
+        "headword": "exhaust",
+        "lesson": 8,
+        "label_headword": true
+      }
+    },
+    "exhausting": {
+      "wf": {
+        "values": [
+          "exhaustion",
+          "exhausted / exhausting",
+          ""
+        ],
+        "page": 172,
+        "headword": "exhaust",
+        "lesson": 8,
+        "label_headword": true
+      }
+    },
+    "fulfilled": {
+      "wf": {
+        "values": [
+          "fulfilment",
+          "fulfilled / fulfilling",
+          ""
+        ],
+        "page": 172,
+        "headword": "fulfil",
+        "lesson": 8,
+        "label_headword": true
+      }
+    },
+    "pride": {
+      "wf": {
+        "values": [
+          "pride",
+          "proud",
+          "proudly"
+        ],
+        "page": 172,
+        "headword": "proud",
+        "lesson": 8,
+        "label_headword": true
+      }
     }
   },
   "9": {
