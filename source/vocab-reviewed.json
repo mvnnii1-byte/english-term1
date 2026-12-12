@@ -1800,6 +1800,30 @@
         "value": "increase",
         "sense": "to reduce the amount of something"
       }
+    },
+    "conduct": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/conduct",
+        "value": "carry out, perform",
+        "sense": "to organise and do an activity"
+      }
+    },
+    "draw": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/draw",
+        "value": "extract, take out",
+        "sense": "to take something from a source"
+      }
+    },
+    "turn down": {
+      "syn": {
+        "publisher": "Merriam-Webster",
+        "url": "https://www.merriam-webster.com/dictionary/turn-down",
+        "value": "refuse, reject, decline",
+        "sense": "to refuse"
+      }
     }
   },
   "5": {
