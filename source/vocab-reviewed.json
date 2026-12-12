@@ -337,6 +337,22 @@
         "sense": "forum",
         "url": "https://www.merriam-webster.com/thesaurus/platform"
       }
+    },
+    "acquaintance": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/acquaintance",
+        "value": "person slightly known, associate",
+        "sense": "a person you know but who is not a close friend"
+      }
+    },
+    "addiction": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/addiction",
+        "value": "compulsion, obsession",
+        "sense": "a strong need to keep doing something"
+      }
     }
   },
   "2": {

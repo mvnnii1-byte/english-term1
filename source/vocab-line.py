@@ -108,7 +108,7 @@ def main():
                     stats[label] += 1
                 elif review.get(label):
                     entry = review[label]
-                    dictionary.append(render_field(cl,label,escape(entry['value']),('Merriam-Webster',entry['url'])))
+                    dictionary.append(render_field(cl,label,escape(entry['value']),(entry.get('publisher','Merriam-Webster'),entry['url'])))
                     stats[label] += 1
             data = fam.get(word, {})
             forms = [(k,v) for k,v in data.items() if valid(v)]
