@@ -2713,6 +2713,74 @@
           "dissuade, discourage, put off"
         ]
       }
+    },
+    "admit | defeat, a mistake, the truth": {
+      "syn": {
+        "values": [
+          "confess, acknowledge, accept",
+          "deny, hide, refuse"
+        ],
+        "page": 170,
+        "headword": "admit",
+        "lesson": 8
+      },
+      "wf": {
+        "values": [
+          "admission",
+          "admitted",
+          "admittedly"
+        ],
+        "page": 172,
+        "headword": "admit",
+        "lesson": 8
+      }
+    },
+    "overcome | an obstacle, fear, a difficulty, a challenge": {
+      "syn": {
+        "values": [
+          "defeat, conquer, beat, get over",
+          "give in to, surrender to"
+        ],
+        "page": 170,
+        "headword": "overcome",
+        "lesson": 8
+      }
+    },
+    "contribute | to mental growth, to success, to a discussion": {
+      "wf": {
+        "values": [
+          "contribution / contributor",
+          "contributory",
+          ""
+        ],
+        "page": 172,
+        "headword": "contribute",
+        "lesson": 8
+      }
+    },
+    "learn | a lesson, from experience, from mistakes": {
+      "wf": {
+        "values": [
+          "learner / learning",
+          "",
+          ""
+        ],
+        "page": 376,
+        "headword": "learn",
+        "lesson": 19
+      }
+    },
+    "enjoy | the view, the sound of water, the silence": {
+      "wf": {
+        "values": [
+          "enjoyment",
+          "enjoyable",
+          "enjoyably"
+        ],
+        "page": 156,
+        "headword": "enjoy",
+        "lesson": 7
+      }
     }
   },
   "9": {
