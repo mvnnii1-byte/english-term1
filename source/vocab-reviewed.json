@@ -1297,5 +1297,14 @@
         "sense": "blow"
       }
     }
+  },
+  "19": {
+    "launch": {
+      "syn": {
+        "value": "initiate, introduce",
+        "url": "https://www.merriam-webster.com/thesaurus/launch",
+        "sense": "to establish"
+      }
+    }
   }
 }
