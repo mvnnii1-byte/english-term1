@@ -231,6 +231,40 @@
       "url": "https://www.merriam-webster.com/dictionary/cyberbullying",
       "noun": "cyberbully",
       "verb": "cyberbully"
+    },
+    "aggressive": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/aggressive",
+      "adv": "aggressively",
+      "noun": "aggressiveness"
+    },
+    "vulnerable": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/vulnerable",
+      "adv": "vulnerably",
+      "noun": "vulnerableness"
+    },
+    "viral": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/viral",
+      "adv": "virally"
+    },
+    "false": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/false",
+      "adv": "falsely",
+      "noun": "falseness"
+    },
+    "negative": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/negative",
+      "adv": "negatively",
+      "noun": "negativeness"
+    },
+    "ordinary": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/ordinary",
+      "noun": "ordinariness"
     }
   },
   "3": {

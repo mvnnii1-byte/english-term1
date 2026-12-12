@@ -127,6 +127,17 @@
         "page": 301,
         "headword": "notification",
         "lesson": 15
+      },
+      "wf": {
+        "values": [
+          "notification",
+          "notified",
+          ""
+        ],
+        "page": 303,
+        "headword": "notify",
+        "lesson": 15,
+        "label_headword": true
       }
     },
     "scroll": {
@@ -334,6 +345,17 @@
           "deceptive, false, confusing",
           "honest, clear"
         ]
+      },
+      "wf": {
+        "values": [
+          "",
+          "misleading",
+          "misleadingly"
+        ],
+        "page": 319,
+        "headword": "mislead",
+        "lesson": 16,
+        "label_headword": true
       }
     },
     "pressure": {
@@ -444,6 +466,58 @@
           "failed",
           ""
         ],
+        "label_headword": true
+      }
+    },
+    "selective": {
+      "wf": {
+        "values": [
+          "selection",
+          "selective",
+          "selectively"
+        ],
+        "page": 18,
+        "headword": "select",
+        "lesson": 1,
+        "label_headword": true
+      }
+    },
+    "exaggeration": {
+      "wf": {
+        "values": [
+          "exaggeration",
+          "exaggerated",
+          ""
+        ],
+        "page": 19,
+        "headword": "exaggerate",
+        "lesson": 1,
+        "label_headword": true
+      }
+    },
+    "intensifier": {
+      "wf": {
+        "values": [
+          "intensity / intensifier",
+          "intense / intensive",
+          "intensely / intensively"
+        ],
+        "page": 19,
+        "headword": "intensify",
+        "lesson": 1,
+        "label_headword": true
+      }
+    },
+    "curated": {
+      "wf": {
+        "values": [
+          "curator",
+          "curated",
+          ""
+        ],
+        "page": 19,
+        "headword": "curate",
+        "lesson": 1,
         "label_headword": true
       }
     }
