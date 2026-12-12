@@ -428,6 +428,24 @@
       "url": "https://www.ldoceonline.com/dictionary/drowsy",
       "noun": "drowsiness",
       "adv": "drowsily"
+    },
+    "underestimated": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/underestimated",
+      "noun": "underestimation",
+      "verb": "underestimate"
+    },
+    "self-confidence": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/self-confidence",
+      "adj": "self-confident",
+      "adv": "self-confidently"
+    },
+    "slow": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/slow",
+      "noun": "slowness",
+      "adv": "slowly"
     }
   },
   "12": {
