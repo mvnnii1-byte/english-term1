@@ -2032,6 +2032,12 @@
         "value": "unrelated, unconnected",
         "url": "https://www.merriam-webster.com/thesaurus/linked",
         "sense": "adjective: Dissimilar Words"
+      },
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/linked",
+        "value": "connected, associated, related",
+        "sense": "connected with something"
       }
     },
     "self-image": {

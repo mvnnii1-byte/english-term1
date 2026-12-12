@@ -2294,6 +2294,19 @@
         "lesson": 5,
         "label_headword": true
       }
+    },
+    "linked": {
+      "wf": {
+        "headword": "link",
+        "values": [
+          "link",
+          "linked",
+          ""
+        ],
+        "page": 122,
+        "lesson": 5,
+        "label_headword": true
+      }
     }
   },
   "7": {
