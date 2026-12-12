@@ -672,6 +672,18 @@
         "url": "https://www.merriam-webster.com/thesaurus/afterwards",
         "sense": "following in time"
       }
+    },
+    "give up": {
+      "syn": {
+        "value": "quit",
+        "url": "https://www.merriam-webster.com/thesaurus/give-up",
+        "sense": "to abandon"
+      },
+      "ant": {
+        "value": "persevere",
+        "url": "https://www.merriam-webster.com/thesaurus/give-up",
+        "sense": "to abandon"
+      }
     }
   },
   "9": {
