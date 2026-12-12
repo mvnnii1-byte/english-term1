@@ -1146,5 +1146,107 @@
         "sense": "eventually"
       }
     }
+  },
+  "17": {
+    "bleaching": {
+      "syn": {
+        "value": "whitening, decolorizing",
+        "url": "https://www.merriam-webster.com/thesaurus/bleaching",
+        "sense": "fading"
+      }
+    },
+    "flood": {
+      "syn": {
+        "value": "submerge, deluge",
+        "url": "https://www.merriam-webster.com/thesaurus/flood",
+        "sense": "to engulf"
+      },
+      "ant": {
+        "value": "drain",
+        "url": "https://www.merriam-webster.com/thesaurus/flood",
+        "sense": "to engulf"
+      }
+    },
+    "fraction": {
+      "syn": {
+        "value": "piece, bit",
+        "url": "https://www.merriam-webster.com/thesaurus/fraction",
+        "sense": "fragment"
+      }
+    },
+    "habitat": {
+      "syn": {
+        "value": "home, range, environment",
+        "url": "https://www.merriam-webster.com/thesaurus/habitat",
+        "sense": "home"
+      }
+    },
+    "harvest": {
+      "syn": {
+        "value": "gather, reap",
+        "url": "https://www.merriam-webster.com/thesaurus/harvest",
+        "sense": "to pick"
+      },
+      "ant": {
+        "value": "sow",
+        "url": "https://www.merriam-webster.com/thesaurus/harvest",
+        "sense": "to pick"
+      }
+    },
+    "insecurity": {
+      "syn": {
+        "value": "instability",
+        "url": "https://www.merriam-webster.com/thesaurus/insecurity",
+        "sense": "instability"
+      },
+      "ant": {
+        "value": "security",
+        "url": "https://www.merriam-webster.com/thesaurus/insecurity",
+        "sense": "instability"
+      }
+    },
+    "shift": {
+      "syn": {
+        "value": "change, vary",
+        "url": "https://www.merriam-webster.com/thesaurus/shift",
+        "sense": "to change"
+      },
+      "ant": {
+        "value": "stabilize",
+        "url": "https://www.merriam-webster.com/thesaurus/shift",
+        "sense": "to change"
+      }
+    },
+    "face": {
+      "syn": {
+        "value": "confront, encounter",
+        "url": "https://www.merriam-webster.com/thesaurus/face",
+        "sense": "to confront"
+      },
+      "ant": {
+        "value": "avoid",
+        "url": "https://www.merriam-webster.com/thesaurus/face",
+        "sense": "to confront"
+      }
+    },
+    "rise": {
+      "syn": {
+        "value": "increase, climb",
+        "url": "https://www.merriam-webster.com/thesaurus/rise",
+        "sense": "to increase"
+      }
+    },
+    "at risk": {
+      "syn": {
+        "value": "vulnerable",
+        "url": "https://www.merriam-webster.com/thesaurus/at-risk",
+        "sense": "susceptible"
+      },
+      "ant": {
+        "value": "protected",
+        "url": "https://www.merriam-webster.com/thesaurus/at-risk",
+        "sense": "susceptible"
+      }
+    }
   }
 }
