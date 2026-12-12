@@ -411,5 +411,18 @@
         "lesson": 1
       }
     }
+  },
+  "12": {
+    "share": {
+      "syn": {
+        "values": [
+          "post, publish, upload",
+          "hide, delete, keep private"
+        ],
+        "page": 15,
+        "headword": "share",
+        "lesson": 1
+      }
+    }
   }
 }
