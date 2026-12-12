@@ -224,6 +224,16 @@
       "publisher": "Merriam-Webster",
       "url": "https://www.merriam-webster.com/dictionary/radiation",
       "adj": "radiational / radiative"
+    },
+    "melt": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/melt",
+      "adj": "meltable"
+    },
+    "severe": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/severe",
+      "noun": "severity"
     }
   },
   "18": {
