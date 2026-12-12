@@ -2142,6 +2142,28 @@
         "value": "source",
         "sense": "something useful that people can use"
       }
+    },
+    "conduct": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/conduct",
+        "value": "carry out, perform",
+        "sense": "to organise and do an activity"
+      }
+    },
+    "physical activity": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/physical-activity",
+        "value": "exercise, movement",
+        "sense": "exercise and movement"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/physical-activity",
+        "value": "inactivity",
+        "sense": "exercise and movement"
+      }
     }
   },
   "8": {
