@@ -1,0 +1,189 @@
+{
+  "1": {
+    "gap": {
+      "syn": {
+        "values": [
+          "difference, divide, space",
+          "similarity, link"
+        ],
+        "page": 92,
+        "headword": "gap",
+        "lesson": 4
+      }
+    },
+    "vulnerable": {
+      "syn": {
+        "values": [
+          "weak, exposed, at risk",
+          "protected, safe, strong"
+        ],
+        "page": 92,
+        "headword": "vulnerable",
+        "lesson": 4
+      }
+    },
+    "media literacy": {
+      "syn": {
+        "values": [
+          "critical media awareness, information literacy",
+          "media illiteracy, media ignorance"
+        ],
+        "page": 231,
+        "headword": "media literacy",
+        "lesson": 11
+      }
+    },
+    "verify": {
+      "syn": {
+        "values": [
+          "check, prove, confirm",
+          "ignore, disprove, reject"
+        ],
+        "page": 231,
+        "headword": "verify",
+        "lesson": 11
+      },
+      "wf": {
+        "values": [
+          "verification",
+          "verified",
+          "-"
+        ],
+        "page": 233,
+        "headword": "verify",
+        "lesson": 11
+      }
+    },
+    "claim": {
+      "syn": {
+        "values": [
+          "statement, assertion, allegation",
+          "fact, truth, proof, denial"
+        ],
+        "page": 231,
+        "headword": "claim",
+        "lesson": 11
+      },
+      "wf": {
+        "values": [
+          "claim / claimant",
+          "claimed",
+          "-"
+        ],
+        "page": 233,
+        "headword": "claim",
+        "lesson": 11
+      }
+    },
+    "evidence": {
+      "syn": {
+        "values": [
+          "proof, data, facts",
+          "doubt, guess, opinion"
+        ],
+        "page": 137,
+        "headword": "evidence",
+        "lesson": 6
+      }
+    },
+    "authentic": {
+      "syn": {
+        "values": [
+          "genuine, real, original",
+          "fake, false, artificial"
+        ],
+        "page": 137,
+        "headword": "authentic",
+        "lesson": 6
+      },
+      "wf": {
+        "values": [
+          "authenticity",
+          "authentic",
+          "authentically"
+        ],
+        "page": 139,
+        "headword": "authentic",
+        "lesson": 6
+      }
+    },
+    "embrace": {
+      "syn": {
+        "values": [
+          "accept, welcome, adopt",
+          "reject, avoid, refuse"
+        ],
+        "page": 137,
+        "headword": "embrace",
+        "lesson": 6
+      }
+    },
+    "notification": {
+      "syn": {
+        "values": [
+          "alert, message",
+          "silence, lack of notification"
+        ],
+        "page": 301,
+        "headword": "notification",
+        "lesson": 15
+      }
+    },
+    "scroll": {
+      "syn": {
+        "values": [
+          "browse, move down a screen",
+          "stop scrolling"
+        ],
+        "page": 301,
+        "headword": "scroll",
+        "lesson": 15
+      },
+      "wf": {
+        "values": [
+          "scroll / scrolling",
+          "scrollable",
+          "-"
+        ],
+        "page": 303,
+        "headword": "scroll",
+        "lesson": 15
+      }
+    },
+    "distract": {
+      "wf": {
+        "values": [
+          "distraction",
+          "distracting",
+          "-"
+        ],
+        "page": 303,
+        "headword": "distract",
+        "lesson": 15
+      }
+    },
+    "viral": {
+      "syn": {
+        "values": [
+          "widely shared, spreading fast, popular",
+          "unknown, unnoticed"
+        ],
+        "page": 246,
+        "headword": "viral",
+        "lesson": 12
+      }
+    },
+    "proud": {
+      "wf": {
+        "values": [
+          "pride",
+          "proud",
+          "proudly"
+        ],
+        "page": 172,
+        "headword": "proud",
+        "lesson": 8
+      }
+    }
+  }
+}

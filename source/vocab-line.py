@@ -68,6 +68,7 @@ def render_field(cl, label, value, source=None):
 def main():
     printed = read('wftables.json')
     definitions = read('vocab-book-definitions.json')
+    cross = read('vocab-book-cross.json')
     reviewed = read('vocab-reviewed.json')
     families = read('vocab-longman.json')
     reviewed_families = read('vocab-family-reviewed.json')
@@ -92,11 +93,18 @@ def main():
             stats['cards'] += 1
             book, dictionary = [], []
             review = reviewed.get(n, {}).get(word, {})
+            other = cross.get(n, {}).get(word, {})
+            def from_page(markup, row):
+                page = int(row['page'])
+                return markup.replace('><b>', f' data-book-page="{page}" title="Explanation Book, p{page}"><b>', 1)
             for idx, (label,cl) in enumerate((('syn','vxs'),('ant','vxa'))):
                 value = syn.get(word, ('',''))[idx]
                 if valid(value):
                     book.append(render_field(cl,label,escape(value)))
                     matched['tsyn'].add(word)
+                    stats[label] += 1
+                elif (row := other.get('syn')) and valid(row['values'][idx]):
+                    book.append(from_page(render_field(cl,label,escape(row['values'][idx])),row))
                     stats[label] += 1
                 elif review.get(label):
                     entry = review[label]
@@ -105,6 +113,9 @@ def main():
             data = fam.get(word, {})
             forms = [(k,v) for k,v in data.items() if valid(v)]
             if forms: matched['twf'].add(word)
+            familyrow = other.get('wf') if not forms else None
+            if familyrow:
+                forms = [(k,v) for k,v in zip(('noun','adj','adv'),familyrow['values']) if valid(v)]
             family = reviewed_families.get(n, {}).get(word) or families.get(word, {})
             if not forms:
                 forms = [(k,family[k]) for k in ('noun','adj','verb','adv') if family.get(k)]
@@ -113,7 +124,8 @@ def main():
                 familysource = None
             if forms:
                 value = '; '.join(f'<i>{k}</i> {escape(v)}' for k,v in forms)
-                (dictionary if familysource else book).append(render_field('vxf','family',value,familysource))
+                line = render_field('vxf','family',value,familysource)
+                (dictionary if familysource else book).append(from_page(line,familyrow) if familyrow else line)
                 stats['family'] += 1
             stats['book'] += bool(book)
             stats['dictionary'] += bool(dictionary)

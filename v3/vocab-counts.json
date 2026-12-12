@@ -1,26 +1,26 @@
 {
   "totals": {
     "cards": 2320,
-    "book": 533,
+    "book": 546,
     "dictionary": 815,
     "both": 143,
-    "empty": 1115,
-    "syn": 696,
-    "ant": 546,
-    "family": 827,
+    "empty": 1102,
+    "syn": 707,
+    "ant": 557,
+    "family": 833,
     "definitions_added": 21,
     "folded_rows": 702
   },
   "lessons": {
     "1": {
       "cards": 226,
-      "book": 30,
+      "book": 43,
       "dictionary": 93,
       "both": 9,
-      "empty": 112,
-      "syn": 40,
-      "ant": 25,
-      "family": 89,
+      "empty": 99,
+      "syn": 51,
+      "ant": 36,
+      "family": 95,
       "definitions_added": 3,
       "folded_rows": 33
     },
