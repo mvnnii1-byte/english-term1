@@ -2908,6 +2908,18 @@
         ],
         "label_headword": true
       }
+    },
+    "attention to": {
+      "syn": {
+        "values": [
+          "focus, notice",
+          "inattention, neglect"
+        ],
+        "page": 301,
+        "headword": "attention",
+        "lesson": 15,
+        "label_headword": true
+      }
     }
   },
   "18": {
