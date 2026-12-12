@@ -2468,6 +2468,45 @@
           "hide, conceal, cover"
         ]
       }
+    },
+    "document ... through": {
+      "wf": {
+        "page": 248,
+        "headword": "document",
+        "lesson": 12,
+        "values": [
+          "document / documentation",
+          "documented",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "verify ... by": {
+      "wf": {
+        "page": 233,
+        "headword": "verify",
+        "lesson": 11,
+        "values": [
+          "verification",
+          "verified",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "transform ... into": {
+      "wf": {
+        "page": 248,
+        "headword": "transform",
+        "lesson": 12,
+        "values": [
+          "transformation",
+          "transformed",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "13": {
