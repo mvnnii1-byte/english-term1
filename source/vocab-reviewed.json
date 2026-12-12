@@ -1566,6 +1566,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/food",
         "sense": "provisions"
       }
+    },
+    "raise": {
+      "syn": {
+        "value": "increase, bring up",
+        "url": "https://www.merriam-webster.com/thesaurus/raise",
+        "sense": "to increase; to present for discussion"
+      }
     }
   },
   "14": {
