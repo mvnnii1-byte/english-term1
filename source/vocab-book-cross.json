@@ -2923,6 +2923,58 @@
         "headword": "offer",
         "lesson": 13
       }
+    },
+    "contribute to": {
+      "wf": {
+        "page": 172,
+        "headword": "contribute",
+        "lesson": 8,
+        "values": [
+          "contribution / contributor",
+          "contributory",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "connect with": {
+      "wf": {
+        "page": 139,
+        "headword": "connect",
+        "lesson": 6,
+        "values": [
+          "connection",
+          "connected",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "rely on": {
+      "wf": {
+        "page": 376,
+        "headword": "rely",
+        "lesson": 19,
+        "values": [
+          "reliance",
+          "reliant / reliable",
+          "reliably"
+        ],
+        "label_headword": true
+      }
+    },
+    "benefit from": {
+      "wf": {
+        "page": 156,
+        "headword": "benefit",
+        "lesson": 7,
+        "values": [
+          "benefit",
+          "beneficial",
+          "beneficially"
+        ],
+        "label_headword": true
+      }
     }
   },
   "8": {
