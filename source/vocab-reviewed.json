@@ -1974,6 +1974,22 @@
         "sense": "with",
         "value": "because of, owing to"
       }
+    },
+    "fall short of": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/fall-short-of",
+        "value": "fail to reach the mark",
+        "sense": "to fail to reach a standard"
+      }
+    },
+    "resource": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/resource",
+        "value": "source",
+        "sense": "something useful that people can use"
+      }
     }
   },
   "8": {
