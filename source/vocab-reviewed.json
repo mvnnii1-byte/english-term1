@@ -369,5 +369,75 @@
         "sense": "coordination"
       }
     }
+  },
+  "6": {
+    "absorption": {
+      "syn": {
+        "value": "immersion, concentration, engrossment",
+        "url": "https://www.merriam-webster.com/thesaurus/absorption",
+        "sense": "immersion"
+      }
+    },
+    "calligraphy": {
+      "syn": {
+        "value": "lettering, penmanship",
+        "url": "https://www.merriam-webster.com/thesaurus/calligraphy",
+        "sense": "handwriting"
+      }
+    },
+    "orchestra": {
+      "syn": {
+        "value": "symphony orchestra, ensemble",
+        "url": "https://www.merriam-webster.com/thesaurus/orchestra",
+        "sense": "symphony"
+      }
+    },
+    "rank": {
+      "syn": {
+        "value": "classify, grade",
+        "url": "https://www.merriam-webster.com/thesaurus/rank",
+        "sense": "to classify"
+      }
+    },
+    "activate": {
+      "syn": {
+        "value": "trigger",
+        "url": "https://www.merriam-webster.com/thesaurus/activate",
+        "sense": "to trigger"
+      },
+      "ant": {
+        "value": "shut off",
+        "url": "https://www.merriam-webster.com/thesaurus/activate",
+        "sense": "to trigger"
+      }
+    },
+    "space": {
+      "syn": {
+        "value": "room",
+        "url": "https://www.merriam-webster.com/thesaurus/space",
+        "sense": "room"
+      }
+    },
+    "extend": {
+      "syn": {
+        "value": "run",
+        "url": "https://www.merriam-webster.com/thesaurus/extend",
+        "sense": "to lead"
+      }
+    },
+    "hobby": {
+      "syn": {
+        "value": "pursuit, recreation",
+        "url": "https://www.merriam-webster.com/thesaurus/hobby",
+        "sense": "pursuit"
+      }
+    },
+    "craft": {
+      "syn": {
+        "value": "handicraft, handcraft",
+        "url": "https://www.merriam-webster.com/thesaurus/craft",
+        "sense": "art"
+      }
+    }
   }
 }
