@@ -387,5 +387,29 @@
         "lesson": 9
       }
     }
+  },
+  "11": {
+    "engagement": {
+      "syn": {
+        "values": [
+          "involvement, participation, commitment",
+          "detachment, indifference"
+        ],
+        "page": 137,
+        "headword": "engagement",
+        "lesson": 6
+      }
+    },
+    "share": {
+      "syn": {
+        "values": [
+          "post, publish, upload",
+          "hide, delete, keep private"
+        ],
+        "page": 15,
+        "headword": "share",
+        "lesson": 1
+      }
+    }
   }
 }
