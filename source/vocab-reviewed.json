@@ -1840,6 +1840,28 @@
         "value": "refuse, reject, decline",
         "sense": "to refuse"
       }
+    },
+    "cheer up": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/cheer-up",
+        "value": "make happy",
+        "sense": "to become happier"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/cheer-up",
+        "value": "sadden",
+        "sense": "to become happier"
+      }
+    },
+    "deal with": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/deal-with",
+        "value": "cope with, manage",
+        "sense": "to take action to solve"
+      }
     }
   },
   "5": {
