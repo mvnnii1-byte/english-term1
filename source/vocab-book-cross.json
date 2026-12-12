@@ -3027,6 +3027,45 @@
           ""
         ]
       }
+    },
+    "rely on": {
+      "wf": {
+        "page": 376,
+        "headword": "rely",
+        "lesson": 19,
+        "values": [
+          "reliance",
+          "reliant / reliable",
+          "reliably"
+        ],
+        "label_headword": true
+      }
+    },
+    "protect from": {
+      "wf": {
+        "page": 47,
+        "headword": "protect",
+        "lesson": 2,
+        "values": [
+          "protection",
+          "protective",
+          "protectively"
+        ],
+        "label_headword": true
+      }
+    },
+    "participate in": {
+      "wf": {
+        "page": 391,
+        "headword": "participate",
+        "lesson": 20,
+        "values": [
+          "participant / participation",
+          "participatory",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "6": {
