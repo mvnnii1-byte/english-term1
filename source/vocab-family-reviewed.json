@@ -414,6 +414,16 @@
       "publisher": "Merriam-Webster",
       "url": "https://www.merriam-webster.com/dictionary/real-time",
       "adj": "real-time"
+    },
+    "viral": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/viral",
+      "adv": "virally"
+    },
+    "enigmatic": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/enigmatic",
+      "adv": "enigmatically"
     }
   }
 }

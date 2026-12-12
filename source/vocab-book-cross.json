@@ -3069,6 +3069,58 @@
         "lesson": 12,
         "label_headword": true
       }
+    },
+    "excavation": {
+      "wf": {
+        "values": [
+          "excavation / excavator",
+          "excavated",
+          ""
+        ],
+        "page": 248,
+        "headword": "excavate",
+        "lesson": 12,
+        "label_headword": true
+      }
+    },
+    "submerged": {
+      "wf": {
+        "values": [
+          "submergence",
+          "submerged",
+          ""
+        ],
+        "page": 248,
+        "headword": "submerge",
+        "lesson": 12,
+        "label_headword": true
+      }
+    },
+    "permanently": {
+      "wf": {
+        "values": [
+          "permanence",
+          "permanent",
+          "permanently"
+        ],
+        "page": 248,
+        "headword": "permanent",
+        "lesson": 12,
+        "label_headword": true
+      }
+    },
+    "preservation": {
+      "wf": {
+        "values": [
+          "preservation",
+          "preserved",
+          ""
+        ],
+        "page": 248,
+        "headword": "preserve",
+        "lesson": 12,
+        "label_headword": true
+      }
     }
   },
   "13": {
