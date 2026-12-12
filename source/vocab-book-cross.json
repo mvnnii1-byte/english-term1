@@ -374,5 +374,18 @@
         "lesson": 14
       }
     }
+  },
+  "10": {
+    "landmark": {
+      "syn": {
+        "values": [
+          "monument, sight, attraction",
+          ""
+        ],
+        "page": 196,
+        "headword": "landmark",
+        "lesson": 9
+      }
+    }
   }
 }
