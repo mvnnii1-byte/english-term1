@@ -3003,6 +3003,34 @@
         "value": "in place of",
         "sense": "in place of"
       }
+    },
+    "by accident": {
+      "syn": {
+        "value": "accidentally, by mistake",
+        "sense": "‫بالمصادفة‬ | by accident ▶ Known ‫بالمصادفة‬ From the lesson text",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/by-accident"
+      },
+      "ant": {
+        "value": "on purpose",
+        "sense": "‫بالمصادفة‬ | by accident ▶ Known ‫بالمصادفة‬ From the lesson text",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/by-accident"
+      }
+    },
+    "leave ... out": {
+      "syn": {
+        "value": "omit, exclude",
+        "sense": "يحذف / يستبعد | leave ... out ▶ Known يحذف / يستبعد From the lesson text leave ... out",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/leave-out"
+      },
+      "ant": {
+        "value": "include",
+        "sense": "يحذف / يستبعد | leave ... out ▶ Known يحذف / يستبعد From the lesson text leave ... out",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/leave-out"
+      }
     }
   },
   "13": {
