@@ -3350,6 +3350,58 @@
         "lesson": 14,
         "label_headword": true
       }
+    },
+    "loyalty": {
+      "wf": {
+        "values": [
+          "loyalty",
+          "loyal",
+          "loyally"
+        ],
+        "page": 285,
+        "headword": "loyal",
+        "lesson": 14,
+        "label_headword": true
+      }
+    },
+    "choice": {
+      "wf": {
+        "values": [
+          "choice",
+          "chosen",
+          ""
+        ],
+        "page": 286,
+        "headword": "choose",
+        "lesson": 14,
+        "label_headword": true
+      }
+    },
+    "consistently": {
+      "wf": {
+        "values": [
+          "consistency",
+          "consistent",
+          "consistently"
+        ],
+        "page": 286,
+        "headword": "consistent",
+        "lesson": 14,
+        "label_headword": true
+      }
+    },
+    "heavily": {
+      "wf": {
+        "values": [
+          "",
+          "heavy",
+          "heavily"
+        ],
+        "page": 286,
+        "headword": "heavy",
+        "lesson": 14,
+        "label_headword": true
+      }
     }
   },
   "15": {
