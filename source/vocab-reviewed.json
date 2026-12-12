@@ -1985,6 +1985,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/reduce",
         "sense": "make smaller in amount, volume, or extent"
       }
+    },
+    "adoption": {
+      "syn": {
+        "value": "acceptance",
+        "sense": "embracement",
+        "url": "https://www.merriam-webster.com/thesaurus/adoption"
+      }
     }
   },
   "19": {

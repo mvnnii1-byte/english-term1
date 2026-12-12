@@ -474,5 +474,28 @@
         "lesson": 15
       }
     }
+  },
+  "18": {
+    "install": {
+      "syn": {
+        "values": [
+          "set up, fit, put in",
+          "remove, uninstall"
+        ],
+        "page": 390,
+        "headword": "install",
+        "lesson": 20
+      },
+      "wf": {
+        "values": [
+          "installation",
+          "installed",
+          "-"
+        ],
+        "page": 392,
+        "headword": "install",
+        "lesson": 20
+      }
+    }
   }
 }
