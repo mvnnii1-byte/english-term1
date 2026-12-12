@@ -3133,6 +3133,50 @@
         "value": "food pantry",
         "sense": "a charity that gives food to poor people"
       }
+    },
+    "as a result": {
+      "syn": {
+        "value": "consequently, therefore",
+        "sense": "‫نتيجة لذلك‬ | as a result ▶ Known ‫نتيجة لذلك‬ From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/as-a-result"
+      }
+    },
+    "go down": {
+      "syn": {
+        "value": "decrease, decline",
+        "sense": "‫ينخفض‬ | go down ▶ Known ‫ينخفض‬ From the book go down",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/go-down"
+      },
+      "ant": {
+        "value": "increase",
+        "sense": "‫ينخفض‬ | go down ▶ Known ‫ينخفض‬ From the book go down",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/go-down"
+      }
+    },
+    "go up": {
+      "syn": {
+        "value": "increase, rise",
+        "sense": "‫يرتفع‬ | go up ▶ Known ‫يرتفع‬ From the book go up",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/go-up"
+      },
+      "ant": {
+        "value": "decrease",
+        "sense": "‫يرتفع‬ | go up ▶ Known ‫يرتفع‬ From the book go up",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/go-up"
+      }
+    },
+    "a drop in the ocean": {
+      "syn": {
+        "value": "a drop in the bucket",
+        "sense": "‫نقطة في بحر‬ | a drop in the ocean ▶ Known ‫نقطة في بحر‬ From the book",
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/dictionary/english/a-drop-in-the-ocean"
+      }
     }
   },
   "14": {
