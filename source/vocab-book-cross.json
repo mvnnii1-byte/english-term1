@@ -4913,6 +4913,45 @@
         ],
         "label_headword": true
       }
+    },
+    "affordable": {
+      "wf": {
+        "values": [
+          "affordability",
+          "affordable",
+          ""
+        ],
+        "page": 391,
+        "headword": "afford",
+        "lesson": 20,
+        "label_headword": true
+      }
+    },
+    "innovator": {
+      "wf": {
+        "values": [
+          "innovation / innovator",
+          "innovative",
+          ""
+        ],
+        "page": 391,
+        "headword": "innovate",
+        "lesson": 20,
+        "label_headword": true
+      }
+    },
+    "rapidly": {
+      "wf": {
+        "values": [
+          "rapidity",
+          "rapid",
+          "rapidly"
+        ],
+        "page": 391,
+        "headword": "rapid",
+        "lesson": 20,
+        "label_headword": true
+      }
     }
   },
   "16": {

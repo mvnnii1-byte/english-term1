@@ -7,7 +7,7 @@
     "empty": 730,
     "syn": 1032,
     "ant": 735,
-    "family": 1082,
+    "family": 1085,
     "definitions_added": 23,
     "folded_rows": 702
   },
@@ -237,11 +237,11 @@
       "cards": 70,
       "syn": 29,
       "ant": 20,
+      "family": 34,
       "book": 24,
       "dictionary": 30,
       "both": 8,
       "empty": 24,
-      "family": 31,
       "folded_rows": 23
     }
   }
