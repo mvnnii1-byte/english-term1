@@ -447,5 +447,19 @@
         "lesson": 12
       }
     }
+  },
+  "14": {
+    "afford": {
+      "wf": {
+        "values": [
+          "affordability",
+          "affordable",
+          "affordably"
+        ],
+        "page": 76,
+        "headword": "afford",
+        "lesson": 3
+      }
+    }
   }
 }
