@@ -892,5 +892,59 @@
         "sense": "erroneous"
       }
     }
+  },
+  "12": {
+    "masterpiece": {
+      "syn": {
+        "value": "masterwork, magnum opus",
+        "url": "https://www.merriam-webster.com/thesaurus/masterpiece",
+        "sense": "classic"
+      }
+    },
+    "platform": {
+      "syn": {
+        "value": "medium, outlet",
+        "url": "https://www.merriam-webster.com/thesaurus/platform",
+        "sense": "forum"
+      }
+    },
+    "scholar": {
+      "syn": {
+        "value": "expert",
+        "url": "https://www.merriam-webster.com/thesaurus/scholar",
+        "sense": "expert"
+      },
+      "ant": {
+        "value": "novice",
+        "url": "https://www.merriam-webster.com/thesaurus/scholar",
+        "sense": "expert"
+      }
+    },
+    "tomb": {
+      "syn": {
+        "value": "grave, sepulchre",
+        "url": "https://www.merriam-webster.com/thesaurus/tomb",
+        "sense": "burial"
+      }
+    },
+    "carry out": {
+      "syn": {
+        "value": "perform, execute",
+        "url": "https://www.merriam-webster.com/thesaurus/carry-out",
+        "sense": "to fulfill"
+      }
+    },
+    "on purpose": {
+      "syn": {
+        "value": "intentionally, deliberately",
+        "url": "https://www.merriam-webster.com/thesaurus/on-purpose",
+        "sense": "intentionally"
+      },
+      "ant": {
+        "value": "inadvertently",
+        "url": "https://www.merriam-webster.com/thesaurus/on-purpose",
+        "sense": "intentionally"
+      }
+    }
   }
 }
