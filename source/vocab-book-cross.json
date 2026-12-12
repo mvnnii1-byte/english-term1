@@ -1758,6 +1758,86 @@
         "headword": "share",
         "lesson": 1
       }
+    },
+    "accuracy": {
+      "syn": {
+        "page": 246,
+        "headword": "accuracy",
+        "lesson": 12,
+        "values": [
+          "correctness, precision, exactness",
+          "inaccuracy, error, mistake"
+        ]
+      }
+    },
+    "citizen": {
+      "wf": {
+        "page": 376,
+        "headword": "citizen",
+        "lesson": 19,
+        "values": [
+          "citizen / citizenship",
+          "",
+          ""
+        ]
+      }
+    },
+    "remarkable": {
+      "syn": {
+        "page": 214,
+        "headword": "remarkable",
+        "lesson": 10,
+        "values": [
+          "extraordinary, notable, striking",
+          "ordinary, unremarkable, dull"
+        ]
+      }
+    },
+    "scale": {
+      "syn": {
+        "page": 214,
+        "headword": "scale",
+        "lesson": 10,
+        "values": [
+          "size, extent, magnitude",
+          ""
+        ]
+      }
+    },
+    "reliable": {
+      "wf": {
+        "page": 96,
+        "headword": "reliable",
+        "lesson": 4,
+        "values": [
+          "reliability",
+          "reliable",
+          "reliably"
+        ]
+      }
+    },
+    "misleading": {
+      "syn": {
+        "page": 317,
+        "headword": "misleading",
+        "lesson": 16,
+        "values": [
+          "deceptive, false, confusing",
+          "honest, clear"
+        ]
+      }
+    },
+    "compare": {
+      "wf": {
+        "page": 18,
+        "headword": "compare",
+        "lesson": 1,
+        "values": [
+          "comparison",
+          "comparative / comparable",
+          "comparatively"
+        ]
+      }
     }
   },
   "12": {
