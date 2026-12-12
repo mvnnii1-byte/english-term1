@@ -1687,6 +1687,53 @@
         "headword": "landmark",
         "lesson": 9
       }
+    },
+    "heritage": {
+      "syn": {
+        "page": 196,
+        "headword": "heritage",
+        "lesson": 9,
+        "values": [
+          "legacy, tradition, inheritance",
+          "novelty, modernity"
+        ]
+      }
+    },
+    "preserve": {
+      "wf": {
+        "page": 198,
+        "headword": "preserve",
+        "lesson": 9,
+        "values": [
+          "preservation",
+          "preserved",
+          ""
+        ]
+      }
+    },
+    "technology": {
+      "wf": {
+        "page": 361,
+        "headword": "technology",
+        "lesson": 18,
+        "values": [
+          "technology / technician",
+          "technological / technical",
+          "technologically"
+        ]
+      }
+    },
+    "establish": {
+      "wf": {
+        "page": 76,
+        "headword": "establish",
+        "lesson": 3,
+        "values": [
+          "establishment",
+          "established",
+          ""
+        ]
+      }
     }
   },
   "11": {
