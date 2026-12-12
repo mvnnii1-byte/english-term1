@@ -2154,6 +2154,13 @@
         "sense": "direct",
         "url": "https://www.merriam-webster.com/thesaurus/hands-on"
       }
+    },
+    "tell": {
+      "syn": {
+        "url": "https://www.merriam-webster.com/thesaurus/tell",
+        "sense": "to describe",
+        "value": "narrate, recount"
+      }
     }
   },
   "11": {
