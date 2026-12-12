@@ -2647,6 +2647,30 @@
           "lower, drop"
         ]
       }
+    },
+    "confusion about": {
+      "syn": {
+        "values": [
+          "uncertainty, bewilderment, misunderstanding",
+          "clarity, understanding"
+        ],
+        "page": 265,
+        "headword": "confusion",
+        "lesson": 13,
+        "label_headword": true
+      }
+    },
+    "awareness of": {
+      "syn": {
+        "values": [
+          "knowledge, understanding, recognition",
+          "ignorance, unawareness"
+        ],
+        "page": 265,
+        "headword": "awareness",
+        "lesson": 13,
+        "label_headword": true
+      }
     }
   },
   "14": {
