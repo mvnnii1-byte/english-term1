@@ -1162,6 +1162,32 @@
         "sense": "powerful",
         "url": "https://www.merriam-webster.com/thesaurus/influential"
       }
+    },
+    "taxes": {
+      "syn": {
+        "value": "levies",
+        "sense": "levies",
+        "url": "https://www.merriam-webster.com/thesaurus/taxes"
+      }
+    },
+    "deprived": {
+      "syn": {
+        "value": "disadvantaged, underprivileged",
+        "sense": "disadvantaged",
+        "url": "https://www.merriam-webster.com/thesaurus/deprived"
+      },
+      "ant": {
+        "value": "privileged",
+        "sense": "disadvantaged",
+        "url": "https://www.merriam-webster.com/thesaurus/deprived"
+      }
+    },
+    "shift": {
+      "syn": {
+        "value": "movement",
+        "sense": "shifting",
+        "url": "https://www.merriam-webster.com/thesaurus/shift"
+      }
     }
   },
   "4": {
