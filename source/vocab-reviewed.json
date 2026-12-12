@@ -1097,5 +1097,54 @@
         "sense": "to remain"
       }
     }
+  },
+  "16": {
+    "actually": {
+      "syn": {
+        "value": "really, truly",
+        "url": "https://www.merriam-webster.com/thesaurus/actually",
+        "sense": "really"
+      },
+      "ant": {
+        "value": "supposedly",
+        "url": "https://www.merriam-webster.com/thesaurus/actually",
+        "sense": "really"
+      }
+    },
+    "in advance": {
+      "syn": {
+        "value": "before, earlier, ahead",
+        "url": "https://www.merriam-webster.com/thesaurus/in-advance",
+        "sense": "before"
+      }
+    },
+    "in fact": {
+      "syn": {
+        "value": "actually, really",
+        "url": "https://www.merriam-webster.com/thesaurus/in-fact",
+        "sense": "actually"
+      }
+    },
+    "stock": {
+      "syn": {
+        "value": "supply, inventory",
+        "url": "https://www.merriam-webster.com/thesaurus/stock",
+        "sense": "supply"
+      }
+    },
+    "spend": {
+      "syn": {
+        "value": "pay, expend",
+        "url": "https://www.merriam-webster.com/thesaurus/spend",
+        "sense": "to pay"
+      }
+    },
+    "in the end": {
+      "syn": {
+        "value": "eventually, finally",
+        "url": "https://www.merriam-webster.com/thesaurus/in-the-end",
+        "sense": "eventually"
+      }
+    }
   }
 }
