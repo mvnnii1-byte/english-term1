@@ -3079,6 +3079,20 @@
         "value": "disbelieve",
         "sense": "to be tricked by"
       }
+    },
+    "in stock": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/in-stock",
+        "value": "available, on hand",
+        "sense": "available in the shop"
+      },
+      "ant": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/in-stock",
+        "value": "unavailable",
+        "sense": "available in the shop"
+      }
     }
   },
   "17": {
