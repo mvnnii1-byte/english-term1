@@ -281,5 +281,12 @@
       "url": "https://www.merriam-webster.com/dictionary/sugar",
       "adj": "sugarless"
     }
+  },
+  "12": {
+    "real time": {
+      "publisher": "Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/real-time",
+      "adj": "real-time"
+    }
   }
 }
