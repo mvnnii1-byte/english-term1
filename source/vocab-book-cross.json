@@ -3214,6 +3214,32 @@
         "lesson": 13,
         "label_headword": true
       }
+    },
+    "storage": {
+      "wf": {
+        "values": [
+          "storage",
+          "stored",
+          ""
+        ],
+        "page": 267,
+        "headword": "store",
+        "lesson": 13,
+        "label_headword": true
+      }
+    },
+    "recommendation": {
+      "wf": {
+        "values": [
+          "recommendation",
+          "recommended",
+          ""
+        ],
+        "page": 268,
+        "headword": "recommend",
+        "lesson": 13,
+        "label_headword": true
+      }
     }
   },
   "14": {
