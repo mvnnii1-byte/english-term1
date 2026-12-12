@@ -69,6 +69,7 @@ def main():
     printed = read('wftables.json')
     reviewed = read('vocab-reviewed.json')
     families = read('vocab-longman.json')
+    reviewed_families = read('vocab-family-reviewed.json')
     totals, results = Counter(), {}
     for n, t in sorted(printed.items(), key=lambda x: int(x[0])):
         p = HERE / 'out' / f'l{n}' / 'vocab.html'
@@ -103,7 +104,7 @@ def main():
             data = fam.get(word, {})
             forms = [(k,v) for k,v in data.items() if valid(v)]
             if forms: matched['twf'].add(word)
-            family = families.get(word, {})
+            family = reviewed_families.get(n, {}).get(word) or families.get(word, {})
             if not forms:
                 forms = [(k,family[k]) for k in ('noun','adj','verb','adv') if family.get(k)]
                 familysource = ('Longman',family['url']) if forms else None

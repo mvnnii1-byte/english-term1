@@ -314,6 +314,13 @@
         "url": "https://www.merriam-webster.com/thesaurus/on-edge",
         "sense": "anxious"
       }
+    },
+    "put off": {
+      "syn": {
+        "value": "postpone, delay, defer",
+        "url": "https://www.merriam-webster.com/thesaurus/put-off",
+        "sense": "to postpone"
+      }
     }
   },
   "5": {
@@ -578,7 +585,7 @@
     },
     "exhausting": {
       "syn": {
-        "value": "tiring, draining",
+        "value": "tiring",
         "url": "https://www.merriam-webster.com/thesaurus/exhausting",
         "sense": "tiring"
       },
@@ -1186,19 +1193,9 @@
         "value": "gather, reap",
         "url": "https://www.merriam-webster.com/thesaurus/harvest",
         "sense": "to pick"
-      },
-      "ant": {
-        "value": "sow",
-        "url": "https://www.merriam-webster.com/thesaurus/harvest",
-        "sense": "to pick"
       }
     },
     "insecurity": {
-      "syn": {
-        "value": "instability",
-        "url": "https://www.merriam-webster.com/thesaurus/insecurity",
-        "sense": "instability"
-      },
       "ant": {
         "value": "security",
         "url": "https://www.merriam-webster.com/thesaurus/insecurity",
@@ -1288,13 +1285,6 @@
         "value": "avoid",
         "url": "https://www.merriam-webster.com/thesaurus/face",
         "sense": "to confront"
-      }
-    },
-    "wind": {
-      "syn": {
-        "value": "breeze, current",
-        "url": "https://www.merriam-webster.com/thesaurus/wind",
-        "sense": "blow"
       }
     }
   },
