@@ -348,5 +348,18 @@
         "lesson": 2
       }
     }
+  },
+  "5": {
+    "mental health": {
+      "syn": {
+        "values": [
+          "psychological well-being, emotional health",
+          "mental illness, distress"
+        ],
+        "page": 92,
+        "headword": "mental health",
+        "lesson": 4
+      }
+    }
   }
 }
