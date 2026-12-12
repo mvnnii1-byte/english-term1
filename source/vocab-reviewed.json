@@ -1870,6 +1870,18 @@
         "url": "https://www.merriam-webster.com/thesaurus/face",
         "sense": "to confront"
       }
+    },
+    "reduce": {
+      "syn": {
+        "value": "decrease, lessen",
+        "url": "https://www.merriam-webster.com/thesaurus/reduce",
+        "sense": "make smaller in amount, volume, or extent"
+      },
+      "ant": {
+        "value": "increase",
+        "url": "https://www.merriam-webster.com/thesaurus/reduce",
+        "sense": "make smaller in amount, volume, or extent"
+      }
     }
   },
   "19": {
