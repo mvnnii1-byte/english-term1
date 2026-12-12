@@ -2943,6 +2943,14 @@
         "value": "public notice, commercial",
         "sense": "a public notice that sells something"
       }
+    },
+    "feature": {
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/feature",
+        "value": "present",
+        "sense": "to include as an important part"
+      }
     }
   },
   "15": {
