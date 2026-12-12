@@ -510,5 +510,12 @@
       "url": "https://www.merriam-webster.com/dictionary/enigmatic",
       "adv": "enigmatically"
     }
+  },
+  "13": {
+    "incorrectly": {
+      "publisher": "Longman",
+      "url": "https://www.ldoceonline.com/dictionary/incorrect",
+      "adj": "incorrect"
+    }
   }
 }

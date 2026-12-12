@@ -5,9 +5,9 @@
     "dictionary": 1005,
     "both": 205,
     "empty": 705,
-    "syn": 1059,
+    "syn": 1060,
     "ant": 737,
-    "family": 1097,
+    "family": 1098,
     "definitions_added": 23,
     "folded_rows": 702
   },
@@ -153,9 +153,9 @@
     },
     "13": {
       "cards": 74,
-      "syn": 46,
+      "syn": 47,
       "ant": 35,
-      "family": 31,
+      "family": 32,
       "book": 33,
       "dictionary": 29,
       "both": 6,

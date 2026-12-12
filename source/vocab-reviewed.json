@@ -3192,6 +3192,12 @@
         "value": "correctly, properly",
         "url": "https://www.merriam-webster.com/thesaurus/incorrectly",
         "sense": "mistakenly"
+      },
+      "syn": {
+        "publisher": "Cambridge",
+        "url": "https://dictionary.cambridge.org/thesaurus/incorrectly",
+        "value": "wrongly, improperly",
+        "sense": "in the wrong way"
       }
     },
     "poorly": {
