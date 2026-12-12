@@ -2420,5 +2420,19 @@
         ]
       }
     }
+  },
+  "20": {
+    "challenge": {
+      "wf": {
+        "page": 286,
+        "headword": "challenge",
+        "lesson": 14,
+        "values": [
+          "challenge",
+          "challenging",
+          ""
+        ]
+      }
+    }
   }
 }

@@ -2,8 +2,8 @@
   "totals": {
     "cards": 2320,
     "book": 685,
-    "dictionary": 736,
-    "both": 172,
+    "dictionary": 735,
+    "both": 171,
     "empty": 1071,
     "syn": 798,
     "ant": 651,
@@ -238,8 +238,8 @@
       "syn": 25,
       "ant": 19,
       "book": 19,
-      "dictionary": 27,
-      "both": 9,
+      "dictionary": 26,
+      "both": 8,
       "empty": 33,
       "family": 26,
       "folded_rows": 23
