@@ -3119,6 +3119,84 @@
         "headword": "enjoy",
         "lesson": 7
       }
+    },
+    "insist on": {
+      "wf": {
+        "page": 172,
+        "headword": "insist",
+        "lesson": 8,
+        "values": [
+          "insistence",
+          "insistent",
+          "insistently"
+        ],
+        "label_headword": true
+      }
+    },
+    "struggle with": {
+      "wf": {
+        "page": 172,
+        "headword": "struggle",
+        "lesson": 8,
+        "values": [
+          "struggle",
+          "struggling",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "struggle to": {
+      "wf": {
+        "page": 172,
+        "headword": "struggle",
+        "lesson": 8,
+        "values": [
+          "struggle",
+          "struggling",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "contribute to": {
+      "wf": {
+        "page": 172,
+        "headword": "contribute",
+        "lesson": 8,
+        "values": [
+          "contribution / contributor",
+          "contributory",
+          ""
+        ],
+        "label_headword": true
+      }
+    },
+    "admit to": {
+      "wf": {
+        "page": 172,
+        "headword": "admit",
+        "lesson": 8,
+        "values": [
+          "admission",
+          "admitted",
+          "admittedly"
+        ],
+        "label_headword": true
+      }
+    },
+    "suffer from": {
+      "wf": {
+        "page": 95,
+        "headword": "suffer",
+        "lesson": 4,
+        "values": [
+          "suffering / sufferer",
+          "",
+          ""
+        ],
+        "label_headword": true
+      }
     }
   },
   "9": {
