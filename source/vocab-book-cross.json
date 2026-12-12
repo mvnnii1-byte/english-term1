@@ -2314,6 +2314,42 @@
         ],
         "label_headword": true
       }
+    },
+    "accessible to": {
+      "syn": {
+        "values": [
+          "reachable, available, easy to use",
+          "inaccessible, unreachable, restricted"
+        ],
+        "page": 214,
+        "headword": "accessible",
+        "lesson": 10,
+        "label_headword": true
+      }
+    },
+    "accessible for": {
+      "syn": {
+        "values": [
+          "reachable, available, easy to use",
+          "inaccessible, unreachable, restricted"
+        ],
+        "page": 214,
+        "headword": "accessible",
+        "lesson": 10,
+        "label_headword": true
+      }
+    },
+    "conservation of": {
+      "syn": {
+        "values": [
+          "preservation, protection, care",
+          "destruction, neglect, damage"
+        ],
+        "page": 214,
+        "headword": "conservation",
+        "lesson": 10,
+        "label_headword": true
+      }
     }
   },
   "11": {
